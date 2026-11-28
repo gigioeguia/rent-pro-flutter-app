@@ -93,6 +93,7 @@ Objetivo: establecer pipeline reproducible, documentar excepciones y tener una b
 | P3-6 | Corregir initEdit ordering | `tenant_manage_maintenance_view.dart`, `manage_tenant_view.dart` | Inicialización segura |
 | P3-7 | Ajustar OTP validator a 6 dígitos | `otp_verification_view.dart` | No acepta incompletos |
 | P3-8 | Estado leído/no leído en notificaciones | `notification_list_view.dart`, `notification_details_view.dart`, `_notification_model.dart` | Distinción visual de leídas/no leídas y marcado como leída al abrir detalle (depende de endpoint por item o reutilización de `markAllNotificationsAsRead`) |
+| P3-9 | Normalizar initEdit ordering en views restantes | property step pages (`step_two_fields`…`step_five_fields`), `landlord_manage_property_view.dart`, `landlord_manage_amenities_view.dart`, `landlord_manage_labor`, `landlord_manage_facilities` | Reordenar `super.initState()` antes de `_initEdit`/`initEdit` en todos los views con el mismo anti-patrón (seguimiento de P3-6, fuera de su alcance) |
 
 ### Fase 4 – Arquitectura y testabilidad (P4, 4-6 semanas)
 
