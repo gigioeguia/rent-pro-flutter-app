@@ -110,6 +110,33 @@ class CommonRepository {
   }
   //--------------------------Mark All As Read--------------------------//
 
+  //--------------------------Mark As Read--------------------------//
+  Future<Either<String, String>> markNotificationAsRead(String id) async {
+    try {
+      final _response = await dioClient.get(
+        DAPIEndpoints.markNotificationAsRead(id),
+        options: DioOptions(headers: _httpClient.getAuthHeader),
+      );
+
+      if (_response.statusCode == HttpStatus.ok) {
+        return Either.success(
+          _response.data?['message'] ?? "Marked as read successfully.",
+        );
+      }
+
+      return Either.failure(
+        'Failed to mark as read notification, please try again.\nstatusCode:${_response.statusCode}',
+      );
+    } on DioException catch (e) {
+      return Either.failure(
+        e.errorMessage(fallback: 'Failed to mark as read notification.'),
+      );
+    } catch (e) {
+      return Either.failure('An unexpected error occurred: $e');
+    }
+  }
+  //--------------------------Mark As Read--------------------------//
+
   //-----------------------Support Session-----------------------//
   Future<ContactUsResponseModel> getSupportSession() async {
     try {
