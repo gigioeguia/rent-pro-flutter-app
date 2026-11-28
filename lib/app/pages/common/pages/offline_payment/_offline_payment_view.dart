@@ -233,6 +233,7 @@ class OfflinePaymentView extends ConsumerWidget {
 
                   // Payment Note (Optional)
                   TextFormField(
+                    controller: controller.paymentNoteController,
                     decoration: InputDecoration(
                       // labelText: 'Payment Note (Optional)',
                       labelText: context.t.form.note.label(
