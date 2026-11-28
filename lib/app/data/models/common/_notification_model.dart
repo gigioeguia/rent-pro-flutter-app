@@ -28,6 +28,8 @@ class UserNotification {
   DateTime? createdAt;
   DateTime? updatedAt;
 
+  bool get isUnread => id != null && readAt == null;
+
   UserNotification({
     this.id,
     this.type,

@@ -129,6 +129,7 @@ class NotificationListView extends ConsumerWidget {
     final _theme = Theme.of(context);
 
     final _title = isTenant ? data.data?.tenantMsg : data.data?.landlordMsg;
+    final _isUnread = data.isUnread;
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -138,26 +139,48 @@ class NotificationListView extends ConsumerWidget {
           ),
           visualDensity: const VisualDensity(horizontal: -4, vertical: -4),
           contentPadding: EdgeInsets.zero,
-          leading: Container(
-            clipBehavior: Clip.antiAlias,
-            constraints: BoxConstraints.tight(const Size.square(36)),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(6),
-              color: _theme.colorScheme.primary.withValues(alpha: 0.20),
-            ),
-            child: Icon(
-              FeatherIcons.bell,
-              size: 20,
-              color: _theme.colorScheme.primary,
-            ),
-          ),
+          leading: _isUnread
+              ? Container(
+                  clipBehavior: Clip.antiAlias,
+                  constraints: BoxConstraints.tight(const Size.square(36)),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(6),
+                    color: _theme.colorScheme.primary.withValues(alpha: 0.20),
+                  ),
+                  child: Icon(
+                    FeatherIcons.bell,
+                    size: 20,
+                    color: _theme.colorScheme.primary,
+                  ),
+                )
+              : Stack(
+                  alignment: Alignment.center,
+                  children: [
+                    Container(
+                      clipBehavior: Clip.antiAlias,
+                      constraints: BoxConstraints.tight(const Size.square(36)),
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(6),
+                        color: _theme.colorScheme.surfaceContainerHighest,
+                      ),
+                      child: Icon(
+                        FeatherIcons.bell,
+                        size: 20,
+                        color: _theme.colorScheme.onSurfaceVariant,
+                      ),
+                    ),
+                  ],
+                ),
           title: Text(
             _title ?? "N/A",
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
           ),
           titleTextStyle: _theme.textTheme.bodyLarge?.copyWith(
-            fontWeight: FontWeight.w600,
+            fontWeight: _isUnread ? FontWeight.w700 : FontWeight.w400,
+            color: _isUnread
+                ? _theme.colorScheme.onSurface
+                : _theme.colorScheme.onSurfaceVariant,
           ),
           subtitle: Text(
             data.createdAt?.formatDate(pattern: 'dd MMM, yyyy - hh:mm a') ?? "N/A",

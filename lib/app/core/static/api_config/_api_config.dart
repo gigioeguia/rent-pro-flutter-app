@@ -63,7 +63,8 @@ abstract class DAPIEndpoints {
   static String termsConditions = '/term-condition';
   static String aboutUs = '/about-us';
   static String notifications = '/get-notifications';
-  static String markAllNotificationAsRead = '/read-nitifications';
+  static String markAllNotificationAsRead = '/read-notifications';
+  static String markNotificationAsRead(String id) => '/read-notification/$id';
   static String support = '/landlord/supports';
   //------------Common Endpoints------------//
 
