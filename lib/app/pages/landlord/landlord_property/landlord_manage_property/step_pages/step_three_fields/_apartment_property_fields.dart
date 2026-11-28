@@ -82,8 +82,8 @@ class _ApartmentPropertyFieldsState extends AddPropertyStepFieldsState<model.Apa
 
   @override
   void initState() {
-    _initEdit();
     super.initState();
+    _initEdit();
   }
 
   @override

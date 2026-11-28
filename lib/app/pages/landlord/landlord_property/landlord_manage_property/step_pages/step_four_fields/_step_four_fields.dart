@@ -118,8 +118,8 @@ class _AddPropertyStepFourFieldsState extends AddPropertyStepFieldsState<model.A
 
   @override
   void initState() {
-    _initEdit();
     super.initState();
+    _initEdit();
   }
 
   @override

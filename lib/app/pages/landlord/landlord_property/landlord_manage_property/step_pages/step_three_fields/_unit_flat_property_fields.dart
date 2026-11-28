@@ -72,8 +72,8 @@ class _UnitFlatPropertyFieldsState extends AddPropertyStepFieldsState<model.Unit
 
   @override
   void initState() {
-    _initEdit();
     super.initState();
+    _initEdit();
   }
 
   @override

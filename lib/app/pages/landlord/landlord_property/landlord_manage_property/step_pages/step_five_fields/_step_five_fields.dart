@@ -42,8 +42,8 @@ class AddPropertyStepFiveFieldsState extends AddPropertyStepFieldsState<model.Ad
 
   @override
   void initState() {
-    _initEdit();
     super.initState();
+    _initEdit();
   }
 
   @override

@@ -46,8 +46,8 @@ class _PlotPropertyFieldsState extends AddPropertyStepFieldsState<model.PlotProp
 
   @override
   void initState() {
-    _initEdit();
     super.initState();
+    _initEdit();
   }
 
   @override

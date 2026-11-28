@@ -61,8 +61,8 @@ class _BungalowPropertyFieldsState extends AddPropertyStepFieldsState<model.Bung
 
   @override
   void initState() {
-    _initEdit();
     super.initState();
+    _initEdit();
   }
 
   @override

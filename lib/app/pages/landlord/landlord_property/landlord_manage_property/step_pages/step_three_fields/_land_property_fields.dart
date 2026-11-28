@@ -46,8 +46,8 @@ class _LandPropertyFieldsState extends AddPropertyStepFieldsState<model.LandProp
 
   @override
   void initState() {
-    _initEdit();
     super.initState();
+    _initEdit();
   }
 
   @override
