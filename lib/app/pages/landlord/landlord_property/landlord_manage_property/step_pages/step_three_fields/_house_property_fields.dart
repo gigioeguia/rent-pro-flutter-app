@@ -73,8 +73,8 @@ class _HousePropertyFieldsState extends AddPropertyStepFieldsState<model.HousePr
 
   @override
   void initState() {
-    _initEdit();
     super.initState();
+    _initEdit();
   }
 
   @override

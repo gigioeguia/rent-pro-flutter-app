@@ -20,10 +20,10 @@ class LandlordManageFacilitiesView extends ConsumerStatefulWidget {
 class _LandlordManageFacilitiesViewState extends _$LandlordManageFacilitiesViewState {
   @override
   void initState() {
+    super.initState();
     if (widget.isEditMode) {
       initEdit();
     }
-    super.initState();
   }
 
   @override

@@ -58,8 +58,8 @@ class _RoomPropertyFieldsState extends AddPropertyStepFieldsState<model.RoomProp
 
   @override
   void initState() {
-    _initEdit();
     super.initState();
+    _initEdit();
   }
 
   @override

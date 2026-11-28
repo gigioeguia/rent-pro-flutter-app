@@ -37,10 +37,10 @@ class _LandlordManagePropertyViewState extends ConsumerState<LandlordManagePrope
 
   @override
   void initState() {
+    super.initState();
     if (widget.isEditMode) {
       ref.read(landlordManagePropertyProvider).initEdit(widget.editModel!);
     }
-    super.initState();
   }
 
   @override

@@ -22,6 +22,7 @@ class LandlordManageLaborView extends ConsumerStatefulWidget {
 class _LandlordManageLaborViewState extends ConsumerState<LandlordManageLaborView> {
   @override
   void initState() {
+    super.initState();
     if (widget.editModel != null) {
       ref
           .read(landlordManageLaborProvider)
@@ -29,7 +30,6 @@ class _LandlordManageLaborViewState extends ConsumerState<LandlordManageLaborVie
             widget.editModel!,
           );
     }
-    super.initState();
   }
 
   @override

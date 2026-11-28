@@ -61,8 +61,8 @@ class _CommercialPropertyFieldsState extends AddPropertyStepFieldsState<model.Co
 
   @override
   void initState() {
-    _initEdit();
     super.initState();
+    _initEdit();
   }
 
   @override
