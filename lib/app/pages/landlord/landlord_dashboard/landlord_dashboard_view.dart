@@ -23,6 +23,7 @@ class LandlordDashboardView extends ConsumerStatefulWidget {
 }
 
 class _LandlordDashboardViewState extends ConsumerState<LandlordDashboardView> {
+  EventSub<dynamic>? _eventSub;
   DateFilterDropdownItem? selectedAccountingChartFilter;
   DashboardFilterModel get accountingChartFilter {
     return DashboardFilterModel(
@@ -48,9 +49,15 @@ class _LandlordDashboardViewState extends ConsumerState<LandlordDashboardView> {
     selectedOverviewFilter = AcnooDateFilterDropdown.weekly;
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      gEventListener.on().listen((_) => groupRefresh());
+      _eventSub = gEventListener.on().listen((_) => groupRefresh());
     });
     super.initState();
+  }
+
+  @override
+  void dispose() {
+    _eventSub?.cancel();
+    super.dispose();
   }
 
   @override

@@ -5,11 +5,12 @@ class LandlordRefundRequestListViewNotifier extends ChangeNotifier {
     pagingController.addPageRequestListener(fetchPage);
     final _initDate = DateTime.now().formatDate(pattern: 'yyyy-MM-dd');
     _fromDate = _toDate = _initDate;
-    gEventListener.on<PaymentsEvent>().listen((_) {
+    _eventSub = gEventListener.on<PaymentsEvent>().listen((_) {
       return pagingController.refresh();
     });
   }
   final PaymentsRepository _repo;
+  EventSub<PaymentsEvent>? _eventSub;
 
   final pagingController = PagingController<int, RefundRequestDetails>(
     firstPageKey: 1,
@@ -73,6 +74,7 @@ class LandlordRefundRequestListViewNotifier extends ChangeNotifier {
 
   @override
   void dispose() {
+    _eventSub?.cancel();
     pagingController.dispose();
     super.dispose();
   }

@@ -12,12 +12,29 @@ import '../../../../widgets/widgets.dart';
 part '_landlord_maintenance_list_view_provider.dart';
 
 @RoutePage()
-class LandlordMaintenanceListView extends ConsumerWidget {
+class LandlordMaintenanceListView extends ConsumerStatefulWidget {
   const LandlordMaintenanceListView({super.key, this.scaffoldKey});
   final GlobalKey<ScaffoldState>? scaffoldKey;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<LandlordMaintenanceListView> createState() => _LandlordMaintenanceListViewState();
+}
+
+class _LandlordMaintenanceListViewState extends ConsumerState<LandlordMaintenanceListView> {
+  bool _tabListenerRegistered = false;
+  TabController? _tabController;
+  VoidCallback? _onTabChanged;
+
+  @override
+  void dispose() {
+    if (_tabController != null && _onTabChanged != null) {
+      _tabController!.removeListener(_onTabChanged!);
+    }
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final controller = ref.watch(landlordMaintenanceListViewProvider);
 
     final _theme = Theme.of(context);
@@ -26,16 +43,18 @@ class LandlordMaintenanceListView extends ConsumerWidget {
       length: MaintenanceStatus.values.length,
       child: Builder(
         builder: (tabContext) {
-          // Tab Listener for filter
-          DefaultTabController.of(tabContext).addListener(
-            () => controller.changeFilter(
-              DefaultTabController.of(tabContext).index,
-            ),
-          );
+          // Tab Listener for filter (registered once)
+          if (!_tabListenerRegistered) {
+            _tabListenerRegistered = true;
+            final _tc = DefaultTabController.of(tabContext);
+            _tabController = _tc;
+            _onTabChanged = () => controller.changeFilter(_tc.index);
+            _tc.addListener(_onTabChanged!);
+          }
 
           return Scaffold(
             appBar: CustomAppBar(
-              scaffoldKey: scaffoldKey,
+              scaffoldKey: widget.scaffoldKey,
               // title: const Text('Maintenance List'),
               title: Text(context.t.common.maintenanceList),
             ),

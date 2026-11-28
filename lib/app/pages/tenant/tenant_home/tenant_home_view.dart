@@ -23,10 +23,16 @@ class TenantHomeView extends ConsumerStatefulWidget {
 
 class _TenantHomeViewState extends ConsumerState<TenantHomeView> {
   final selectedPropertyTypeProvider = StateProvider<PropertyType>((_) => PropertyType.sale);
+  bool _tabListenerRegistered = false;
+  TabController? _tabController;
+  VoidCallback? _onTabChanged;
 
   @override
-  void initState() {
-    super.initState();
+  void dispose() {
+    if (_tabController != null && _onTabChanged != null) {
+      _tabController!.removeListener(_onTabChanged!);
+    }
+    super.dispose();
   }
 
   @override
@@ -46,11 +52,17 @@ class _TenantHomeViewState extends ConsumerState<TenantHomeView> {
     return DefaultTabControllerWrapper(
       length: PropertyType.values.length,
       builder: (tabContext) {
-        DefaultTabControllerWrapper.of(tabContext).addListener(() {
-          final index = DefaultTabControllerWrapper.of(tabContext).index;
-          final newType = PropertyType.values.reversed.toList()[index];
-          ref.read(selectedPropertyTypeProvider.notifier).state = newType;
-        });
+        if (!_tabListenerRegistered) {
+          _tabListenerRegistered = true;
+          final _tc = DefaultTabControllerWrapper.of(tabContext);
+          _tabController = _tc;
+          _onTabChanged = () {
+            final index = DefaultTabControllerWrapper.of(tabContext).index;
+            final newType = PropertyType.values.reversed.toList()[index];
+            ref.read(selectedPropertyTypeProvider.notifier).state = newType;
+          };
+          _tc.addListener(_onTabChanged!);
+        }
 
         return RefreshIndicator(
           onRefresh: () => Future.wait([

@@ -3,11 +3,12 @@ part of 'tenant_list_view.dart';
 class TenantListViewNotifier extends ChangeNotifier {
   TenantListViewNotifier(this._repo) {
     pagingController.addPageRequestListener(fetchPage);
-    gEventListener.on<LandlordTenantEvent>().listen((_) {
+    _eventSub = gEventListener.on<LandlordTenantEvent>().listen((_) {
       return pagingController.refresh();
     });
   }
   final LandlordTenantRepository _repo;
+  EventSub<LandlordTenantEvent>? _eventSub;
 
   late final searchController = TextEditingController();
   final PagingController<int, Tenant> pagingController = PagingController(
@@ -51,6 +52,7 @@ class TenantListViewNotifier extends ChangeNotifier {
 
   @override
   void dispose() {
+    _eventSub?.cancel();
     pagingController.dispose();
     searchController.dispose();
     super.dispose();

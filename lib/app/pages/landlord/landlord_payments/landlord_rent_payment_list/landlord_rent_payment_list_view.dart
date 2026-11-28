@@ -12,11 +12,28 @@ import '../../../common/pages/common_pages.dart';
 part '_landlord_deposit_utility_payment_list_view_provider.dart';
 
 @RoutePage()
-class LandlordRentPaymentListView extends ConsumerWidget {
+class LandlordRentPaymentListView extends ConsumerStatefulWidget {
   const LandlordRentPaymentListView({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<LandlordRentPaymentListView> createState() => _LandlordRentPaymentListViewState();
+}
+
+class _LandlordRentPaymentListViewState extends ConsumerState<LandlordRentPaymentListView> {
+  bool _tabListenerRegistered = false;
+  TabController? _tabController;
+  VoidCallback? _onTabChanged;
+
+  @override
+  void dispose() {
+    if (_tabController != null && _onTabChanged != null) {
+      _tabController!.removeListener(_onTabChanged!);
+    }
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final controller = ref.watch(landlordRentPaymentListViewProvider);
 
     final _theme = Theme.of(context);
@@ -25,12 +42,14 @@ class LandlordRentPaymentListView extends ConsumerWidget {
       length: controller.tabFilters.length,
       child: Builder(
         builder: (tabContext) {
-          // Tab Listener for filter
-          DefaultTabController.of(tabContext).addListener(
-            () => controller.changeFilter(
-              DefaultTabController.of(tabContext).index,
-            ),
-          );
+          // Tab Listener for filter (registered once)
+          if (!_tabListenerRegistered) {
+            _tabListenerRegistered = true;
+            final _tc = DefaultTabController.of(tabContext);
+            _tabController = _tc;
+            _onTabChanged = () => controller.changeFilter(_tc.index);
+            _tc.addListener(_onTabChanged!);
+          }
 
           return Scaffold(
             appBar: CustomAppBar(

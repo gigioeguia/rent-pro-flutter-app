@@ -20,18 +20,26 @@ class LandlordLaborDetailsView extends ConsumerStatefulWidget {
 }
 
 class _LandlordLaborDetailsViewState extends ConsumerState<LandlordLaborDetailsView> {
+  EventSub<LandlordLaborEvent>? _eventSub;
+
   @override
   void initState() {
     super.initState();
 
     if (context.mounted) {
-      gEventListener.on<LandlordLaborEvent>().listen((event) {
+      _eventSub = gEventListener.on<LandlordLaborEvent>().listen((event) {
         if (event == LandlordLaborEvent.modified) {
           // ignore: unused_result
           ref.refresh(landlordLaborDetails(widget.id).future);
         }
       });
     }
+  }
+
+  @override
+  void dispose() {
+    _eventSub?.cancel();
+    super.dispose();
   }
 
   @override

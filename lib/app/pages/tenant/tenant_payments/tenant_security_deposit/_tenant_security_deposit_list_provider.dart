@@ -3,11 +3,12 @@ part of 'tenant_security_deposit_list_view.dart';
 class TenantSecurityDepositListViewNotifier extends ChangeNotifier {
   TenantSecurityDepositListViewNotifier(this._repo) {
     pagingController.addPageRequestListener(fetchPage);
-    gEventListener.on<PaymentsEvent>().listen((_) {
+    _eventSub = gEventListener.on<PaymentsEvent>().listen((_) {
       return pagingController.refresh();
     });
   }
   final PaymentsRepository _repo;
+  EventSub<PaymentsEvent>? _eventSub;
 
   late final searchController = TextEditingController();
   final pagingController = PagingController<int, SecurityDepositDetails>(
@@ -37,6 +38,7 @@ class TenantSecurityDepositListViewNotifier extends ChangeNotifier {
 
   @override
   void dispose() {
+    _eventSub?.cancel();
     pagingController.dispose();
     searchController.dispose();
     super.dispose();

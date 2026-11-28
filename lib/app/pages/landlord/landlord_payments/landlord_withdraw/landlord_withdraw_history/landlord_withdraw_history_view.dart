@@ -18,6 +18,7 @@ class LandlordWithdrawHistoryView extends ConsumerStatefulWidget {
 }
 
 class _LandlordWithdrawHistoryViewState extends ConsumerState<LandlordWithdrawHistoryView> {
+  EventSub<LandlordWithdrawEvent>? _eventSub;
   ({String? fromDate, String? toDate})? filter;
   final pagingController = PagingController<int, WithdrawDetails>(
     firstPageKey: 1,
@@ -59,11 +60,17 @@ class _LandlordWithdrawHistoryViewState extends ConsumerState<LandlordWithdrawHi
     pagingController.addPageRequestListener(fetchPage);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (context.mounted) {
-        gEventListener.on<LandlordWithdrawEvent>().listen((_) {
+        _eventSub = gEventListener.on<LandlordWithdrawEvent>().listen((_) {
           pagingController.refresh();
         });
       }
     });
+  }
+
+  @override
+  void dispose() {
+    _eventSub?.cancel();
+    super.dispose();
   }
 
   @override

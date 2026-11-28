@@ -25,6 +25,7 @@ class TenantMyRentDetailsView extends ConsumerStatefulWidget {
 
 class _TenantMyRentDetailsViewState extends ConsumerState<TenantMyRentDetailsView> {
   File? agreementFile;
+  EventSub<MyRentEvent>? _eventSub;
 
   @override
   void initState() {
@@ -32,12 +33,18 @@ class _TenantMyRentDetailsViewState extends ConsumerState<TenantMyRentDetailsVie
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (context.mounted) {
-        gEventListener.on<MyRentEvent>().listen((_) {
+        _eventSub = gEventListener.on<MyRentEvent>().listen((_) {
           // ignore: unused_result
           ref.refresh(myRentDetailsProvider(widget.id));
         });
       }
     });
+  }
+
+  @override
+  void dispose() {
+    _eventSub?.cancel();
+    super.dispose();
   }
 
   @override
