@@ -81,7 +81,9 @@ Objetivo: establecer pipeline reproducible, documentar excepciones y tener una b
 | P2-9 | Corregir ApplicationStatus null handling | `_status_enum_types.dart` | null no es `all` |
 | P2-10 | Corregir condición de vehículos | `_tenant_profile_details.dart` | Render correcto |
 
-### Fase 3 – Estado y UX (P3, 2-3 semanas)
+### Fase 3 – Estado y UX (P3, 2-3 semanas) ✅ CERRADA (2026-11-28)
+
+**Estado:** Cerrada el 2026-11-28. Los 9 specs (P3-1…P3-9) implementados; `fvm flutter analyze` 0 issues; `fvm flutter test` 125+ verde. Quedan **criterios de validación manual en dispositivo/emulador** pendientes (P3-1 CA-8, P3-6 CA-6/CA-7, P3-7 CA-5, P3-9 CA-10/CA-11 y verificación opcional de P3-2/P3-3/P3-4/P3-5), asignados a QA/mantenedor antes de publicar. No bloquean el cierre de la fase. Backend: endpoint `GET /read-notification/{id}` expuesto (P3-8) y typo `read-nitifications` corregido.
 
 | ID | Tarea | Archivos clave | Criterio |
 |----|-------|----------------|----------|
@@ -148,4 +150,4 @@ Objetivo: establecer pipeline reproducible, documentar excepciones y tener una b
 
 ## Próximo paso
 
-Fase 0, Fase 1 y Fase 2 cerradas. Iniciar Fase 3 (estado y UX). Pendientes manuales: smoke de release en dispositivo y descargas en Android 7/10/11+/13+ (P1-5 CA-6/CA-7, P1-6 CA-3/CA-8); validación manual de P2 (P2-5 CA-6, P2-6 CA-5, P2-7 CA-5, P2-8 CA-8); y configurar branch protection en GitHub (marcar `quality-gate` como required) según `docs/quality-gates.md`.
+Fase 0, Fase 1, Fase 2 y Fase 3 cerradas. Iniciar Fase 4 (arquitectura y testabilidad). Pendientes manuales: smoke de release en dispositivo y descargas en Android 7/10/11+/13+ (P1-5 CA-6/CA-7, P1-6 CA-3/CA-8); validación manual de P2 (P2-5 CA-6, P2-6 CA-5, P2-7 CA-5, P2-8 CA-8); validación manual de P3 (P3-1 CA-8, P3-6 CA-6/CA-7, P3-7 CA-5, P3-9 CA-10/CA-11, y verificación opcional de P3-2/P3-3/P3-4/P3-5); y configurar branch protection en GitHub (marcar `quality-gate` como required) según `docs/quality-gates.md`.
