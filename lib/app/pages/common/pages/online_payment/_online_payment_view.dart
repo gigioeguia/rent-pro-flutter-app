@@ -22,11 +22,25 @@ class OnlinePaymentView extends ConsumerStatefulWidget {
 
   @override
   ConsumerState<OnlinePaymentView> createState() => _OnlinePaymentViewState();
+
+  static Either<String, String>? resolvePaymentResult(Uri? url) {
+    final _status = url?.queryParameters['status'];
+    if (_status == 'success') {
+      return Either.success('Payment completed successfully.');
+    }
+    if (_status == 'failed') {
+      final _message = url?.queryParameters['message'];
+      return Either.failure(_message ?? 'Payment failed successfully.');
+    }
+    return null;
+  }
 }
 
 class _OnlinePaymentViewState extends ConsumerState<OnlinePaymentView> {
   late InAppWebViewController webViewController;
   late PullToRefreshController pullToRefreshController;
+
+  bool _paymentHandled = false;
 
   String get urlPath {
     final _userId = ref.read(userRepositoryProvider).valueOrNull?.id;
@@ -49,6 +63,12 @@ class _OnlinePaymentViewState extends ConsumerState<OnlinePaymentView> {
       },
       settings: PullToRefreshSettings(),
     );
+  }
+
+  @override
+  void dispose() {
+    pullToRefreshController.dispose();
+    super.dispose();
   }
 
   @override
@@ -81,22 +101,10 @@ class _OnlinePaymentViewState extends ConsumerState<OnlinePaymentView> {
   }
 
   void _handlePaymentComplete(WebUri? url) {
-    if (url == null || url.path.isEmpty) {
-      widget.onPayment?.call(
-        Either.failure('Invalid payment URL'),
-      );
-      return;
-    }
-
-    if (url.queryParameters['status'] == 'success') {
-      return widget.onPayment?.call(
-        Either.success('Payment completed successfully.'),
-      );
-    } else if (url.queryParameters['status'] == 'failed') {
-      final _failedMessage = url.queryParameters["message"];
-      return widget.onPayment?.call(
-        Either.failure(_failedMessage ?? 'Payment failed successfully.'),
-      );
-    }
+    if (_paymentHandled) return;
+    final _result = OnlinePaymentView.resolvePaymentResult(url);
+    if (_result == null) return;
+    _paymentHandled = true;
+    widget.onPayment?.call(_result);
   }
 }
