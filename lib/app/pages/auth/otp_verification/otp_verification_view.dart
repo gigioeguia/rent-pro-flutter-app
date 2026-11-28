@@ -14,6 +14,16 @@ import '../../../widgets/widgets.dart';
 
 part '_otp_verification_view_provider.dart';
 
+/// Resultado de la validación de longitud del código OTP.
+enum OtpValidation { required, invalid, valid }
+
+/// Validación pura de la longitud del OTP (6 dígitos).
+OtpValidation validateOtpLength(String? value) {
+  if (value == null || value.isEmpty) return OtpValidation.required;
+  if (value.length < 6) return OtpValidation.invalid;
+  return OtpValidation.valid;
+}
+
 class OtpVerificationView extends ConsumerStatefulWidget {
   const OtpVerificationView({
     super.key,
@@ -126,15 +136,16 @@ class _OtpVerificationViewState extends ConsumerState<OtpVerificationView> {
                         ).fMarginOnly(top: 8.fH);
                       },
                       validator: (value) {
-                        if (value == null || value.isEmpty) {
-                          // return 'Please enter the otp.';
-                          return context.t.form.otp.errors.required;
+                        switch (validateOtpLength(value)) {
+                          case OtpValidation.required:
+                            // return 'Please enter the otp.';
+                            return context.t.form.otp.errors.required;
+                          case OtpValidation.invalid:
+                            // return 'Please enter corrent otp.';
+                            return context.t.form.otp.errors.invalid;
+                          case OtpValidation.valid:
+                            return null;
                         }
-                        if (value.length < 4) {
-                          // return 'Please enter corrent otp.';
-                          return context.t.form.otp.errors.invalid;
-                        }
-                        return null;
                       },
                     ),
                     SizedBox.square(dimension: 16.fH),
