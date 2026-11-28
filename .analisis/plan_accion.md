@@ -92,6 +92,7 @@ Objetivo: establecer pipeline reproducible, documentar excepciones y tener una b
 | P3-5 | Corregir contacto previo en Contact Us | `contact_us_view.dart` | Sender anterior correcto |
 | P3-6 | Corregir initEdit ordering | `tenant_manage_maintenance_view.dart`, `manage_tenant_view.dart` | Inicialización segura |
 | P3-7 | Ajustar OTP validator a 6 dígitos | `otp_verification_view.dart` | No acepta incompletos |
+| P3-8 | Estado leído/no leído en notificaciones | `notification_list_view.dart`, `notification_details_view.dart`, `_notification_model.dart` | Distinción visual de leídas/no leídas y marcado como leída al abrir detalle (depende de endpoint por item o reutilización de `markAllNotificationsAsRead`) |
 
 ### Fase 4 – Arquitectura y testabilidad (P4, 4-6 semanas)
 
