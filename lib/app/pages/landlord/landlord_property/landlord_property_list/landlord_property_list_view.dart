@@ -30,6 +30,9 @@ class _LandlordPropertyListViewState extends ConsumerState<LandlordPropertyListV
   @override
   void dispose() {
     _apiEventSub?.cancel();
+    if (_tabController != null && _onTabChanged != null) {
+      _tabController!.removeListener(_onTabChanged!);
+    }
     selectedStatus.dispose();
     super.dispose();
   }
@@ -43,9 +46,13 @@ class _LandlordPropertyListViewState extends ConsumerState<LandlordPropertyListV
       child: Builder(
         builder: (tabContext) {
           // Tab Listener for filter
-          DefaultTabController.of(tabContext).addListener(
-            () => changeFilter(DefaultTabController.of(tabContext).index),
-          );
+          if (!_tabListenerRegistered) {
+            _tabListenerRegistered = true;
+            final _tc = DefaultTabController.of(tabContext);
+            _tabController = _tc;
+            _onTabChanged = () => changeFilter(_tc.index);
+            _tc.addListener(_onTabChanged!);
+          }
 
           return Scaffold(
             appBar: CustomAppBar(
@@ -184,6 +191,9 @@ class _LandlordPropertyListViewState extends ConsumerState<LandlordPropertyListV
   }
 
   EventSub<PropertyEvent>? _apiEventSub;
+  bool _tabListenerRegistered = false;
+  TabController? _tabController;
+  VoidCallback? _onTabChanged;
   @override
   void initRefreshListener() {
     _apiEventSub = gEventListener.on<PropertyEvent>().listen((_) {

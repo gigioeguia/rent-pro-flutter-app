@@ -3,11 +3,12 @@ part of 'tenant_wishlist_view.dart';
 class TenantWishListViewNotifier extends ChangeNotifier {
   TenantWishListViewNotifier(this._repo) {
     pagingController.addPageRequestListener(fetchPage);
-    gEventListener.on<PropertyEvent>().listen((_) {
+    _eventSub = gEventListener.on<PropertyEvent>().listen((_) {
       return pagingController.refresh();
     });
   }
   final PropertyRepository _repo;
+  EventSub<PropertyEvent>? _eventSub;
 
   final pagingController = PagingController<int, FavoriteProperty>(
     firstPageKey: 1,
@@ -36,6 +37,7 @@ class TenantWishListViewNotifier extends ChangeNotifier {
 
   @override
   void dispose() {
+    _eventSub?.cancel();
     pagingController.dispose();
     super.dispose();
   }

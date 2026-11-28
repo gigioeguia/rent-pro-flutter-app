@@ -3,11 +3,12 @@ part of 'landlord_labor_list_view.dart';
 class LandlordLaborListViewNotifier extends ChangeNotifier {
   LandlordLaborListViewNotifier(this._repo) {
     pagingController.addPageRequestListener(fetchPage);
-    gEventListener.on<LandlordLaborEvent>().listen((_) {
+    _eventSub = gEventListener.on<LandlordLaborEvent>().listen((_) {
       return pagingController.refresh();
     });
   }
   final LandlordLaborRepository _repo;
+  EventSub<LandlordLaborEvent>? _eventSub;
 
   late final pagingController = PagingController<int, Labor>(
     firstPageKey: 1,
@@ -36,6 +37,7 @@ class LandlordLaborListViewNotifier extends ChangeNotifier {
 
   @override
   void dispose() {
+    _eventSub?.cancel();
     pagingController.dispose();
     super.dispose();
   }

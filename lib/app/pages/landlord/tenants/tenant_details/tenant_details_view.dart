@@ -24,18 +24,26 @@ class TenantDetailsView extends ConsumerStatefulWidget {
 }
 
 class _TenantDetailsViewState extends ConsumerState<TenantDetailsView> {
+  EventSub<LandlordTenantEvent>? _eventSub;
+
   @override
   void initState() {
     super.initState();
 
     if (context.mounted) {
-      gEventListener.on<LandlordTenantEvent>().listen((event) {
+      _eventSub = gEventListener.on<LandlordTenantEvent>().listen((event) {
         if (event == LandlordTenantEvent.modified) {
           // ignore: unused_result
           ref.refresh(landlordTenantDetails(widget.id).future);
         }
       });
     }
+  }
+
+  @override
+  void dispose() {
+    _eventSub?.cancel();
+    super.dispose();
   }
 
   @override

@@ -19,6 +19,7 @@ class TenantAllPropertyView extends ConsumerStatefulWidget {
 }
 
 class _TenantAllPropertyViewState extends ConsumerState<TenantAllPropertyView> {
+  EventSub<PropertyEvent>? _eventSub;
   FilterValue<PropertyFilters, dynamic> selectedFilters = {};
   late final searchController = TextEditingController();
   final pagingController = PagingController<int, PropertyModel>(
@@ -60,11 +61,17 @@ class _TenantAllPropertyViewState extends ConsumerState<TenantAllPropertyView> {
     pagingController.addPageRequestListener(fetchPage);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (context.mounted) {
-        gEventListener.on<PropertyEvent>().listen((_) {
+        _eventSub = gEventListener.on<PropertyEvent>().listen((_) {
           pagingController.refresh();
         });
       }
     });
+  }
+
+  @override
+  void dispose() {
+    _eventSub?.cancel();
+    super.dispose();
   }
 
   @override

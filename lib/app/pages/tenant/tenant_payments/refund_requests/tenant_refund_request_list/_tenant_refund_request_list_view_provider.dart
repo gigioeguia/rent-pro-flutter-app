@@ -3,11 +3,12 @@ part of 'tenant_refund_request_list_view.dart';
 class TenantRefundRequestListViewNotifier extends ChangeNotifier {
   TenantRefundRequestListViewNotifier(this._repo) {
     pagingController.addPageRequestListener(fetchPage);
-    gEventListener.on<PaymentsEvent>().listen((_) {
+    _eventSub = gEventListener.on<PaymentsEvent>().listen((_) {
       return pagingController.refresh();
     });
   }
   final PaymentsRepository _repo;
+  EventSub<PaymentsEvent>? _eventSub;
 
   final pagingController = PagingController<int, RefundRequestDetails>(
     firstPageKey: 1,
@@ -36,6 +37,7 @@ class TenantRefundRequestListViewNotifier extends ChangeNotifier {
 
   @override
   void dispose() {
+    _eventSub?.cancel();
     pagingController.dispose();
     super.dispose();
   }

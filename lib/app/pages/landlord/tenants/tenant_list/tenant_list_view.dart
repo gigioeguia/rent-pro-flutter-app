@@ -13,11 +13,28 @@ import '../components/components.dart';
 part '_tenant_list_view_provider.dart';
 
 @RoutePage()
-class TenantListView extends ConsumerWidget {
+class TenantListView extends ConsumerStatefulWidget {
   const TenantListView({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<TenantListView> createState() => _TenantListViewState();
+}
+
+class _TenantListViewState extends ConsumerState<TenantListView> {
+  bool _tabListenerRegistered = false;
+  TabController? _tabController;
+  VoidCallback? _onTabChanged;
+
+  @override
+  void dispose() {
+    if (_tabController != null && _onTabChanged != null) {
+      _tabController!.removeListener(_onTabChanged!);
+    }
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final controller = ref.watch(tenantListViewProvider);
 
     final _theme = Theme.of(context);
@@ -26,12 +43,14 @@ class TenantListView extends ConsumerWidget {
       length: TenantType.values.length,
       child: Builder(
         builder: (tabContext) {
-          // Tab Listener for filter
-          DefaultTabController.of(tabContext).addListener(
-            () => controller.changeFilter(
-              DefaultTabController.of(tabContext).index,
-            ),
-          );
+          // Tab Listener for filter (registered once)
+          if (!_tabListenerRegistered) {
+            _tabListenerRegistered = true;
+            final _tc = DefaultTabController.of(tabContext);
+            _tabController = _tc;
+            _onTabChanged = () => controller.changeFilter(_tc.index);
+            _tc.addListener(_onTabChanged!);
+          }
 
           return Scaffold(
             appBar: CustomAppBar(

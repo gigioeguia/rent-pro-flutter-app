@@ -23,16 +23,24 @@ class LandlordMaintenanceDetailsView extends ConsumerStatefulWidget {
 }
 
 class _LandlordMaintenanceDetailsViewState extends ConsumerState<LandlordMaintenanceDetailsView> {
+  EventSub<MaintenanceEvent>? _eventSub;
+
   @override
   void initState() {
     super.initState();
 
     if (context.mounted) {
-      gEventListener.on<MaintenanceEvent>().listen((_) {
+      _eventSub = gEventListener.on<MaintenanceEvent>().listen((_) {
         // ignore: unused_result
         ref.refresh(maintenanceDetails(widget.id));
       });
     }
+  }
+
+  @override
+  void dispose() {
+    _eventSub?.cancel();
+    super.dispose();
   }
 
   @override

@@ -25,18 +25,26 @@ class LandlordWithdrawRequestView extends ConsumerStatefulWidget {
 }
 
 class _LandlordWithdrawRequestViewState extends ConsumerState<LandlordWithdrawRequestView> {
+  EventSub<LandlordWithdrawEvent>? _eventSub;
+
   @override
   void initState() {
     super.initState();
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (context.mounted) {
-        gEventListener.on<LandlordWithdrawEvent>().listen((_) {
+        _eventSub = gEventListener.on<LandlordWithdrawEvent>().listen((_) {
           // ignore: unused_result
           ref.refresh(landlordUserWithdrawMethodProvider);
         });
       }
     });
+  }
+
+  @override
+  void dispose() {
+    _eventSub?.cancel();
+    super.dispose();
   }
 
   @override

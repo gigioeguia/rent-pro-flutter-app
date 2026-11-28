@@ -21,6 +21,9 @@ class _LandlordRentInvitationListViewState extends ConsumerState<LandlordRentInv
     with PaginatedControllerMixin<RentDetails> {
   //--------------------Filters--------------------//
   final selectedFilterNotifier = ValueNotifier(MyRentStatus.pending);
+  bool _tabListenerRegistered = false;
+  TabController? _tabController;
+  VoidCallback? _onTabChanged;
   //--------------------Filters--------------------//
 
   @override
@@ -33,6 +36,10 @@ class _LandlordRentInvitationListViewState extends ConsumerState<LandlordRentInv
   @override
   void dispose() {
     _apiEventSub?.cancel();
+    if (_tabController != null && _onTabChanged != null) {
+      _tabController!.removeListener(_onTabChanged!);
+    }
+    selectedFilterNotifier.dispose();
     super.dispose();
   }
 
@@ -45,10 +52,16 @@ class _LandlordRentInvitationListViewState extends ConsumerState<LandlordRentInv
       child: Builder(
         builder: (tabContext) {
           // Tab Listener for filter
-          DefaultTabController.of(tabContext).addListener(() {
-            final index = DefaultTabControllerWrapper.of(tabContext).index;
-            selectedFilterNotifier.value = MyRentStatus.values[index];
-          });
+          if (!_tabListenerRegistered) {
+            _tabListenerRegistered = true;
+            final _tc = DefaultTabController.of(tabContext);
+            _tabController = _tc;
+            _onTabChanged = () {
+              final index = DefaultTabControllerWrapper.of(tabContext).index;
+              selectedFilterNotifier.value = MyRentStatus.values[index];
+            };
+            _tc.addListener(_onTabChanged!);
+          }
 
           return Scaffold(
             appBar: CustomAppBar(
