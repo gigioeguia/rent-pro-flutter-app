@@ -1507,18 +1507,56 @@ class MuteHomeRoute extends _i72.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i39.NotificationDetailsView]
-class NotificationDetailsRoute extends _i72.PageRouteInfo<void> {
-  const NotificationDetailsRoute({List<_i72.PageRouteInfo>? children})
-    : super(NotificationDetailsRoute.name, initialChildren: children);
+class NotificationDetailsRoute
+    extends _i72.PageRouteInfo<NotificationDetailsRouteArgs> {
+  NotificationDetailsRoute({
+    _i73.Key? key,
+    required _i74.UserNotification notification,
+    List<_i72.PageRouteInfo>? children,
+  }) : super(
+         NotificationDetailsRoute.name,
+         args: NotificationDetailsRouteArgs(
+           key: key,
+           notification: notification,
+         ),
+         initialChildren: children,
+       );
 
   static const String name = 'NotificationDetailsRoute';
 
   static _i72.PageInfo page = _i72.PageInfo(
     name,
     builder: (data) {
-      return const _i39.NotificationDetailsView();
+      final args = data.argsAs<NotificationDetailsRouteArgs>();
+      return _i39.NotificationDetailsView(
+        key: args.key,
+        notification: args.notification,
+      );
     },
   );
+}
+
+class NotificationDetailsRouteArgs {
+  const NotificationDetailsRouteArgs({this.key, required this.notification});
+
+  final _i73.Key? key;
+
+  final _i74.UserNotification notification;
+
+  @override
+  String toString() {
+    return 'NotificationDetailsRouteArgs{key: $key, notification: $notification}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! NotificationDetailsRouteArgs) return false;
+    return key == other.key && notification == other.notification;
+  }
+
+  @override
+  int get hashCode => key.hashCode ^ notification.hashCode;
 }
 
 /// generated route for

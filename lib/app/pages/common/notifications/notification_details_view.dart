@@ -1,60 +1,67 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:fdevs_fitkit/fdevs_fitkit.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../../core/core.dart';
+import '../../../data/repositories/repositories.dart';
 import '../../../widgets/widgets.dart';
 
 @RoutePage()
-class NotificationDetailsView extends StatelessWidget {
-  // final String? title;
-  // final String? time;
-
+class NotificationDetailsView extends ConsumerWidget {
   const NotificationDetailsView({
     super.key,
-    // this.title,
-    // this.time,
+    required this.notification,
   });
 
+  final UserNotification notification;
+
+  /// Resuelve el mensaje de la notificación según el rol del usuario.
+  static String? resolveMessage(UserNotification notification, bool isTenant) {
+    return isTenant ? notification.data?.tenantMsg : notification.data?.landlordMsg;
+  }
+
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final user = ref.watch(userRepositoryProvider).valueOrNull;
+    final isTenant = user?.role?.trim().toLowerCase() == 'tenant';
+    final message = resolveMessage(notification, isTenant) ?? 'N/A';
+
     return Scaffold(
       appBar: CustomAppBar(
-        // leadingWidth: 40,
+        automaticallyImplyLeading: false,
+        leading: const BackButton(),
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              // title.toString(),
-              'Your rent is due (Reminder 1)',
+              message,
               style: Theme.of(context)
                   .textTheme
                   .titleMedium
                   ?.copyWith(fontWeight: FontWeight.w500, fontSize: 18),
             ),
             Text(
-              // time.toString(),
-              '25 Jun 2023 - 11 : 25 PM',
+              notification.createdAt?.formatDate(pattern: 'dd MMM, yyyy - hh:mm a') ?? 'N/A',
               style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  fontWeight: FontWeight.w500,
-                  color: Theme.of(context).colorScheme.secondary),
-            )
+                    fontWeight: FontWeight.w500,
+                    color: Theme.of(context).colorScheme.secondary,
+                  ),
+            ),
           ],
         ),
       ),
       body: ScaffoldBodyWrapper(
-          body: SingleChildScrollView(
-        child: Padding(
-          padding: EdgeInsets.all(24.0.fW),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                'Hi [Tenant\'s Name]\n\nHope this message finds you well. Just a friendly reminder that your monthly house rental payment is due on [Due Date]. Kindly ensure that the payment is made by this date to avoid any inconvenience.\n\nYou can make the payment through the app, and if you have any questions or need assistance, please feel free to reach out to me.\n\nThank you for your prompt attention to this matter.\n\nBest regards,\nRiead',
-                style: Theme.of(context).textTheme.bodyLarge,
-              )
-            ],
+        body: SingleChildScrollView(
+          child: Padding(
+            padding: EdgeInsets.all(24.0.fW),
+            child: Text(
+              message,
+              style: Theme.of(context).textTheme.bodyLarge,
+            ),
           ),
         ),
-      )),
+      ),
     );
   }
 }

@@ -8,6 +8,7 @@ import 'package:skeletonizer/skeletonizer.dart';
 import '../../../../i18n/strings.g.dart';
 import '../../../core/core.dart';
 import '../../../data/repositories/repositories.dart';
+import '../../../routes/app_routes.gr.dart';
 import '../../../widgets/widgets.dart';
 
 @RoutePage()
@@ -132,6 +133,9 @@ class NotificationListView extends ConsumerWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         ListTile(
+          onTap: () => context.router.push(
+            NotificationDetailsRoute(notification: data),
+          ),
           visualDensity: const VisualDensity(horizontal: -4, vertical: -4),
           contentPadding: EdgeInsets.zero,
           leading: Container(
