@@ -20,6 +20,15 @@ part '_contact_us_view_provider.dart';
 class ContactUsView extends ConsumerStatefulWidget {
   const ContactUsView({super.key});
 
+  /// Resuelve el remitente de un mensaje de chat comparando el id del
+  /// usuario autenticado con el `senderId` del mensaje.
+  ///
+  /// Retorna `'user'` si coinciden (incluyendo el caso `null == null`,
+  /// preservando la semántica original) y `'admin'` en caso contrario.
+  static String resolveSender({int? userId, int? senderId}) {
+    return userId == senderId ? 'user' : 'admin';
+  }
+
   @override
   ConsumerState<ContactUsView> createState() => _ContactUsViewState();
 }
@@ -107,7 +116,16 @@ class _ContactUsViewState extends ConsumerState<ContactUsView> {
                       itemBuilder: (context, index) {
                         final chatData = chatMessages[index];
                         final previousMessage = index > 0 ? chatMessages[index - 1] : null;
-                        final sender = user?.id == chatData.senderId ? 'user' : 'admin';
+                        final sender = ContactUsView.resolveSender(
+                          userId: user?.id,
+                          senderId: chatData.senderId,
+                        );
+                        final previousSender = previousMessage == null
+                            ? null
+                            : ContactUsView.resolveSender(
+                                userId: user?.id,
+                                senderId: previousMessage.senderId,
+                              );
 
                         return ChatMessageItem(
                           chatData: ChatBubbleData(
@@ -136,7 +154,7 @@ class _ContactUsViewState extends ConsumerState<ContactUsView> {
                                         ),
                                   message: previousMessage.message,
                                   sentAt: previousMessage.createdAt,
-                                  sender: sender,
+                                  sender: previousSender!,
                                 ),
                           onDownloadFile: (url) async {
                             return await SharedWidgets.handleDownloadOverlay(
