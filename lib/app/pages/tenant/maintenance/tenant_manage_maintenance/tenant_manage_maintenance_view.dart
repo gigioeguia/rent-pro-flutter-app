@@ -25,10 +25,10 @@ class TenantManageMaintenanceView extends ConsumerStatefulWidget {
 class _TenantManageMaintenanceViewState extends ConsumerState<TenantManageMaintenanceView> {
   @override
   void initState() {
+    super.initState();
     if (widget.isEditing) {
       ref.read(tenantManageMaintenanceViewProvider).handleInitEdit(widget.editModel!);
     }
-    super.initState();
   }
 
   @override

@@ -28,10 +28,10 @@ class _ManageTenantViewState extends ConsumerState<ManageTenantView> {
 
   @override
   void initState() {
+    super.initState();
     if (widget.editModel != null) {
       ref.read(tenantProfileFormFieldProvider).initEdit(widget.editModel);
     }
-    super.initState();
   }
 
   @override
