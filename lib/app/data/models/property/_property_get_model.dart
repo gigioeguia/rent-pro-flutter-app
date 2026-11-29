@@ -1,4 +1,15 @@
-part of '_property_model.dart';
+import '../../../core/core.dart';
+import '../models.dart' as model show User, HouseType, RentDetails, Tenant;
+
+import '_property_step_one_model.dart';
+import '_property_step_two_model.dart';
+import '_property_step_three_base_model.dart';
+import '_property_step_three_residential_model.dart';
+import '_property_step_three_commercial_model.dart';
+import '_property_step_three_unit_model.dart';
+import '_property_step_four_model.dart';
+import '_property_step_five_model.dart';
+import '_facility_amenity_model.dart';
 
 //------------------Helper extensions------------------//
 extension _$PropertyTypeExt on PropertyCategory {

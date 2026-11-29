@@ -1,6 +1,6 @@
 # SPEC 04 (P4-9) — Reducir god files (<500 LOC)
 
-> **Status:** Aprobado
+> **Status:** Implementado
 > **Depends on:** SPEC 00 (Fase 0), SPEC 01 (P1-3, P1-4, P1-7), SPEC 02 (P2-1…P2-10), SPEC 03 (P3-1…P3-9), SPEC 04 (P4-1…P4-8)
 > **Date:** 2026-11-29
 > **Objective:** Reducir los 3 god files nombrados en el plan (`_property_model.dart`, `_tenant_profile_form_fields.dart`, `_property_details.dart`) a menos de 500 LOC cada uno, mediante splits mecánicos y extracción de secciones, sin alterar contratos ni comportamiento.
@@ -177,16 +177,16 @@
 
 ## 9. Criterios de aceptación
 
-- [ ] CA-1: `_property_model.dart` es barrel (<50 LOC) y re-exporta todos los archivos de §8.1/§8.2; sin `part`/`part of`.
-- [ ] CA-2: Ningún archivo nuevo de modelos supera 500 LOC.
-- [ ] CA-3: `_tenant_profile_form_fields.dart` <500 LOC; provider y `VehicleFormFields` en archivos propios.
-- [ ] CA-4: Secciones de tenant profile extraídas en archivos separados; build principal compone las secciones sin cambiar campos ni orden.
-- [ ] CA-5: `_property_details.dart` <500 LOC; header/info/reviews extraídos a `components/`.
-- [ ] CA-6: `fvm flutter analyze --fatal-infos` reporta 0 issues.
-- [ ] CA-7: `fvm flutter test` en verde (tests existentes).
-- [ ] CA-8: Contratos públicos preservados (verificación por tests + analyze).
-- [ ] CA-9: No se modifican otros archivos >500 LOC ni se añaden dependencias.
-- [ ] CA-10: LOC verificado con `wc -l` para los 3 archivos originales y los nuevos (evidencia en PR).
+- [x] CA-1: `_property_model.dart` es barrel (<50 LOC) y re-exporta todos los archivos de §8.1/§8.2; sin `part`/`part of`.
+- [x] CA-2: Ningún archivo nuevo de modelos supera 500 LOC.
+- [x] CA-3: `_tenant_profile_form_fields.dart` <500 LOC; provider y `VehicleFormFields` en archivos propios.
+- [x] CA-4: Secciones de tenant profile extraídas en archivos separados; build principal compone las secciones sin cambiar campos ni orden.
+- [x] CA-5: `_property_details.dart` <500 LOC; header/info/reviews extraídos a `components/`.
+- [x] CA-6: `fvm flutter analyze --fatal-infos` reporta 0 issues.
+- [x] CA-7: `fvm flutter test` en verde (tests existentes).
+- [x] CA-8: Contratos públicos preservados (verificación por tests + analyze).
+- [x] CA-9: No se modifican otros archivos >500 LOC ni se añaden dependencias.
+- [x] CA-10: LOC verificado con `wc -l` para los 3 archivos originales y los nuevos (evidencia en PR).
 
 ## 10. Fuera de alcance
 
