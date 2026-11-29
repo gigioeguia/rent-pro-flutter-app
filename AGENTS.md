@@ -39,6 +39,13 @@ Detalles y make targets en `CONTRIBUTING.md`.
 - Cambios incrementales en PRs pequeños; cada corrección incluye tests o evidencia manual.
 - Specs en `specs/00-p0-*.md` (spec-driven). Implementar con el skill `spec-impl`.
 
+## Git y ramas
+
+- **No hacer push directo a `main`.** Todo cambio entra por Pull Request desde una rama feature (`spec-XX-...` o `feat/...`).
+- `main` está protegida: requiere PR, status check `quality-gate` en verde, sin force-push ni bypass.
+- Una rama por spec/tarea; no acumular cambios no relacionados en la misma rama.
+- No hacer force-push a `main` ni borrar la rama protegida.
+
 ## Seguridad (P0 pendiente de Fase 1)
 
 - No commitear secretos. Token Envato y purchase code hardcoded son deuda conocida (`.analisis/seguridad_vulnerabilidades.md`).

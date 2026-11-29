@@ -163,6 +163,13 @@ rps customize --icon-only
 
 The detailed sections above (Toolchain, Setup, Daily commands, Coverage) are kept for context; this reference is the single source of truth for the exact commands.
 
+## Git workflow
+
+- **No push directo a `main`.** Todo cambio entra por Pull Request desde una rama feature (`spec-XX-...` o `feat/...`).
+- `main` está protegida: requiere PR, status check `quality-gate` en verde, sin force-push ni bypass.
+- Una rama por spec/tarea; no acumular cambios no relacionados en la misma rama.
+- No hacer force-push a `main` ni borrar la rama protegida.
+
 ## Notes
 
 - CI (`.github/workflows/`) reads the version from `.fvmrc` via `flutter-version-file`. No hardcoded versions.
