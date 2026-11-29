@@ -95,7 +95,9 @@ class PropertyRepository extends BaseRepository
 
       eventBus.fire<PropertyEvent>(PropertyEvent.modified);
       final _data = _response.data?['data'];
-      return PropertyModel.fromJson(_data);
+      return PropertyModel.fromJson(
+        _data is Map<String, dynamic> ? _data : const <String, dynamic>{},
+      );
     } on DioException catch (e) {
       throw Exception(
         e.errorMessage(fallback: 'Something went wrong, please try again.'),
@@ -191,7 +193,11 @@ class PropertyRepository extends BaseRepository
 
       eventBus.fire<PropertyEvent>(PropertyEvent.modified);
       final _rData = _response.data?['data'];
-      return Either.success(PropertyReview.fromJson(_rData));
+      return Either.success(
+        PropertyReview.fromJson(
+          _rData is Map<String, dynamic> ? _rData : const <String, dynamic>{},
+        ),
+      );
     } on DioException catch (e) {
       final message = e.errorMessage(fallback: 'Failed to post review');
       return Either.failure(message);

@@ -42,7 +42,10 @@ mixin FacilityRepoMixin on BaseRepository {
       );
 
       eventBus.fire<FacilityEvent>(FacilityEvent.modified);
-      return FacilityAmenity.fromJson(_response.data['data']);
+      final _data = _response.data is Map ? (_response.data as Map)['data'] : null;
+      return FacilityAmenity.fromJson(
+        _data is Map<String, dynamic> ? _data : const <String, dynamic>{},
+      );
     } on DioException catch (e) {
       throw Exception(e.errorMessage(fallback: 'Something went wrong please try again'));
     } catch (e) {
@@ -126,7 +129,10 @@ mixin AmenityRepoMixin on BaseRepository {
       );
 
       eventBus.fire<AmenityEvent>(AmenityEvent.modified);
-      return FacilityAmenity.fromJson(_response.data['data']);
+      final _data = _response.data is Map ? (_response.data as Map)['data'] : null;
+      return FacilityAmenity.fromJson(
+        _data is Map<String, dynamic> ? _data : const <String, dynamic>{},
+      );
     } on DioException catch (e) {
       throw Exception(e.errorMessage(fallback: 'Something went wrong please try again'));
     } catch (e) {
