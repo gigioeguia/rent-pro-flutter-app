@@ -350,3 +350,5 @@ Para métodos `Either`, asercar `result.isFailure` y mensaje.
 
 - (Resueltas en sesión de grill-me: alcance = todos los métodos públicos de los 3 repos; archivos = uno por repo bajo `test/repositories/`; estrategia = repo real + mock Dio; auth = AsyncNotifier con ramificación por path; header = token por defecto para autenticados, ausencia para públicos; null-safety = caso vacío por método que parsea + null-guards mínimos; errores = un DioException + un status no-200 por repo; multipart = tipo FormData + archivo temporal; query params = exactos según código; parsing = ≥2 campos; getCountries excluido; skeletons incluidos; cobertura sin cambio.)
 - (Pendiente de implementación: confirmar cómo Dio fusiona el header global de `PropertyRepository` en `options.headers` para fijar la aserción exacta.)
+
+se verifica el spec
