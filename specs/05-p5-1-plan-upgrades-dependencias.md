@@ -19,7 +19,7 @@ Regla aplicada: no se propone una actualización solo porque exista una versión
 | `stylish_bottom_bar` (git `master`) | resolved `6561f21…` | Obligatoria | Medio (ref mutable) | Medio | 0.25 d | Pinnear ref a commit/tag (`6561f21…`); documentar en `docs/dependency-overrides.md`. |
 | `searchfield` (git `fix-issue-248`) | resolved `80038fd…` | Obligatoria | Medio (ref mutable, fix no publicado) | Medio | 0.25 d | Pinnear ref a commit; mantener fork hasta que el fix se publique en pub.dev. |
 | `country_code_picker` (git `main`) | resolved `6855a73…` | Obligatoria | Medio (ref mutable) | Medio | 0.25 d | Pinnear ref a commit; evaluar volver a pub.dev. |
-| Check `flutter pub get --locked` en CI | ausente | Obligatoria | Bajo | Alto (reproducibilidad) | 0.25 d | Agregar step en `.github/workflows/ci.yml` que falle si `pubspec.lock` está desactualizado. |
+| Check `flutter pub get --enforce-lockfile` en CI | ausente | Obligatoria | Bajo | Alto (reproducibilidad) | 0.25 d | Agregar step en `.github/workflows/ci.yml` que falle si `pubspec.lock` está desactualizado. |
 | FVM pin (`.fvmrc` 3.35.0) | fijado | No recomendada (cambiar) | — | — | — | Mantener 3.35.0 en este spec (conservador). El bump de SDK es P5-1b. |
 
 ### 0.2 Patch/minor dentro de restricciones (Recomendada — batch único)
@@ -95,7 +95,7 @@ Estos requieren migración de código o bump de SDK; no se tocan en P5-1. Cada u
   2. Validar empíricamente la precedencia de `pubspec_overrides.yaml`.
   3. Pinnear refs git (stylish_bottom_bar, searchfield, country_code_picker) a commits.
   4. Aplicar batch seguro de patch/minor within-constraint (lockfile refresh).
-  5. Agregar check `--locked` en CI.
+  5. Agregar check `--enforce-lockfile` en CI.
   6. Documentar clasificación y roadmap de majors diferidos.
   7. Actualizar `docs/dependency-overrides.md` y `pubspec.yaml` comentarios.
 - **Alcance (OUT):** bump de SDK Flutter/Dart, migración de majors (Riverpod, auto_route, infinite_scroll, etc.), backend Laravel/PHP, widget/provider tests, cobertura por módulo (P5-2/P5-3), crash reporting (P5-4).
@@ -106,7 +106,7 @@ Estos requieren migración de código o bump de SDK; no se tocan en P5-1. Cada u
 - Objetivo 2: todos los refs git están pinneados a commits (no branches).
 - Objetivo 3: precedencia de `pubspec_overrides.yaml` validada y documentada.
 - Objetivo 4: lockfile refrescado con patch/minor within-constraint; `flutter pub get` reproducible.
-- Objetivo 5: CI falla si `pubspec.lock` está desactualizado (`--locked`).
+- Objetivo 5: CI falla si `pubspec.lock` está desactualizado (`--enforce-lockfile`).
 - Objetivo 6: majors diferidos con specs dedicados registrados en el plan de acción.
 - Objetivo 7: `fvm flutter analyze --fatal-infos` 0 issues y `fvm flutter test` en verde tras el batch.
 
@@ -116,7 +116,7 @@ Estos requieren migración de código o bump de SDK; no se tocan en P5-1. Cada u
 |---|---|---|
 | Desarrollador | Elimina overrides muertos y pinea refs | `pubspec.yaml`/`pubspec_overrides.yaml` reproducibles |
 | Desarrollador | Ejecuta batch patch/minor | Lockfile actualizado, analyze/tests verdes |
-| CI | `flutter pub get --locked` | Falla si lockfile desactualizado |
+| CI | `flutter pub get --enforce-lockfile` | Falla si lockfile desactualizado |
 | Mantenedor | Consulta roadmap | Lista de specs dedicados (P5-1b…P5-1q) con estimaciones |
 | QA | Ejecuta smoke en dispositivo | Flujos críticos sin regresión tras batch |
 
@@ -151,9 +151,9 @@ Estos requieren migración de código o bump de SDK; no se tocan en P5-1. Cada u
 - RF-13: Ejecutar `fvm flutter analyze --fatal-infos` → 0 issues.
 - RF-14: Ejecutar `fvm flutter test` → todos en verde (26+ baseline).
 
-### 4.5 CI `--locked`
+### 4.5 CI `--enforce-lockfile`
 
-- RF-15: Agregar a `.github/workflows/ci.yml` un step `fvm flutter pub get --locked` (o equivalente) que falle si el lockfile está desactualizado.
+- RF-15: Agregar a `.github/workflows/ci.yml` un step `fvm flutter pub get --enforce-lockfile` (o equivalente) que falle si el lockfile está desactualizado.
 - RF-16: Documentar en `docs/quality-gates.md` (si aplica) el nuevo gate.
 
 ### 4.6 Registro de majors diferidos
@@ -165,7 +165,7 @@ Estos requieren migración de código o bump de SDK; no se tocan en P5-1. Cada u
 
 - RNF-1 (compatibilidad): no se cambia el SDK Flutter (3.35.0) ni Dart (^3.9.0); no se introducen majors.
 - RNF-2 (calidad): `fvm flutter analyze --fatal-infos` 0 issues; `fvm flutter test` en verde.
-- RNF-3 (reproducibilidad): `fvm flutter pub get --locked` exitoso.
+- RNF-3 (reproducibilidad): `fvm flutter pub get --enforce-lockfile` exitoso.
 - RNF-4 (alcance): no se añaden dependencias nuevas; no se cambian contratos con backend.
 - RNF-5 (estilo): nombres en inglés; comentarios en español solo si aportan valor.
 
@@ -201,7 +201,7 @@ Estos requieren migración de código o bump de SDK; no se tocan en P5-1. Cada u
 5. `fvm flutter test`.
 6. PR único "chore: lockfile refresh (patch/minor)".
 
-### Flujo 5: CI `--locked`
+### Flujo 5: CI `--enforce-lockfile`
 
 1. Editar `.github/workflows/ci.yml`.
 2. Push y verificar gate.
@@ -220,7 +220,7 @@ Estos requieren migración de código o bump de SDK; no se tocan en P5-1. Cada u
 - `pubspec.yaml` — eliminar overrides muertos; pinnear ref de stylish_bottom_bar; bump constraints patch/minor.
 - `pubspec_overrides.yaml` — pinnear refs de searchfield y country_code_picker.
 - `docs/dependency-overrides.md` — actualizar tablas (eliminados, pinneados, precedencia validada).
-- `.github/workflows/ci.yml` — step `--locked`.
+- `.github/workflows/ci.yml` — step `--enforce-lockfile`.
 - `.analisis/plan_accion.md` — registrar P5-1b…P5-1q.
 
 ### Archivos nuevos
@@ -242,7 +242,7 @@ Estos requieren migración de código o bump de SDK; no se tocan en P5-1. Cada u
 - [x] CA-7: `fvm flutter pub get` exitoso (0 errores).
 - [x] CA-8: `fvm flutter analyze --fatal-infos` → 0 issues.
 - [x] CA-9: `fvm flutter test` → todos en verde.
-- [x] CA-10: CI incluye step `--locked` y falla si lockfile desactualizado.
+- [x] CA-10: CI incluye step `--enforce-lockfile` y falla si lockfile desactualizado.
 - [x] CA-11: `docs/dependency-overrides.md` actualizado (eliminados, pinneados, precedencia).
 - [x] CA-12: Roadmap de majors (P5-1b…P5-1q) registrado en plan de acción.
 - [x] CA-13: No se introdujeron majors ni cambios de SDK.
@@ -262,7 +262,7 @@ Estos requieren migración de código o bump de SDK; no se tocan en P5-1. Cada u
 - **Riesgo:** Un bump patch/minor puede introducir regresión silenciosa (ej. slang codegen). Mitigación: batch único + analyze + tests + smoke manual.
 - **Riesgo:** Forks git pueden desaparecer; pinning reduce pero no elimina el riesgo. Mitigación: evaluar reemplazos en P5-1q.
 - **Riesgo:** La validación de precedencia podría revelar que los overrides SÍ estaban activos → cambiar plan (no eliminar). Mitigación: rama de prueba antes de modificar.
-- **Riesgo:** `--locked` en CI puede bloquear PRs legítimos si alguien olvida regenerar el lockfile. Mitigación: documentar en CONTRIBUTING.md.
+- **Riesgo:** `--enforce-lockfile` en CI puede bloquear PRs legítimos si alguien olvida regenerar el lockfile. Mitigación: documentar en CONTRIBUTING.md.
 - **Dependencia:** Fase 0-4 cerradas (CI, analyze 0, tests verdes) — prerequisito para medir regresiones.
 - **Dependencia de seguimiento:** P5-1b…P5-1q consumen este spec como baseline; cada uno requiere su propio grill-me.
 
@@ -271,7 +271,7 @@ Estos requieren migración de código o bump de SDK; no se tocan en P5-1. Cada u
 - Fase 1: Eliminar overrides muertos (RF-1…RF-3) + validar precedencia (RF-4…RF-6).
 - Fase 2: Pinnear refs git (RF-7…RF-9).
 - Fase 3: Batch patch/minor (RF-10…RF-14).
-- Fase 4: CI `--locked` (RF-15…RF-16).
+- Fase 4: CI `--enforce-lockfile` (RF-15…RF-16).
 - Fase 5: Registrar majors diferidos (RF-17…RF-18).
 - Fase 6: `fvm flutter analyze --fatal-infos` + `fvm flutter test` + smoke manual.
 

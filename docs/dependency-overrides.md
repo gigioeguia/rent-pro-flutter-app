@@ -44,7 +44,7 @@ Refs pinneados en P5-1 (2026-11-29): `stylish_bottom_bar` → `6561f21…`, `sea
 - Pinnear los refs git a commits/tags específicos.
 - Validar empíricamente la precedencia eliminando temporalmente `pubspec_overrides.yaml` en una rama de prueba.
 - Evaluar volver a pub.dev para `searchfield`/`country_code_picker`/`stylish_bottom_bar`.
-- Implementar check `--locked` en CI para verificar `pubspec.lock` actualizado.
+- Implementar check `--enforce-lockfile` en CI para verificar `pubspec.lock` actualizado.
 
 Ver spec dedicada: `specs/00-p0-11-reproducibility-risk.md`.
 
