@@ -1,5 +1,4 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_feather_icons/flutter_feather_icons.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:intl/intl.dart' as intl;
 import 'package:universal_image/universal_image.dart';
@@ -79,7 +78,7 @@ class ReviewCard extends StatelessWidget {
                             child: Row(
                               children: [
                                 Icon(
-                                  FeatherIcons.edit,
+                                  Icons.edit,
                                   color: _theme.colorScheme.primary,
                                   size: 16,
                                 ),

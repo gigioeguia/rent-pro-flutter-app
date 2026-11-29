@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:rent_pro_own/i18n/strings.g.dart';
 
 import '../step_pages.dart';

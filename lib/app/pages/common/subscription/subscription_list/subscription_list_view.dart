@@ -1,8 +1,7 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:fdevs_fitkit/fdevs_fitkit.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:icons_plus/icons_plus.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
 import '../../../../../i18n/strings.g.dart';
@@ -386,7 +385,7 @@ class PricingCardWidget extends StatelessWidget {
           ),
           foregroundColor: _iconColor,
           child: Icon(
-            feature.isAvailable ? Bootstrap.check : Bootstrap.x,
+            feature.isAvailable ? Icons.check : Icons.close,
           ),
         ),
         Expanded(

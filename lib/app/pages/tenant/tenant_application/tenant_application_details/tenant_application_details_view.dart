@@ -1,9 +1,7 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:fdevs_fitkit/fdevs_fitkit.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:iconly/iconly.dart';
-import 'package:icons_plus/icons_plus.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
 import '../../../../../i18n/strings.g.dart';
@@ -430,7 +428,7 @@ class _TenantApplicationDetailsViewState extends ConsumerState<TenantApplication
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Icon(
-                                IconlyLight.info_circle,
+                                Icons.info,
                                 color: _status.statusColor,
                               ),
                               const SizedBox.square(dimension: 4),
@@ -515,7 +513,7 @@ class _TenantApplicationDetailsViewState extends ConsumerState<TenantApplication
                                   spacing: 8,
                                   children: [
                                     Skeleton.shade(
-                                      child: Brand(Brands.whatsapp, size: 20),
+                                      child: Icon(Icons.chat, size: 20),
                                     ),
                                     if (_data?.hasTTAgreement == true)
                                       Text(
@@ -554,7 +552,7 @@ class _TenantApplicationDetailsViewState extends ConsumerState<TenantApplication
                                   mainAxisSize: MainAxisSize.min,
                                   spacing: 8,
                                   children: [
-                                    Icon(IconlyBold.message),
+                                    Icon(Icons.message),
                                     if (_data?.hasTTAgreement == true)
                                       Text(
                                         // 'Email',

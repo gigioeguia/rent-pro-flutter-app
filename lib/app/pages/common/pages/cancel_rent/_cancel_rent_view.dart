@@ -1,7 +1,6 @@
 import 'package:fdevs_fitkit/fdevs_fitkit.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:iconly/iconly.dart';
 
 import '../../../../../i18n/strings.g.dart';
 import '../../../../core/core.dart';
@@ -96,7 +95,7 @@ class _CancelRentViewState extends ConsumerState<CancelRentView> {
                       // hintText: 'Select end date',
                       hintText: context.t.form.date
                           .hint(label: context.t.common.endDate),
-                      suffixIcon: Icon(IconlyLight.calendar),
+                      suffixIcon: Icon(Icons.calendar_today),
                     ),
                   ),
 

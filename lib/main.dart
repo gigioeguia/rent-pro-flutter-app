@@ -1,7 +1,6 @@
 import 'package:fdevs_fitkit/fdevs_fitkit.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -125,6 +124,13 @@ class _AcnooAppState extends ConsumerState<AcnooApp> {
 
           // darkTheme: DAppTheme.kDarkTheme,
           routerConfig: router.config(),
+
+          // Bridge legacy widgets that still import package:flutter/material.dart
+          // ignore: deprecated_member_use
+          builder: (BuildContext context, Widget? child) {
+            // ignore: deprecated_member_use
+            return MaterialUiCompatibilityBridge(child: child!);
+          },
 
           // Locale
           locale: TranslationProvider.of(context).flutterLocale,

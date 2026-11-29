@@ -1,9 +1,7 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:fdevs_fitkit/fdevs_fitkit.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:iconly/iconly.dart';
-import 'package:icons_plus/icons_plus.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
 import '../../../../../i18n/strings.g.dart';
@@ -231,11 +229,11 @@ class _TenantDetailsViewState extends ConsumerState<TenantDetailsView> {
 
 enum TenantDetailsAction {
   edit(
-    icon: IconlyBold.edit,
+    icon: Icons.edit,
     iconColor: DAppColors.kSecondary,
   ),
   shareInstallLink(
-    icon: IconlyBold.send,
+    icon: Icons.send,
     iconColor: DAppColors.kPendingColor,
   ),
   whatsapp(icon: 'whatsapp'),
@@ -262,7 +260,7 @@ enum TenantDetailsAction {
 
   Widget leading() {
     if (icon is String && icon == 'whatsapp') {
-      return Brand(Brands.whatsapp, size: 18);
+      return Icon(Icons.chat, size: 18);
     }
 
     return Icon(icon, size: 18, color: iconColor);

@@ -1,6 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:iconly/iconly.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
 import '../../../../data/models/models.dart' as model;
@@ -191,7 +190,7 @@ class _PropertyDetailsState extends ConsumerState<PropertyDetails>
                               hintText: context.t.form.date.hint(
                                 label: context.t.common.fromDate,
                               ),
-                              suffixIcon: Icon(IconlyLight.calendar),
+                              suffixIcon: Icon(Icons.calendar_today),
                             ),
                             validator: (value) {
                               if (value == null || value.isEmpty) {
@@ -217,7 +216,7 @@ class _PropertyDetailsState extends ConsumerState<PropertyDetails>
                               hintText: context.t.form.date.hint(
                                 label: context.t.common.toDate,
                               ),
-                              suffixIcon: Icon(IconlyLight.calendar),
+                              suffixIcon: Icon(Icons.calendar_today),
                             ),
                             validator: (value) {
                               if (value == null || value.isEmpty) {

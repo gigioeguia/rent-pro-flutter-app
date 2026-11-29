@@ -1,8 +1,7 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:fdevs_fitkit/fdevs_fitkit.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:iconly/iconly.dart';
 import 'package:recase/recase.dart';
 
 import '../../../../../i18n/strings.g.dart';
@@ -206,7 +205,7 @@ class _LandlordManageRentInvitationViewState extends ConsumerState<LandlordManag
                             ),
                             // hintText: 'Select date',
                             hintText: context.t.form.date.hint(label: context.t.common.fromDate).sentenceCase,
-                            suffixIcon: Icon(IconlyLight.calendar),
+                            suffixIcon: Icon(Icons.calendar_today),
                           ),
                           controller: controller.fromDateController,
                           validator: (value) {
@@ -230,7 +229,7 @@ class _LandlordManageRentInvitationViewState extends ConsumerState<LandlordManag
                             ),
                             // hintText: 'Select date',
                             hintText: context.t.form.date.hint(label: context.t.common.toDate).sentenceCase,
-                            suffixIcon: Icon(IconlyLight.calendar),
+                            suffixIcon: Icon(Icons.calendar_today),
                           ),
                           controller: controller.toDateController,
                           validator: (value) {

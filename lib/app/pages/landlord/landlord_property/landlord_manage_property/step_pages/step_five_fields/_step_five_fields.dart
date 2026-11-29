@@ -1,5 +1,5 @@
 import 'package:fdevs_fitkit/fdevs_fitkit.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:recase/recase.dart';
 
 import '../../../../../../../i18n/strings.g.dart';

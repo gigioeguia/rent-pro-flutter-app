@@ -1,8 +1,7 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:fdevs_fitkit/fdevs_fitkit.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_slidable/flutter_slidable.dart';
-import 'package:iconly/iconly.dart';
 
 import '../../../../../../i18n/strings.g.dart';
 import '../../../../../routes/app_routes.gr.dart';
@@ -181,7 +180,7 @@ class _LandlordWithdrawOverviewViewState extends State<LandlordWithdrawOverviewV
                             onPressed: (BuildContext context1) {},
                             backgroundColor: _theme.colorScheme.primary.withValues(alpha: 0.05),
                             foregroundColor: Colors.green,
-                            icon: IconlyLight.edit,
+                            icon: Icons.edit,
                           ),
                           SlidableAction(
                             spacing: 0,
@@ -189,7 +188,7 @@ class _LandlordWithdrawOverviewViewState extends State<LandlordWithdrawOverviewV
                             onPressed: (BuildContext context2) async {},
                             backgroundColor: _theme.colorScheme.primary.withValues(alpha: 0.05),
                             foregroundColor: Colors.red,
-                            icon: IconlyLight.delete,
+                            icon: Icons.delete,
                           ),
                         ],
                       ),

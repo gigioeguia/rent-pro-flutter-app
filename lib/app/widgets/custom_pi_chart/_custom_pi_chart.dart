@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:fdevs_fitkit/fdevs_fitkit.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 part '_custom_pi_chart_painter.dart';
 

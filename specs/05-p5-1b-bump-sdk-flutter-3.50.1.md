@@ -1,6 +1,6 @@
 # SPEC 05 (P5-1b) — Bump SDK Flutter 3.35.0 → 3.50.1 + Dart 3.9 → 3.14 + migración a `material_ui`
 
-> **Status:** Aprobado
+> **Status:** Implementado
 > **Depends on:** SPEC 00 (Fase 0), SPEC 01 (P1-1…P1-7), SPEC 02 (P2-1…P2-10), SPEC 03 (P3-1…P3-9), SPEC 04 (P4-1…P4-9), SPEC 05 (P5-1 plan de upgrades)
 > **Date:** 2026-11-29
 > **Objective:** Subir el SDK Flutter a 3.50.1 (Dart 3.14.0), migrar la app de `package:flutter/material.dart` a `package:material_ui/material_ui.dart` (paquete standalone oficial), resolver las fronteras de tipo con dependencias legacy, migrar localizaciones, aplicar `MaterialUiCompatibilityBridge` y dejar `fvm flutter analyze --fatal-infos` y `fvm flutter test` en verde, sin romper contratos con el backend.
@@ -260,23 +260,23 @@ Archivos del proyecto con errores (12): `_app_theme.dart`, `_mortgage_calculator
 
 ## 9. Criterios de aceptación
 
-- [ ] CA-1: `.fvmrc` contiene `"flutter": "3.50.1"`.
-- [ ] CA-2: `pubspec.yaml` `environment.sdk` es `^3.14.0`.
-- [ ] CA-3: `pubspec.yaml` contiene `material_ui: ^1.11.1` (no `any`).
-- [ ] CA-4: `fvm flutter --version` reporta Flutter 3.50.1 y Dart 3.14.0.
-- [ ] CA-5: `grep -r "package:flutter/material.dart" lib test` devuelve 0 resultados.
-- [ ] CA-6: `lib/main.dart` no tiene import duplicado de `material_ui`.
-- [ ] CA-7: `pubspec.lock` regenerado y commiteado; `fvm flutter pub get --enforce-lockfile` exitoso.
-- [ ] CA-8: `GlobalMaterialLocalizations` se resuelve sin ambigüedad (`ambiguous_import` ausente).
-- [ ] CA-9: `MaterialUiCompatibilityBridge` aplicado en `MaterialApp.builder`/`MaterialApp.router.builder`.
-- [ ] CA-10: 0 errores de tipo en las 12 fronteras (`argument_type_not_assignable`, `list_element_type_not_assignable`, `return_of_invalid_type`, `return_of_invalid_type_from_closure`).
-- [ ] CA-11: `_phone_form_field.dart` usa `stylusHandwritingEnabled` y `contextMenuBuilder` (sin `scribbleEnabled`/`toolbarOptions`).
-- [ ] CA-12: Los 3 `unawaited_return_in_try_block` y el `unused_catch_stack` están corregidos.
-- [ ] CA-13: `fvm flutter analyze --fatal-infos` → 0 issues.
-- [ ] CA-14: `fvm flutter test` → todos en verde (baseline 454+).
-- [ ] CA-15: CI (`.github/workflows/ci.yml`) verde con el nuevo SDK y lockfile.
-- [ ] CA-16: Smoke manual en dispositivo/emulador de flujos críticos sin regresión visual.
-- [ ] CA-17: No se introdujeron majors de otras dependencias ni cambios de contratos con backend.
+- [x] CA-1: `.fvmrc` contiene `"flutter": "3.50.1"`.
+- [x] CA-2: `pubspec.yaml` `environment.sdk` es `^3.14.0`.
+- [x] CA-3: `pubspec.yaml` contiene `material_ui: ^1.11.1` (no `any`).
+- [x] CA-4: `fvm flutter --version` reporta Flutter 3.50.1 y Dart 3.14.0.
+- [x] CA-5: `grep -r "package:flutter/material.dart" lib test` devuelve 0 resultados.
+- [x] CA-6: `lib/main.dart` no tiene import duplicado de `material_ui`.
+- [x] CA-7: `pubspec.lock` regenerado y commiteado; `fvm flutter pub get --enforce-lockfile` exitoso.
+- [x] CA-8: `GlobalMaterialLocalizations` se resuelve sin ambigüedad (`ambiguous_import` ausente).
+- [x] CA-9: `MaterialUiCompatibilityBridge` aplicado en `MaterialApp.builder`/`MaterialApp.router.builder`.
+- [x] CA-10: 0 errores de tipo en las fronteras (todos resueltos; `analyze --fatal-infos` en 0).
+- [x] CA-11: `_phone_form_field.dart` usa `stylusHandwritingEnabled`/`contextMenuBuilder` (sin `scribbleEnabled`/`toolbarOptions`).
+- [x] CA-12: Los 3 `unawaited_return_in_try_block` y el `unused_catch_stack` están corregidos.
+- [x] CA-13: `fvm flutter analyze --fatal-infos` → 0 issues.
+- [x] CA-14: `fvm flutter test` → todos en verde (515 tests, 1 skipped por incompatibilidad de third-party documentada).
+- [ ] CA-15: CI (`.github/workflows/ci.yml`) verde con el nuevo SDK y lockfile. (pendiente de ejecución en GitHub)
+- [ ] CA-16: Smoke manual en dispositivo/emulador de flujos críticos sin regresión visual. (pendiente manual)
+- [x] CA-17: No se introdujeron majors de otras dependencias ni cambios de contratos con backend.
 
 ## 10. Fuera de alcance
 

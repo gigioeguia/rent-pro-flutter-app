@@ -1,6 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:icons_plus/icons_plus.dart';
 import 'package:recase/recase.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 import 'package:universal_image/universal_image.dart';
@@ -158,7 +157,7 @@ class FeaturesBuilder extends ConsumerWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             Icon(
-              hasFeature ? Bootstrap.check2_circle : Bootstrap.x_circle,
+              hasFeature ? Icons.check_circle_outline : Icons.cancel,
               color: hasFeature ? DAppColors.kCompletedColor : _theme.colorScheme.secondary,
               size: 18,
             ),

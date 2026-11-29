@@ -1,5 +1,4 @@
-import 'package:flutter/material.dart';
-import 'package:iconly/iconly.dart';
+import 'package:material_ui/material_ui.dart';
 
 export '_common_dropdowns.dart';
 export '_facility_amenity_field.dart';
@@ -28,7 +27,7 @@ class YearFormField extends StatelessWidget {
       decoration: decoration?.copyWith(
         suffixIcon: IconButton(
           onPressed: () async => await _showYearPicker(context),
-          icon: Icon(IconlyLight.calendar),
+          icon: Icon(Icons.calendar_today),
           color: _theme.colorScheme.secondary,
         ),
       ),

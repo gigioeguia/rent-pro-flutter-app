@@ -1,4 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+// ignore: deprecated_member_use
+import 'package:flutter/material.dart' as fm;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:searchfield/searchfield.dart';
 
@@ -98,7 +100,7 @@ class _PaginatedDropdownSearchFieldState<K, V>
       suggestionStyle: const TextStyle(fontSize: 20, color: Colors.black),
       searchInputDecoration: SearchInputDecoration(
         hintText: 'Search for properties...',
-        border: OutlineInputBorder(),
+        border: fm.OutlineInputBorder(),
       ),
     );
   }

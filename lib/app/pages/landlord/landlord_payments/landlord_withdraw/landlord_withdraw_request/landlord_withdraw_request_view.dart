@@ -1,10 +1,8 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:fdevs_fitkit/fdevs_fitkit.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_feather_icons/flutter_feather_icons.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_slidable/flutter_slidable.dart';
-import 'package:icons_plus/icons_plus.dart';
 import 'package:recase/recase.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
@@ -250,7 +248,7 @@ class _LandlordWithdrawRequestViewState extends ConsumerState<LandlordWithdrawRe
                                       children: [
                                         const SizedBox.square(dimension: 10),
                                         IconButton(
-                                          icon: Icon(FeatherIcons.edit3),
+                                          icon: Icon(Icons.edit),
                                           color: _theme.colorScheme.primary,
                                           onPressed: () async {
                                             _handleManageWithdrawMethodRoute(
@@ -261,7 +259,7 @@ class _LandlordWithdrawRequestViewState extends ConsumerState<LandlordWithdrawRe
                                           },
                                         ),
                                         IconButton(
-                                          icon: Icon(FeatherIcons.trash2),
+                                          icon: Icon(Icons.delete),
                                           color: DAppColors.kRejectedColor,
                                           onPressed: () async {
                                             _handleDeleteWithdrawMethod(
@@ -299,7 +297,7 @@ class _LandlordWithdrawRequestViewState extends ConsumerState<LandlordWithdrawRe
                                   );
                                 },
                                 trailing: Icon(
-                                  _isSelected ? Bootstrap.check_circle_fill : Bootstrap.arrow_up_right,
+                                  _isSelected ? Icons.check_circle : Icons.north_east,
                                   color: _isSelected ? _theme.colorScheme.primary : _theme.colorScheme.secondary,
                                   size: _isSelected ? null : 18,
                                 ),

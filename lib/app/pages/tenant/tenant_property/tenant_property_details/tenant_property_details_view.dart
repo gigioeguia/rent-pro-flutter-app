@@ -1,9 +1,7 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:fdevs_fitkit/fdevs_fitkit.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:iconly/iconly.dart';
-import 'package:icons_plus/icons_plus.dart';
 import 'package:rent_pro_own/app/routes/app_routes.gr.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
@@ -115,7 +113,7 @@ class _TenantPropertyDetailsViewState extends _$TenantPropertyDetailsViewState {
                                 overflow: TextOverflow.ellipsis,
                               ),
                               icon: Icon(
-                                Bootstrap.patch_check_fill,
+                                Icons.verified,
                                 color: Colors.white,
                               ),
                             ),
@@ -134,7 +132,7 @@ class _TenantPropertyDetailsViewState extends _$TenantPropertyDetailsViewState {
                                   'mailto:${propertyDetailsAsync.value?.property?.stepFiveData?.emailAddress}',
                                 );
                               },
-                              icon: Icon(IconlyBold.message),
+                              icon: Icon(Icons.message),
                               style: ElevatedButton.styleFrom(
                                 backgroundColor: DAppColors.kPendingColor,
                                 shape: RoundedRectangleBorder(
@@ -181,7 +179,7 @@ class _TenantPropertyDetailsViewState extends _$TenantPropertyDetailsViewState {
                             height: 50,
                             child: IconButton.filled(
                               onPressed: () async {},
-                              icon: Icon(IconlyBold.chat),
+                              icon: Icon(Icons.chat),
                               style: ElevatedButton.styleFrom(
                                 backgroundColor: DAppColors.kPendingColor,
                                 shape: RoundedRectangleBorder(
@@ -208,7 +206,7 @@ class _TenantPropertyDetailsViewState extends _$TenantPropertyDetailsViewState {
                                 );
                               },
                               icon: Skeleton.shade(
-                                child: Brand(Brands.whatsapp, size: 20),
+                                child: Icon(Icons.chat, size: 20),
                               ),
                               style: ElevatedButton.styleFrom(
                                 backgroundColor: const Color(0xff47E158),
@@ -267,7 +265,7 @@ abstract class _$TenantPropertyDetailsViewState extends ConsumerState<TenantProp
       toDateController.clear();
       selectedUnit = null;
       if (context.mounted) {
-        return context.router.push<void>(
+        return await context.router.push<void>(
           TenantApplicationDetailsRoute(id: _result.data!.id!),
         );
       }

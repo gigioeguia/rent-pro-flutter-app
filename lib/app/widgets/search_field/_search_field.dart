@@ -1,7 +1,5 @@
 import 'package:fdevs_fitkit/fdevs_fitkit.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_feather_icons/flutter_feather_icons.dart';
-import 'package:iconly/iconly.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:searchfield/searchfield.dart';
 
 import '../../core/core.dart';
@@ -23,7 +21,7 @@ abstract class CustomSearchField {
             textAlignVertical: TextAlignVertical.center,
             decoration: InputDecoration(
               prefixIcon: const Icon(
-                FeatherIcons.search,
+                Icons.search,
                 size: 20,
                 color: DAppColors.kBorder,
               ),
@@ -36,7 +34,7 @@ abstract class CustomSearchField {
                   ),
                 ),
                 child: Icon(
-                  IconlyBold.filter,
+                  Icons.filter_list,
                   color: _theme.colorScheme.primary,
                 ),
               ),
@@ -91,7 +89,7 @@ abstract class CustomSearchField {
             backgroundColor: _theme.scaffoldBackgroundColor,
             textColor: _theme.colorScheme.onPrimaryContainer,
             alignment: _showMore ? const Alignment(0, -1) : AlignmentDirectional.topEnd,
-            child: const Icon(IconlyBold.filter, size: 20),
+            child: const Icon(Icons.filter_list, size: 20),
           ),
         );
       },
@@ -118,9 +116,9 @@ abstract class CustomSearchField {
           searchInputDecoration: SearchInputDecoration(
             hintText: _baseDecor.hintText,
             prefixIcon: _baseDecor.prefixIcon,
-            border: _baseDecor.border,
-            enabledBorder: _baseDecor.enabledBorder,
-            focusedBorder: _baseDecor.focusedBorder,
+            border: _baseDecor.border as dynamic,
+            enabledBorder: _baseDecor.enabledBorder as dynamic,
+            focusedBorder: _baseDecor.focusedBorder as dynamic,
             suffixIcon: onFilterPress == null ? null : filterButton(onPressed: onFilterPress).fMarginAll(6),
             suffixIconConstraints: BoxConstraints.tight(Size.square(48)),
           ),

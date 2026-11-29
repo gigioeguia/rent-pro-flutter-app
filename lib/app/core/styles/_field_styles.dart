@@ -1,5 +1,4 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_feather_icons/flutter_feather_icons.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../theme/_app_colors.dart';
 
@@ -21,7 +20,7 @@ abstract class CustomFieldStyles {
     }
 
     const _icon = Icon(
-      FeatherIcons.search,
+      Icons.search,
       color: DAppColors.kSecondary,
       size: 20,
     );

@@ -1,7 +1,8 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:fdevs_fitkit/fdevs_fitkit.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_feather_icons/flutter_feather_icons.dart';
+import 'package:material_ui/material_ui.dart';
+// ignore: deprecated_member_use
+import 'package:flutter/material.dart' as fm;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../i18n/strings.g.dart';
@@ -16,7 +17,7 @@ import '../components/components.dart';
 class LandlordHomeView extends ConsumerStatefulWidget {
   const LandlordHomeView({super.key, this.scaffoldKey});
 
-  final GlobalKey<ScaffoldState>? scaffoldKey;
+  final fm.GlobalKey<fm.ScaffoldState>? scaffoldKey;
 
   @override
   ConsumerState<ConsumerStatefulWidget> createState() => _LandlordHomeViewState();
@@ -84,7 +85,7 @@ class _LandlordHomeViewState extends ConsumerState<LandlordHomeView> {
                     smallSize: 8,
                     alignment: const AlignmentDirectional(0.75, -1),
                     backgroundColor: DAppColors.kRejectedColor,
-                    child: const Icon(FeatherIcons.bell),
+                    child: const Icon(Icons.notifications),
                   ),
                 ),
               ],

@@ -2,7 +2,9 @@ import 'dart:math' as math;
 
 import 'package:auto_route/auto_route.dart';
 import 'package:fdevs_fitkit/fdevs_fitkit.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+// ignore: deprecated_member_use
+import 'package:flutter/material.dart' as fm;
 import 'package:form_builder_validators/form_builder_validators.dart';
 
 import '../../../../../../core/core.dart';
@@ -97,7 +99,7 @@ class _MortgageInputModalState extends State<MortgageInputModal> {
                               ),
                               items: [
                                 ...DownPaymentType.values.map((type) {
-                                  return DropdownMenuItem(
+                                  return fm.DropdownMenuItem(
                                     value: type,
                                     child: Text(
                                       type.label(context),

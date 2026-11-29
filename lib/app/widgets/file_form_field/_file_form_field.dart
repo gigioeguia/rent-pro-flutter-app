@@ -3,9 +3,7 @@ import 'dart:io';
 import 'package:collection/collection.dart';
 import 'package:fdevs_fitkit/fdevs_fitkit.dart';
 import 'package:file_picker/file_picker.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_feather_icons/flutter_feather_icons.dart';
-import 'package:iconly/iconly.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:path/path.dart' as p;
 import 'package:proper_filesize/proper_filesize.dart';
 
@@ -216,7 +214,7 @@ class _FileField extends StatelessWidget {
                   foregroundColor: _theme.colorScheme.primary,
                 ),
                 icon: Icon(
-                    isUpload ? FeatherIcons.upload : FeatherIcons.download),
+                    isUpload ? Icons.upload : Icons.download),
                 iconSize: 20,
               ),
             ),
@@ -244,7 +242,7 @@ class _FileField extends StatelessWidget {
               vertical: -4,
             ),
           ),
-          icon: Icon(isUpload ? FeatherIcons.upload : FeatherIcons.download),
+          icon: Icon(isUpload ? Icons.upload : Icons.download),
           iconSize: 20,
         ).fPaddingAll(6),
         errorText: state.errorText,
@@ -364,7 +362,7 @@ enum FileFormFieldFileType {
               color: DAppColors.kPendingColor.withValues(alpha: 0.25),
             ),
             child: const Icon(
-              IconlyLight.document,
+              Icons.description,
               color: DAppColors.kPendingColor,
             ),
           ),

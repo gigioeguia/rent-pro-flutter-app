@@ -1,6 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
-import 'package:iconly/iconly.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:universal_image/universal_image.dart';
@@ -252,7 +251,7 @@ class PropertyDetailsHeader extends ConsumerWidget {
                                         children: [
                                           const WidgetSpan(
                                             child: Icon(
-                                              IconlyBold.star,
+                                              Icons.star,
                                               size: 16,
                                               color: DAppColors.kPendingColor,
                                             ),
@@ -304,15 +303,15 @@ class PropertyDetailsHeader extends ConsumerWidget {
                   dividerColor: _theme.colorScheme.primary.withValues(alpha: 0.15),
                   tabs: [
                     ...[
-                      (label: context.t.common.about, icon: IconlyBold.shield_done),
-                      (label: context.t.common.propertyInfo, icon: IconlyBold.document),
+                      (label: context.t.common.about, icon: Icons.verified_user),
+                      (label: context.t.common.propertyInfo, icon: Icons.description),
                       (
                         label: widget.hasUnits ? context.t.common.units : context.t.common.features,
-                        icon: IconlyBold.ticket_star,
+                        icon: Icons.confirmation_number,
                       ),
-                      (label: context.t.common.floorPlans, icon: IconlyBold.graph),
+                      (label: context.t.common.floorPlans, icon: Icons.bar_chart),
                       if (widget.propertyType.isRent) ...[
-                        (label: context.t.common.reviews, icon: IconlyBold.star),
+                        (label: context.t.common.reviews, icon: Icons.star),
                       ],
                     ].map((tab) {
                       return Tab(
