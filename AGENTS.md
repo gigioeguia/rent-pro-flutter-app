@@ -28,7 +28,8 @@ Detalles y make targets en `CONTRIBUTING.md`.
 - **Fase 1 cerrada** (2026-11-27): seguridad crítica (P1-1…P1-7) implementada; analyze 0 issues; tests 44/44 verde; build release OK (109.8 MB). Pendientes manuales: smoke de release en dispositivo y descargas en Android 7/10/11+/13+ (P1-5 CA-6/CA-7, P1-6 CA-3/CA-8).
 - **Fase 2 cerrada** (2026-11-27): flujos funcionales críticos (P2-1…P2-10) implementados; analyze 0 issues; tests 81/81 verde. Pendientes manuales: P2-5 CA-6, P2-6 CA-5, P2-7 CA-5, P2-8 CA-8.
 - **Fase 3 cerrada** (2026-11-28): estado y UX (P3-1…P3-9) implementados; `fvm flutter analyze` 0 issues; `fvm flutter test` 125+ verde. Pendientes manuales: P3-1 CA-8, P3-6 CA-6/CA-7, P3-7 CA-5, P3-9 CA-10/CA-11 (y verificación manual opcional de P3-2/P3-3/P3-4/P3-5).
-- Siguiente: Fase 4 (arquitectura y testabilidad). Plan completo en `.analisis/plan_accion.md`.
+- **Fase 4 cerrada** (2026-11-29): arquitectura y testabilidad (P4-1…P4-9) implementados; `fvm flutter analyze --fatal-infos` 0 issues; `fvm flutter test` 454 verde. Pendientes manuales: P4-4a CA-9, P4-4b CA-10 (verificación de paginación en dispositivo).
+- Siguiente: Fase 5 (modernización y calidad). Plan completo en `.analisis/plan_accion.md`.
 - Pendiente manual: branch protection en GitHub (`quality-gate` required) — `docs/quality-gates.md`.
 
 ## Convenciones

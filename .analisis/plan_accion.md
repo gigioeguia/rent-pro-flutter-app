@@ -97,7 +97,9 @@ Objetivo: establecer pipeline reproducible, documentar excepciones y tener una b
 | P3-8 | Estado leído/no leído en notificaciones | `notification_list_view.dart`, `notification_details_view.dart`, `_notification_model.dart` | Distinción visual de leídas/no leídas y marcado como leída al abrir detalle (depende de endpoint por item o reutilización de `markAllNotificationsAsRead`) |
 | P3-9 | Normalizar initEdit ordering en views restantes | property step pages (`step_two_fields`…`step_five_fields`), `landlord_manage_property_view.dart`, `landlord_manage_amenities_view.dart`, `landlord_manage_labor`, `landlord_manage_facilities` | Reordenar `super.initState()` antes de `_initEdit`/`initEdit` en todos los views con el mismo anti-patrón (seguimiento de P3-6, fuera de su alcance) |
 
-### Fase 4 – Arquitectura y testabilidad (P4, 4-6 semanas)
+### Fase 4 – Arquitectura y testabilidad (P4, 4-6 semanas) ✅ CERRADA (2026-11-29)
+
+**Estado:** Cerrada el 2026-11-29. Los 9 specs (P4-1…P4-9) implementados; `fvm flutter analyze --fatal-infos` 0 issues; `fvm flutter test` 454 verde. Quedan **criterios de validación manual en dispositivo/emulador** pendientes (P4-4a CA-9, P4-4b CA-10), asignados a QA/mantenedor antes de publicar. No bloquean el cierre de la fase. Null-guards documentados en P4-7/P4-8; god files reducidos (<500 LOC); paginación unificada (23 archivos con pageDispose); mocktail + harness disponible.
 
 | ID | Tarea | Archivos clave | Criterio |
 |----|-------|----------------|----------|
@@ -151,4 +153,4 @@ Objetivo: establecer pipeline reproducible, documentar excepciones y tener una b
 
 ## Próximo paso
 
-Fase 0, Fase 1, Fase 2 y Fase 3 cerradas. Iniciar Fase 4 (arquitectura y testabilidad). Pendientes manuales: smoke de release en dispositivo y descargas en Android 7/10/11+/13+ (P1-5 CA-6/CA-7, P1-6 CA-3/CA-8); validación manual de P2 (P2-5 CA-6, P2-6 CA-5, P2-7 CA-5, P2-8 CA-8); validación manual de P3 (P3-1 CA-8, P3-6 CA-6/CA-7, P3-7 CA-5, P3-9 CA-10/CA-11, y verificación opcional de P3-2/P3-3/P3-4/P3-5); y configurar branch protection en GitHub (marcar `quality-gate` como required) según `docs/quality-gates.md`.
+Fase 0, Fase 1, Fase 2, Fase 3 y Fase 4 cerradas. Iniciar Fase 5 (modernización y calidad). Pendientes manuales: smoke de release en dispositivo y descargas en Android 7/10/11+/13+ (P1-5 CA-6/CA-7, P1-6 CA-3/CA-8); validación manual de P2 (P2-5 CA-6, P2-6 CA-5, P2-7 CA-5, P2-8 CA-8); validación manual de P3 (P3-1 CA-8, P3-6 CA-6/CA-7, P3-7 CA-5, P3-9 CA-10/CA-11, y verificación opcional de P3-2/P3-3/P3-4/P3-5); validación manual de P4 (P4-4a CA-9, P4-4b CA-10); y configurar branch protection en GitHub (marcar `quality-gate` como required) según `docs/quality-gates.md`.
