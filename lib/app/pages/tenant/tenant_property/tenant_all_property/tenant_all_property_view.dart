@@ -18,47 +18,29 @@ class TenantAllPropertyView extends ConsumerStatefulWidget {
   ConsumerState<TenantAllPropertyView> createState() => _TenantAllPropertyViewState();
 }
 
-class _TenantAllPropertyViewState extends ConsumerState<TenantAllPropertyView> {
+class _TenantAllPropertyViewState extends ConsumerState<TenantAllPropertyView>
+    with PaginatedControllerMixin<PropertyModel> {
   EventSub<PropertyEvent>? _eventSub;
   FilterValue<PropertyFilters, dynamic> selectedFilters = {};
   late final searchController = TextEditingController();
-  final pagingController = PagingController<int, PropertyModel>(
-    firstPageKey: 1,
-  );
 
-  Future<void> fetchPage(int pageKey) async {
-    try {
-      final _response = await Future.microtask(
-        () => ref
-            .read(propertyRepoProvider)
-            .getProperties(
-              search: searchController.text,
-              page: pageKey,
-              country: selectedFilters[PropertyFilters.country],
-              sorting: selectedFilters[PropertyFilters.sortBy],
-              categoryId: selectedFilters[PropertyFilters.category],
-            ),
-      );
-
-      final _data = _response.data;
-      final _isLastPage = _data?.currentPage == _data?.lastPage;
-      if (_isLastPage) {
-        pagingController.appendLastPage(_data?.data ?? []);
-      } else {
-        pagingController.appendPage(
-          _data?.data ?? [],
-          (_data?.currentPage ?? 0) + 1,
-        );
-      }
-    } catch (e) {
-      pagingController.error = e;
-    }
+  @override
+  Future<PaginatedListModel<PropertyModel>> fetchData(int page) {
+    return Future.microtask(
+      () => ref.read(propertyRepoProvider).getProperties(
+            search: searchController.text,
+            page: page,
+            country: selectedFilters[PropertyFilters.country],
+            sorting: selectedFilters[PropertyFilters.sortBy],
+            categoryId: selectedFilters[PropertyFilters.category],
+          ),
+    );
   }
 
   @override
   void initState() {
+    initPaging();
     super.initState();
-    pagingController.addPageRequestListener(fetchPage);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (context.mounted) {
         _eventSub = gEventListener.on<PropertyEvent>().listen((_) {
@@ -71,6 +53,8 @@ class _TenantAllPropertyViewState extends ConsumerState<TenantAllPropertyView> {
   @override
   void dispose() {
     _eventSub?.cancel();
+    searchController.dispose();
+    pageDispose();
     super.dispose();
   }
 

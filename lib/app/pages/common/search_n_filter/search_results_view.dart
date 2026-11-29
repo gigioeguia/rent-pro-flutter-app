@@ -35,6 +35,7 @@ class _SearchResultsViewState extends ConsumerState<SearchResultsView> with Pagi
   @override
   void dispose() {
     _apiEventSub?.cancel();
+    pageDispose();
     super.dispose();
   }
 

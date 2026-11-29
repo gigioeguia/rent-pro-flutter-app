@@ -33,6 +33,7 @@ class _LandlordFacilityListViewState extends ConsumerState<LandlordFacilityListV
   @override
   void dispose() {
     _apiEventSub?.cancel();
+    pageDispose();
     super.dispose();
   }
 

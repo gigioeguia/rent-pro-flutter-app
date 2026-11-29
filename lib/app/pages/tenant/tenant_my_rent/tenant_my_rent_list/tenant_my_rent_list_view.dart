@@ -43,6 +43,7 @@ class _TenantMyRentListViewState extends ConsumerState<TenantMyRentListView>
       _tabController!.removeListener(_onTabChanged!);
     }
     selectedFilterNotifier.dispose();
+    pageDispose();
     super.dispose();
   }
 
