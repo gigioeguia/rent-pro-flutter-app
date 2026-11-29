@@ -248,3 +248,6 @@
 - (Resueltas en grill-me: alcance = tooling + tests; módulos por feature; pagos incluye todas las páginas de pagos; solo core/auth/pagos al 60%; global 20%; módulos no críticos informativos; extender coverage_report.dart con --modules-config; salida stdout + coverage/modules.json; docs actualizada; convención de tests P5-2; mapa de módulos/umbrales aprobado.)
 - (Pendiente de implementación: confirmar, al ejecutar el reporte por módulos por primera vez, que los globs del mapa no dejan archivos huérfanos inesperados en `other`; ajustar el mapa si es necesario.)
 - (Diferimientos esperados: widgets de formularios de pagos/perfil muy acoplados a i18n/file-picker se cubrirán a nivel provider/lógica pura; notificaciones y aplicación tenant se retoman de P5-2 si no se cubrieron allí.)
+
+
+verificar pruebas en github
