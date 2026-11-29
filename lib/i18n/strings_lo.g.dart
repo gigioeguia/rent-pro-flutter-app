@@ -3,6 +3,7 @@
 ///
 // coverage:ignore-file
 // ignore_for_file: type=lint, unused_import
+// dart format off
 
 import 'package:flutter/widgets.dart';
 import 'package:intl/intl.dart';
@@ -10,25 +11,26 @@ import 'package:slang/generated.dart';
 import 'strings.g.dart';
 
 // Path: <root>
-class TranslationsLo implements Translations {
+class TranslationsLo with BaseTranslations<AppLocale, Translations> implements Translations {
 	/// You can call this constructor and build your own translation instance of this locale.
 	/// Constructing via the enum [AppLocale.build] is preferred.
 	TranslationsLo({Map<String, Node>? overrides, PluralResolver? cardinalResolver, PluralResolver? ordinalResolver, TranslationMetadata<AppLocale, Translations>? meta})
 		: assert(overrides == null, 'Set "translation_overrides: true" in order to enable this feature.'),
-		  $meta = meta ?? TranslationMetadata(
+		  _meta = meta ?? TranslationMetadata(
 		    locale: AppLocale.lo,
 		    overrides: overrides ?? {},
 		    cardinalResolver: cardinalResolver,
 		    ordinalResolver: ordinalResolver,
 		  ) {
-		$meta.setFlatMapFunction(_flatMapFunction);
+		_meta.setFlatMapFunction(_flatMapFunction);
 	}
 
 	/// Metadata for the translations of <lo>.
-	@override final TranslationMetadata<AppLocale, Translations> $meta;
+	final TranslationMetadata<AppLocale, Translations> _meta;
+	@override TranslationMetadata<AppLocale, Translations> get $meta => _meta;
 
 	/// Access flat map
-	@override dynamic operator[](String key) => $meta.getTranslation(key);
+	@override dynamic operator[](String key) => _meta.getTranslation(key);
 
 	late final TranslationsLo _root = this; // ignore: unused_field
 
@@ -36,18 +38,18 @@ class TranslationsLo implements Translations {
 	TranslationsLo $copyWith({TranslationMetadata<AppLocale, Translations>? meta}) => TranslationsLo(meta: meta ?? this.$meta);
 
 	// Translations
-	@override late final _TranslationsCommonLo common = _TranslationsCommonLo._(_root);
-	@override late final _TranslationsExceptionsLo exceptions = _TranslationsExceptionsLo._(_root);
-	@override late final _TranslationsPromptLo prompt = _TranslationsPromptLo._(_root);
-	@override late final _TranslationsFormLo form = _TranslationsFormLo._(_root);
-	@override late final _TranslationsActionLo action = _TranslationsActionLo._(_root);
-	@override late final _TranslationsPagesLo pages = _TranslationsPagesLo._(_root);
-	@override late final _TranslationsEnumsLo enums = _TranslationsEnumsLo._(_root);
+	@override late final _Translations$common$lo common = _Translations$common$lo._(_root);
+	@override late final _Translations$exceptions$lo exceptions = _Translations$exceptions$lo._(_root);
+	@override late final _Translations$prompt$lo prompt = _Translations$prompt$lo._(_root);
+	@override late final _Translations$form$lo form = _Translations$form$lo._(_root);
+	@override late final _Translations$action$lo action = _Translations$action$lo._(_root);
+	@override late final _Translations$pages$lo pages = _Translations$pages$lo._(_root);
+	@override late final _Translations$enums$lo enums = _Translations$enums$lo._(_root);
 }
 
 // Path: common
-class _TranslationsCommonLo implements TranslationsCommonEn {
-	_TranslationsCommonLo._(this._root);
+class _Translations$common$lo implements Translations$common$en {
+	_Translations$common$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
@@ -123,7 +125,7 @@ class _TranslationsCommonLo implements TranslationsCommonEn {
 	@override String get optional => 'ທາງເລືອກ';
 	@override String get nomineeName => '${_root.common.nominee} ${_root.common.name}';
 	@override String get nomineeEmail => '${_root.common.nominee} ${_root.common.email}';
-	@override late final _TranslationsCommonNomineeMobileLo nomineeMobile = _TranslationsCommonNomineeMobileLo._(_root);
+	@override late final _Translations$common$nomineeMobile$lo nomineeMobile = _Translations$common$nomineeMobile$lo._(_root);
 	@override String get emergencyContact => 'ຜູ້ຕິດຕໍ່ສຸກເສີນ';
 	@override String get relation => 'ຄວາມສຳພັນ';
 	@override String get relationWith => '${_root.common.relation} ກັບ';
@@ -135,9 +137,9 @@ class _TranslationsCommonLo implements TranslationsCommonEn {
 	@override String get officePhoneNo => 'ເບີໂທລະສັບຫ້ອງການ';
 	@override String get officeMobileNo => 'ຫ້ອງການ ${_root.common.mobileNumber}';
 	@override String get vehicle => 'ຍານພາຫະນະ';
-	@override late final _TranslationsCommonVehiclesInfoLo vehiclesInfo = _TranslationsCommonVehiclesInfoLo._(_root);
+	@override late final _Translations$common$vehiclesInfo$lo vehiclesInfo = _Translations$common$vehiclesInfo$lo._(_root);
 	@override String get vehiclesType => '${_root.common.vehicle} ປະເພດ';
-	@override late final _TranslationsCommonVehicleRegistrationNoLo vehicleRegistrationNo = _TranslationsCommonVehicleRegistrationNoLo._(_root);
+	@override late final _Translations$common$vehicleRegistrationNo$lo vehicleRegistrationNo = _Translations$common$vehicleRegistrationNo$lo._(_root);
 	@override String get vehicleBrand => '${_root.common.vehicle} ຍີ່ຫໍ້';
 	@override String get rentProperty => 'ເຊົ່າອະສັງຫາລິມະຊັບ';
 	@override String get propertyDetails => 'ລາຍລະອຽດອະສັງຫາລິມະຊັບ';
@@ -431,8 +433,8 @@ class _TranslationsCommonLo implements TranslationsCommonEn {
 }
 
 // Path: exceptions
-class _TranslationsExceptionsLo implements TranslationsExceptionsEn {
-	_TranslationsExceptionsLo._(this._root);
+class _Translations$exceptions$lo implements Translations$exceptions$en {
+	_Translations$exceptions$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
@@ -448,10 +450,10 @@ class _TranslationsExceptionsLo implements TranslationsExceptionsEn {
 	@override String errorOpeningFile({required String error}) => 'ເກີດຂໍ້ຜິດພາດໃນການເປີດໄຟລ໌! ${error}';
 	@override String get noVehicleInfoProvided => 'ບໍ່ໄດ້ໃຫ້ຂໍ້ມູນຍານພາຫະນະ.';
 	@override String get yourApplicationRejected => 'ຄຳຮ້ອງສະໝັກຂອງທ່ານໄດ້ຖືກປະຕິເສດ';
-	@override late final _TranslationsExceptionsNoApplicationFoundHintLo noApplicationFoundHint = _TranslationsExceptionsNoApplicationFoundHintLo._(_root);
-	@override late final _TranslationsExceptionsNoPropertyFoundHintLo noPropertyFoundHint = _TranslationsExceptionsNoPropertyFoundHintLo._(_root);
+	@override late final _Translations$exceptions$noApplicationFoundHint$lo noApplicationFoundHint = _Translations$exceptions$noApplicationFoundHint$lo._(_root);
+	@override late final _Translations$exceptions$noPropertyFoundHint$lo noPropertyFoundHint = _Translations$exceptions$noPropertyFoundHint$lo._(_root);
 	@override String get noImageProvided => 'ບໍ່ໄດ້ໃຫ້ຮູບພາບ';
-	@override late final _TranslationsExceptionsNoStatusMaintenantFoundLo noStatusMaintenantFound = _TranslationsExceptionsNoStatusMaintenantFoundLo._(_root);
+	@override late final _Translations$exceptions$noStatusMaintenantFound$lo noStatusMaintenantFound = _Translations$exceptions$noStatusMaintenantFound$lo._(_root);
 	@override String get noDepositFound => 'ບໍ່ພົບເງິນປະກັນ!\nທ່ານສາມາດເບິ່ງເງິນປະກັນເມື່ອມີ.';
 	@override String get noRentPaymentFound => 'ບໍ່ພົບການຊຳລະຄ່າເຊົ່າ!\nທ່ານສາມາດເບິ່ງການຊຳລະຄ່າເຊົ່າເມື່ອມີ.';
 	@override String get transactionSummaryApiException => 'ບໍ່ສາມາດດຶງຂໍ້ມູນສະຫຼຸບການເຮັດທຸລະກຳໄດ້.';
@@ -461,13 +463,13 @@ class _TranslationsExceptionsLo implements TranslationsExceptionsEn {
 	@override String minAmountError({required String minValue}) => 'ຈຳນວນຕ້ອງມີຢ່າງໜ້ອຍ ${minValue}.';
 	@override String maxAmountError({required String maxValue}) => 'ຈຳນວນຕ້ອງບໍ່ເກີນ ${maxValue}.';
 	@override String get selectPaymentMethodHint => 'ກະລຸນາເລືອກວິທີການຊຳລະເງິນກ່ອນ.';
-	@override late final _TranslationsExceptionsNoStatusRefundReqFoundLo noStatusRefundReqFound = _TranslationsExceptionsNoStatusRefundReqFoundLo._(_root);
-	@override late final _TranslationsExceptionsRefundRequestHintLo refundRequestHint = _TranslationsExceptionsRefundRequestHintLo._(_root);
+	@override late final _Translations$exceptions$noStatusRefundReqFound$lo noStatusRefundReqFound = _Translations$exceptions$noStatusRefundReqFound$lo._(_root);
+	@override late final _Translations$exceptions$refundRequestHint$lo refundRequestHint = _Translations$exceptions$refundRequestHint$lo._(_root);
 	@override String oneToTenRequiredField({required String value}) => 'ກະລຸນາເລືອກຈຳນວນຂອງ ${value}';
 	@override String get invalidDateRange => 'ຊ່ວງວັນທີບໍ່ຖືກຕ້ອງ.';
 	@override String valueMustBeGreaterThanZero({required String value}) => '${value} ຕ້ອງຫຼາຍກວ່າສູນ.';
-	@override late final _TranslationsExceptionsEditPropertyLo editProperty = _TranslationsExceptionsEditPropertyLo._(_root);
-	@override late final _TranslationsExceptionsRentInvitationLo rentInvitation = _TranslationsExceptionsRentInvitationLo._(_root);
+	@override late final _Translations$exceptions$editProperty$lo editProperty = _Translations$exceptions$editProperty$lo._(_root);
+	@override late final _Translations$exceptions$rentInvitation$lo rentInvitation = _Translations$exceptions$rentInvitation$lo._(_root);
 	@override String get notenantFoundList => 'ບໍ່ມີຜູ້ເຊົ່າ!\nກະລຸນາລອງເພີ່ມຜູ້ເຊົ່າເພື່ອເບິ່ງຢູ່ນີ້.';
 	@override String get noFeaturesProvided => 'ບໍ່ໄດ້ໃຫ້ຄຸນສົມບັດ.';
 	@override String get noNotificationFound => 'ບໍ່ມີການແຈ້ງເຕືອນ.\nທ່ານສາມາດເບິ່ງການແຈ້ງເຕືອນຂອງທ່ານຢູ່ນີ້ເມື່ອມີ.';
@@ -478,63 +480,63 @@ class _TranslationsExceptionsLo implements TranslationsExceptionsEn {
 }
 
 // Path: prompt
-class _TranslationsPromptLo implements TranslationsPromptEn {
-	_TranslationsPromptLo._(this._root);
+class _Translations$prompt$lo implements Translations$prompt$en {
+	_Translations$prompt$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsPromptLogoutLo logout = _TranslationsPromptLogoutLo._(_root);
-	@override late final _TranslationsPromptApplicationLo application = _TranslationsPromptApplicationLo._(_root);
-	@override late final _TranslationsPromptLaborLo labor = _TranslationsPromptLaborLo._(_root);
-	@override late final _TranslationsPromptMaintenanceRequestLo maintenanceRequest = _TranslationsPromptMaintenanceRequestLo._(_root);
-	@override late final _TranslationsPromptWithdrawMethodLo withdrawMethod = _TranslationsPromptWithdrawMethodLo._(_root);
-	@override late final _TranslationsPromptUnsavedChangesLo unsavedChanges = _TranslationsPromptUnsavedChangesLo._(_root);
-	@override late final _TranslationsPromptPropertyLo property = _TranslationsPromptPropertyLo._(_root);
-	@override late final _TranslationsPromptRentInvitationLo rentInvitation = _TranslationsPromptRentInvitationLo._(_root);
-	@override late final _TranslationsPromptSessionExpiredLo sessionExpired = _TranslationsPromptSessionExpiredLo._(_root);
-	@override late final _TranslationsPromptNoInternetLo noInternet = _TranslationsPromptNoInternetLo._(_root);
-	@override late final _TranslationsPromptPermissionHandlerLo permissionHandler = _TranslationsPromptPermissionHandlerLo._(_root);
-	@override late final _TranslationsPromptImagePickerLo imagePicker = _TranslationsPromptImagePickerLo._(_root);
-	@override late final _TranslationsPromptVerificationDialogLo verificationDialog = _TranslationsPromptVerificationDialogLo._(_root);
-	@override late final _TranslationsPromptNotificationLo notification = _TranslationsPromptNotificationLo._(_root);
-	@override late final _TranslationsPromptGenericDeletePromptLo genericDeletePrompt = _TranslationsPromptGenericDeletePromptLo._(_root);
-	@override late final _TranslationsPromptSubscriptionModalLo subscriptionModal = _TranslationsPromptSubscriptionModalLo._(_root);
+	@override late final _Translations$prompt$logout$lo logout = _Translations$prompt$logout$lo._(_root);
+	@override late final _Translations$prompt$application$lo application = _Translations$prompt$application$lo._(_root);
+	@override late final _Translations$prompt$labor$lo labor = _Translations$prompt$labor$lo._(_root);
+	@override late final _Translations$prompt$maintenanceRequest$lo maintenanceRequest = _Translations$prompt$maintenanceRequest$lo._(_root);
+	@override late final _Translations$prompt$withdrawMethod$lo withdrawMethod = _Translations$prompt$withdrawMethod$lo._(_root);
+	@override late final _Translations$prompt$unsavedChanges$lo unsavedChanges = _Translations$prompt$unsavedChanges$lo._(_root);
+	@override late final _Translations$prompt$property$lo property = _Translations$prompt$property$lo._(_root);
+	@override late final _Translations$prompt$rentInvitation$lo rentInvitation = _Translations$prompt$rentInvitation$lo._(_root);
+	@override late final _Translations$prompt$sessionExpired$lo sessionExpired = _Translations$prompt$sessionExpired$lo._(_root);
+	@override late final _Translations$prompt$noInternet$lo noInternet = _Translations$prompt$noInternet$lo._(_root);
+	@override late final _Translations$prompt$permissionHandler$lo permissionHandler = _Translations$prompt$permissionHandler$lo._(_root);
+	@override late final _Translations$prompt$imagePicker$lo imagePicker = _Translations$prompt$imagePicker$lo._(_root);
+	@override late final _Translations$prompt$verificationDialog$lo verificationDialog = _Translations$prompt$verificationDialog$lo._(_root);
+	@override late final _Translations$prompt$notification$lo notification = _Translations$prompt$notification$lo._(_root);
+	@override late final _Translations$prompt$genericDeletePrompt$lo genericDeletePrompt = _Translations$prompt$genericDeletePrompt$lo._(_root);
+	@override late final _Translations$prompt$subscriptionModal$lo subscriptionModal = _Translations$prompt$subscriptionModal$lo._(_root);
 }
 
 // Path: form
-class _TranslationsFormLo implements TranslationsFormEn {
-	_TranslationsFormLo._(this._root);
+class _Translations$form$lo implements Translations$form$en {
+	_Translations$form$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsFormFullNameLo fullName = _TranslationsFormFullNameLo._(_root);
-	@override late final _TranslationsFormEmailLo email = _TranslationsFormEmailLo._(_root);
-	@override late final _TranslationsFormPasswordLo password = _TranslationsFormPasswordLo._(_root);
-	@override late final _TranslationsFormConfirmPasswordLo confirmPassword = _TranslationsFormConfirmPasswordLo._(_root);
-	@override late final _TranslationsFormMobileNumberLo mobileNumber = _TranslationsFormMobileNumberLo._(_root);
-	@override late final _TranslationsFormAddress1Lo address1 = _TranslationsFormAddress1Lo._(_root);
-	@override late final _TranslationsFormAddress2Lo address2 = _TranslationsFormAddress2Lo._(_root);
-	@override late final _TranslationsFormPostalCodeLo postalCode = _TranslationsFormPostalCodeLo._(_root);
-	@override late final _TranslationsFormCityLo city = _TranslationsFormCityLo._(_root);
-	@override late final _TranslationsFormStateLo state = _TranslationsFormStateLo._(_root);
-	@override late final _TranslationsFormCountryLo country = _TranslationsFormCountryLo._(_root);
-	@override late final _TranslationsFormOtpLo otp = _TranslationsFormOtpLo._(_root);
-	@override late final _TranslationsFormTitleLo title = _TranslationsFormTitleLo._(_root);
-	@override late final _TranslationsFormDateLo date = _TranslationsFormDateLo._(_root);
-	@override late final _TranslationsFormReasonLo reason = _TranslationsFormReasonLo._(_root);
-	@override late final _TranslationsFormWithdrawMethodLo withdrawMethod = _TranslationsFormWithdrawMethodLo._(_root);
-	@override late final _TranslationsFormFileFieldLo fileField = _TranslationsFormFileFieldLo._(_root);
-	@override late final _TranslationsFormNoteLo note = _TranslationsFormNoteLo._(_root);
-	@override late final _TranslationsFormGenderLo gender = _TranslationsFormGenderLo._(_root);
-	@override late final _TranslationsFormAnyFieldLo anyField = _TranslationsFormAnyFieldLo._(_root);
-	@override late final _TranslationsFormAnyDropdownLo anyDropdown = _TranslationsFormAnyDropdownLo._(_root);
+	@override late final _Translations$form$fullName$lo fullName = _Translations$form$fullName$lo._(_root);
+	@override late final _Translations$form$email$lo email = _Translations$form$email$lo._(_root);
+	@override late final _Translations$form$password$lo password = _Translations$form$password$lo._(_root);
+	@override late final _Translations$form$confirmPassword$lo confirmPassword = _Translations$form$confirmPassword$lo._(_root);
+	@override late final _Translations$form$mobileNumber$lo mobileNumber = _Translations$form$mobileNumber$lo._(_root);
+	@override late final _Translations$form$address1$lo address1 = _Translations$form$address1$lo._(_root);
+	@override late final _Translations$form$address2$lo address2 = _Translations$form$address2$lo._(_root);
+	@override late final _Translations$form$postalCode$lo postalCode = _Translations$form$postalCode$lo._(_root);
+	@override late final _Translations$form$city$lo city = _Translations$form$city$lo._(_root);
+	@override late final _Translations$form$state$lo state = _Translations$form$state$lo._(_root);
+	@override late final _Translations$form$country$lo country = _Translations$form$country$lo._(_root);
+	@override late final _Translations$form$otp$lo otp = _Translations$form$otp$lo._(_root);
+	@override late final _Translations$form$title$lo title = _Translations$form$title$lo._(_root);
+	@override late final _Translations$form$date$lo date = _Translations$form$date$lo._(_root);
+	@override late final _Translations$form$reason$lo reason = _Translations$form$reason$lo._(_root);
+	@override late final _Translations$form$withdrawMethod$lo withdrawMethod = _Translations$form$withdrawMethod$lo._(_root);
+	@override late final _Translations$form$fileField$lo fileField = _Translations$form$fileField$lo._(_root);
+	@override late final _Translations$form$note$lo note = _Translations$form$note$lo._(_root);
+	@override late final _Translations$form$gender$lo gender = _Translations$form$gender$lo._(_root);
+	@override late final _Translations$form$anyField$lo anyField = _Translations$form$anyField$lo._(_root);
+	@override late final _Translations$form$anyDropdown$lo anyDropdown = _Translations$form$anyDropdown$lo._(_root);
 }
 
 // Path: action
-class _TranslationsActionLo implements TranslationsActionEn {
-	_TranslationsActionLo._(this._root);
+class _Translations$action$lo implements Translations$action$en {
+	_Translations$action$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
@@ -591,69 +593,69 @@ class _TranslationsActionLo implements TranslationsActionEn {
 }
 
 // Path: pages
-class _TranslationsPagesLo implements TranslationsPagesEn {
-	_TranslationsPagesLo._(this._root);
+class _Translations$pages$lo implements Translations$pages$en {
+	_Translations$pages$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsPagesLanguageLo language = _TranslationsPagesLanguageLo._(_root);
-	@override late final _TranslationsPagesOnboardLo onboard = _TranslationsPagesOnboardLo._(_root);
-	@override late final _TranslationsPagesSignInLo signIn = _TranslationsPagesSignInLo._(_root);
-	@override late final _TranslationsPagesForgotPasswordLo forgotPassword = _TranslationsPagesForgotPasswordLo._(_root);
-	@override late final _TranslationsPagesOtpVerificationLo otpVerification = _TranslationsPagesOtpVerificationLo._(_root);
-	@override late final _TranslationsPagesResetPasswordLo resetPassword = _TranslationsPagesResetPasswordLo._(_root);
-	@override late final _TranslationsPagesSignUpLo signUp = _TranslationsPagesSignUpLo._(_root);
-	@override late final _TranslationsPagesWelcomeLo welcome = _TranslationsPagesWelcomeLo._(_root);
-	@override late final _TranslationsPagesAboutUsLo aboutUs = _TranslationsPagesAboutUsLo._(_root);
-	@override late final _TranslationsPagesTermsAndConditionsLo termsAndConditions = _TranslationsPagesTermsAndConditionsLo._(_root);
-	@override late final _TranslationsPagesNotificationListLo notificationList = _TranslationsPagesNotificationListLo._(_root);
-	@override late final _TranslationsPagesContactUsLo contactUs = _TranslationsPagesContactUsLo._(_root);
-	@override late final _TranslationsPagesCancelRentingLo cancelRenting = _TranslationsPagesCancelRentingLo._(_root);
-	@override late final _TranslationsPagesInvoiceDetailsLo invoiceDetails = _TranslationsPagesInvoiceDetailsLo._(_root);
-	@override late final _TranslationsPagesOfflinePaymentLo offlinePayment = _TranslationsPagesOfflinePaymentLo._(_root);
-	@override late final _TranslationsPagesPaymentStatusLo paymentStatus = _TranslationsPagesPaymentStatusLo._(_root);
-	@override late final _TranslationsPagesPropertyDetailsLo propertyDetails = _TranslationsPagesPropertyDetailsLo._(_root);
-	@override late final _TranslationsPagesSearchLo search = _TranslationsPagesSearchLo._(_root);
-	@override late final _TranslationsPagesSubscriptionPlanLo subscriptionPlan = _TranslationsPagesSubscriptionPlanLo._(_root);
-	@override late final _TranslationsPagesLandlordMaintenanceReportLo landlordMaintenanceReport = _TranslationsPagesLandlordMaintenanceReportLo._(_root);
+	@override late final _Translations$pages$language$lo language = _Translations$pages$language$lo._(_root);
+	@override late final _Translations$pages$onboard$lo onboard = _Translations$pages$onboard$lo._(_root);
+	@override late final _Translations$pages$signIn$lo signIn = _Translations$pages$signIn$lo._(_root);
+	@override late final _Translations$pages$forgotPassword$lo forgotPassword = _Translations$pages$forgotPassword$lo._(_root);
+	@override late final _Translations$pages$otpVerification$lo otpVerification = _Translations$pages$otpVerification$lo._(_root);
+	@override late final _Translations$pages$resetPassword$lo resetPassword = _Translations$pages$resetPassword$lo._(_root);
+	@override late final _Translations$pages$signUp$lo signUp = _Translations$pages$signUp$lo._(_root);
+	@override late final _Translations$pages$welcome$lo welcome = _Translations$pages$welcome$lo._(_root);
+	@override late final _Translations$pages$aboutUs$lo aboutUs = _Translations$pages$aboutUs$lo._(_root);
+	@override late final _Translations$pages$termsAndConditions$lo termsAndConditions = _Translations$pages$termsAndConditions$lo._(_root);
+	@override late final _Translations$pages$notificationList$lo notificationList = _Translations$pages$notificationList$lo._(_root);
+	@override late final _Translations$pages$contactUs$lo contactUs = _Translations$pages$contactUs$lo._(_root);
+	@override late final _Translations$pages$cancelRenting$lo cancelRenting = _Translations$pages$cancelRenting$lo._(_root);
+	@override late final _Translations$pages$invoiceDetails$lo invoiceDetails = _Translations$pages$invoiceDetails$lo._(_root);
+	@override late final _Translations$pages$offlinePayment$lo offlinePayment = _Translations$pages$offlinePayment$lo._(_root);
+	@override late final _Translations$pages$paymentStatus$lo paymentStatus = _Translations$pages$paymentStatus$lo._(_root);
+	@override late final _Translations$pages$propertyDetails$lo propertyDetails = _Translations$pages$propertyDetails$lo._(_root);
+	@override late final _Translations$pages$search$lo search = _Translations$pages$search$lo._(_root);
+	@override late final _Translations$pages$subscriptionPlan$lo subscriptionPlan = _Translations$pages$subscriptionPlan$lo._(_root);
+	@override late final _Translations$pages$landlordMaintenanceReport$lo landlordMaintenanceReport = _Translations$pages$landlordMaintenanceReport$lo._(_root);
 }
 
 // Path: enums
-class _TranslationsEnumsLo implements TranslationsEnumsEn {
-	_TranslationsEnumsLo._(this._root);
+class _Translations$enums$lo implements Translations$enums$en {
+	_Translations$enums$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsEnumsPropertyStatusLo propertyStatus = _TranslationsEnumsPropertyStatusLo._(_root);
-	@override late final _TranslationsEnumsPropertyTypeLo propertyType = _TranslationsEnumsPropertyTypeLo._(_root);
-	@override late final _TranslationsEnumsPropertyCategoryLo propertyCategory = _TranslationsEnumsPropertyCategoryLo._(_root);
-	@override late final _TranslationsEnumsApplicationStatusLo applicationStatus = _TranslationsEnumsApplicationStatusLo._(_root);
-	@override late final _TranslationsEnumsMyRentStatusLo myRentStatus = _TranslationsEnumsMyRentStatusLo._(_root);
-	@override late final _TranslationsEnumsMaintenanceStatusLo maintenanceStatus = _TranslationsEnumsMaintenanceStatusLo._(_root);
-	@override late final _TranslationsEnumsTenantProfileTypeLo tenantProfileType = _TranslationsEnumsTenantProfileTypeLo._(_root);
-	@override late final _TranslationsEnumsTenantTypeLo tenantType = _TranslationsEnumsTenantTypeLo._(_root);
-	@override late final _TranslationsEnumsPaymentStatusLo paymentStatus = _TranslationsEnumsPaymentStatusLo._(_root);
-	@override late final _TranslationsEnumsPaymentOptionsLo paymentOptions = _TranslationsEnumsPaymentOptionsLo._(_root);
-	@override late final _TranslationsEnumsPaymentTypeLo paymentType = _TranslationsEnumsPaymentTypeLo._(_root);
-	@override late final _TranslationsEnumsGenderLo gender = _TranslationsEnumsGenderLo._(_root);
-	@override late final _TranslationsEnumsEcRelationLo ecRelation = _TranslationsEnumsEcRelationLo._(_root);
-	@override late final _TranslationsEnumsVehicleTypeLo vehicleType = _TranslationsEnumsVehicleTypeLo._(_root);
-	@override late final _TranslationsEnumsSortByLo sortBy = _TranslationsEnumsSortByLo._(_root);
-	@override late final _TranslationsEnumsResidentialTypeLo residentialType = _TranslationsEnumsResidentialTypeLo._(_root);
-	@override late final _TranslationsEnumsFloorRangeLo floorRange = _TranslationsEnumsFloorRangeLo._(_root);
-	@override late final _TranslationsEnumsFurnishingsLo furnishings = _TranslationsEnumsFurnishingsLo._(_root);
-	@override late final _TranslationsEnumsCommercialPropertyTypeLo commercialPropertyType = _TranslationsEnumsCommercialPropertyTypeLo._(_root);
-	@override late final _TranslationsEnumsLandPropertyTypeLo landPropertyType = _TranslationsEnumsLandPropertyTypeLo._(_root);
-	@override late final _TranslationsEnumsMinimumRentalPeriodLo minimumRentalPeriod = _TranslationsEnumsMinimumRentalPeriodLo._(_root);
-	@override late final _TranslationsEnumsDropdownDateFilterLo dropdownDateFilter = _TranslationsEnumsDropdownDateFilterLo._(_root);
-	@override late final _TranslationsEnumsBungalowTypeLo bungalowType = _TranslationsEnumsBungalowTypeLo._(_root);
+	@override late final _Translations$enums$propertyStatus$lo propertyStatus = _Translations$enums$propertyStatus$lo._(_root);
+	@override late final _Translations$enums$propertyType$lo propertyType = _Translations$enums$propertyType$lo._(_root);
+	@override late final _Translations$enums$propertyCategory$lo propertyCategory = _Translations$enums$propertyCategory$lo._(_root);
+	@override late final _Translations$enums$applicationStatus$lo applicationStatus = _Translations$enums$applicationStatus$lo._(_root);
+	@override late final _Translations$enums$myRentStatus$lo myRentStatus = _Translations$enums$myRentStatus$lo._(_root);
+	@override late final _Translations$enums$maintenanceStatus$lo maintenanceStatus = _Translations$enums$maintenanceStatus$lo._(_root);
+	@override late final _Translations$enums$tenantProfileType$lo tenantProfileType = _Translations$enums$tenantProfileType$lo._(_root);
+	@override late final _Translations$enums$tenantType$lo tenantType = _Translations$enums$tenantType$lo._(_root);
+	@override late final _Translations$enums$paymentStatus$lo paymentStatus = _Translations$enums$paymentStatus$lo._(_root);
+	@override late final _Translations$enums$paymentOptions$lo paymentOptions = _Translations$enums$paymentOptions$lo._(_root);
+	@override late final _Translations$enums$paymentType$lo paymentType = _Translations$enums$paymentType$lo._(_root);
+	@override late final _Translations$enums$gender$lo gender = _Translations$enums$gender$lo._(_root);
+	@override late final _Translations$enums$ecRelation$lo ecRelation = _Translations$enums$ecRelation$lo._(_root);
+	@override late final _Translations$enums$vehicleType$lo vehicleType = _Translations$enums$vehicleType$lo._(_root);
+	@override late final _Translations$enums$sortBy$lo sortBy = _Translations$enums$sortBy$lo._(_root);
+	@override late final _Translations$enums$residentialType$lo residentialType = _Translations$enums$residentialType$lo._(_root);
+	@override late final _Translations$enums$floorRange$lo floorRange = _Translations$enums$floorRange$lo._(_root);
+	@override late final _Translations$enums$furnishings$lo furnishings = _Translations$enums$furnishings$lo._(_root);
+	@override late final _Translations$enums$commercialPropertyType$lo commercialPropertyType = _Translations$enums$commercialPropertyType$lo._(_root);
+	@override late final _Translations$enums$landPropertyType$lo landPropertyType = _Translations$enums$landPropertyType$lo._(_root);
+	@override late final _Translations$enums$minimumRentalPeriod$lo minimumRentalPeriod = _Translations$enums$minimumRentalPeriod$lo._(_root);
+	@override late final _Translations$enums$dropdownDateFilter$lo dropdownDateFilter = _Translations$enums$dropdownDateFilter$lo._(_root);
+	@override late final _Translations$enums$bungalowType$lo bungalowType = _Translations$enums$bungalowType$lo._(_root);
 }
 
 // Path: common.nomineeMobile
-class _TranslationsCommonNomineeMobileLo implements TranslationsCommonNomineeMobileEn {
-	_TranslationsCommonNomineeMobileLo._(this._root);
+class _Translations$common$nomineeMobile$lo implements Translations$common$nomineeMobile$en {
+	_Translations$common$nomineeMobile$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
@@ -663,8 +665,8 @@ class _TranslationsCommonNomineeMobileLo implements TranslationsCommonNomineeMob
 }
 
 // Path: common.vehiclesInfo
-class _TranslationsCommonVehiclesInfoLo implements TranslationsCommonVehiclesInfoEn {
-	_TranslationsCommonVehiclesInfoLo._(this._root);
+class _Translations$common$vehiclesInfo$lo implements Translations$common$vehiclesInfo$en {
+	_Translations$common$vehiclesInfo$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
@@ -674,8 +676,8 @@ class _TranslationsCommonVehiclesInfoLo implements TranslationsCommonVehiclesInf
 }
 
 // Path: common.vehicleRegistrationNo
-class _TranslationsCommonVehicleRegistrationNoLo implements TranslationsCommonVehicleRegistrationNoEn {
-	_TranslationsCommonVehicleRegistrationNoLo._(this._root);
+class _Translations$common$vehicleRegistrationNo$lo implements Translations$common$vehicleRegistrationNo$en {
+	_Translations$common$vehicleRegistrationNo$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
@@ -686,19 +688,19 @@ class _TranslationsCommonVehicleRegistrationNoLo implements TranslationsCommonVe
 }
 
 // Path: exceptions.noApplicationFoundHint
-class _TranslationsExceptionsNoApplicationFoundHintLo implements TranslationsExceptionsNoApplicationFoundHintEn {
-	_TranslationsExceptionsNoApplicationFoundHintLo._(this._root);
+class _Translations$exceptions$noApplicationFoundHint$lo implements Translations$exceptions$noApplicationFoundHint$en {
+	_Translations$exceptions$noApplicationFoundHint$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
 	// Translations
 	@override String template({required String subject}) => 'ບໍ່ພົບຄຳຮ້ອງສະໝັກ!\n${subject} ຈະສະແດງຢູ່ນີ້ເມື່ອມີ.';
-	@override late final _TranslationsExceptionsNoApplicationFoundHintSubjectsLo subjects = _TranslationsExceptionsNoApplicationFoundHintSubjectsLo._(_root);
+	@override late final _Translations$exceptions$noApplicationFoundHint$subjects$lo subjects = _Translations$exceptions$noApplicationFoundHint$subjects$lo._(_root);
 }
 
 // Path: exceptions.noPropertyFoundHint
-class _TranslationsExceptionsNoPropertyFoundHintLo implements TranslationsExceptionsNoPropertyFoundHintEn {
-	_TranslationsExceptionsNoPropertyFoundHintLo._(this._root);
+class _Translations$exceptions$noPropertyFoundHint$lo implements Translations$exceptions$noPropertyFoundHint$en {
+	_Translations$exceptions$noPropertyFoundHint$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
@@ -709,8 +711,8 @@ class _TranslationsExceptionsNoPropertyFoundHintLo implements TranslationsExcept
 }
 
 // Path: exceptions.noStatusMaintenantFound
-class _TranslationsExceptionsNoStatusMaintenantFoundLo implements TranslationsExceptionsNoStatusMaintenantFoundEn {
-	_TranslationsExceptionsNoStatusMaintenantFoundLo._(this._root);
+class _Translations$exceptions$noStatusMaintenantFound$lo implements Translations$exceptions$noStatusMaintenantFound$en {
+	_Translations$exceptions$noStatusMaintenantFound$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
@@ -720,8 +722,8 @@ class _TranslationsExceptionsNoStatusMaintenantFoundLo implements TranslationsEx
 }
 
 // Path: exceptions.noStatusRefundReqFound
-class _TranslationsExceptionsNoStatusRefundReqFoundLo implements TranslationsExceptionsNoStatusRefundReqFoundEn {
-	_TranslationsExceptionsNoStatusRefundReqFoundLo._(this._root);
+class _Translations$exceptions$noStatusRefundReqFound$lo implements Translations$exceptions$noStatusRefundReqFound$en {
+	_Translations$exceptions$noStatusRefundReqFound$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
@@ -731,8 +733,8 @@ class _TranslationsExceptionsNoStatusRefundReqFoundLo implements TranslationsExc
 }
 
 // Path: exceptions.refundRequestHint
-class _TranslationsExceptionsRefundRequestHintLo implements TranslationsExceptionsRefundRequestHintEn {
-	_TranslationsExceptionsRefundRequestHintLo._(this._root);
+class _Translations$exceptions$refundRequestHint$lo implements Translations$exceptions$refundRequestHint$en {
+	_Translations$exceptions$refundRequestHint$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
@@ -742,8 +744,8 @@ class _TranslationsExceptionsRefundRequestHintLo implements TranslationsExceptio
 }
 
 // Path: exceptions.editProperty
-class _TranslationsExceptionsEditPropertyLo implements TranslationsExceptionsEditPropertyEn {
-	_TranslationsExceptionsEditPropertyLo._(this._root);
+class _Translations$exceptions$editProperty$lo implements Translations$exceptions$editProperty$en {
+	_Translations$exceptions$editProperty$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
@@ -754,8 +756,8 @@ class _TranslationsExceptionsEditPropertyLo implements TranslationsExceptionsEdi
 }
 
 // Path: exceptions.rentInvitation
-class _TranslationsExceptionsRentInvitationLo implements TranslationsExceptionsRentInvitationEn {
-	_TranslationsExceptionsRentInvitationLo._(this._root);
+class _Translations$exceptions$rentInvitation$lo implements Translations$exceptions$rentInvitation$en {
+	_Translations$exceptions$rentInvitation$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
@@ -765,8 +767,8 @@ class _TranslationsExceptionsRentInvitationLo implements TranslationsExceptionsR
 }
 
 // Path: prompt.logout
-class _TranslationsPromptLogoutLo implements TranslationsPromptLogoutEn {
-	_TranslationsPromptLogoutLo._(this._root);
+class _Translations$prompt$logout$lo implements Translations$prompt$logout$en {
+	_Translations$prompt$logout$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
@@ -776,29 +778,29 @@ class _TranslationsPromptLogoutLo implements TranslationsPromptLogoutEn {
 }
 
 // Path: prompt.application
-class _TranslationsPromptApplicationLo implements TranslationsPromptApplicationEn {
-	_TranslationsPromptApplicationLo._(this._root);
+class _Translations$prompt$application$lo implements Translations$prompt$application$en {
+	_Translations$prompt$application$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
 	// Translations
 	@override String get rejectTitle => 'ເປັນຫຍັງທ່ານຈຶ່ງປະຕິເສດຄໍາຮ້ອງສະໝັກນີ້?';
-	@override late final _TranslationsPromptApplicationApplicationSentLo applicationSent = _TranslationsPromptApplicationApplicationSentLo._(_root);
+	@override late final _Translations$prompt$application$applicationSent$lo applicationSent = _Translations$prompt$application$applicationSent$lo._(_root);
 }
 
 // Path: prompt.labor
-class _TranslationsPromptLaborLo implements TranslationsPromptLaborEn {
-	_TranslationsPromptLaborLo._(this._root);
+class _Translations$prompt$labor$lo implements Translations$prompt$labor$en {
+	_Translations$prompt$labor$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsPromptLaborDeleteLo delete = _TranslationsPromptLaborDeleteLo._(_root);
+	@override late final _Translations$prompt$labor$delete$lo delete = _Translations$prompt$labor$delete$lo._(_root);
 }
 
 // Path: prompt.maintenanceRequest
-class _TranslationsPromptMaintenanceRequestLo implements TranslationsPromptMaintenanceRequestEn {
-	_TranslationsPromptMaintenanceRequestLo._(this._root);
+class _Translations$prompt$maintenanceRequest$lo implements Translations$prompt$maintenanceRequest$en {
+	_Translations$prompt$maintenanceRequest$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
@@ -809,8 +811,8 @@ class _TranslationsPromptMaintenanceRequestLo implements TranslationsPromptMaint
 }
 
 // Path: prompt.withdrawMethod
-class _TranslationsPromptWithdrawMethodLo implements TranslationsPromptWithdrawMethodEn {
-	_TranslationsPromptWithdrawMethodLo._(this._root);
+class _Translations$prompt$withdrawMethod$lo implements Translations$prompt$withdrawMethod$en {
+	_Translations$prompt$withdrawMethod$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
@@ -820,8 +822,8 @@ class _TranslationsPromptWithdrawMethodLo implements TranslationsPromptWithdrawM
 }
 
 // Path: prompt.unsavedChanges
-class _TranslationsPromptUnsavedChangesLo implements TranslationsPromptUnsavedChangesEn {
-	_TranslationsPromptUnsavedChangesLo._(this._root);
+class _Translations$prompt$unsavedChanges$lo implements Translations$prompt$unsavedChanges$en {
+	_Translations$prompt$unsavedChanges$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
@@ -831,29 +833,29 @@ class _TranslationsPromptUnsavedChangesLo implements TranslationsPromptUnsavedCh
 }
 
 // Path: prompt.property
-class _TranslationsPromptPropertyLo implements TranslationsPromptPropertyEn {
-	_TranslationsPromptPropertyLo._(this._root);
+class _Translations$prompt$property$lo implements Translations$prompt$property$en {
+	_Translations$prompt$property$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsPromptPropertyDeleteLo delete = _TranslationsPromptPropertyDeleteLo._(_root);
+	@override late final _Translations$prompt$property$delete$lo delete = _Translations$prompt$property$delete$lo._(_root);
 }
 
 // Path: prompt.rentInvitation
-class _TranslationsPromptRentInvitationLo implements TranslationsPromptRentInvitationEn {
-	_TranslationsPromptRentInvitationLo._(this._root);
+class _Translations$prompt$rentInvitation$lo implements Translations$prompt$rentInvitation$en {
+	_Translations$prompt$rentInvitation$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsPromptRentInvitationLandlordApproveLo landlordApprove = _TranslationsPromptRentInvitationLandlordApproveLo._(_root);
-	@override late final _TranslationsPromptRentInvitationTenantAcceptLo tenantAccept = _TranslationsPromptRentInvitationTenantAcceptLo._(_root);
+	@override late final _Translations$prompt$rentInvitation$landlordApprove$lo landlordApprove = _Translations$prompt$rentInvitation$landlordApprove$lo._(_root);
+	@override late final _Translations$prompt$rentInvitation$tenantAccept$lo tenantAccept = _Translations$prompt$rentInvitation$tenantAccept$lo._(_root);
 }
 
 // Path: prompt.sessionExpired
-class _TranslationsPromptSessionExpiredLo implements TranslationsPromptSessionExpiredEn {
-	_TranslationsPromptSessionExpiredLo._(this._root);
+class _Translations$prompt$sessionExpired$lo implements Translations$prompt$sessionExpired$en {
+	_Translations$prompt$sessionExpired$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
@@ -864,8 +866,8 @@ class _TranslationsPromptSessionExpiredLo implements TranslationsPromptSessionEx
 }
 
 // Path: prompt.noInternet
-class _TranslationsPromptNoInternetLo implements TranslationsPromptNoInternetEn {
-	_TranslationsPromptNoInternetLo._(this._root);
+class _Translations$prompt$noInternet$lo implements Translations$prompt$noInternet$en {
+	_Translations$prompt$noInternet$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
@@ -876,8 +878,8 @@ class _TranslationsPromptNoInternetLo implements TranslationsPromptNoInternetEn 
 }
 
 // Path: prompt.permissionHandler
-class _TranslationsPromptPermissionHandlerLo implements TranslationsPromptPermissionHandlerEn {
-	_TranslationsPromptPermissionHandlerLo._(this._root);
+class _Translations$prompt$permissionHandler$lo implements Translations$prompt$permissionHandler$en {
+	_Translations$prompt$permissionHandler$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
@@ -887,8 +889,8 @@ class _TranslationsPromptPermissionHandlerLo implements TranslationsPromptPermis
 }
 
 // Path: prompt.imagePicker
-class _TranslationsPromptImagePickerLo implements TranslationsPromptImagePickerEn {
-	_TranslationsPromptImagePickerLo._(this._root);
+class _Translations$prompt$imagePicker$lo implements Translations$prompt$imagePicker$en {
+	_Translations$prompt$imagePicker$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
@@ -899,8 +901,8 @@ class _TranslationsPromptImagePickerLo implements TranslationsPromptImagePickerE
 }
 
 // Path: prompt.verificationDialog
-class _TranslationsPromptVerificationDialogLo implements TranslationsPromptVerificationDialogEn {
-	_TranslationsPromptVerificationDialogLo._(this._root);
+class _Translations$prompt$verificationDialog$lo implements Translations$prompt$verificationDialog$en {
+	_Translations$prompt$verificationDialog$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
@@ -911,8 +913,8 @@ class _TranslationsPromptVerificationDialogLo implements TranslationsPromptVerif
 }
 
 // Path: prompt.notification
-class _TranslationsPromptNotificationLo implements TranslationsPromptNotificationEn {
-	_TranslationsPromptNotificationLo._(this._root);
+class _Translations$prompt$notification$lo implements Translations$prompt$notification$en {
+	_Translations$prompt$notification$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
@@ -922,8 +924,8 @@ class _TranslationsPromptNotificationLo implements TranslationsPromptNotificatio
 }
 
 // Path: prompt.genericDeletePrompt
-class _TranslationsPromptGenericDeletePromptLo implements TranslationsPromptGenericDeletePromptEn {
-	_TranslationsPromptGenericDeletePromptLo._(this._root);
+class _Translations$prompt$genericDeletePrompt$lo implements Translations$prompt$genericDeletePrompt$en {
+	_Translations$prompt$genericDeletePrompt$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
@@ -932,8 +934,8 @@ class _TranslationsPromptGenericDeletePromptLo implements TranslationsPromptGene
 }
 
 // Path: prompt.subscriptionModal
-class _TranslationsPromptSubscriptionModalLo implements TranslationsPromptSubscriptionModalEn {
-	_TranslationsPromptSubscriptionModalLo._(this._root);
+class _Translations$prompt$subscriptionModal$lo implements Translations$prompt$subscriptionModal$en {
+	_Translations$prompt$subscriptionModal$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
@@ -943,258 +945,258 @@ class _TranslationsPromptSubscriptionModalLo implements TranslationsPromptSubscr
 }
 
 // Path: form.fullName
-class _TranslationsFormFullNameLo implements TranslationsFormFullNameEn {
-	_TranslationsFormFullNameLo._(this._root);
+class _Translations$form$fullName$lo implements Translations$form$fullName$en {
+	_Translations$form$fullName$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => _root.common.fullName;
 	@override String get hint => 'ໃສ່ ${_root.common.fullName}';
-	@override late final _TranslationsFormFullNameErrorsLo errors = _TranslationsFormFullNameErrorsLo._(_root);
+	@override late final _Translations$form$fullName$errors$lo errors = _Translations$form$fullName$errors$lo._(_root);
 }
 
 // Path: form.email
-class _TranslationsFormEmailLo implements TranslationsFormEmailEn {
-	_TranslationsFormEmailLo._(this._root);
+class _Translations$form$email$lo implements Translations$form$email$en {
+	_Translations$form$email$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => _root.common.email;
 	@override String get hint => 'ໃສ່ ${_root.common.email} ຂອງທ່ານ';
-	@override late final _TranslationsFormEmailErrorsLo errors = _TranslationsFormEmailErrorsLo._(_root);
+	@override late final _Translations$form$email$errors$lo errors = _Translations$form$email$errors$lo._(_root);
 }
 
 // Path: form.password
-class _TranslationsFormPasswordLo implements TranslationsFormPasswordEn {
-	_TranslationsFormPasswordLo._(this._root);
+class _Translations$form$password$lo implements Translations$form$password$en {
+	_Translations$form$password$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => _root.common.password;
 	@override String get hint => '* * * * * * * *';
-	@override late final _TranslationsFormPasswordErrorsLo errors = _TranslationsFormPasswordErrorsLo._(_root);
+	@override late final _Translations$form$password$errors$lo errors = _Translations$form$password$errors$lo._(_root);
 }
 
 // Path: form.confirmPassword
-class _TranslationsFormConfirmPasswordLo implements TranslationsFormConfirmPasswordEn {
-	_TranslationsFormConfirmPasswordLo._(this._root);
+class _Translations$form$confirmPassword$lo implements Translations$form$confirmPassword$en {
+	_Translations$form$confirmPassword$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => 'ຢືນຢັນ ${_root.common.password}';
 	@override String get hint => '* * * * * * * *';
-	@override late final _TranslationsFormConfirmPasswordErrorsLo errors = _TranslationsFormConfirmPasswordErrorsLo._(_root);
+	@override late final _Translations$form$confirmPassword$errors$lo errors = _Translations$form$confirmPassword$errors$lo._(_root);
 }
 
 // Path: form.mobileNumber
-class _TranslationsFormMobileNumberLo implements TranslationsFormMobileNumberEn {
-	_TranslationsFormMobileNumberLo._(this._root);
+class _Translations$form$mobileNumber$lo implements Translations$form$mobileNumber$en {
+	_Translations$form$mobileNumber$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => _root.common.mobileNumber;
 	@override String get hint => '(+60) 555-0123';
-	@override late final _TranslationsFormMobileNumberErrorsLo errors = _TranslationsFormMobileNumberErrorsLo._(_root);
+	@override late final _Translations$form$mobileNumber$errors$lo errors = _Translations$form$mobileNumber$errors$lo._(_root);
 }
 
 // Path: form.address1
-class _TranslationsFormAddress1Lo implements TranslationsFormAddress1En {
-	_TranslationsFormAddress1Lo._(this._root);
+class _Translations$form$address1$lo implements Translations$form$address1$en {
+	_Translations$form$address1$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => '${_root.common.address} 1';
 	@override String get hint => 'ເລກເຮືອນ ແລະ ຊື່ຖະໜົນ';
-	@override late final _TranslationsFormAddress1ErrorsLo errors = _TranslationsFormAddress1ErrorsLo._(_root);
+	@override late final _Translations$form$address1$errors$lo errors = _Translations$form$address1$errors$lo._(_root);
 }
 
 // Path: form.address2
-class _TranslationsFormAddress2Lo implements TranslationsFormAddress2En {
-	_TranslationsFormAddress2Lo._(this._root);
+class _Translations$form$address2$lo implements Translations$form$address2$en {
+	_Translations$form$address2$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => '${_root.common.address} 2';
 	@override String get hint => 'ອາພາດເມັ້ນ, ຊຸດ, ຫ້ອງ, ອື່ນໆ';
-	@override late final _TranslationsFormAddress2ErrorsLo errors = _TranslationsFormAddress2ErrorsLo._(_root);
+	@override late final _Translations$form$address2$errors$lo errors = _Translations$form$address2$errors$lo._(_root);
 }
 
 // Path: form.postalCode
-class _TranslationsFormPostalCodeLo implements TranslationsFormPostalCodeEn {
-	_TranslationsFormPostalCodeLo._(this._root);
+class _Translations$form$postalCode$lo implements Translations$form$postalCode$en {
+	_Translations$form$postalCode$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => _root.common.postalCode;
 	@override String get hint => 'ໃສ່ ${_root.common.postalCode}';
-	@override late final _TranslationsFormPostalCodeErrorsLo errors = _TranslationsFormPostalCodeErrorsLo._(_root);
+	@override late final _Translations$form$postalCode$errors$lo errors = _Translations$form$postalCode$errors$lo._(_root);
 }
 
 // Path: form.city
-class _TranslationsFormCityLo implements TranslationsFormCityEn {
-	_TranslationsFormCityLo._(this._root);
+class _Translations$form$city$lo implements Translations$form$city$en {
+	_Translations$form$city$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => _root.common.city;
 	@override String get hint => 'ໃສ່ຊື່ ${_root.common.city}.';
-	@override late final _TranslationsFormCityErrorsLo errors = _TranslationsFormCityErrorsLo._(_root);
+	@override late final _Translations$form$city$errors$lo errors = _Translations$form$city$errors$lo._(_root);
 }
 
 // Path: form.state
-class _TranslationsFormStateLo implements TranslationsFormStateEn {
-	_TranslationsFormStateLo._(this._root);
+class _Translations$form$state$lo implements Translations$form$state$en {
+	_Translations$form$state$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => _root.common.state;
 	@override String get hint => 'ໃສ່ຊື່ ${_root.common.state}.';
-	@override late final _TranslationsFormStateErrorsLo errors = _TranslationsFormStateErrorsLo._(_root);
+	@override late final _Translations$form$state$errors$lo errors = _Translations$form$state$errors$lo._(_root);
 }
 
 // Path: form.country
-class _TranslationsFormCountryLo implements TranslationsFormCountryEn {
-	_TranslationsFormCountryLo._(this._root);
+class _Translations$form$country$lo implements Translations$form$country$en {
+	_Translations$form$country$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => _root.common.country;
 	@override String get hint => 'ເລືອກ ${_root.common.country}.';
-	@override late final _TranslationsFormCountryErrorsLo errors = _TranslationsFormCountryErrorsLo._(_root);
+	@override late final _Translations$form$country$errors$lo errors = _Translations$form$country$errors$lo._(_root);
 }
 
 // Path: form.otp
-class _TranslationsFormOtpLo implements TranslationsFormOtpEn {
-	_TranslationsFormOtpLo._(this._root);
+class _Translations$form$otp$lo implements Translations$form$otp$en {
+	_Translations$form$otp$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsFormOtpErrorsLo errors = _TranslationsFormOtpErrorsLo._(_root);
+	@override late final _Translations$form$otp$errors$lo errors = _Translations$form$otp$errors$lo._(_root);
 }
 
 // Path: form.title
-class _TranslationsFormTitleLo implements TranslationsFormTitleEn {
-	_TranslationsFormTitleLo._(this._root);
+class _Translations$form$title$lo implements Translations$form$title$en {
+	_Translations$form$title$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => 'ຫົວຂໍ້';
 	@override String get hint => 'ໃສ່ຫົວຂໍ້';
-	@override late final _TranslationsFormTitleErrorsLo errors = _TranslationsFormTitleErrorsLo._(_root);
+	@override late final _Translations$form$title$errors$lo errors = _Translations$form$title$errors$lo._(_root);
 }
 
 // Path: form.date
-class _TranslationsFormDateLo implements TranslationsFormDateEn {
-	_TranslationsFormDateLo._(this._root);
+class _Translations$form$date$lo implements Translations$form$date$en {
+	_Translations$form$date$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
 	// Translations
 	@override String label({required String label}) => '${label}';
 	@override String hint({required String label}) => 'ເລືອກ ${_root.form.date.label(label: label)}';
-	@override late final _TranslationsFormDateErrorsLo errors = _TranslationsFormDateErrorsLo._(_root);
+	@override late final _Translations$form$date$errors$lo errors = _Translations$form$date$errors$lo._(_root);
 }
 
 // Path: form.reason
-class _TranslationsFormReasonLo implements TranslationsFormReasonEn {
-	_TranslationsFormReasonLo._(this._root);
+class _Translations$form$reason$lo implements Translations$form$reason$en {
+	_Translations$form$reason$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => 'ເຫດຜົນ';
 	@override String get hint => 'ໃສ່ເຫດຜົນ';
-	@override late final _TranslationsFormReasonErrorsLo errors = _TranslationsFormReasonErrorsLo._(_root);
+	@override late final _Translations$form$reason$errors$lo errors = _Translations$form$reason$errors$lo._(_root);
 }
 
 // Path: form.withdrawMethod
-class _TranslationsFormWithdrawMethodLo implements TranslationsFormWithdrawMethodEn {
-	_TranslationsFormWithdrawMethodLo._(this._root);
+class _Translations$form$withdrawMethod$lo implements Translations$form$withdrawMethod$en {
+	_Translations$form$withdrawMethod$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => _root.common.withdrawMethod;
 	@override String get hint => 'ເລືອກ ${_root.common.withdrawMethod}';
-	@override late final _TranslationsFormWithdrawMethodErrorsLo errors = _TranslationsFormWithdrawMethodErrorsLo._(_root);
+	@override late final _Translations$form$withdrawMethod$errors$lo errors = _Translations$form$withdrawMethod$errors$lo._(_root);
 }
 
 // Path: form.fileField
-class _TranslationsFormFileFieldLo implements TranslationsFormFileFieldEn {
-	_TranslationsFormFileFieldLo._(this._root);
+class _Translations$form$fileField$lo implements Translations$form$fileField$en {
+	_Translations$form$fileField$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
 	// Translations
 	@override String label({required String label}) => '${label}';
 	@override String hint({required String label}) => 'ອັບໂຫລດ ${label}';
-	@override late final _TranslationsFormFileFieldErrorsLo errors = _TranslationsFormFileFieldErrorsLo._(_root);
+	@override late final _Translations$form$fileField$errors$lo errors = _Translations$form$fileField$errors$lo._(_root);
 }
 
 // Path: form.note
-class _TranslationsFormNoteLo implements TranslationsFormNoteEn {
-	_TranslationsFormNoteLo._(this._root);
+class _Translations$form$note$lo implements Translations$form$note$en {
+	_Translations$form$note$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
 	// Translations
 	@override String label({required String note}) => '${note}';
 	@override String hint({required String note}) => 'ໃສ່ ${_root.form.note.label(note: note)}';
-	@override late final _TranslationsFormNoteErrorsLo errors = _TranslationsFormNoteErrorsLo._(_root);
+	@override late final _Translations$form$note$errors$lo errors = _Translations$form$note$errors$lo._(_root);
 }
 
 // Path: form.gender
-class _TranslationsFormGenderLo implements TranslationsFormGenderEn {
-	_TranslationsFormGenderLo._(this._root);
+class _Translations$form$gender$lo implements Translations$form$gender$en {
+	_Translations$form$gender$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => _root.common.gender;
 	@override String get hint => 'ເລືອກ ${_root.common.gender}';
-	@override late final _TranslationsFormGenderErrorsLo errors = _TranslationsFormGenderErrorsLo._(_root);
+	@override late final _Translations$form$gender$errors$lo errors = _Translations$form$gender$errors$lo._(_root);
 }
 
 // Path: form.anyField
-class _TranslationsFormAnyFieldLo implements TranslationsFormAnyFieldEn {
-	_TranslationsFormAnyFieldLo._(this._root);
+class _Translations$form$anyField$lo implements Translations$form$anyField$en {
+	_Translations$form$anyField$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
 	// Translations
 	@override String label({required String label}) => '${label}';
 	@override String hint({required String label}) => 'ໃສ່ ${_root.form.anyField.label(label: label)}';
-	@override late final _TranslationsFormAnyFieldErrorsLo errors = _TranslationsFormAnyFieldErrorsLo._(_root);
+	@override late final _Translations$form$anyField$errors$lo errors = _Translations$form$anyField$errors$lo._(_root);
 }
 
 // Path: form.anyDropdown
-class _TranslationsFormAnyDropdownLo implements TranslationsFormAnyDropdownEn {
-	_TranslationsFormAnyDropdownLo._(this._root);
+class _Translations$form$anyDropdown$lo implements Translations$form$anyDropdown$en {
+	_Translations$form$anyDropdown$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
 	// Translations
 	@override String label({required String label}) => '${label}';
 	@override String hint({required String label}) => 'ເລືອກ ${_root.form.anyDropdown.label(label: label)}';
-	@override late final _TranslationsFormAnyDropdownErrorsLo errors = _TranslationsFormAnyDropdownErrorsLo._(_root);
+	@override late final _Translations$form$anyDropdown$errors$lo errors = _Translations$form$anyDropdown$errors$lo._(_root);
 }
 
 // Path: pages.language
-class _TranslationsPagesLanguageLo implements TranslationsPagesLanguageEn {
-	_TranslationsPagesLanguageLo._(this._root);
+class _Translations$pages$language$lo implements Translations$pages$language$en {
+	_Translations$pages$language$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
@@ -1203,30 +1205,30 @@ class _TranslationsPagesLanguageLo implements TranslationsPagesLanguageEn {
 }
 
 // Path: pages.onboard
-class _TranslationsPagesOnboardLo implements TranslationsPagesOnboardEn {
-	_TranslationsPagesOnboardLo._(this._root);
+class _Translations$pages$onboard$lo implements Translations$pages$onboard$en {
+	_Translations$pages$onboard$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsPagesOnboardOnboardDataLo onboardData = _TranslationsPagesOnboardOnboardDataLo._(_root);
+	@override late final _Translations$pages$onboard$onboardData$lo onboardData = _Translations$pages$onboard$onboardData$lo._(_root);
 }
 
 // Path: pages.signIn
-class _TranslationsPagesSignInLo implements TranslationsPagesSignInEn {
-	_TranslationsPagesSignInLo._(this._root);
+class _Translations$pages$signIn$lo implements Translations$pages$signIn$en {
+	_Translations$pages$signIn$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
 	// Translations
 	@override String get title => 'ຍິນດີຕ້ອນຮັບກັບຄືນ';
 	@override String get subtitle => 'ເຂົ້າສູ່ລະບົບດຽວນີ້ເພື່ອເລີ່ມຕົ້ນການເດີນທາງທີ່ໜ້າອັດສະຈັນ.';
-	@override late final _TranslationsPagesSignInExtraLo extra = _TranslationsPagesSignInExtraLo._(_root);
+	@override late final _Translations$pages$signIn$extra$lo extra = _Translations$pages$signIn$extra$lo._(_root);
 }
 
 // Path: pages.forgotPassword
-class _TranslationsPagesForgotPasswordLo implements TranslationsPagesForgotPasswordEn {
-	_TranslationsPagesForgotPasswordLo._(this._root);
+class _Translations$pages$forgotPassword$lo implements Translations$pages$forgotPassword$en {
+	_Translations$pages$forgotPassword$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
@@ -1236,56 +1238,56 @@ class _TranslationsPagesForgotPasswordLo implements TranslationsPagesForgotPassw
 }
 
 // Path: pages.otpVerification
-class _TranslationsPagesOtpVerificationLo implements TranslationsPagesOtpVerificationEn {
-	_TranslationsPagesOtpVerificationLo._(this._root);
+class _Translations$pages$otpVerification$lo implements Translations$pages$otpVerification$en {
+	_Translations$pages$otpVerification$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
 	// Translations
 	@override String get title => 'ການຢືນຢັນ';
 	@override String subtitle({required String email}) => 'ລະຫັດ 6 ຕົວເລກໄດ້ຖືກສົ່ງໄປທີ່ທີ່ຢູ່ອີເມວຂອງທ່ານ. ${email}';
-	@override late final _TranslationsPagesOtpVerificationExtraLo extra = _TranslationsPagesOtpVerificationExtraLo._(_root);
+	@override late final _Translations$pages$otpVerification$extra$lo extra = _Translations$pages$otpVerification$extra$lo._(_root);
 }
 
 // Path: pages.resetPassword
-class _TranslationsPagesResetPasswordLo implements TranslationsPagesResetPasswordEn {
-	_TranslationsPagesResetPasswordLo._(this._root);
+class _Translations$pages$resetPassword$lo implements Translations$pages$resetPassword$en {
+	_Translations$pages$resetPassword$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
 	// Translations
 	@override String get title => 'ຕັ້ງລະຫັດຜ່ານໃໝ່';
 	@override String get subtitle => 'ຕັ້ງລະຫັດຜ່ານຂອງທ່ານໃໝ່ເພື່ອເອົາຄືນ ແລະເຂົ້າສູ່ລະບົບບັນຊີຂອງທ່ານ';
-	@override late final _TranslationsPagesResetPasswordExtraLo extra = _TranslationsPagesResetPasswordExtraLo._(_root);
+	@override late final _Translations$pages$resetPassword$extra$lo extra = _Translations$pages$resetPassword$extra$lo._(_root);
 }
 
 // Path: pages.signUp
-class _TranslationsPagesSignUpLo implements TranslationsPagesSignUpEn {
-	_TranslationsPagesSignUpLo._(this._root);
+class _Translations$pages$signUp$lo implements Translations$pages$signUp$en {
+	_Translations$pages$signUp$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
 	// Translations
 	@override String get title => 'ສ້າງບັນຊີ';
 	@override String get subtitle => 'ລົງທະບຽນດຽວນີ້ເພື່ອເລີ່ມຕົ້ນການເດີນທາງທີ່ໜ້າອັດສະຈັນ';
-	@override late final _TranslationsPagesSignUpExtraLo extra = _TranslationsPagesSignUpExtraLo._(_root);
+	@override late final _Translations$pages$signUp$extra$lo extra = _Translations$pages$signUp$extra$lo._(_root);
 }
 
 // Path: pages.welcome
-class _TranslationsPagesWelcomeLo implements TranslationsPagesWelcomeEn {
-	_TranslationsPagesWelcomeLo._(this._root);
+class _Translations$pages$welcome$lo implements Translations$pages$welcome$en {
+	_Translations$pages$welcome$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
 	// Translations
 	@override String get title => 'ທ່ານແມ່ນໃຜ?';
 	@override String get subtitle => 'ກະລຸນາເລືອກຕົວເລືອກລຸ່ມນີ້.';
-	@override late final _TranslationsPagesWelcomeExtraLo extra = _TranslationsPagesWelcomeExtraLo._(_root);
+	@override late final _Translations$pages$welcome$extra$lo extra = _Translations$pages$welcome$extra$lo._(_root);
 }
 
 // Path: pages.aboutUs
-class _TranslationsPagesAboutUsLo implements TranslationsPagesAboutUsEn {
-	_TranslationsPagesAboutUsLo._(this._root);
+class _Translations$pages$aboutUs$lo implements Translations$pages$aboutUs$en {
+	_Translations$pages$aboutUs$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
@@ -1294,8 +1296,8 @@ class _TranslationsPagesAboutUsLo implements TranslationsPagesAboutUsEn {
 }
 
 // Path: pages.termsAndConditions
-class _TranslationsPagesTermsAndConditionsLo implements TranslationsPagesTermsAndConditionsEn {
-	_TranslationsPagesTermsAndConditionsLo._(this._root);
+class _Translations$pages$termsAndConditions$lo implements Translations$pages$termsAndConditions$en {
+	_Translations$pages$termsAndConditions$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
@@ -1304,8 +1306,8 @@ class _TranslationsPagesTermsAndConditionsLo implements TranslationsPagesTermsAn
 }
 
 // Path: pages.notificationList
-class _TranslationsPagesNotificationListLo implements TranslationsPagesNotificationListEn {
-	_TranslationsPagesNotificationListLo._(this._root);
+class _Translations$pages$notificationList$lo implements Translations$pages$notificationList$en {
+	_Translations$pages$notificationList$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
@@ -1314,31 +1316,31 @@ class _TranslationsPagesNotificationListLo implements TranslationsPagesNotificat
 }
 
 // Path: pages.contactUs
-class _TranslationsPagesContactUsLo implements TranslationsPagesContactUsEn {
-	_TranslationsPagesContactUsLo._(this._root);
+class _Translations$pages$contactUs$lo implements Translations$pages$contactUs$en {
+	_Translations$pages$contactUs$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
 	// Translations
 	@override String get appbarTitle => _root.common.contactUs;
-	@override late final _TranslationsPagesContactUsExtraLo extra = _TranslationsPagesContactUsExtraLo._(_root);
+	@override late final _Translations$pages$contactUs$extra$lo extra = _Translations$pages$contactUs$extra$lo._(_root);
 }
 
 // Path: pages.cancelRenting
-class _TranslationsPagesCancelRentingLo implements TranslationsPagesCancelRentingEn {
-	_TranslationsPagesCancelRentingLo._(this._root);
+class _Translations$pages$cancelRenting$lo implements Translations$pages$cancelRenting$en {
+	_Translations$pages$cancelRenting$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
 	// Translations
 	@override String get appbarTitle => _root.common.cancelRenting;
 	@override String get title => 'ເປັນຫຍັງທ່ານຈຶ່ງ ${_root.common.cancelRenting}?';
-	@override late final _TranslationsPagesCancelRentingFormLo form = _TranslationsPagesCancelRentingFormLo._(_root);
+	@override late final _Translations$pages$cancelRenting$form$lo form = _Translations$pages$cancelRenting$form$lo._(_root);
 }
 
 // Path: pages.invoiceDetails
-class _TranslationsPagesInvoiceDetailsLo implements TranslationsPagesInvoiceDetailsEn {
-	_TranslationsPagesInvoiceDetailsLo._(this._root);
+class _Translations$pages$invoiceDetails$lo implements Translations$pages$invoiceDetails$en {
+	_Translations$pages$invoiceDetails$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
@@ -1347,63 +1349,63 @@ class _TranslationsPagesInvoiceDetailsLo implements TranslationsPagesInvoiceDeta
 }
 
 // Path: pages.offlinePayment
-class _TranslationsPagesOfflinePaymentLo implements TranslationsPagesOfflinePaymentEn {
-	_TranslationsPagesOfflinePaymentLo._(this._root);
+class _Translations$pages$offlinePayment$lo implements Translations$pages$offlinePayment$en {
+	_Translations$pages$offlinePayment$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
 	// Translations
 	@override String get appbarTitle => 'ການຊຳລະເງິນແບບອອບໄລນ໌';
-	@override late final _TranslationsPagesOfflinePaymentFormLo form = _TranslationsPagesOfflinePaymentFormLo._(_root);
-	@override late final _TranslationsPagesOfflinePaymentExtraLo extra = _TranslationsPagesOfflinePaymentExtraLo._(_root);
+	@override late final _Translations$pages$offlinePayment$form$lo form = _Translations$pages$offlinePayment$form$lo._(_root);
+	@override late final _Translations$pages$offlinePayment$extra$lo extra = _Translations$pages$offlinePayment$extra$lo._(_root);
 }
 
 // Path: pages.paymentStatus
-class _TranslationsPagesPaymentStatusLo implements TranslationsPagesPaymentStatusEn {
-	_TranslationsPagesPaymentStatusLo._(this._root);
+class _Translations$pages$paymentStatus$lo implements Translations$pages$paymentStatus$en {
+	_Translations$pages$paymentStatus$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsPagesPaymentStatusSuccessLo success = _TranslationsPagesPaymentStatusSuccessLo._(_root);
-	@override late final _TranslationsPagesPaymentStatusFailLo fail = _TranslationsPagesPaymentStatusFailLo._(_root);
+	@override late final _Translations$pages$paymentStatus$success$lo success = _Translations$pages$paymentStatus$success$lo._(_root);
+	@override late final _Translations$pages$paymentStatus$fail$lo fail = _Translations$pages$paymentStatus$fail$lo._(_root);
 }
 
 // Path: pages.propertyDetails
-class _TranslationsPagesPropertyDetailsLo implements TranslationsPagesPropertyDetailsEn {
-	_TranslationsPagesPropertyDetailsLo._(this._root);
+class _Translations$pages$propertyDetails$lo implements Translations$pages$propertyDetails$en {
+	_Translations$pages$propertyDetails$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsPagesPropertyDetailsExtraLo extra = _TranslationsPagesPropertyDetailsExtraLo._(_root);
+	@override late final _Translations$pages$propertyDetails$extra$lo extra = _Translations$pages$propertyDetails$extra$lo._(_root);
 }
 
 // Path: pages.search
-class _TranslationsPagesSearchLo implements TranslationsPagesSearchEn {
-	_TranslationsPagesSearchLo._(this._root);
+class _Translations$pages$search$lo implements Translations$pages$search$en {
+	_Translations$pages$search$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
 	// Translations
 	@override String get appbarTitle => 'ຄົ້ນຫາ';
-	@override late final _TranslationsPagesSearchExtraLo extra = _TranslationsPagesSearchExtraLo._(_root);
+	@override late final _Translations$pages$search$extra$lo extra = _Translations$pages$search$extra$lo._(_root);
 }
 
 // Path: pages.subscriptionPlan
-class _TranslationsPagesSubscriptionPlanLo implements TranslationsPagesSubscriptionPlanEn {
-	_TranslationsPagesSubscriptionPlanLo._(this._root);
+class _Translations$pages$subscriptionPlan$lo implements Translations$pages$subscriptionPlan$en {
+	_Translations$pages$subscriptionPlan$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
 	// Translations
 	@override String get appbarTitle => 'ເລືອກແຜນຂອງທ່ານ';
-	@override late final _TranslationsPagesSubscriptionPlanExtraLo extra = _TranslationsPagesSubscriptionPlanExtraLo._(_root);
+	@override late final _Translations$pages$subscriptionPlan$extra$lo extra = _Translations$pages$subscriptionPlan$extra$lo._(_root);
 }
 
 // Path: pages.landlordMaintenanceReport
-class _TranslationsPagesLandlordMaintenanceReportLo implements TranslationsPagesLandlordMaintenanceReportEn {
-	_TranslationsPagesLandlordMaintenanceReportLo._(this._root);
+class _Translations$pages$landlordMaintenanceReport$lo implements Translations$pages$landlordMaintenanceReport$en {
+	_Translations$pages$landlordMaintenanceReport$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
@@ -1419,8 +1421,8 @@ class _TranslationsPagesLandlordMaintenanceReportLo implements TranslationsPages
 }
 
 // Path: enums.propertyStatus
-class _TranslationsEnumsPropertyStatusLo implements TranslationsEnumsPropertyStatusEn {
-	_TranslationsEnumsPropertyStatusLo._(this._root);
+class _Translations$enums$propertyStatus$lo implements Translations$enums$propertyStatus$en {
+	_Translations$enums$propertyStatus$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
@@ -1433,8 +1435,8 @@ class _TranslationsEnumsPropertyStatusLo implements TranslationsEnumsPropertySta
 }
 
 // Path: enums.propertyType
-class _TranslationsEnumsPropertyTypeLo implements TranslationsEnumsPropertyTypeEn {
-	_TranslationsEnumsPropertyTypeLo._(this._root);
+class _Translations$enums$propertyType$lo implements Translations$enums$propertyType$en {
+	_Translations$enums$propertyType$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
@@ -1444,8 +1446,8 @@ class _TranslationsEnumsPropertyTypeLo implements TranslationsEnumsPropertyTypeE
 }
 
 // Path: enums.propertyCategory
-class _TranslationsEnumsPropertyCategoryLo implements TranslationsEnumsPropertyCategoryEn {
-	_TranslationsEnumsPropertyCategoryLo._(this._root);
+class _Translations$enums$propertyCategory$lo implements Translations$enums$propertyCategory$en {
+	_Translations$enums$propertyCategory$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
@@ -1461,8 +1463,8 @@ class _TranslationsEnumsPropertyCategoryLo implements TranslationsEnumsPropertyC
 }
 
 // Path: enums.applicationStatus
-class _TranslationsEnumsApplicationStatusLo implements TranslationsEnumsApplicationStatusEn {
-	_TranslationsEnumsApplicationStatusLo._(this._root);
+class _Translations$enums$applicationStatus$lo implements Translations$enums$applicationStatus$en {
+	_Translations$enums$applicationStatus$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
@@ -1475,8 +1477,8 @@ class _TranslationsEnumsApplicationStatusLo implements TranslationsEnumsApplicat
 }
 
 // Path: enums.myRentStatus
-class _TranslationsEnumsMyRentStatusLo implements TranslationsEnumsMyRentStatusEn {
-	_TranslationsEnumsMyRentStatusLo._(this._root);
+class _Translations$enums$myRentStatus$lo implements Translations$enums$myRentStatus$en {
+	_Translations$enums$myRentStatus$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
@@ -1489,8 +1491,8 @@ class _TranslationsEnumsMyRentStatusLo implements TranslationsEnumsMyRentStatusE
 }
 
 // Path: enums.maintenanceStatus
-class _TranslationsEnumsMaintenanceStatusLo implements TranslationsEnumsMaintenanceStatusEn {
-	_TranslationsEnumsMaintenanceStatusLo._(this._root);
+class _Translations$enums$maintenanceStatus$lo implements Translations$enums$maintenanceStatus$en {
+	_Translations$enums$maintenanceStatus$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
@@ -1502,8 +1504,8 @@ class _TranslationsEnumsMaintenanceStatusLo implements TranslationsEnumsMaintena
 }
 
 // Path: enums.tenantProfileType
-class _TranslationsEnumsTenantProfileTypeLo implements TranslationsEnumsTenantProfileTypeEn {
-	_TranslationsEnumsTenantProfileTypeLo._(this._root);
+class _Translations$enums$tenantProfileType$lo implements Translations$enums$tenantProfileType$en {
+	_Translations$enums$tenantProfileType$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
@@ -1513,8 +1515,8 @@ class _TranslationsEnumsTenantProfileTypeLo implements TranslationsEnumsTenantPr
 }
 
 // Path: enums.tenantType
-class _TranslationsEnumsTenantTypeLo implements TranslationsEnumsTenantTypeEn {
-	_TranslationsEnumsTenantTypeLo._(this._root);
+class _Translations$enums$tenantType$lo implements Translations$enums$tenantType$en {
+	_Translations$enums$tenantType$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
@@ -1525,8 +1527,8 @@ class _TranslationsEnumsTenantTypeLo implements TranslationsEnumsTenantTypeEn {
 }
 
 // Path: enums.paymentStatus
-class _TranslationsEnumsPaymentStatusLo implements TranslationsEnumsPaymentStatusEn {
-	_TranslationsEnumsPaymentStatusLo._(this._root);
+class _Translations$enums$paymentStatus$lo implements Translations$enums$paymentStatus$en {
+	_Translations$enums$paymentStatus$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
@@ -1540,8 +1542,8 @@ class _TranslationsEnumsPaymentStatusLo implements TranslationsEnumsPaymentStatu
 }
 
 // Path: enums.paymentOptions
-class _TranslationsEnumsPaymentOptionsLo implements TranslationsEnumsPaymentOptionsEn {
-	_TranslationsEnumsPaymentOptionsLo._(this._root);
+class _Translations$enums$paymentOptions$lo implements Translations$enums$paymentOptions$en {
+	_Translations$enums$paymentOptions$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
@@ -1551,8 +1553,8 @@ class _TranslationsEnumsPaymentOptionsLo implements TranslationsEnumsPaymentOpti
 }
 
 // Path: enums.paymentType
-class _TranslationsEnumsPaymentTypeLo implements TranslationsEnumsPaymentTypeEn {
-	_TranslationsEnumsPaymentTypeLo._(this._root);
+class _Translations$enums$paymentType$lo implements Translations$enums$paymentType$en {
+	_Translations$enums$paymentType$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
@@ -1563,8 +1565,8 @@ class _TranslationsEnumsPaymentTypeLo implements TranslationsEnumsPaymentTypeEn 
 }
 
 // Path: enums.gender
-class _TranslationsEnumsGenderLo implements TranslationsEnumsGenderEn {
-	_TranslationsEnumsGenderLo._(this._root);
+class _Translations$enums$gender$lo implements Translations$enums$gender$en {
+	_Translations$enums$gender$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
@@ -1575,8 +1577,8 @@ class _TranslationsEnumsGenderLo implements TranslationsEnumsGenderEn {
 }
 
 // Path: enums.ecRelation
-class _TranslationsEnumsEcRelationLo implements TranslationsEnumsEcRelationEn {
-	_TranslationsEnumsEcRelationLo._(this._root);
+class _Translations$enums$ecRelation$lo implements Translations$enums$ecRelation$en {
+	_Translations$enums$ecRelation$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
@@ -1590,8 +1592,8 @@ class _TranslationsEnumsEcRelationLo implements TranslationsEnumsEcRelationEn {
 }
 
 // Path: enums.vehicleType
-class _TranslationsEnumsVehicleTypeLo implements TranslationsEnumsVehicleTypeEn {
-	_TranslationsEnumsVehicleTypeLo._(this._root);
+class _Translations$enums$vehicleType$lo implements Translations$enums$vehicleType$en {
+	_Translations$enums$vehicleType$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
@@ -1602,8 +1604,8 @@ class _TranslationsEnumsVehicleTypeLo implements TranslationsEnumsVehicleTypeEn 
 }
 
 // Path: enums.sortBy
-class _TranslationsEnumsSortByLo implements TranslationsEnumsSortByEn {
-	_TranslationsEnumsSortByLo._(this._root);
+class _Translations$enums$sortBy$lo implements Translations$enums$sortBy$en {
+	_Translations$enums$sortBy$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
@@ -1613,8 +1615,8 @@ class _TranslationsEnumsSortByLo implements TranslationsEnumsSortByEn {
 }
 
 // Path: enums.residentialType
-class _TranslationsEnumsResidentialTypeLo implements TranslationsEnumsResidentialTypeEn {
-	_TranslationsEnumsResidentialTypeLo._(this._root);
+class _Translations$enums$residentialType$lo implements Translations$enums$residentialType$en {
+	_Translations$enums$residentialType$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
@@ -1634,8 +1636,8 @@ class _TranslationsEnumsResidentialTypeLo implements TranslationsEnumsResidentia
 }
 
 // Path: enums.floorRange
-class _TranslationsEnumsFloorRangeLo implements TranslationsEnumsFloorRangeEn {
-	_TranslationsEnumsFloorRangeLo._(this._root);
+class _Translations$enums$floorRange$lo implements Translations$enums$floorRange$en {
+	_Translations$enums$floorRange$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
@@ -1646,8 +1648,8 @@ class _TranslationsEnumsFloorRangeLo implements TranslationsEnumsFloorRangeEn {
 }
 
 // Path: enums.furnishings
-class _TranslationsEnumsFurnishingsLo implements TranslationsEnumsFurnishingsEn {
-	_TranslationsEnumsFurnishingsLo._(this._root);
+class _Translations$enums$furnishings$lo implements Translations$enums$furnishings$en {
+	_Translations$enums$furnishings$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
@@ -1658,8 +1660,8 @@ class _TranslationsEnumsFurnishingsLo implements TranslationsEnumsFurnishingsEn 
 }
 
 // Path: enums.commercialPropertyType
-class _TranslationsEnumsCommercialPropertyTypeLo implements TranslationsEnumsCommercialPropertyTypeEn {
-	_TranslationsEnumsCommercialPropertyTypeLo._(this._root);
+class _Translations$enums$commercialPropertyType$lo implements Translations$enums$commercialPropertyType$en {
+	_Translations$enums$commercialPropertyType$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
@@ -1676,8 +1678,8 @@ class _TranslationsEnumsCommercialPropertyTypeLo implements TranslationsEnumsCom
 }
 
 // Path: enums.landPropertyType
-class _TranslationsEnumsLandPropertyTypeLo implements TranslationsEnumsLandPropertyTypeEn {
-	_TranslationsEnumsLandPropertyTypeLo._(this._root);
+class _Translations$enums$landPropertyType$lo implements Translations$enums$landPropertyType$en {
+	_Translations$enums$landPropertyType$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
@@ -1691,8 +1693,8 @@ class _TranslationsEnumsLandPropertyTypeLo implements TranslationsEnumsLandPrope
 }
 
 // Path: enums.minimumRentalPeriod
-class _TranslationsEnumsMinimumRentalPeriodLo implements TranslationsEnumsMinimumRentalPeriodEn {
-	_TranslationsEnumsMinimumRentalPeriodLo._(this._root);
+class _Translations$enums$minimumRentalPeriod$lo implements Translations$enums$minimumRentalPeriod$en {
+	_Translations$enums$minimumRentalPeriod$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
@@ -1705,8 +1707,8 @@ class _TranslationsEnumsMinimumRentalPeriodLo implements TranslationsEnumsMinimu
 }
 
 // Path: enums.dropdownDateFilter
-class _TranslationsEnumsDropdownDateFilterLo implements TranslationsEnumsDropdownDateFilterEn {
-	_TranslationsEnumsDropdownDateFilterLo._(this._root);
+class _Translations$enums$dropdownDateFilter$lo implements Translations$enums$dropdownDateFilter$en {
+	_Translations$enums$dropdownDateFilter$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
@@ -1719,8 +1721,8 @@ class _TranslationsEnumsDropdownDateFilterLo implements TranslationsEnumsDropdow
 }
 
 // Path: enums.bungalowType
-class _TranslationsEnumsBungalowTypeLo implements TranslationsEnumsBungalowTypeEn {
-	_TranslationsEnumsBungalowTypeLo._(this._root);
+class _Translations$enums$bungalowType$lo implements Translations$enums$bungalowType$en {
+	_Translations$enums$bungalowType$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
@@ -1734,8 +1736,8 @@ class _TranslationsEnumsBungalowTypeLo implements TranslationsEnumsBungalowTypeE
 }
 
 // Path: exceptions.noApplicationFoundHint.subjects
-class _TranslationsExceptionsNoApplicationFoundHintSubjectsLo implements TranslationsExceptionsNoApplicationFoundHintSubjectsEn {
-	_TranslationsExceptionsNoApplicationFoundHintSubjectsLo._(this._root);
+class _Translations$exceptions$noApplicationFoundHint$subjects$lo implements Translations$exceptions$noApplicationFoundHint$subjects$en {
+	_Translations$exceptions$noApplicationFoundHint$subjects$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
@@ -1745,8 +1747,8 @@ class _TranslationsExceptionsNoApplicationFoundHintSubjectsLo implements Transla
 }
 
 // Path: prompt.application.applicationSent
-class _TranslationsPromptApplicationApplicationSentLo implements TranslationsPromptApplicationApplicationSentEn {
-	_TranslationsPromptApplicationApplicationSentLo._(this._root);
+class _Translations$prompt$application$applicationSent$lo implements Translations$prompt$application$applicationSent$en {
+	_Translations$prompt$application$applicationSent$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
@@ -1756,8 +1758,8 @@ class _TranslationsPromptApplicationApplicationSentLo implements TranslationsPro
 }
 
 // Path: prompt.labor.delete
-class _TranslationsPromptLaborDeleteLo implements TranslationsPromptLaborDeleteEn {
-	_TranslationsPromptLaborDeleteLo._(this._root);
+class _Translations$prompt$labor$delete$lo implements Translations$prompt$labor$delete$en {
+	_Translations$prompt$labor$delete$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
@@ -1767,8 +1769,8 @@ class _TranslationsPromptLaborDeleteLo implements TranslationsPromptLaborDeleteE
 }
 
 // Path: prompt.property.delete
-class _TranslationsPromptPropertyDeleteLo implements TranslationsPromptPropertyDeleteEn {
-	_TranslationsPromptPropertyDeleteLo._(this._root);
+class _Translations$prompt$property$delete$lo implements Translations$prompt$property$delete$en {
+	_Translations$prompt$property$delete$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
@@ -1778,8 +1780,8 @@ class _TranslationsPromptPropertyDeleteLo implements TranslationsPromptPropertyD
 }
 
 // Path: prompt.rentInvitation.landlordApprove
-class _TranslationsPromptRentInvitationLandlordApproveLo implements TranslationsPromptRentInvitationLandlordApproveEn {
-	_TranslationsPromptRentInvitationLandlordApproveLo._(this._root);
+class _Translations$prompt$rentInvitation$landlordApprove$lo implements Translations$prompt$rentInvitation$landlordApprove$en {
+	_Translations$prompt$rentInvitation$landlordApprove$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
@@ -1789,8 +1791,8 @@ class _TranslationsPromptRentInvitationLandlordApproveLo implements Translations
 }
 
 // Path: prompt.rentInvitation.tenantAccept
-class _TranslationsPromptRentInvitationTenantAcceptLo implements TranslationsPromptRentInvitationTenantAcceptEn {
-	_TranslationsPromptRentInvitationTenantAcceptLo._(this._root);
+class _Translations$prompt$rentInvitation$tenantAccept$lo implements Translations$prompt$rentInvitation$tenantAccept$en {
+	_Translations$prompt$rentInvitation$tenantAccept$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
@@ -1800,8 +1802,8 @@ class _TranslationsPromptRentInvitationTenantAcceptLo implements TranslationsPro
 }
 
 // Path: form.fullName.errors
-class _TranslationsFormFullNameErrorsLo implements TranslationsFormFullNameErrorsEn {
-	_TranslationsFormFullNameErrorsLo._(this._root);
+class _Translations$form$fullName$errors$lo implements Translations$form$fullName$errors$en {
+	_Translations$form$fullName$errors$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
@@ -1810,8 +1812,8 @@ class _TranslationsFormFullNameErrorsLo implements TranslationsFormFullNameError
 }
 
 // Path: form.email.errors
-class _TranslationsFormEmailErrorsLo implements TranslationsFormEmailErrorsEn {
-	_TranslationsFormEmailErrorsLo._(this._root);
+class _Translations$form$email$errors$lo implements Translations$form$email$errors$en {
+	_Translations$form$email$errors$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
@@ -1821,8 +1823,8 @@ class _TranslationsFormEmailErrorsLo implements TranslationsFormEmailErrorsEn {
 }
 
 // Path: form.password.errors
-class _TranslationsFormPasswordErrorsLo implements TranslationsFormPasswordErrorsEn {
-	_TranslationsFormPasswordErrorsLo._(this._root);
+class _Translations$form$password$errors$lo implements Translations$form$password$errors$en {
+	_Translations$form$password$errors$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
@@ -1832,8 +1834,8 @@ class _TranslationsFormPasswordErrorsLo implements TranslationsFormPasswordError
 }
 
 // Path: form.confirmPassword.errors
-class _TranslationsFormConfirmPasswordErrorsLo implements TranslationsFormConfirmPasswordErrorsEn {
-	_TranslationsFormConfirmPasswordErrorsLo._(this._root);
+class _Translations$form$confirmPassword$errors$lo implements Translations$form$confirmPassword$errors$en {
+	_Translations$form$confirmPassword$errors$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
@@ -1843,8 +1845,8 @@ class _TranslationsFormConfirmPasswordErrorsLo implements TranslationsFormConfir
 }
 
 // Path: form.mobileNumber.errors
-class _TranslationsFormMobileNumberErrorsLo implements TranslationsFormMobileNumberErrorsEn {
-	_TranslationsFormMobileNumberErrorsLo._(this._root);
+class _Translations$form$mobileNumber$errors$lo implements Translations$form$mobileNumber$errors$en {
+	_Translations$form$mobileNumber$errors$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
@@ -1853,8 +1855,8 @@ class _TranslationsFormMobileNumberErrorsLo implements TranslationsFormMobileNum
 }
 
 // Path: form.address1.errors
-class _TranslationsFormAddress1ErrorsLo implements TranslationsFormAddress1ErrorsEn {
-	_TranslationsFormAddress1ErrorsLo._(this._root);
+class _Translations$form$address1$errors$lo implements Translations$form$address1$errors$en {
+	_Translations$form$address1$errors$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
@@ -1863,8 +1865,8 @@ class _TranslationsFormAddress1ErrorsLo implements TranslationsFormAddress1Error
 }
 
 // Path: form.address2.errors
-class _TranslationsFormAddress2ErrorsLo implements TranslationsFormAddress2ErrorsEn {
-	_TranslationsFormAddress2ErrorsLo._(this._root);
+class _Translations$form$address2$errors$lo implements Translations$form$address2$errors$en {
+	_Translations$form$address2$errors$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
@@ -1873,8 +1875,8 @@ class _TranslationsFormAddress2ErrorsLo implements TranslationsFormAddress2Error
 }
 
 // Path: form.postalCode.errors
-class _TranslationsFormPostalCodeErrorsLo implements TranslationsFormPostalCodeErrorsEn {
-	_TranslationsFormPostalCodeErrorsLo._(this._root);
+class _Translations$form$postalCode$errors$lo implements Translations$form$postalCode$errors$en {
+	_Translations$form$postalCode$errors$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
@@ -1883,8 +1885,8 @@ class _TranslationsFormPostalCodeErrorsLo implements TranslationsFormPostalCodeE
 }
 
 // Path: form.city.errors
-class _TranslationsFormCityErrorsLo implements TranslationsFormCityErrorsEn {
-	_TranslationsFormCityErrorsLo._(this._root);
+class _Translations$form$city$errors$lo implements Translations$form$city$errors$en {
+	_Translations$form$city$errors$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
@@ -1893,8 +1895,8 @@ class _TranslationsFormCityErrorsLo implements TranslationsFormCityErrorsEn {
 }
 
 // Path: form.state.errors
-class _TranslationsFormStateErrorsLo implements TranslationsFormStateErrorsEn {
-	_TranslationsFormStateErrorsLo._(this._root);
+class _Translations$form$state$errors$lo implements Translations$form$state$errors$en {
+	_Translations$form$state$errors$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
@@ -1903,8 +1905,8 @@ class _TranslationsFormStateErrorsLo implements TranslationsFormStateErrorsEn {
 }
 
 // Path: form.country.errors
-class _TranslationsFormCountryErrorsLo implements TranslationsFormCountryErrorsEn {
-	_TranslationsFormCountryErrorsLo._(this._root);
+class _Translations$form$country$errors$lo implements Translations$form$country$errors$en {
+	_Translations$form$country$errors$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
@@ -1913,8 +1915,8 @@ class _TranslationsFormCountryErrorsLo implements TranslationsFormCountryErrorsE
 }
 
 // Path: form.otp.errors
-class _TranslationsFormOtpErrorsLo implements TranslationsFormOtpErrorsEn {
-	_TranslationsFormOtpErrorsLo._(this._root);
+class _Translations$form$otp$errors$lo implements Translations$form$otp$errors$en {
+	_Translations$form$otp$errors$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
@@ -1924,8 +1926,8 @@ class _TranslationsFormOtpErrorsLo implements TranslationsFormOtpErrorsEn {
 }
 
 // Path: form.title.errors
-class _TranslationsFormTitleErrorsLo implements TranslationsFormTitleErrorsEn {
-	_TranslationsFormTitleErrorsLo._(this._root);
+class _Translations$form$title$errors$lo implements Translations$form$title$errors$en {
+	_Translations$form$title$errors$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
@@ -1934,8 +1936,8 @@ class _TranslationsFormTitleErrorsLo implements TranslationsFormTitleErrorsEn {
 }
 
 // Path: form.date.errors
-class _TranslationsFormDateErrorsLo implements TranslationsFormDateErrorsEn {
-	_TranslationsFormDateErrorsLo._(this._root);
+class _Translations$form$date$errors$lo implements Translations$form$date$errors$en {
+	_Translations$form$date$errors$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
@@ -1944,8 +1946,8 @@ class _TranslationsFormDateErrorsLo implements TranslationsFormDateErrorsEn {
 }
 
 // Path: form.reason.errors
-class _TranslationsFormReasonErrorsLo implements TranslationsFormReasonErrorsEn {
-	_TranslationsFormReasonErrorsLo._(this._root);
+class _Translations$form$reason$errors$lo implements Translations$form$reason$errors$en {
+	_Translations$form$reason$errors$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
@@ -1954,8 +1956,8 @@ class _TranslationsFormReasonErrorsLo implements TranslationsFormReasonErrorsEn 
 }
 
 // Path: form.withdrawMethod.errors
-class _TranslationsFormWithdrawMethodErrorsLo implements TranslationsFormWithdrawMethodErrorsEn {
-	_TranslationsFormWithdrawMethodErrorsLo._(this._root);
+class _Translations$form$withdrawMethod$errors$lo implements Translations$form$withdrawMethod$errors$en {
+	_Translations$form$withdrawMethod$errors$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
@@ -1964,8 +1966,8 @@ class _TranslationsFormWithdrawMethodErrorsLo implements TranslationsFormWithdra
 }
 
 // Path: form.fileField.errors
-class _TranslationsFormFileFieldErrorsLo implements TranslationsFormFileFieldErrorsEn {
-	_TranslationsFormFileFieldErrorsLo._(this._root);
+class _Translations$form$fileField$errors$lo implements Translations$form$fileField$errors$en {
+	_Translations$form$fileField$errors$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
@@ -1974,8 +1976,8 @@ class _TranslationsFormFileFieldErrorsLo implements TranslationsFormFileFieldErr
 }
 
 // Path: form.note.errors
-class _TranslationsFormNoteErrorsLo implements TranslationsFormNoteErrorsEn {
-	_TranslationsFormNoteErrorsLo._(this._root);
+class _Translations$form$note$errors$lo implements Translations$form$note$errors$en {
+	_Translations$form$note$errors$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
@@ -1984,8 +1986,8 @@ class _TranslationsFormNoteErrorsLo implements TranslationsFormNoteErrorsEn {
 }
 
 // Path: form.gender.errors
-class _TranslationsFormGenderErrorsLo implements TranslationsFormGenderErrorsEn {
-	_TranslationsFormGenderErrorsLo._(this._root);
+class _Translations$form$gender$errors$lo implements Translations$form$gender$errors$en {
+	_Translations$form$gender$errors$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
@@ -1994,8 +1996,8 @@ class _TranslationsFormGenderErrorsLo implements TranslationsFormGenderErrorsEn 
 }
 
 // Path: form.anyField.errors
-class _TranslationsFormAnyFieldErrorsLo implements TranslationsFormAnyFieldErrorsEn {
-	_TranslationsFormAnyFieldErrorsLo._(this._root);
+class _Translations$form$anyField$errors$lo implements Translations$form$anyField$errors$en {
+	_Translations$form$anyField$errors$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
@@ -2005,8 +2007,8 @@ class _TranslationsFormAnyFieldErrorsLo implements TranslationsFormAnyFieldError
 }
 
 // Path: form.anyDropdown.errors
-class _TranslationsFormAnyDropdownErrorsLo implements TranslationsFormAnyDropdownErrorsEn {
-	_TranslationsFormAnyDropdownErrorsLo._(this._root);
+class _Translations$form$anyDropdown$errors$lo implements Translations$form$anyDropdown$errors$en {
+	_Translations$form$anyDropdown$errors$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
@@ -2016,20 +2018,20 @@ class _TranslationsFormAnyDropdownErrorsLo implements TranslationsFormAnyDropdow
 }
 
 // Path: pages.onboard.onboardData
-class _TranslationsPagesOnboardOnboardDataLo implements TranslationsPagesOnboardOnboardDataEn {
-	_TranslationsPagesOnboardOnboardDataLo._(this._root);
+class _Translations$pages$onboard$onboardData$lo implements Translations$pages$onboard$onboardData$en {
+	_Translations$pages$onboard$onboardData$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsPagesOnboardOnboardDataData1Lo data1 = _TranslationsPagesOnboardOnboardDataData1Lo._(_root);
-	@override late final _TranslationsPagesOnboardOnboardDataData2Lo data2 = _TranslationsPagesOnboardOnboardDataData2Lo._(_root);
-	@override late final _TranslationsPagesOnboardOnboardDataData3Lo data3 = _TranslationsPagesOnboardOnboardDataData3Lo._(_root);
+	@override late final _Translations$pages$onboard$onboardData$data1$lo data1 = _Translations$pages$onboard$onboardData$data1$lo._(_root);
+	@override late final _Translations$pages$onboard$onboardData$data2$lo data2 = _Translations$pages$onboard$onboardData$data2$lo._(_root);
+	@override late final _Translations$pages$onboard$onboardData$data3$lo data3 = _Translations$pages$onboard$onboardData$data3$lo._(_root);
 }
 
 // Path: pages.signIn.extra
-class _TranslationsPagesSignInExtraLo implements TranslationsPagesSignInExtraEn {
-	_TranslationsPagesSignInExtraLo._(this._root);
+class _Translations$pages$signIn$extra$lo implements Translations$pages$signIn$extra$en {
+	_Translations$pages$signIn$extra$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
@@ -2043,28 +2045,28 @@ class _TranslationsPagesSignInExtraLo implements TranslationsPagesSignInExtraEn 
 }
 
 // Path: pages.otpVerification.extra
-class _TranslationsPagesOtpVerificationExtraLo implements TranslationsPagesOtpVerificationExtraEn {
-	_TranslationsPagesOtpVerificationExtraLo._(this._root);
+class _Translations$pages$otpVerification$extra$lo implements Translations$pages$otpVerification$extra$en {
+	_Translations$pages$otpVerification$extra$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsPagesOtpVerificationExtraCodeResendLo codeResend = _TranslationsPagesOtpVerificationExtraCodeResendLo._(_root);
+	@override late final _Translations$pages$otpVerification$extra$codeResend$lo codeResend = _Translations$pages$otpVerification$extra$codeResend$lo._(_root);
 }
 
 // Path: pages.resetPassword.extra
-class _TranslationsPagesResetPasswordExtraLo implements TranslationsPagesResetPasswordExtraEn {
-	_TranslationsPagesResetPasswordExtraLo._(this._root);
+class _Translations$pages$resetPassword$extra$lo implements Translations$pages$resetPassword$extra$en {
+	_Translations$pages$resetPassword$extra$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsPagesResetPasswordExtraDialogLo dialog = _TranslationsPagesResetPasswordExtraDialogLo._(_root);
+	@override late final _Translations$pages$resetPassword$extra$dialog$lo dialog = _Translations$pages$resetPassword$extra$dialog$lo._(_root);
 }
 
 // Path: pages.signUp.extra
-class _TranslationsPagesSignUpExtraLo implements TranslationsPagesSignUpExtraEn {
-	_TranslationsPagesSignUpExtraLo._(this._root);
+class _Translations$pages$signUp$extra$lo implements Translations$pages$signUp$extra$en {
+	_Translations$pages$signUp$extra$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
@@ -2076,8 +2078,8 @@ class _TranslationsPagesSignUpExtraLo implements TranslationsPagesSignUpExtraEn 
 }
 
 // Path: pages.welcome.extra
-class _TranslationsPagesWelcomeExtraLo implements TranslationsPagesWelcomeExtraEn {
-	_TranslationsPagesWelcomeExtraLo._(this._root);
+class _Translations$pages$welcome$extra$lo implements Translations$pages$welcome$extra$en {
+	_Translations$pages$welcome$extra$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
@@ -2087,8 +2089,8 @@ class _TranslationsPagesWelcomeExtraLo implements TranslationsPagesWelcomeExtraE
 }
 
 // Path: pages.contactUs.extra
-class _TranslationsPagesContactUsExtraLo implements TranslationsPagesContactUsExtraEn {
-	_TranslationsPagesContactUsExtraLo._(this._root);
+class _Translations$pages$contactUs$extra$lo implements Translations$pages$contactUs$extra$en {
+	_Translations$pages$contactUs$extra$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
@@ -2097,28 +2099,28 @@ class _TranslationsPagesContactUsExtraLo implements TranslationsPagesContactUsEx
 }
 
 // Path: pages.cancelRenting.form
-class _TranslationsPagesCancelRentingFormLo implements TranslationsPagesCancelRentingFormEn {
-	_TranslationsPagesCancelRentingFormLo._(this._root);
+class _Translations$pages$cancelRenting$form$lo implements Translations$pages$cancelRenting$form$en {
+	_Translations$pages$cancelRenting$form$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsPagesCancelRentingFormReasonLo reason = _TranslationsPagesCancelRentingFormReasonLo._(_root);
+	@override late final _Translations$pages$cancelRenting$form$reason$lo reason = _Translations$pages$cancelRenting$form$reason$lo._(_root);
 }
 
 // Path: pages.offlinePayment.form
-class _TranslationsPagesOfflinePaymentFormLo implements TranslationsPagesOfflinePaymentFormEn {
-	_TranslationsPagesOfflinePaymentFormLo._(this._root);
+class _Translations$pages$offlinePayment$form$lo implements Translations$pages$offlinePayment$form$en {
+	_Translations$pages$offlinePayment$form$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsPagesOfflinePaymentFormPaymentNoteLo paymentNote = _TranslationsPagesOfflinePaymentFormPaymentNoteLo._(_root);
+	@override late final _Translations$pages$offlinePayment$form$paymentNote$lo paymentNote = _Translations$pages$offlinePayment$form$paymentNote$lo._(_root);
 }
 
 // Path: pages.offlinePayment.extra
-class _TranslationsPagesOfflinePaymentExtraLo implements TranslationsPagesOfflinePaymentExtraEn {
-	_TranslationsPagesOfflinePaymentExtraLo._(this._root);
+class _Translations$pages$offlinePayment$extra$lo implements Translations$pages$offlinePayment$extra$en {
+	_Translations$pages$offlinePayment$extra$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
@@ -2142,8 +2144,8 @@ class _TranslationsPagesOfflinePaymentExtraLo implements TranslationsPagesOfflin
 }
 
 // Path: pages.paymentStatus.success
-class _TranslationsPagesPaymentStatusSuccessLo implements TranslationsPagesPaymentStatusSuccessEn {
-	_TranslationsPagesPaymentStatusSuccessLo._(this._root);
+class _Translations$pages$paymentStatus$success$lo implements Translations$pages$paymentStatus$success$en {
+	_Translations$pages$paymentStatus$success$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
@@ -2154,8 +2156,8 @@ class _TranslationsPagesPaymentStatusSuccessLo implements TranslationsPagesPayme
 }
 
 // Path: pages.paymentStatus.fail
-class _TranslationsPagesPaymentStatusFailLo implements TranslationsPagesPaymentStatusFailEn {
-	_TranslationsPagesPaymentStatusFailLo._(this._root);
+class _Translations$pages$paymentStatus$fail$lo implements Translations$pages$paymentStatus$fail$en {
+	_Translations$pages$paymentStatus$fail$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
@@ -2166,8 +2168,8 @@ class _TranslationsPagesPaymentStatusFailLo implements TranslationsPagesPaymentS
 }
 
 // Path: pages.propertyDetails.extra
-class _TranslationsPagesPropertyDetailsExtraLo implements TranslationsPagesPropertyDetailsExtraEn {
-	_TranslationsPagesPropertyDetailsExtraLo._(this._root);
+class _Translations$pages$propertyDetails$extra$lo implements Translations$pages$propertyDetails$extra$en {
+	_Translations$pages$propertyDetails$extra$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
@@ -2190,8 +2192,8 @@ class _TranslationsPagesPropertyDetailsExtraLo implements TranslationsPagesPrope
 }
 
 // Path: pages.search.extra
-class _TranslationsPagesSearchExtraLo implements TranslationsPagesSearchExtraEn {
-	_TranslationsPagesSearchExtraLo._(this._root);
+class _Translations$pages$search$extra$lo implements Translations$pages$search$extra$en {
+	_Translations$pages$search$extra$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
@@ -2201,8 +2203,8 @@ class _TranslationsPagesSearchExtraLo implements TranslationsPagesSearchExtraEn 
 }
 
 // Path: pages.subscriptionPlan.extra
-class _TranslationsPagesSubscriptionPlanExtraLo implements TranslationsPagesSubscriptionPlanExtraEn {
-	_TranslationsPagesSubscriptionPlanExtraLo._(this._root);
+class _Translations$pages$subscriptionPlan$extra$lo implements Translations$pages$subscriptionPlan$extra$en {
+	_Translations$pages$subscriptionPlan$extra$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
@@ -2211,8 +2213,8 @@ class _TranslationsPagesSubscriptionPlanExtraLo implements TranslationsPagesSubs
 }
 
 // Path: pages.onboard.onboardData.data1
-class _TranslationsPagesOnboardOnboardDataData1Lo implements TranslationsPagesOnboardOnboardDataData1En {
-	_TranslationsPagesOnboardOnboardDataData1Lo._(this._root);
+class _Translations$pages$onboard$onboardData$data1$lo implements Translations$pages$onboard$onboardData$data1$en {
+	_Translations$pages$onboard$onboardData$data1$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
@@ -2222,8 +2224,8 @@ class _TranslationsPagesOnboardOnboardDataData1Lo implements TranslationsPagesOn
 }
 
 // Path: pages.onboard.onboardData.data2
-class _TranslationsPagesOnboardOnboardDataData2Lo implements TranslationsPagesOnboardOnboardDataData2En {
-	_TranslationsPagesOnboardOnboardDataData2Lo._(this._root);
+class _Translations$pages$onboard$onboardData$data2$lo implements Translations$pages$onboard$onboardData$data2$en {
+	_Translations$pages$onboard$onboardData$data2$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
@@ -2233,8 +2235,8 @@ class _TranslationsPagesOnboardOnboardDataData2Lo implements TranslationsPagesOn
 }
 
 // Path: pages.onboard.onboardData.data3
-class _TranslationsPagesOnboardOnboardDataData3Lo implements TranslationsPagesOnboardOnboardDataData3En {
-	_TranslationsPagesOnboardOnboardDataData3Lo._(this._root);
+class _Translations$pages$onboard$onboardData$data3$lo implements Translations$pages$onboard$onboardData$data3$en {
+	_Translations$pages$onboard$onboardData$data3$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
@@ -2244,8 +2246,8 @@ class _TranslationsPagesOnboardOnboardDataData3Lo implements TranslationsPagesOn
 }
 
 // Path: pages.otpVerification.extra.codeResend
-class _TranslationsPagesOtpVerificationExtraCodeResendLo implements TranslationsPagesOtpVerificationExtraCodeResendEn {
-	_TranslationsPagesOtpVerificationExtraCodeResendLo._(this._root);
+class _Translations$pages$otpVerification$extra$codeResend$lo implements Translations$pages$otpVerification$extra$codeResend$en {
+	_Translations$pages$otpVerification$extra$codeResend$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
@@ -2259,8 +2261,8 @@ class _TranslationsPagesOtpVerificationExtraCodeResendLo implements Translations
 }
 
 // Path: pages.resetPassword.extra.dialog
-class _TranslationsPagesResetPasswordExtraDialogLo implements TranslationsPagesResetPasswordExtraDialogEn {
-	_TranslationsPagesResetPasswordExtraDialogLo._(this._root);
+class _Translations$pages$resetPassword$extra$dialog$lo implements Translations$pages$resetPassword$extra$dialog$en {
+	_Translations$pages$resetPassword$extra$dialog$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
@@ -2270,19 +2272,19 @@ class _TranslationsPagesResetPasswordExtraDialogLo implements TranslationsPagesR
 }
 
 // Path: pages.cancelRenting.form.reason
-class _TranslationsPagesCancelRentingFormReasonLo implements TranslationsPagesCancelRentingFormReasonEn {
-	_TranslationsPagesCancelRentingFormReasonLo._(this._root);
+class _Translations$pages$cancelRenting$form$reason$lo implements Translations$pages$cancelRenting$form$reason$en {
+	_Translations$pages$cancelRenting$form$reason$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
 	// Translations
 	@override String get hint => 'ຂຽນເຫດຜົນ';
-	@override late final _TranslationsPagesCancelRentingFormReasonErrorsLo errors = _TranslationsPagesCancelRentingFormReasonErrorsLo._(_root);
+	@override late final _Translations$pages$cancelRenting$form$reason$errors$lo errors = _Translations$pages$cancelRenting$form$reason$errors$lo._(_root);
 }
 
 // Path: pages.offlinePayment.form.paymentNote
-class _TranslationsPagesOfflinePaymentFormPaymentNoteLo implements TranslationsPagesOfflinePaymentFormPaymentNoteEn {
-	_TranslationsPagesOfflinePaymentFormPaymentNoteLo._(this._root);
+class _Translations$pages$offlinePayment$form$paymentNote$lo implements Translations$pages$offlinePayment$form$paymentNote$en {
+	_Translations$pages$offlinePayment$form$paymentNote$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
@@ -2292,8 +2294,8 @@ class _TranslationsPagesOfflinePaymentFormPaymentNoteLo implements TranslationsP
 }
 
 // Path: pages.cancelRenting.form.reason.errors
-class _TranslationsPagesCancelRentingFormReasonErrorsLo implements TranslationsPagesCancelRentingFormReasonErrorsEn {
-	_TranslationsPagesCancelRentingFormReasonErrorsLo._(this._root);
+class _Translations$pages$cancelRenting$form$reason$errors$lo implements Translations$pages$cancelRenting$form$reason$errors$en {
+	_Translations$pages$cancelRenting$form$reason$errors$lo._(this._root);
 
 	final TranslationsLo _root; // ignore: unused_field
 
@@ -2301,806 +2303,740 @@ class _TranslationsPagesCancelRentingFormReasonErrorsLo implements TranslationsP
 	@override String get required => 'ກະລຸນາໃສ່ເຫດຜົນໃນການຍົກເລີກການເຊົ່າ';
 }
 
-/// Flat map(s) containing all translations.
+/// The flat map containing all translations for locale <lo>.
 /// Only for edge cases! For simple maps, use the map function of this library.
+///
+/// The Dart AOT compiler has issues with very large switch statements,
+/// so the map is split into smaller functions (512 entries each).
 extension on TranslationsLo {
 	dynamic _flatMapFunction(String path) {
-		switch (path) {
-			case 'common.profile': return 'ໂປຣໄຟລ໌';
-			case 'common.language': return 'ພາສາ';
-			case 'common.subscriptionPlan': return 'ແຜນການສະໝັກໃຊ້';
-			case 'common.contactUs': return 'ຕິດຕໍ່ພວກເຮົາ';
-			case 'common.termsAndConditions': return 'ເງື່ອນໄຂ ແລະ ຂໍ້ຕົກລົງ';
-			case 'common.aboutUs': return 'ກ່ຽວກັບພວກເຮົາ';
-			case 'common.logout': return 'ອອກຈາກລະບົບ';
-			case 'common.editProfile': return 'ແກ້ໄຂໂປຣໄຟລ໌';
-			case 'common.fullName': return 'ຊື່ເຕັມ';
-			case 'common.email': return 'ອີເມວ';
-			case 'common.mobileNumber': return 'ເບີໂທລະສັບມືຖື';
-			case 'common.address': return 'ທີ່ຢູ່';
-			case 'common.postalCode': return 'ລະຫັດໄປສະນີ';
-			case 'common.city': return 'ເມືອງ';
-			case 'common.country': return 'ປະເທດ';
-			case 'common.state': return 'ແຂວງ/ລັດ';
-			case 'common.password': return 'ລະຫັດຜ່ານ';
-			case 'common.forgotPassword': return 'ລືມລະຫັດຜ່ານ';
-			case 'common.tenant': return 'ຜູ້ເຊົ່າ';
-			case 'common.landlord': return 'ເຈົ້າຂອງທີ່ດິນ/ເຮືອນ';
-			case 'common.cancelRenting': return 'ຍົກເລີກການເຊົ່າ';
-			case 'common.startDate': return 'ວັນທີເລີ່ມຕົ້ນ';
-			case 'common.endDate': return 'ວັນທີສິ້ນສຸດ';
-			case 'common.fromDate': return 'ຈາກວັນທີ';
-			case 'common.toDate': return 'ເຖິງວັນທີ';
-			case 'common.online': return 'ອອນລາຍ';
-			case 'common.bankList': return 'ລາຍການທະນາຄານ';
-			case 'common.withdrawMethod': return 'ວິທີການຖອນເງິນ';
-			case 'common.uploadPaymentReceipt': return 'ອັບໂຫລດໃບຮັບເງິນ';
-			case 'common.offlinePaymentNote': return ({required InlineSpanBuilder note, required InlineSpanBuilder duraion}) => TextSpan(children: [
-				const TextSpan(text: 'ໝາຍເຫດ: '),
-				note('ການຊຳລະເງິນຕ້ອງໄດ້ຮັບການອະນຸມັດດ້ວຍຕົນເອງໂດຍຜູ້ຄຸມລະບົບພາຍໃນ'),
-				const TextSpan(text: ' '),
-				duraion('24~48 ຊົ່ວໂມງ.'),
-			]);
-			case 'common.reviews': return 'ການທົບທວນ';
-			case 'common.description': return 'ລາຍລະອຽດ';
-			case 'common.about': return 'ກ່ຽວກັບ';
-			case 'common.propertyTypes': return 'ປະເພດອະສັງຫາລິມະຊັບ';
-			case 'common.features': return 'ຄຸນສົມບັດ';
-			case 'common.floorPlans': return 'ແຜນຜັງຊັ້ນ';
-			case 'common.buildingDetails': return 'ລາຍລະອຽດອາຄານ';
-			case 'common.buildingName': return 'ຊື່ອາຄານ';
-			case 'common.propertyAddress': return 'ທີ່ຢູ່ອະສັງຫາລິມະຊັບ';
-			case 'common.completionYear': return 'ປີທີ່ສ້າງສຳເລັດ';
-			case 'common.lotNumber': return 'ເລກທີດິນ';
-			case 'common.residentialType': return 'ປະເພດທີ່ຢູ່ອາໄສ';
-			case 'common.furnishings': return 'ເຄື່ອງເຟີນີເຈີ';
-			case 'common.floorRange': return 'ລະດັບຊັ້ນ';
-			case 'common.bedrooms': return 'ຫ້ອງນອນ';
-			case 'common.bathrooms': return 'ຫ້ອງນໍ້າ';
-			case 'common.propertySize': return 'ຂະໜາດອະສັງຫາລິມະຊັບ';
-			case 'common.rentalPeriod': return 'ໄລຍະເວລາເຊົ່າ';
-			case 'common.securityDeposit': return 'ເງິນປະກັນ';
-			case 'common.utilityBill': return 'ໃບບິນຄ່າສາທາລະນູປະໂພກ';
-			case 'common.facilities': return 'ສິ່ງອຳນວຍຄວາມສະດວກ';
-			case 'common.amenities': return 'ເຄື່ອງອຳນວຍຄວາມສະດວກ';
-			case 'common.expiringReason': return 'ເຫດຜົນໝົດອາຍຸ';
-			case 'common.tenantDetails': return 'ລາຍລະອຽດຜູ້ເຊົ່າ';
-			case 'common.typeOfTenant': return 'ປະເພດຜູ້ເຊົ່າ';
-			case 'common.tenantName': return 'ຊື່ຜູ້ເຊົ່າ';
-			case 'common.nidPassport': return 'NID/ໜັງສືຜ່ານແດນ';
-			case 'common.nidPassportId': return '${_root.common.nidPassport} ID';
-			case 'common.tenantId': return 'ລະຫັດຜູ້ເຊົ່າ';
-			case 'common.dateOfBirth': return 'ວັນເດືອນປີເກີດ';
-			case 'common.gender': return 'ເພດ';
-			case 'common.nominee': return 'ຜູ້ຖືກແຕ່ງຕັ້ງ';
-			case 'common.name': return 'ຊື່';
-			case 'common.optional': return 'ທາງເລືອກ';
-			case 'common.nomineeName': return '${_root.common.nominee} ${_root.common.name}';
-			case 'common.nomineeEmail': return '${_root.common.nominee} ${_root.common.email}';
-			case 'common.nomineeMobile.short': return '${_root.common.nominee} ເບີໂທ. ສັ້ນ';
-			case 'common.nomineeMobile.full': return '${_root.common.nominee} ${_root.common.mobileNumber}';
-			case 'common.emergencyContact': return 'ຜູ້ຕິດຕໍ່ສຸກເສີນ';
-			case 'common.relation': return 'ຄວາມສຳພັນ';
-			case 'common.relationWith': return '${_root.common.relation} ກັບ';
-			case 'common.relationWithYou': return '${_root.common.relationWith} ທ່ານ';
-			case 'common.company': return 'ບໍລິສັດ';
-			case 'common.companyName': return '${_root.common.company} ${_root.common.name}';
-			case 'common.companySSMNo': return '${_root.common.company} ເລກທີ SSM';
-			case 'common.workplace': return 'ບ່ອນເຮັດວຽກ';
-			case 'common.officePhoneNo': return 'ເບີໂທລະສັບຫ້ອງການ';
-			case 'common.officeMobileNo': return 'ຫ້ອງການ ${_root.common.mobileNumber}';
-			case 'common.vehicle': return 'ຍານພາຫະນະ';
-			case 'common.vehiclesInfo.plain': return 'ຂໍ້ມູນຍານພາຫະນະ';
-			case 'common.vehiclesInfo.optional': return 'ຂໍ້ມູນຍານພາຫະນະ (${_root.common.optional})';
-			case 'common.vehiclesType': return '${_root.common.vehicle} ປະເພດ';
-			case 'common.vehicleRegistrationNo.normal': return 'ເລກທະບຽນຍານພາຫະນະ';
-			case 'common.vehicleRegistrationNo.short': return 'ເລກທະບຽນ';
-			case 'common.vehicleRegistrationNo.alt': return 'ປ້າຍທະບຽນ';
-			case 'common.vehicleBrand': return '${_root.common.vehicle} ຍີ່ຫໍ້';
-			case 'common.rentProperty': return 'ເຊົ່າອະສັງຫາລິມະຊັບ';
-			case 'common.propertyDetails': return 'ລາຍລະອຽດອະສັງຫາລິມະຊັບ';
-			case 'common.propertyId': return 'ລະຫັດອະສັງຫາລິມະຊັບ';
-			case 'common.propertyType': return 'ປະເພດອະສັງຫາລິມະຊັບ';
-			case 'common.propertyName': return 'ຊື່ອະສັງຫາລິມະຊັບ';
-			case 'common.paymentDetails': return 'ລາຍລະອຽດການຊຳລະເງິນ';
-			case 'common.monthlyRent': return 'ຄ່າເຊົ່າລາຍເດືອນ';
-			case 'common.thisMonthPayment': return 'ການຊຳລະເດືອນນີ້';
-			case 'common.totalPaidRent': return 'ຄ່າເຊົ່າທີ່ຈ່າຍທັງໝົດ';
-			case 'common.dueRent': return 'ຄ່າເຊົ່າທີ່ຄ້າງ';
-			case 'common.rentStartDate': return 'ເຊົ່າ ${_root.common.startDate}';
-			case 'common.rentEndDate': return 'ເຊົ່າ ${_root.common.endDate}';
-			case 'common.status': return 'ສະຖານະ';
-			case 'common.rentAgreementPdf': return 'ສັນຍາເຊົ່າ (PDF)';
-			case 'common.noFile': return 'ບໍ່ມີໄຟລ໌';
-			case 'common.tenantImageOp': return 'ຮູບພາບຜູ້ເຊົ່າ ${_root.common.optional}';
-			case 'common.addNewVechicle': return 'ເພີ່ມຍານພາຫະນະໃໝ່';
-			case 'common.uploadNidPassport': return 'ອັບໂຫລດ NID/ໜັງສືຜ່ານແດນ';
-			case 'common.nidPassportUploadNote': return 'ຈະຮັບສະເພາະໄຟລ໌ຮູບພາບເທົ່ານັ້ນ. ຂີດຈຳກັດໄຟລ໌ສູງສຸດ 2.5 MB.';
-			case 'common.search': return 'ຄົ້ນຫາ';
-			case 'common.sortBy': return 'ຈັດລຽງຕາມ';
-			case 'common.subscription': return 'ສະໝັກໃຊ້';
-			case 'common.downloading': return 'ກຳລັງດາວໂຫລດ...';
-			case 'common.downloadSuccess': return 'ດາວໂຫລດໄຟລ໌ສຳເລັດແລ້ວ!';
-			case 'common.addPropertyBannerTitle': return 'ກຳລັງຊອກຫາຄົນມາເຊົ່າອະສັງຫາລິມະຊັບຂອງທ່ານບໍ?';
-			case 'common.application': return 'ຄຳຮ້ອງສະໝັກ';
-			case 'common.tenantHasPaidDeposit': return 'ຜູ້ເຊົ່າໄດ້ຈ່າຍເງິນປະກັນແລ້ວ.';
-			case 'common.askProcessingRentApplication': return 'ທ່ານແນ່ໃຈບໍ່ວ່າຈະດຳເນີນການຄຳຮ້ອງສະໝັກເຊົ່າອະສັງຫາລິມະຊັບນີ້?';
-			case 'common.dateAndTime': return 'ວັນທີ ແລະ ເວລາ';
-			case 'common.applicationDetails': return 'ລາຍລະອຽດຄຳຮ້ອງສະໝັກ';
-			case 'common.depositStatus': return 'ສະຖານະເງິນປະກັນ';
-			case 'common.uploadRentAgreement': return 'ອັບໂຫລດສັນຍາເຊົ່າ';
-			case 'common.uploadFilePDF': return 'ອັບໂຫລດໄຟລ໌ (PDF)';
-			case 'common.askSelectRentAgreement': return 'ກະລຸນາເລືອກເອກະສານສັນຍາ.';
-			case 'common.landlordRentAgreementPDF': return 'ສັນຍາເຊົ່າຂອງເຈົ້າຂອງອະສັງຫາລິມະຊັບ (PDF)';
-			case 'common.tenantRentAgreementPDF': return 'ສັນຍາເຊົ່າຂອງຜູ້ເຊົ່າ (PDF)';
-			case 'common.landlordApplicationApproveNote': return ({required InlineSpanBuilder note}) => TextSpan(children: [
-				const TextSpan(text: 'ໝາຍເຫດ: '),
-				note('ອະນຸມັດຄໍາຮ້ອງສະຫມັກຫຼັງຈາກຜູ້ເຊົ່າໄດ້ຊໍາລະເງິນປະກັນແລ້ວເທົ່ານັ້ນ.'),
-			]);
-			case 'common.reasonOfRejection': return 'ເຫດຜົນທີ່ຖືກປະຕິເສດ';
-			case 'common.youveRejectedThisApplication': return 'ທ່ານໄດ້ປະຕິເສດຄໍາຮ້ອງສະຫມັກນີ້';
-			case 'common.landlordDetails': return 'ລາຍລະອຽດເຈົ້າຂອງອະສັງຫາລິມະຊັບ';
-			case 'common.landlordName': return 'ຊື່ເຈົ້າຂອງອະສັງຫາລິມະຊັບ';
-			case 'common.downloadRentAgreement': return 'ດາວໂຫລດສັນຍາເຊົ່າ';
-			case 'common.acceptTermsConditions': return ({required InlineSpanBuilder toc}) => TextSpan(children: [
-				const TextSpan(text: 'ຍອມຮັບ '),
-				toc('ເງື່ອນໄຂ & ຂໍ້ຕົກລົງ'),
-			]);
-			case 'common.tenantAgreementSignNote1': return ({required InlineSpanBuilder note}) => TextSpan(children: [
-				const TextSpan(text: 'ໝາຍເຫດ: '),
-				note('ກະລຸນາດາວໂຫຼດ ແລະ ອ່ານສັນຍາ. ກະລຸນາສົ່ງສັນຍາທີ່ເຊັນແລ້ວໃຫ້ເຈົ້າຂອງອະສັງຫາລິມະຊັບຜ່ານ WhatsApp ຫຼື ອີເມວ.'),
-			]);
-			case 'common.tenantAgreementSignNote2': return ({required InlineSpanBuilder note}) => TextSpan(children: [
-				const TextSpan(text: 'ໝາຍເຫດ: '),
-				note('ເຈົ້າຂອງອະສັງຫາລິມະຊັບຈະອະນຸມັດຄຳຮ້ອງສະໝັກ, ເມື່ອຜູ້ເຊົ່າຈ່າຍເງິນປະກັນ, ຄ່າສາທາລະນູປະໂພກ, ແລະ ຄ່າເຊົ່າລ່ວງໜ້າໜຶ່ງເດືອນ.'),
-			]);
-			case 'common.completeRentAgreementPdf': return ({required InlineSpanBuilder complete}) => TextSpan(children: [
-				const TextSpan(text: 'ສັນຍາເຊົ່າ (PDF) '),
-				complete('ສັນຍາສຳເລັດ'),
-			]);
-			case 'common.tenantApplicationDepositNote': return ({required InlineSpanBuilder note}) => TextSpan(children: [
-				const TextSpan(text: 'ໝາຍເຫດ: '),
-				note('ເຈົ້າຂອງອະສັງຫາລິມະຊັບຈະອະນຸມັດຄຳຮ້ອງສະໝັກ, ເມື່ອຜູ້ເຊົ່າຈ່າຍເງິນປະກັນ, ຄ່າສາທາລະນູປະໂພກ, ແລະ ຄ່າເຊົ່າລ່ວງໜ້າໜຶ່ງເດືອນ.'),
-			]);
-			case 'common.whatsapp': return 'ວັອດແອັບ';
-			case 'common.applicationList': return 'ລາຍການຄຳຮ້ອງສະໝັກ';
-			case 'common.viewDetails': return 'ເບິ່ງລາຍລະອຽດ';
-			case 'common.searchHint': return '${_root.common.search}...';
-			case 'common.home': return 'ໜ້າຫຼັກ';
-			case 'common.dashboard': return 'ແຜງຄວບຄຸມ';
-			case 'common.tenants': return 'ຜູ້ເຊົ່າ';
-			case 'common.maintenance': return 'ບໍາລຸງຮັກສາ';
-			case 'common.maintenanceList': return 'ລາຍການບໍາລຸງຮັກສາ';
-			case 'common.maintenanceReport': return 'ລາຍງານບໍາລຸງຮັກສາ';
-			case 'common.labor': return 'ກຳມະກອນ';
-			case 'common.applications': return 'ຄຳຮ້ອງສະໝັກ';
-			case 'common.rentInvitation': return 'ຄຳເຊີນເຊົ່າ';
-			case 'common.payment': return 'ການຊໍາລະເງິນ';
-			case 'common.rentPayment': return 'ການຊໍາລະຄ່າເຊົ່າ';
-			case 'common.depositUtilityPayment': return 'ເງິນປະກັນ & ຄ່າສາທາລະນູປະໂພກ';
-			case 'common.refundRequest': return 'ຄໍາຮ້ອງຂໍຄືນເງິນ';
-			case 'common.withdrawRequest': return 'ຄໍາຮ້ອງຂໍຖອນເງິນ';
-			case 'common.myProperty': return 'ອະສັງຫາລິມະຊັບຂອງຂ້ອຍ';
-			case 'common.myRent': return 'ການເຊົ່າຂອງຂ້ອຍ';
-			case 'common.wishlist': return 'ລາຍການທີ່ມັກ';
-			case 'common.properties': return 'ອະສັງຫາລິມະຊັບ';
-			case 'common.allProperties': return 'ອະສັງຫາລິມະຊັບທັງໝົດ';
-			case 'common.totalPropery': return 'ອະສັງຫາລິມະຊັບທັງໝົດ';
-			case 'common.occupied': return 'ມີຜູ້ຢູ່';
-			case 'common.vacant': return 'ຫວ່າງ';
-			case 'common.accounting': return 'ບັນຊີ';
-			case 'common.totalIncome': return 'ລາຍຮັບທັງໝົດ';
-			case 'common.totalExpense': return 'ຄ່າໃຊ້ຈ່າຍທັງໝົດ';
-			case 'common.currentBalance': return 'ຍອດເງິນປະຈຸບັນ';
-			case 'common.totalWithdrawal': return 'ລວມ (ການຖອນເງິນ)';
-			case 'common.totalProperties': return 'ອະສັງຫາລິມະຊັບທັງໝົດ';
-			case 'common.totalTenant': return 'ຜູ້ເຊົ່າທັງໝົດ';
-			case 'common.totalRentPaid': return 'ຄ່າເຊົ່າທີ່ຈ່າຍທັງໝົດ';
-			case 'common.totalRentDue': return 'ຄ່າເຊົ່າທີ່ຄ້າງທັງໝົດ';
-			case 'common.totalApplication': return 'ຄຳຮ້ອງສະໝັກທັງໝົດ';
-			case 'common.pendingApplication': return 'ຄຳຮ້ອງສະໝັກທີ່ລໍຖ້າ';
-			case 'common.processingApplication': return 'ຄຳຮ້ອງສະໝັກທີ່ກຳລັງດຳເນີນການ';
-			case 'common.approveApplication': return 'ຄຳຮ້ອງສະໝັກທີ່ຖືກອະນຸມັດ';
-			case 'common.rejectApplication': return 'ຄຳຮ້ອງສະໝັກທີ່ຖືກປະຕິເສດ';
-			case 'common.maintenanceCost': return 'ຄ່າບໍາລຸງຮັກສາ';
-			case 'common.transactionSummary': return 'ສະຫຼຸບການເຮັດທຸລະກຳ';
-			case 'common.maintenanceRequest': return 'ຄໍາຮ້ອງຂໍບໍາລຸງຮັກສາ';
-			case 'common.notifications': return 'ການແຈ້ງເຕືອນ';
-			case 'common.myProperties': return 'ອະສັງຫາລິມະຊັບຂອງຂ້ອຍ';
-			case 'common.recommendationProperties': return 'ອະສັງຫາລິມະຊັບແນະນຳ';
-			case 'common.laborList': return 'ລາຍການກຳມະກອນ';
-			case 'common.addLabor': return 'ເພີ່ມກຳມະກອນ';
-			case 'common.laborDetails': return 'ລາຍລະອຽດກຳມະກອນ';
-			case 'common.laborSalary': return 'ເງິນເດືອນກຳມະກອນ';
-			case 'common.editLabor': return 'ແກ້ໄຂກຳມະກອນ';
-			case 'common.addNewLabor': return 'ເພີ່ມກຳມະກອນໃໝ່';
-			case 'common.enterAmount': return 'ໃສ່ຈຳນວນເງິນ';
-			case 'common.maintenanceDetails': return 'ລາຍລະອຽດການບໍາລຸງຮັກສາ';
-			case 'common.laborName': return 'ຊື່ກຳມະກອນ';
-			case 'common.comment': return 'ຄໍາເຫັນ';
-			case 'common.image': return 'ຮູບພາບ';
-			case 'common.complete': return 'ສຳເລັດ';
-			case 'common.details': return 'ລາຍລະອຽດ';
-			case 'common.title': return 'ຫົວຂໍ້';
-			case 'common.date': return 'ວັນທີ';
-			case 'common.reason': return 'ເຫດຜົນ';
-			case 'common.edit': return 'ແກ້ໄຂ';
-			case 'common.property': return 'ອະສັງຫາລິມະຊັບ';
-			case 'common.completeYourProfile': return 'ສຳເລັດໂປຣໄຟລ໌ຂອງທ່ານ';
-			case 'common.profileImage': return 'ຮູບໂປຣໄຟລ໌';
-			case 'common.imagePickHint': return 'ສະເພາະຮູບພາບ JPEG & PNG ທີ່ມີຂະໜາດສູງສຸດ 120x120 ພິກເຊລ.';
-			case 'common.invoiceId': return 'ລະຫັດໃບແຈ້ງໜີ້';
-			case 'common.depositAmount': return 'ຈຳນວນເງິນປະກັນ';
-			case 'common.landlordPhone': return 'ເບີໂທລະສັບເຈົ້າຂອງອະສັງຫາລິມະຊັບ';
-			case 'common.rentalAdvance': return 'ຄ່າເຊົ່າ (ລ່ວງໜ້າ)';
-			case 'common.totalAmount': return 'ຈຳນວນເງິນທັງໝົດ';
-			case 'common.rentAmount': return 'ຈຳນວນຄ່າເຊົ່າ';
-			case 'common.adminCharge': return 'ຄ່າບໍລິການຜູ້ຄຸມລະບົບ';
-			case 'common.editAccount': return 'ແກ້ໄຂບັນຊີ';
-			case 'common.addNewAccount': return 'ເພີ່ມບັນຊີໃໝ່';
-			case 'common.transactionId': return 'ລະຫັດທຸລະກຳ';
-			case 'common.transactionType': return 'ປະເພດທຸລະກຳ';
-			case 'common.requestDate': return 'ວັນທີຮ້ອງຂໍ';
-			case 'common.amount': return 'ຈຳນວນ';
-			case 'common.fee': return 'ຄ່າທຳນຽມ';
-			case 'common.paymentStatus': return 'ສະຖານະການຊຳລະເງິນ';
-			case 'common.generatedTime': return 'ເວລາສ້າງ';
-			case 'common.systemGeneratedReportHint': return ({required InlineSpan appName}) => TextSpan(children: [
-				const TextSpan(text: 'ນີ້ແມ່ນລາຍງານທີ່ສ້າງໂດຍລະບົບຂອງ '),
-				appName,
-			]);
-			case 'common.withdrawHistory': return 'ປະຫວັດການຖອນເງິນ';
-			case 'common.history': return 'ປະຫວັດ';
-			case 'common.withdrawAmount': return 'ຈຳນວນເງິນຖອນ';
-			case 'common.availableBalance': return 'ຍອດເງິນທີ່ສາມາດໃຊ້ໄດ້';
-			case 'common.withdrawCharge': return 'ຄ່າທຳນຽມການຖອນ';
-			case 'common.paymentMethod': return 'ວິທີການຊຳລະເງິນ';
-			case 'common.requestSendSuccess': return 'ສົ່ງຄຳຮ້ອງຂໍສຳເລັດແລ້ວ!';
-			case 'common.paymentReceiptSubmitSuccess': return 'ສົ່ງໃບຮັບເງິນສຳເລັດແລ້ວ.';
-			case 'common.refundReason': return 'ເຫດຜົນການຄືນເງິນ';
-			case 'common.note': return 'ໝາຍເຫດ';
-			case 'common.refundReceiveSuccess': return 'ໄດ້ຮັບການຄືນເງິນສຳເລັດແລ້ວ.';
-			case 'common.downloadPaymentReceipt': return 'ດາວໂຫລດໃບຮັບເງິນ';
-			case 'common.invoice': return 'ໃບແຈ້ງໜີ້';
-			case 'common.selectPropertyToSeeInvoice': return 'ເລືອກອະສັງຫາລິມະຊັບເພື່ອເບິ່ງເລກໃບແຈ້ງໜີ້...';
-			case 'common.bankAccName': return 'ຊື່ບັນຊີທະນາຄານ';
-			case 'common.bankName': return 'ຊື່ທະນາຄານ';
-			case 'common.bankAccNum': return 'ເລກບັນຊີທະນາຄານ';
-			case 'common.thankYou': return 'ຂອບໃຈ!';
-			case 'common.basicInfo': return 'ຂໍ້ມູນພື້ນຖານ';
-			case 'common.descriptionPricing': return 'ລາຍລະອຽດ & ລາຄາ';
-			case 'common.contact': return 'ຕິດຕໍ່';
-			case 'common.photos': return 'ຮູບພາບ';
-			case 'common.successfullySubmitted': return 'ສົ່ງສຳເລັດແລ້ວ!';
-			case 'common.editProperty': return 'ແກ້ໄຂອະສັງຫາລິມະຊັບ';
-			case 'common.addNewProperty': return 'ເພີ່ມອະສັງຫາລິມະຊັບໃໝ່';
-			case 'common.propertyManageRequestSuccess': return 'ໂຄສະນາຂອງທ່ານໄດ້ຖືກສົ່ງເພື່ອທົບທວນແລ້ວ.';
-			case 'common.postAnotherProperty': return 'ລົງໂຄສະນາອະສັງຫາລິມະຊັບອື່ນ';
-			case 'common.browseYourProperty': return 'ເບິ່ງອະສັງຫາລິມະຊັບຂອງທ່ານ';
-			case 'common.stepIndicator': return ({required InlineSpan step, required InlineSpan totalSteps}) => TextSpan(children: [
-				const TextSpan(text: 'ຂັ້ນຕອນທີ '),
-				step,
-				const TextSpan(text: ' ຈາກ '),
-				totalSteps,
-			]);
-			case 'common.whatWouldYouLikeToPost': return 'ທ່ານຕ້ອງການລົງໂຄສະນາຫຍັງ?';
-			case 'common.category': return 'ປະເພດ';
-			case 'common.invalidCategory': return 'ປະເພດບໍ່ຖືກຕ້ອງ';
-			case 'common.unitNumber': return 'ເລກທີໜ່ວຍ';
-			case 'common.sqft': return 'ຕາລາງຟຸດ.';
-			case 'common.propertySizeMustBeGreaterThan0': return 'ຂະໜາດອະສັງຫາລິມະຊັບຄວນໃຫຍ່ກວ່າສູນ';
-			case 'common.whatAreTheFacility': return 'ສິ່ງອຳນວຍຄວາມສະດວກມີຫຍັງແດ່?';
-			case 'common.whatAreTheAmenity': return 'ເຄື່ອງອຳນວຍຄວາມສະດວກມີຫຍັງແດ່?';
-			case 'common.parkingLot': return 'ບ່ອນຈອດລົດ';
-			case 'common.houseType': return 'ປະເພດເຮືອນ';
-			case 'common.value': return 'ມູນຄ່າ';
-			case 'common.unitLotSize': return 'ຂະໜາດໜ່ວຍ / ຕອນ';
-			case 'common.landSize': return 'ຂະໜາດທີ່ດິນ';
-			case 'common.acres': return 'ເອເຄີ';
-			case 'common.roomSize': return 'ຂະໜາດຫ້ອງ';
-			case 'common.askTenantPreference': return 'ທ່ານມັກຜູ້ເຊົ່າແບບໃດ?';
-			case 'common.couple': return 'ຄູ່ຮັກ';
-			case 'common.describeTheProperty': return ({required String propertyType}) => 'ອະທິບາຍ ${propertyType}';
-			case 'common.adTitle': return 'ຫົວຂໍ້ໂຄສະນາ';
-			case 'common.minimumRentalPeriod': return 'ໄລຍະເວລາເຊົ່າຂັ້ນຕໍ່າ';
-			case 'common.whatsappNumber': return '${_root.common.whatsapp} ເບີໂທ';
-			case 'common.hideOrDisplayEmail': return 'ເຊື່ອງ ຫຼື ສະແດງທີ່ຢູ່ອີເມວ';
-			case 'common.thankYouForPostingProperty': return ({required String appName}) => 'ຂອບໃຈທີ່ໂພສອະສັງຫາລິມະຊັບໃນ ${appName}!';
-			case 'common.propertyList': return 'ລາຍການອະສັງຫາລິມະຊັບ';
-			case 'common.newInviteRent': return 'ຄຳເຊີນເຊົ່າໃໝ່';
-			case 'common.rentAgreement': return 'ສັນຍາເຊົ່າ';
-			case 'common.rentDetails': return 'ລາຍລະອຽດການເຊົ່າ';
-			case 'common.landlordRentInvitationPendingNote': return ({required InlineSpanBuilder note}) => TextSpan(children: [
-				const TextSpan(text: 'ໝາຍເຫດ: '),
-				note('ກະລຸນາລໍຖ້າໃຫ້ຜູ້ເຊົ່າຕົກລົງຮັບຄຳເຊີນ.'),
-			]);
-			case 'common.rent': return 'ຄ່າເຊົ່າ';
-			case 'common.editTenant': return 'ແກ້ໄຂຜູ້ເຊົ່າ';
-			case 'common.addNewTenant': return 'ເພີ່ມຜູ້ເຊົ່າໃໝ່';
-			case 'common.shareInstallLink': return 'ແບ່ງປັນລິ້ງການຕິດຕັ້ງ';
-			case 'common.tenantList': return 'ລາຍການຜູ້ເຊົ່າ';
-			case 'common.editMaintenanceRequest': return 'ແກ້ໄຂຄໍາຮ້ອງຂໍບໍາລຸງຮັກສາ';
-			case 'common.addNewMaintenance': return 'ເພີ່ມການບໍາລຸງຮັກສາໃໝ່';
-			case 'common.landlordId': return 'ລະຫັດເຈົ້າຂອງອະສັງຫາລິມະຊັບ';
-			case 'common.tenantAgrementUnderReviewNote': return ({required InlineSpanBuilder note}) => TextSpan(children: [
-				const TextSpan(text: 'ໝາຍເຫດ '),
-				note('ສັນຍາຂອງທ່ານກຳລັງຖືກທົບທວນ. ກະລຸນາລໍຖ້າໃຫ້ເຈົ້າຂອງອະສັງຫາລິມະຊັບອະນຸມັດການເຊົ່າຂອງທ່ານ.'),
-			]);
-			case 'common.editReview': return 'ແກ້ໄຂການທົບທວນ';
-			case 'common.writeAReview': return 'ຂຽນການທົບທວນ';
-			case 'common.selectRating': return 'ເລືອກຄະແນນ';
-			case 'common.enterYourOpinion': return 'ໃສ່ຄວາມຄິດເຫັນຂອງທ່ານ';
-			case 'common.askToEnterReviewMsg': return 'ກະລຸນາໃສ່ຂໍ້ຄວາມທົບທວນ';
-			case 'common.pressBackAgainToExit': return 'ກົດກັບຄືນອີກຄັ້ງເພື່ອອອກ.';
-			case 'common.selectPaymentMethod': return 'ເລືອກວິທີການຊໍາລະເງິນ';
-			case 'common.filter': return 'ກອງ';
-			case 'common.perMonth': return '/ຕໍ່ເດືອນ';
-			case 'common.searchHintWithAppName': return ({required String appName}) => 'ຄົ້ນຫາທຸກຢ່າງໃນ ${appName}...';
-			case 'common.propertyInfo': return 'ຂໍ້ມູນອະສັງຫາລິມະຊັບ';
-			case 'common.units': return 'ໜ່ວຍ';
-			case 'common.depositPeriod': return 'ໄລຍະເວລາເງິນປະກັນ';
-			case 'common.facilitiesList': return 'ລາຍການສິ່ງອຳນວຍຄວາມສະດວກ';
-			case 'common.facility': return 'ສິ່ງອຳນວຍຄວາມສະດວກ';
-			case 'common.amenity': return 'ເຄື່ອງອຳນວຍຄວາມສະດວກ';
-			case 'common.amenitiesList': return 'ລາຍການເຄື່ອງອຳນວຍຄວາມສະດວກ';
-			case 'common.addNewFacility': return 'ເພີ່ມສິ່ງອຳນວຍຄວາມສະດວກໃໝ່';
-			case 'common.editFacility': return 'ແກ້ໄຂສິ່ງອຳນວຍຄວາມສະດວກ';
-			case 'common.facilityName': return 'ຊື່ສິ່ງອຳນວຍຄວາມສະດວກ';
-			case 'common.amenityName': return 'ຊື່ເຄື່ອງອຳນວຍຄວາມສະດວກ';
-			case 'common.addNewAmenity': return 'ເພີ່ມເຄື່ອງອຳນວຍຄວາມສະດວກໃໝ່';
-			case 'common.editAmenity': return 'ແກ້ໄຂເຄື່ອງອຳນວຍຄວາມສະດວກ';
-			case 'common.family': return 'ຄອບຄົວ';
-			case 'common.lateFee': return 'ຄ່າທຳນຽມຊ້າ';
-			case 'common.lateFeeAfterDays': return '${_root.common.lateFee} ຫຼັງ (ວັນ)';
-			case 'common.propertyPricing': return ({required String propertyType}) => '${propertyType} ລາຄາ';
-			case 'common.thankYouSoMuchYouHaveJustPublishedYourProperty': return 'ຂອບໃຈຫຼາຍໆ ທ່ານຫາກໍໂພສອະສັງຫາລິມະຊັບຂອງທ່ານແລ້ວ';
-			case 'common.titleAndDescription': return 'ຫົວຂໍ້ & ລາຍລະອຽດ';
-			case 'common.rentPricing': return 'ລາຄາຄ່າເຊົ່າ';
-			case 'common.step': return 'ຂັ້ນຕອນ';
-			case 'common.of': return 'ຂອງ';
-			case 'common.pricing': return 'ລາຄາ';
-			case 'common.sameRentForAllUnit': return 'ຄ່າເຊົ່າເທົ່າກັນສໍາລັບທຸກຫນ່ວຍ';
-			case 'common.unit': return 'ໜ່ວຍ';
-			case 'common.pleaseSelectAnUnitFirst': return 'ກະລຸນາເລືອກໜ່ວຍກ່ອນ.';
-			case 'common.saleAmount': return 'ຈຳນວນຂາຍ';
-			case 'common.selectCategory': return 'ເລືອກປະເພດ';
-			case 'common.pleaseSelectACategory': return 'ກະລຸນາເລືອກປະເພດ';
-			case 'common.pleaseEnterAdTitle': return 'ກະລຸນາໃສ່ຫົວຂໍ້ໂຄສະນາ';
-			case 'common.addCoverPhoto': return 'ເພີ່ມຮູບໜ້າປົກ';
-			case 'common.findAProperty': return 'ຊອກຫາອະສັງຫາລິມະຊັບ';
-			case 'common.categories': return 'ປະເພດ';
-			case 'common.recmmendedProperties': return 'ອະສັງຫາລິມະຊັບທີ່ແນະນຳ';
-			case 'common.recentSearch': return 'ການຄົ້ນຫາຫຼ້າສຸດ';
-			case 'common.pleaseEnterYourAccountNumber': return 'ກະລຸນາໃສ່ເລກບັນຊີຂອງທ່ານ.';
-			case 'common.pleaseSelectALanguageToContinue': return 'ກະລຸນາເລືອກພາສາເພື່ອສືບຕໍ່.';
-			case 'common.subscribe': return 'ສະໝັກໃຊ້';
-			case 'common.noFacilitiesFound': return 'ບໍ່ພົບສິ່ງອຳນວຍຄວາມສະດວກ!';
-			case 'common.invalidLaborDetailsPleaseTryAgain': return 'ລາຍລະອຽດກຳມະກອນບໍ່ຖືກຕ້ອງ, ກະລຸນາລອງໃໝ່';
-			case 'common.maintenanceWork': return 'ວຽກງານບໍາລຸງຮັກສາ';
-			case 'common.selectLabor': return 'ເລືອກກຳມະກອນ';
-			case 'common.enterMaintenanceCost': return 'ໃສ່ຄ່າບໍາລຸງຮັກສາ';
-			case 'common.pleaseEnterMaintenanceCost': return 'ກະລຸນາໃສ່ຄ່າບໍາລຸງຮັກສາ';
-			case 'common.writeComment': return 'ຂຽນຄໍາເຫັນ';
-			case 'common.maintenancePending': return 'ການບຳລຸງຮັກສາທີ່ລໍຖ້າ';
-			case 'common.yourEarnings': return 'ລາຍໄດ້ຂອງທ່ານ';
-			case 'common.totalPaid': return 'ຈ່າຍທັງໝົດ';
-			case 'common.linkANewBankAccount': return 'ເຊື່ອມຕໍ່ບັນຊີທະນາຄານໃໝ່';
-			case 'common.payoutRequest': return 'ຄໍາຮ້ອງຂໍຈ່າຍເງິນອອກ';
-			case 'exceptions.somethingWentWrong': return 'ມີບາງຢ່າງຜິດພາດ, ກະລຸນາລອງໃໝ່';
-			case 'exceptions.noNidPassport': return 'ບໍ່ໄດ້ໃຫ້ຮູບພາບ NID/ໜັງສືຜ່ານແດນ.';
-			case 'exceptions.noRentPropertyFound': return 'ບໍ່ພົບອະສັງຫາລິມະຊັບໃຫ້ເຊົ່າສຳລັບຜູ້ເຊົ່າຜູ້ນີ້.';
-			case 'exceptions.noPropertyFoundWithKeyWord': return 'ບໍ່ພົບອະສັງຫາລິມະຊັບ!\nກະລຸນາລອງຄົ້ນຫາດ້ວຍຄຳສັບອື່ນ';
-			case 'exceptions.noSubscriptionFoundRefreshPage': return 'ບໍ່ພົບແຜນການສະໝັກໃຊ້!\nກະລຸນາໂຫຼດໜ້າຄືນໃໝ່ ແລະ ລອງໃໝ່.';
-			case 'exceptions.invalidApiDataRefreshPage': return ({required String dataType}) => 'ຂໍ້ມູນ ${dataType} ບໍ່ຖືກຕ້ອງ! ກະລຸນາໂຫຼດໜ້າຄືນໃໝ່ ແລະ ລອງໃໝ່.';
-			case 'exceptions.invalidDownloadUrl': return 'ລິ້ງດາວໂຫລດບໍ່ຖືກຕ້ອງ!';
-			case 'exceptions.failedToSaveFile': return ({required String error}) => 'ບໍ່ສາມາດບັນທຶກໄຟລ໌ໄດ້! ${error}';
-			case 'exceptions.errorOpeningFile': return ({required String error}) => 'ເກີດຂໍ້ຜິດພາດໃນການເປີດໄຟລ໌! ${error}';
-			case 'exceptions.noVehicleInfoProvided': return 'ບໍ່ໄດ້ໃຫ້ຂໍ້ມູນຍານພາຫະນະ.';
-			case 'exceptions.yourApplicationRejected': return 'ຄຳຮ້ອງສະໝັກຂອງທ່ານໄດ້ຖືກປະຕິເສດ';
-			case 'exceptions.noApplicationFoundHint.template': return ({required String subject}) => 'ບໍ່ພົບຄຳຮ້ອງສະໝັກ!\n${subject} ຈະສະແດງຢູ່ນີ້ເມື່ອມີ.';
-			case 'exceptions.noApplicationFoundHint.subjects.tenant': return 'ຄຳຮ້ອງສະໝັກຂອງທ່ານ';
-			case 'exceptions.noApplicationFoundHint.subjects.landlord': return 'ຄຳຮ້ອງສະໝັກຂອງຜູ້ເຊົ່າ';
-			case 'exceptions.noPropertyFoundHint.landlordHome': return 'ບໍ່ພົບອະສັງຫາລິມະຊັບ!\nກະລຸນາລອງເພີ່ມອະສັງຫາລິມະຊັບເພື່ອເບິ່ງຢູ່ນີ້.';
-			case 'exceptions.noPropertyFoundHint.tenantRecommended': return 'ບໍ່ພົບອະສັງຫາລິມະຊັບແນະນຳ\nກະລຸນາລອງໃໝ່ພາຍຫຼັງ.';
-			case 'exceptions.noPropertyFoundHint.tenantAllProperty': return 'ອະສັງຫາລິມະຊັບບໍ່ພ້ອມໃຫ້ບໍລິການ\nກະລຸນາລອງໃໝ່ພາຍຫຼັງ.';
-			case 'exceptions.noImageProvided': return 'ບໍ່ໄດ້ໃຫ້ຮູບພາບ';
-			case 'exceptions.noStatusMaintenantFound.landlord': return ({required Object status}) => 'ບໍ່ພົບການບໍາລຸງຮັກສາ ${status}.';
-			case 'exceptions.noStatusMaintenantFound.tenant': return 'ບໍ່ພົບການບໍາລຸງຮັກສາ! ທ່ານສາມາດສ້າງຄຳຮ້ອງຂໍບໍາລຸງຮັກສາເພື່ອເບິ່ງຢູ່ນີ້.';
-			case 'exceptions.noDepositFound': return 'ບໍ່ພົບເງິນປະກັນ!\nທ່ານສາມາດເບິ່ງເງິນປະກັນເມື່ອມີ.';
-			case 'exceptions.noRentPaymentFound': return 'ບໍ່ພົບການຊຳລະຄ່າເຊົ່າ!\nທ່ານສາມາດເບິ່ງການຊຳລະຄ່າເຊົ່າເມື່ອມີ.';
-			case 'exceptions.transactionSummaryApiException': return 'ບໍ່ສາມາດດຶງຂໍ້ມູນສະຫຼຸບການເຮັດທຸລະກຳໄດ້.';
-			case 'exceptions.noWithdrawRequestFound': return 'ບໍ່ພົບຄຳຮ້ອງຂໍ!\nກະລຸນາລອງສ້າງຄຳຮ້ອງຂໍຖອນເງິນເພື່ອເບິ່ງຢູ່ນີ້.';
-			case 'exceptions.withdrawRequestNotApproved': return 'ຄຳຮ້ອງຂໍຖອນເງິນນີ້ບໍ່ໄດ້ຮັບການອະນຸມັດ!.';
-			case 'exceptions.nonZeroError': return 'ກະລຸນາໃສ່ຈຳນວນທີ່ຖືກຕ້ອງຫຼາຍກວ່າສູນ.';
-			case 'exceptions.minAmountError': return ({required String minValue}) => 'ຈຳນວນຕ້ອງມີຢ່າງໜ້ອຍ ${minValue}.';
-			case 'exceptions.maxAmountError': return ({required String maxValue}) => 'ຈຳນວນຕ້ອງບໍ່ເກີນ ${maxValue}.';
-			case 'exceptions.selectPaymentMethodHint': return 'ກະລຸນາເລືອກວິທີການຊຳລະເງິນກ່ອນ.';
-			case 'exceptions.noStatusRefundReqFound.landlord': return ({required Object status}) => 'ບໍ່ພົບຄຳຮ້ອງຂໍຄືນເງິນ ${status}!\nທ່ານສາມາດເບິ່ງຄຳຮ້ອງຂໍຄືນເງິນຢູ່ນີ້ເມື່ອມີ.';
-			case 'exceptions.noStatusRefundReqFound.tenant': return 'ບໍ່ພົບຄຳຮ້ອງຂໍຄືນເງິນ!\nທ່ານສາມາດສ້າງຄຳຮ້ອງຂໍຄືນເງິນເພື່ອເບິ່ງຢູ່ນີ້.';
-			case 'exceptions.refundRequestHint.inTenantList': return 'ຜູ້ເຊົ່າຈະອະນຸມັດການຄືນເງິນເມື່ອລາວໄດ້ຮັບເງິນຄືນ';
-			case 'exceptions.refundRequestHint.tenantReqSuccess': return 'ພວກເຮົາຈະທົບທວນຄຳຮ້ອງຂໍຄືນເງິນ ແລະ ອະນຸມັດພາຍໃນ 24 ຊົ່ວໂມງ.';
-			case 'exceptions.oneToTenRequiredField': return ({required String value}) => 'ກະລຸນາເລືອກຈຳນວນຂອງ ${value}';
-			case 'exceptions.invalidDateRange': return 'ຊ່ວງວັນທີບໍ່ຖືກຕ້ອງ.';
-			case 'exceptions.valueMustBeGreaterThanZero': return ({required String value}) => '${value} ຕ້ອງຫຼາຍກວ່າສູນ.';
-			case 'exceptions.editProperty.rentalChange': return 'ອະສັງຫາລິມະຊັບໃຫ້ເຊົ່າແມ່ນກຳລັງປ່ຽນແປງ. ມັນຕ້ອງຖືກຕ້ອງ (ມີຜົນ) ສຳລັບການຊຳລະຄ່າເຊົ່າຂອງເດືອນຖັດໄປເທົ່ານັ້ນ.';
-			case 'exceptions.editProperty.deleteOnRent': return 'ອະສັງຫາລິມະຊັບຂອງທ່ານຖືກເຊົ່າໂດຍຜູ້ເຊົ່າແລ້ວ. ບໍ່ສາມາດລຶບໄດ້ຈົນກວ່າຈະຍ້າຍຜູ້ເຊົ່າອອກກ່ອນ';
-			case 'exceptions.editProperty.alreayRented': return 'ອະສັງຫາລິມະຊັບນີ້ຖືກເຊົ່າແລ້ວ. ກະລຸນາລອງໃໝ່ພາຍຫຼັງ.\nຫຼືທ່ານສາມາດຕິດຕໍ່ເຈົ້າຂອງອະສັງຫາລິມະຊັບເພື່ອຂໍຂໍ້ມູນເພີ່ມເຕີມ.';
-			case 'exceptions.rentInvitation.landlordNoRentInvitation': return 'ບໍ່ພົບຄຳເຊີນເຊົ່າ!\nກະລຸນາລອງສ້າງຄຳເຊີນເຊົ່າເພື່ອເບິ່ງຢູ່ນີ້.';
-			case 'exceptions.rentInvitation.tenantNoRentInvitation': return 'ບໍ່ພົບຄຳເຊີນເຊົ່າ!\nທ່ານສາມາດເບິ່ງຄຳເຊີນເຊົ່າຢູ່ນີ້ເມື່ອມີ.';
-			case 'exceptions.notenantFoundList': return 'ບໍ່ມີຜູ້ເຊົ່າ!\nກະລຸນາລອງເພີ່ມຜູ້ເຊົ່າເພື່ອເບິ່ງຢູ່ນີ້.';
-			case 'exceptions.noFeaturesProvided': return 'ບໍ່ໄດ້ໃຫ້ຄຸນສົມບັດ.';
-			case 'exceptions.noNotificationFound': return 'ບໍ່ມີການແຈ້ງເຕືອນ.\nທ່ານສາມາດເບິ່ງການແຈ້ງເຕືອນຂອງທ່ານຢູ່ນີ້ເມື່ອມີ.';
-			case 'exceptions.noFacilitiesFound': return 'ບໍ່ພົບສິ່ງອຳນວຍຄວາມສະດວກ.';
-			case 'exceptions.noAmenitiesFound': return 'ບໍ່ພົບເຄື່ອງອຳນວຍຄວາມສະດວກ!';
-			case 'exceptions.noLaborFound': return 'ບໍ່ພົບກຳມະກອນ\nກະລຸນາລອງໃໝ່ພາຍຫຼັງ.';
-			case 'exceptions.areYouSureYouWantToRemoveThisUnit': return 'ທ່ານແນ່ໃຈບໍ່ວ່າຕ້ອງການລຶບໜ່ວຍນີ້?';
-			case 'prompt.logout.title': return _root.common.logout;
-			case 'prompt.logout.message': return 'ທ່ານແນ່ໃຈບໍ່ວ່າຈະອອກຈາກລະບົບ?';
-			case 'prompt.application.rejectTitle': return 'ເປັນຫຍັງທ່ານຈຶ່ງປະຕິເສດຄໍາຮ້ອງສະໝັກນີ້?';
-			case 'prompt.application.applicationSent.successfully': return 'ສົ່ງຄໍາຮ້ອງສະໝັກສຳເລັດແລ້ວ!';
-			case 'prompt.application.applicationSent.sucessDescription': return 'ທ່ານສາມາດເບິ່ງຄໍາຮ້ອງສະໝັກນີ້ໃນລາຍການຄໍາຮ້ອງສະໝັກຂອງທ່ານ';
-			case 'prompt.labor.delete.title': return 'ລຶບກຳມະກອນ?';
-			case 'prompt.labor.delete.description': return 'ທ່ານແນ່ໃຈບໍ່ວ່າຈະລຶບກຳມະກອນຜູ້ນີ້?';
-			case 'prompt.maintenanceRequest.rejectTitle': return 'ເປັນຫຍັງຄໍາຮ້ອງຂໍນີ້ຈຶ່ງຖືກປະຕິເສດ?';
-			case 'prompt.maintenanceRequest.processTitle': return 'ທ່ານແນ່ໃຈບໍ່ວ່າຈະດຳເນີນການຄໍາຮ້ອງຂໍບໍາລຸງຮັກສານີ້?';
-			case 'prompt.maintenanceRequest.completeTitle': return 'ວຽກສຳເລັດແລ້ວບໍ?';
-			case 'prompt.withdrawMethod.deleteTitle': return 'ລຶບວິທີການຖອນເງິນ?';
-			case 'prompt.withdrawMethod.deleteDescription': return 'ທ່ານແນ່ໃຈບໍ່ວ່າຈະລຶບວິທີການຖອນເງິນນີ້?';
-			case 'prompt.unsavedChanges.title': return 'ທ່ານແນ່ໃຈບໍ່ວ່າຈະກັບຄືນ?';
-			case 'prompt.unsavedChanges.message': return 'ຟີລດ໌ທີ່ປ່ຽນແປງຈະບໍ່ຖືກບັນທຶກ!';
-			case 'prompt.property.delete.title': return 'ລຶບອະສັງຫາລິມະຊັບ?';
-			case 'prompt.property.delete.message': return 'ທ່ານແນ່ໃຈບໍ່ວ່າຈະລຶບອະສັງຫາລິມະຊັບນີ້?';
-			case 'prompt.rentInvitation.landlordApprove.title': return 'ທ່ານແນ່ໃຈບໍ່ວ່າຈະອະນຸມັດການເຊົ່ານີ້?';
-			case 'prompt.rentInvitation.landlordApprove.description': return 'ໃຫ້ແນ່ໃຈວ່າທ່ານໄດ້ທົບທວນສັນຍາທີ່ເຊັນໂດຍຜູ້ເຊົ່າແລ້ວ.';
-			case 'prompt.rentInvitation.tenantAccept.title': return 'ທ່ານແນ່ໃຈບໍ່ວ່າຈະຮັບຄຳເຊີນນີ້?';
-			case 'prompt.rentInvitation.tenantAccept.description': return 'ໃຫ້ແນ່ໃຈວ່າທ່ານໄດ້ດາວໂຫລດໄຟລ໌ສັນຍາ (PDF) ແລ້ວ!';
-			case 'prompt.sessionExpired.title': return 'ໝົດອາຍຸເຊສຊັນ';
-			case 'prompt.sessionExpired.message': return 'ເຊສຊັນຂອງທ່ານໝົດອາຍຸແລ້ວ. ກະລຸນາເຂົ້າສູ່ລະບົບໃໝ່';
-			case 'prompt.sessionExpired.action': return 'ເຂົ້າສູ່ລະບົບ';
-			case 'prompt.noInternet.title': return 'ບໍ່ມີການເຊື່ອມຕໍ່ອິນເຕີເນັດ';
-			case 'prompt.noInternet.message': return 'ກະລຸນາກວດສອບການເຊື່ອມຕໍ່ເຄືອຂ່າຍ Wi-Fi/ມືຖືຂອງທ່ານ ແລະລອງໃໝ່';
-			case 'prompt.noInternet.action': return 'ລອງໃໝ່';
-			case 'prompt.permissionHandler.title': return 'ຕ້ອງການການອະນຸຍາດ!';
-			case 'prompt.permissionHandler.message': return 'ທ່ານຈຳເປັນຕ້ອງອະນຸຍາດໃນການຕັ້ງຄ່າແອັບ. ທ່ານຕ້ອງການເປີດການຕັ້ງຄ່າດຽວນີ້ບໍ?';
-			case 'prompt.imagePicker.title': return 'ເລືອກທາງເລືອກ';
-			case 'prompt.imagePicker.gallery': return 'ຄັງຮູບພາບ';
-			case 'prompt.imagePicker.camera': return 'ກ້ອງຖ່າຍຮູບ';
-			case 'prompt.verificationDialog.title': return 'ຢືນຢັນອີເມວຂອງທ່ານ';
-			case 'prompt.verificationDialog.message': return 'ພວກເຮົາໄດ້ສົ່ງອີເມວລະຫັດຢືນຢັນແລ້ວ';
-			case 'prompt.verificationDialog.messageWithEmail': return ({required String? email}) => '${_root.prompt.verificationDialog.message} ເຖິງ ${email}';
-			case 'prompt.notification.clearTitle': return 'ລຶບລ້າງການແຈ້ງເຕືອນ?';
-			case 'prompt.notification.clearMessage': return 'ທ່ານແນ່ໃຈບໍ່ວ່າຈະລຶບລ້າງການແຈ້ງເຕືອນທັງໝົດ?';
-			case 'prompt.genericDeletePrompt.title': return ({required String item}) => 'ທ່ານຕ້ອງການລຶບ ${item} ນີ້ບໍ';
-			case 'prompt.subscriptionModal.title': return 'ການສະໝັກໃຊ້ໝົດອາຍຸ!';
-			case 'prompt.subscriptionModal.message': return 'ກະລຸນາສະໝັກໃຊ້ເພື່ອສືບຕໍ່.';
-			case 'form.fullName.label': return _root.common.fullName;
-			case 'form.fullName.hint': return 'ໃສ່ ${_root.common.fullName}';
-			case 'form.fullName.errors.required': return 'ກະລຸນາໃສ່ ${_root.common.fullName} ຂອງທ່ານ';
-			case 'form.email.label': return _root.common.email;
-			case 'form.email.hint': return 'ໃສ່ ${_root.common.email} ຂອງທ່ານ';
-			case 'form.email.errors.required': return 'ກະລຸນາໃສ່ທີ່ຢູ່ ${_root.common.email} ຂອງທ່ານ';
-			case 'form.email.errors.invalid': return '⦸ ອີເມວບໍ່ຖືກຕ້ອງ, ກະລຸນາລອງໃໝ່';
-			case 'form.password.label': return _root.common.password;
-			case 'form.password.hint': return '* * * * * * * *';
-			case 'form.password.errors.required': return 'ກະລຸນາໃສ່ ${_root.common.password} ຂອງທ່ານ';
-			case 'form.password.errors.minLength': return ({required Object count}) => 'ລະຫັດຜ່ານຕ້ອງມີຢ່າງໜ້ອຍ ${count} ຕົວອັກສອນ!';
-			case 'form.confirmPassword.label': return 'ຢືນຢັນ ${_root.common.password}';
-			case 'form.confirmPassword.hint': return '* * * * * * * *';
-			case 'form.confirmPassword.errors.required': return 'ກະລຸນາໃສ່ ${_root.common.password} ຂອງທ່ານ';
-			case 'form.confirmPassword.errors.notMatched': return 'ຢືນຢັນລະຫັດຜ່ານບໍ່ກົງກັນ!';
-			case 'form.mobileNumber.label': return _root.common.mobileNumber;
-			case 'form.mobileNumber.hint': return '(+60) 555-0123';
-			case 'form.mobileNumber.errors.required': return 'ກະລຸນາໃສ່ ${_root.common.mobileNumber} ຂອງທ່ານ';
-			case 'form.address1.label': return '${_root.common.address} 1';
-			case 'form.address1.hint': return 'ເລກເຮືອນ ແລະ ຊື່ຖະໜົນ';
-			case 'form.address1.errors.required': return 'ກະລຸນາໃສ່ ${_root.form.address1.label} ຂອງທ່ານ';
-			case 'form.address2.label': return '${_root.common.address} 2';
-			case 'form.address2.hint': return 'ອາພາດເມັ້ນ, ຊຸດ, ຫ້ອງ, ອື່ນໆ';
-			case 'form.address2.errors.required': return 'ກະລຸນາໃສ່ ${_root.form.address2.label} ຂອງທ່ານ';
-			case 'form.postalCode.label': return _root.common.postalCode;
-			case 'form.postalCode.hint': return 'ໃສ່ ${_root.common.postalCode}';
-			case 'form.postalCode.errors.required': return 'ກະລຸນາໃສ່ ${_root.common.postalCode} ຂອງທ່ານ';
-			case 'form.city.label': return _root.common.city;
-			case 'form.city.hint': return 'ໃສ່ຊື່ ${_root.common.city}.';
-			case 'form.city.errors.required': return 'ກະລຸນາໃສ່ຊື່ ${_root.common.city} ຂອງທ່ານ.';
-			case 'form.state.label': return _root.common.state;
-			case 'form.state.hint': return 'ໃສ່ຊື່ ${_root.common.state}.';
-			case 'form.state.errors.required': return 'ກະລຸນາໃສ່ຊື່ ${_root.common.state} ຂອງທ່ານ.';
-			case 'form.country.label': return _root.common.country;
-			case 'form.country.hint': return 'ເລືອກ ${_root.common.country}.';
-			case 'form.country.errors.required': return 'ກະລຸນາເລືອກ ${_root.common.country} ຂອງທ່ານ';
-			case 'form.otp.errors.required': return 'ກະລຸນາໃສ່ otp.';
-			case 'form.otp.errors.invalid': return 'ກະລຸນາໃສ່ otp ທີ່ຖືກຕ້ອງ.';
-			case 'form.title.label': return 'ຫົວຂໍ້';
-			case 'form.title.hint': return 'ໃສ່ຫົວຂໍ້';
-			case 'form.title.errors.required': return 'ກະລຸນາໃສ່ຫົວຂໍ້';
-			case 'form.date.label': return ({required String label}) => '${label}';
-			case 'form.date.hint': return ({required String label}) => 'ເລືອກ ${_root.form.date.label(label: label)}';
-			case 'form.date.errors.required': return ({required String label}) => 'ກະລຸນາເລືອກ ${_root.form.date.label(label: label)}';
-			case 'form.reason.label': return 'ເຫດຜົນ';
-			case 'form.reason.hint': return 'ໃສ່ເຫດຜົນ';
-			case 'form.reason.errors.required': return 'ກະລຸນາໃສ່ເຫດຜົນ';
-			case 'form.withdrawMethod.label': return _root.common.withdrawMethod;
-			case 'form.withdrawMethod.hint': return 'ເລືອກ ${_root.common.withdrawMethod}';
-			case 'form.withdrawMethod.errors.required': return 'ກະລຸນາເລືອກ ${_root.common.withdrawMethod}';
-			case 'form.fileField.label': return ({required String label}) => '${label}';
-			case 'form.fileField.hint': return ({required String label}) => 'ອັບໂຫລດ ${label}';
-			case 'form.fileField.errors.required': return ({required String label}) => 'ກະລຸນາເລືອກ ${label}';
-			case 'form.note.label': return ({required String note}) => '${note}';
-			case 'form.note.hint': return ({required String note}) => 'ໃສ່ ${_root.form.note.label(note: note)}';
-			case 'form.note.errors.required': return ({required String note}) => 'ກະລຸນາໃສ່ ${_root.form.note.label(note: note)}';
-			case 'form.gender.label': return _root.common.gender;
-			case 'form.gender.hint': return 'ເລືອກ ${_root.common.gender}';
-			case 'form.gender.errors.required': return 'ກະລຸນາເລືອກ ${_root.common.gender}';
-			case 'form.anyField.label': return ({required String label}) => '${label}';
-			case 'form.anyField.hint': return ({required String label}) => 'ໃສ່ ${_root.form.anyField.label(label: label)}';
-			case 'form.anyField.errors.required': return ({required String label}) => 'ກະລຸນາໃສ່ ${_root.form.anyField.label(label: label)}';
-			case 'form.anyField.errors.invalid': return ({required String label}) => 'ກະລຸນາໃສ່ ${_root.form.anyField.label(label: label)} ທີ່ຖືກຕ້ອງ';
-			case 'form.anyDropdown.label': return ({required String label}) => '${label}';
-			case 'form.anyDropdown.hint': return ({required String label}) => 'ເລືອກ ${_root.form.anyDropdown.label(label: label)}';
-			case 'form.anyDropdown.errors.required': return ({required String label}) => 'ກະລຸນາເລືອກ ${_root.form.anyDropdown.label(label: label)}';
-			case 'form.anyDropdown.errors.invalid': return ({required String label}) => 'ກະລຸນາເລືອກ ${_root.form.anyDropdown.label(label: label)} ທີ່ຖືກຕ້ອງ';
-			case 'action.next': return 'ຕໍ່ໄປ';
-			case 'action.getStarted': return 'ເລີ່ມຕົ້ນ';
-			case 'action.skip': return 'ຂ້າມ';
-			case 'action.select': return 'ເລືອກ';
-			case 'action.save': return 'ບັນທຶກ';
-			case 'action.signIn': return 'ເຂົ້າສູ່ລະບົບ';
-			case 'action.signUp': return 'ລົງທະບຽນ';
-			case 'action.kContinue': return 'ສືບຕໍ່';
-			case 'action.clearAll': return 'ລຶບລ້າງທັງໝົດ';
-			case 'action.cancelRenting': return _root.common.cancelRenting;
-			case 'action.send': return 'ສົ່ງ';
-			case 'action.pay': return 'ຈ່າຍ';
-			case 'action.remove': return 'ເອົາອອກ';
-			case 'action.goBack': return 'ກັບຄືນ';
-			case 'action.buyNow': return 'ຊື້ດຽວນີ້';
-			case 'action.no': return 'ບໍ່';
-			case 'action.open': return 'ເປີດ';
-			case 'action.addProperty': return 'ເພີ່ມອະສັງຫາລິມະຊັບ';
-			case 'action.process': return 'ດຳເນີນການ';
-			case 'action.approve': return 'ອະນຸມັດ';
-			case 'action.reject': return 'ປະຕິເສດ';
-			case 'action.viewRent': return 'ເບິ່ງການເຊົ່າ';
-			case 'action.openNavigationMenu': return 'ເປີດເມນູການນຳທາງ';
-			case 'action.seeAll': return 'ເບິ່ງທັງໝົດ';
-			case 'action.update': return 'ອັບເດດ';
-			case 'action.printTransaction': return 'ພິມທຸລະກຳ';
-			case 'action.payoutRequest': return 'ຄໍາຮ້ອງຂໍຈ່າຍເງິນອອກ';
-			case 'action.addNew': return '+ ເພີ່ມໃໝ່';
-			case 'action.sendRequest': return 'ສົ່ງຄໍາຮ້ອງຂໍ';
-			case 'action.print': return 'ພິມ';
-			case 'action.requestForRefund': return 'ຮ້ອງຂໍຄືນເງິນ';
-			case 'action.previous': return 'ກ່ອນໜ້າ';
-			case 'action.delete': return 'ລຶບ';
-			case 'action.applyProperty': return 'ສະໝັກເຊົ່າອະສັງຫາລິມະຊັບ';
-			case 'action.viewApplication': return 'ເບິ່ງຄຳຮ້ອງສະໝັກ';
-			case 'action.inviteTenant': return 'ເຊີນຜູ້ເຊົ່າ';
-			case 'action.inviteRent': return 'ເຊີນເຊົ່າ';
-			case 'action.cancel': return 'ຍົກເລີກ';
-			case 'action.accept': return 'ຍອມຮັບ';
-			case 'action.submit': return 'ສົ່ງ';
-			case 'action.yes': return 'ແມ່ນ';
-			case 'action.okay': return 'ຕົກລົງ';
-			case 'action.confirm': return 'ຢືນຢັນ';
-			case 'action.apply': return 'ສະໝັກ';
-			case 'action.reset': return 'ຣີເຊັດ';
-			case 'action.retry': return 'ລອງໃໝ່';
-			case 'action.viewAll': return 'ເບິ່ງທັງໝົດ';
-			case 'action.addMore': return 'ເພີ່ມອີກ';
-			case 'action.done': return 'ສຳເລັດ';
-			case 'pages.language.appbarTitle': return '${_root.action.select} ${_root.common.language}';
-			case 'pages.onboard.onboardData.data1.title': return 'ຊອກຫາອະສັງຫາລິມະຊັບຂອງທ່ານ';
-			case 'pages.onboard.onboardData.data1.description': return 'ພວກເຮົາເຮັດໃຫ້ມັນງ່າຍດາຍທີ່ຈະຊອກຫາສະຖານທີ່ທີ່ເໝາະສົມກັບຊີວິດຂອງທ່ານ — ບໍ່ວ່າຈະເປັນຫ້ອງ, ອາພາດເມັ້ນ, ຫຼືເຮືອນ.';
-			case 'pages.onboard.onboardData.data2.title': return 'ອາພາດເມັ້ນໃນເມືອງ';
-			case 'pages.onboard.onboardData.data2.description': return 'ພວກເຮົາປະຢັດເວລາຂອງທ່ານໂດຍການຈັບຄູ່ທ່ານກັບອະສັງຫາລິມະຊັບທີ່ສົມບູນແບບຢ່າງວ່ອງໄວ ກ່ອນທີ່ມັນຈະໝົດໄປ ເພື່ອໃຫ້ທ່ານສາມາດເພີດເພີນກັບເຮືອນໃໝ່ຂອງທ່ານ, ຫຼືລົງລາຍຊື່ຂອງຕົວທ່ານເອງໂດຍບໍ່ເສຍຄ່າ.';
-			case 'pages.onboard.onboardData.data3.title': return 'ເຮືອນທີ່ສະດວກສະບາຍຂອງທ່ານ';
-			case 'pages.onboard.onboardData.data3.description': return 'ຖ້າທ່ານກຳລັງຊອກຫາບ່ອນຢູ່ອາໄສ, ລອງເບິ່ງເຮືອນໃຫ້ເຊົ່າຂອງພວກເຮົາ. ພວກເຮົາມີເຮືອນຫຼາກຫຼາຍຊະນິດໃຫ້ທ່ານເລືອກຈາກທົ່ວປະເທດ.';
-			case 'pages.signIn.title': return 'ຍິນດີຕ້ອນຮັບກັບຄືນ';
-			case 'pages.signIn.subtitle': return 'ເຂົ້າສູ່ລະບົບດຽວນີ້ເພື່ອເລີ່ມຕົ້ນການເດີນທາງທີ່ໜ້າອັດສະຈັນ.';
-			case 'pages.signIn.extra.rememberMe': return 'ຈື່ຂ້ອຍໄວ້';
-			case 'pages.signIn.extra.signUpNavigator': return ({required InlineSpanBuilder getStarted}) => TextSpan(children: [
-				const TextSpan(text: 'ບໍ່ມີບັນຊີ? '),
-				getStarted(_root.action.getStarted),
-			]);
-			case 'pages.signIn.extra.forgotPassword': return '${_root.common.forgotPassword}?';
-			case 'pages.forgotPassword.title': return 'ລືມລະຫັດຜ່ານ';
-			case 'pages.forgotPassword.subtitle': return 'ໃສ່ທີ່ຢູ່ອີເມວຂອງທ່ານເພື່ອເອົາລະຫັດຜ່ານຂອງທ່ານຄືນ.';
-			case 'pages.otpVerification.title': return 'ການຢືນຢັນ';
-			case 'pages.otpVerification.subtitle': return ({required String email}) => 'ລະຫັດ 6 ຕົວເລກໄດ້ຖືກສົ່ງໄປທີ່ທີ່ຢູ່ອີເມວຂອງທ່ານ. ${email}';
-			case 'pages.otpVerification.extra.codeResend.codeSendIn': return ({required Object minutes, required Object seconds}) => 'ລະຫັດຖືກສົ່ງພາຍໃນ ${minutes}:${seconds}';
-			case 'pages.otpVerification.extra.codeResend.resendCode': return ({required InlineSpanBuilder resendCode}) => TextSpan(children: [
-				const TextSpan(text: ' '),
-				resendCode('ສົ່ງລະຫັດຄືນ'),
-				const TextSpan(text: ' '),
-			]);
-			case 'pages.resetPassword.title': return 'ຕັ້ງລະຫັດຜ່ານໃໝ່';
-			case 'pages.resetPassword.subtitle': return 'ຕັ້ງລະຫັດຜ່ານຂອງທ່ານໃໝ່ເພື່ອເອົາຄືນ ແລະເຂົ້າສູ່ລະບົບບັນຊີຂອງທ່ານ';
-			case 'pages.resetPassword.extra.dialog.title': return 'ປ່ຽນແປງສຳເລັດແລ້ວ!';
-			case 'pages.resetPassword.extra.dialog.subtitle': return 'ເຂົ້າສູ່ລະບົບດ້ວຍລະຫັດຜ່ານໃໝ່ຂອງທ່ານ.\nກຳລັງສົ່ງທ່ານໄປທີ່ໜ້າເຂົ້າສູ່ລະບົບ...';
-			case 'pages.signUp.title': return 'ສ້າງບັນຊີ';
-			case 'pages.signUp.subtitle': return 'ລົງທະບຽນດຽວນີ້ເພື່ອເລີ່ມຕົ້ນການເດີນທາງທີ່ໜ້າອັດສະຈັນ';
-			case 'pages.signUp.extra.signInNavigator': return ({required InlineSpanBuilder signIn}) => TextSpan(children: [
-				const TextSpan(text: 'ມີບັນຊີແລ້ວ? '),
-				signIn(_root.action.signIn),
-			]);
-			case 'pages.welcome.title': return 'ທ່ານແມ່ນໃຜ?';
-			case 'pages.welcome.subtitle': return 'ກະລຸນາເລືອກຕົວເລືອກລຸ່ມນີ້.';
-			case 'pages.welcome.extra.landlordTag': return 'ຈັດການອະສັງຫາລິມະຊັບຂອງທ່ານເອງ';
-			case 'pages.welcome.extra.tenantTag': return 'ເຂົ້າສູ່ລະບົບບັນຊີເຊົ່າຂອງທ່ານ';
-			case 'pages.aboutUs.appbarTitle': return _root.common.aboutUs;
-			case 'pages.termsAndConditions.appbarTitle': return _root.common.termsAndConditions;
-			case 'pages.notificationList.appbarTitle': return 'ການແຈ້ງເຕືອນ';
-			case 'pages.contactUs.appbarTitle': return _root.common.contactUs;
-			case 'pages.contactUs.extra.messageHint': return 'ຂໍ້ຄວາມ...';
-			case 'pages.cancelRenting.appbarTitle': return _root.common.cancelRenting;
-			case 'pages.cancelRenting.title': return 'ເປັນຫຍັງທ່ານຈຶ່ງ ${_root.common.cancelRenting}?';
-			case 'pages.cancelRenting.form.reason.hint': return 'ຂຽນເຫດຜົນ';
-			case 'pages.cancelRenting.form.reason.errors.required': return 'ກະລຸນາໃສ່ເຫດຜົນໃນການຍົກເລີກການເຊົ່າ';
-			case 'pages.invoiceDetails.appbarTitle': return _root.common.viewDetails;
-			case 'pages.offlinePayment.appbarTitle': return 'ການຊຳລະເງິນແບບອອບໄລນ໌';
-			case 'pages.offlinePayment.form.paymentNote.label': return 'ໝາຍເຫດການຊຳລະເງິນ (${_root.common.optional})';
-			case 'pages.offlinePayment.form.paymentNote.hint': return 'ໃສ່ຂໍ້ຄວາມ...';
-			case 'pages.offlinePayment.extra.payAmount': return ({required InlineSpan amount}) => TextSpan(children: [
-				const TextSpan(text: 'ຈຳນວນເງິນທີ່ຕ້ອງຈ່າຍ: '),
-				amount,
-			]);
-			case 'pages.offlinePayment.extra.accountHolderName': return 'ຊື່ເຈົ້າຂອງບັນຊີ';
-			case 'pages.offlinePayment.extra.accountNumber': return 'ເລກບັນຊີ';
-			case 'pages.offlinePayment.extra.swiftCode': return 'ລະຫັດ Swift';
-			case 'pages.offlinePayment.extra.branch': return 'ສາຂາ';
-			case 'pages.offlinePayment.extra.fileTypeHint': return ({required InlineSpanBuilder fileType, required InlineSpanBuilder fileSize}) => TextSpan(children: [
-				const TextSpan(text: 'ເລືອກໄຟລ໌ '),
-				fileType('JPG, PNG,PDF'),
-				const TextSpan(text: ' ຫຼື '),
-				fileType('DOC'),
-				const TextSpan(text: ' ເທົ່ານັ້ນ. ຂະໜາດໄຟລ໌ '),
-				fileSize('2000 KB'),
-			]);
-			case 'pages.paymentStatus.success.actionButton': return 'ເບິ່ງໃບແຈ້ງໜີ້';
-			case 'pages.paymentStatus.success.title': return _root.common.thankYou;
-			case 'pages.paymentStatus.success.description': return 'ພວກເຮົາຈະທົບທວນການຊຳລະເງິນ ແລະ ອະນຸມັດພາຍໃນ 24 ຊົ່ວໂມງ.';
-			case 'pages.paymentStatus.fail.actionButton': return 'ລອງໃໝ່';
-			case 'pages.paymentStatus.fail.title': return 'ໂອ້ຍ! ການຊຳລະເງິນບໍ່ສຳເລັດ';
-			case 'pages.paymentStatus.fail.description': return 'ທຸລະກຳຂອງທ່ານບໍ່ສຳເລັດເນື່ອງຈາກຂໍ້ຜິດພາດທາງດ້ານເຕັກນິກບາງຢ່າງ.';
-			case 'pages.propertyDetails.extra.landlord': return ({required InlineSpan landlordName}) => TextSpan(children: [
-				TextSpan(text: '${_root.common.landlord}: '),
-				landlordName,
-			]);
-			case 'pages.propertyDetails.extra.ratingReviews': return ({required InlineSpan rating, required InlineSpanBuilder reviews}) => TextSpan(children: [
-				rating,
-				const TextSpan(text: ' '),
-				reviews(_root.common.reviews),
-			]);
-			case 'pages.propertyDetails.extra.features': return ({required InlineSpanBuilder fa}) => TextSpan(children: [
-				const TextSpan(text: 'ຄຸນສົມບັດ '),
-				fa('(ສິ່ງອໍານວຍຄວາມສະດວກ ແລະເຄື່ອງອໍານວຍຄວາມສະດວກ)'),
-			]);
-			case 'pages.propertyDetails.extra.selectRentalPeriod': return 'ເລືອກໄລຍະເວລາເຊົ່າ';
-			case 'pages.propertyDetails.extra.writeAReview': return '+ ຂຽນຄຳເຫັນ';
-			case 'pages.search.appbarTitle': return 'ຄົ້ນຫາ';
-			case 'pages.search.extra.hint': return 'ຄົ້ນຫາທີ່ດິນ, ຫ້ອງແຖວ, ຫ້ອງ...';
-			case 'pages.search.extra.noRecentSearch': return 'ທ່ານບໍ່ມີການຄົ້ນຫາຫຼ້າສຸດ.';
-			case 'pages.subscriptionPlan.appbarTitle': return 'ເລືອກແຜນຂອງທ່ານ';
-			case 'pages.subscriptionPlan.extra.subscriptionPaymentSuccess': return 'ຊຳລະຄ່າສະໝັກສຳເລັດແລ້ວ.\nທ່ານສາມາດເຂົ້າເຖິງຄຸນສົມບັດທີ່ສະໝັກໃຊ້ໄດ້ດຽວນີ້.';
-			case 'pages.landlordMaintenanceReport.totalMaintenanceCost': return ({required InlineSpan amount}) => TextSpan(children: [
-				const TextSpan(text: 'ຄ່າໃຊ້ຈ່າຍບໍາລຸງຮັກສາທັງໝົດ: '),
-				amount,
-			]);
-			case 'pages.landlordMaintenanceReport.maintenancePending': return '${_root.common.maintenance} ${_root.enums.maintenanceStatus.pending}';
-			case 'pages.landlordMaintenanceReport.maintenanceProcessing': return '${_root.common.maintenance} ${_root.enums.maintenanceStatus.processing}';
-			case 'pages.landlordMaintenanceReport.maintenanceCompleted': return '${_root.common.maintenance} ${_root.enums.maintenanceStatus.completed}';
-			case 'pages.landlordMaintenanceReport.maintenanceRejected': return '${_root.common.maintenance} ${_root.enums.maintenanceStatus.rejected}';
-			case 'enums.propertyStatus.allProperty': return 'ອະສັງຫາລິມະຊັບທັງໝົດ';
-			case 'enums.propertyStatus.pending': return 'ລໍຖ້າ';
-			case 'enums.propertyStatus.active': return 'ເຄື່ອນໄຫວ';
-			case 'enums.propertyStatus.inactive': return 'ບໍ່ເຄື່ອນໄຫວ';
-			case 'enums.propertyStatus.rejected': return 'ຖືກປະຕິເສດ';
-			case 'enums.propertyType.rent': return 'ເຊົ່າ';
-			case 'enums.propertyType.sale': return 'ຂາຍ';
-			case 'enums.propertyCategory.apartment': return 'ອາພາດເມັ້ນ';
-			case 'enums.propertyCategory.house': return 'ເຮືອນ';
-			case 'enums.propertyCategory.commercial': return 'ການຄ້າ';
-			case 'enums.propertyCategory.land': return 'ທີ່ດິນ';
-			case 'enums.propertyCategory.room': return 'ຫ້ອງ';
-			case 'enums.propertyCategory.unitOrFlat': return 'ໜ່ວຍ / ຫ້ອງແຖວ';
-			case 'enums.propertyCategory.bungalow': return 'ເຮືອນບັງກະໂລ';
-			case 'enums.propertyCategory.plot': return 'ແປງ';
-			case 'enums.applicationStatus.all': return 'ທັງໝົດ';
-			case 'enums.applicationStatus.pending': return 'ລໍຖ້າ';
-			case 'enums.applicationStatus.processing': return 'ກຳລັງດຳເນີນການ';
-			case 'enums.applicationStatus.approved': return 'ອະນຸມັດແລ້ວ';
-			case 'enums.applicationStatus.rejected': return 'ຖືກປະຕິເສດ';
-			case 'enums.myRentStatus.pending': return 'ລໍຖ້າ';
-			case 'enums.myRentStatus.processing': return 'ກຳລັງດຳເນີນການ';
-			case 'enums.myRentStatus.active': return 'ເຄື່ອນໄຫວ';
-			case 'enums.myRentStatus.expired': return 'ໝົດອາຍຸ';
-			case 'enums.myRentStatus.cancelled': return 'ຖືກຍົກເລີກ';
-			case 'enums.maintenanceStatus.pending': return 'ລໍຖ້າ';
-			case 'enums.maintenanceStatus.processing': return 'ກຳລັງດຳເນີນການ';
-			case 'enums.maintenanceStatus.rejected': return 'ຖືກປະຕິເສດ';
-			case 'enums.maintenanceStatus.completed': return 'ສຳເລັດ';
-			case 'enums.tenantProfileType.privateIndividual': return 'ສ່ວນຕົວ (ບຸກຄົນ)';
-			case 'enums.tenantProfileType.company': return 'ບໍລິສັດ';
-			case 'enums.tenantType.newTenant': return 'ຜູ້ເຊົ່າໃໝ່';
-			case 'enums.tenantType.activeTenant': return 'ຜູ້ເຊົ່າທີ່ເຄື່ອນໄຫວ';
-			case 'enums.tenantType.expiredTenant': return 'ຜູ້ເຊົ່າທີ່ໝົດອາຍຸ';
-			case 'enums.paymentStatus.all': return 'ທັງໝົດ';
-			case 'enums.paymentStatus.pending': return 'ລໍຖ້າ';
-			case 'enums.paymentStatus.paid': return 'ຈ່າຍແລ້ວ';
-			case 'enums.paymentStatus.unpaid': return 'ບໍ່ໄດ້ຈ່າຍ';
-			case 'enums.paymentStatus.rejected': return 'ຖືກປະຕິເສດ';
-			case 'enums.paymentStatus.refund': return 'ຄືນເງິນ';
-			case 'enums.paymentOptions.onlinePayment': return 'ຊຳລະເງິນອອນໄລນ໌';
-			case 'enums.paymentOptions.offlinePayment': return 'ຊຳລະເງິນແບບອອບໄລນ໌';
-			case 'enums.paymentType.securityDeposit': return 'ເງິນປະກັນ';
-			case 'enums.paymentType.rentPayment': return 'ຊຳລະຄ່າເຊົ່າ';
-			case 'enums.paymentType.subscription': return 'ການສະໝັກໃຊ້';
-			case 'enums.gender.male': return 'ຊາຍ';
-			case 'enums.gender.female': return 'ຍິງ';
-			case 'enums.gender.other': return 'ອື່ນໆ';
-			case 'enums.ecRelation.wife': return 'ພັນລະຍາ';
-			case 'enums.ecRelation.parent': return 'ພໍ່ແມ່';
-			case 'enums.ecRelation.friend': return 'ເພື່ອນ';
-			case 'enums.ecRelation.brother': return 'ອ້າຍ/ນ້ອງຊາຍ';
-			case 'enums.ecRelation.sister': return 'ເອື້ອຍ/ນ້ອງສາວ';
-			case 'enums.ecRelation.child': return 'ລູກ';
-			case 'enums.vehicleType.car': return 'ລົດຍົນ';
-			case 'enums.vehicleType.motorcycles': return 'ລົດຈັກ';
-			case 'enums.vehicleType.lorry': return 'ລົດບັນທຸກ';
-			case 'enums.sortBy.lowToHigh': return 'ຕໍ່າຫາສູງ';
-			case 'enums.sortBy.highToLow': return 'ສູງຫາຕໍ່າ';
-			case 'enums.residentialType.flat': return 'ຫ້ອງແຖວ';
-			case 'enums.residentialType.apartment': return 'ອາພາດເມັ້ນ';
-			case 'enums.residentialType.condominium': return 'ຄອນໂດມີນຽມ';
-			case 'enums.residentialType.serviceResidence': return 'ທີ່ພັກອາໄສບໍລິການ';
-			case 'enums.residentialType.studio': return 'ສະຕູດີໂອ';
-			case 'enums.residentialType.duplex': return 'ເຮືອນດູເພຼັກ';
-			case 'enums.residentialType.townhouseCondo': return 'ຄອນໂດເຮືອນແຖວ';
-			case 'enums.residentialType.condo': return 'ຄອນໂດ / ທີ່ພັກອາໄສບໍລິການ / ເພນເຮືອນຊັ້ນສູງ';
-			case 'enums.residentialType.house': return 'ເຮືອນ';
-			case 'enums.residentialType.shoplot': return 'ຫ້ອງແຖວຮ້ານຄ້າ';
-			case 'enums.residentialType.sharing': return 'ແບ່ງປັນເຮືອນ / ຫ້ອງແຖວ';
-			case 'enums.residentialType.others': return 'ອື່ນໆ';
-			case 'enums.floorRange.high': return 'ສູງ';
-			case 'enums.floorRange.medium': return 'ປານກາງ';
-			case 'enums.floorRange.low': return 'ຕໍ່າ';
-			case 'enums.furnishings.fullyFurnished': return 'ເຟີນີເຈີຄົບຊຸດ';
-			case 'enums.furnishings.partiallyFurnished': return 'ເຟີນີເຈີບາງສ່ວນ';
-			case 'enums.furnishings.notFurnished': return 'ບໍ່ມີເຟີນີເຈີ';
-			case 'enums.commercialPropertyType.officeSpace': return 'ພື້ນທີ່ຫ້ອງການ';
-			case 'enums.commercialPropertyType.retailSpace': return 'ພື້ນທີ່ຂາຍຍ່ອຍ';
-			case 'enums.commercialPropertyType.shopLot': return 'ຫ້ອງແຖວຮ້ານຄ້າ';
-			case 'enums.commercialPropertyType.warehouseFactory': return 'ສາງ / ໂຮງງານ';
-			case 'enums.commercialPropertyType.hotelResort': return 'ໂຮງແຮມ / ຣີສອດ';
-			case 'enums.commercialPropertyType.sofo': return 'Sofo';
-			case 'enums.commercialPropertyType.soho': return 'Soho';
-			case 'enums.commercialPropertyType.sovo': return 'Sovo';
-			case 'enums.commercialPropertyType.others': return 'ອື່ນໆ';
-			case 'enums.landPropertyType.residential': return 'ທີ່ຢູ່ອາໄສ';
-			case 'enums.landPropertyType.industrial': return 'ອຸດສາຫະກຳ';
-			case 'enums.landPropertyType.agricultural': return 'ກະສິກຳ';
-			case 'enums.landPropertyType.commercial': return 'ການຄ້າ';
-			case 'enums.landPropertyType.mixedDevelopment': return 'ການພັດທະນາແບບປະສົມ';
-			case 'enums.landPropertyType.others': return 'ອື່ນໆ';
-			case 'enums.minimumRentalPeriod.sixMonths': return '6 ເດືອນ';
-			case 'enums.minimumRentalPeriod.oneYear': return '1 ປີ';
-			case 'enums.minimumRentalPeriod.oneAndHalfYears': return '1.5 ປີ';
-			case 'enums.minimumRentalPeriod.twoYears': return '2 ປີ';
-			case 'enums.minimumRentalPeriod.twoAndHalfYears': return '2.5 ປີ';
-			case 'enums.dropdownDateFilter.daily': return 'ລາຍວັນ';
-			case 'enums.dropdownDateFilter.weekly': return 'ລາຍອາທິດ';
-			case 'enums.dropdownDateFilter.monthly': return 'ລາຍເດືອນ';
-			case 'enums.dropdownDateFilter.yearly': return 'ລາຍປີ';
-			case 'enums.dropdownDateFilter.custom': return 'ກຳນົດເອງ';
-			case 'enums.bungalowType.modern': return 'ທັນສະໄໝ';
-			case 'enums.bungalowType.cottage': return 'ເຮືອນພັກ';
-			case 'enums.bungalowType.luxury': return 'ຫຼູຫຼາ';
-			case 'enums.bungalowType.ecoSmart': return 'ນິເວດ/ສະມາດ';
-			case 'enums.bungalowType.beachSide': return 'ແຄມທະເລ';
-			case 'enums.bungalowType.others': return 'ອື່ນໆ';
-			default: return null;
-		}
+		return switch (path) {
+			'common.profile' => 'ໂປຣໄຟລ໌',
+			'common.language' => 'ພາສາ',
+			'common.subscriptionPlan' => 'ແຜນການສະໝັກໃຊ້',
+			'common.contactUs' => 'ຕິດຕໍ່ພວກເຮົາ',
+			'common.termsAndConditions' => 'ເງື່ອນໄຂ ແລະ ຂໍ້ຕົກລົງ',
+			'common.aboutUs' => 'ກ່ຽວກັບພວກເຮົາ',
+			'common.logout' => 'ອອກຈາກລະບົບ',
+			'common.editProfile' => 'ແກ້ໄຂໂປຣໄຟລ໌',
+			'common.fullName' => 'ຊື່ເຕັມ',
+			'common.email' => 'ອີເມວ',
+			'common.mobileNumber' => 'ເບີໂທລະສັບມືຖື',
+			'common.address' => 'ທີ່ຢູ່',
+			'common.postalCode' => 'ລະຫັດໄປສະນີ',
+			'common.city' => 'ເມືອງ',
+			'common.country' => 'ປະເທດ',
+			'common.state' => 'ແຂວງ/ລັດ',
+			'common.password' => 'ລະຫັດຜ່ານ',
+			'common.forgotPassword' => 'ລືມລະຫັດຜ່ານ',
+			'common.tenant' => 'ຜູ້ເຊົ່າ',
+			'common.landlord' => 'ເຈົ້າຂອງທີ່ດິນ/ເຮືອນ',
+			'common.cancelRenting' => 'ຍົກເລີກການເຊົ່າ',
+			'common.startDate' => 'ວັນທີເລີ່ມຕົ້ນ',
+			'common.endDate' => 'ວັນທີສິ້ນສຸດ',
+			'common.fromDate' => 'ຈາກວັນທີ',
+			'common.toDate' => 'ເຖິງວັນທີ',
+			'common.online' => 'ອອນລາຍ',
+			'common.bankList' => 'ລາຍການທະນາຄານ',
+			'common.withdrawMethod' => 'ວິທີການຖອນເງິນ',
+			'common.uploadPaymentReceipt' => 'ອັບໂຫລດໃບຮັບເງິນ',
+			'common.offlinePaymentNote' => ({required InlineSpanBuilder note, required InlineSpanBuilder duraion}) => TextSpan(children: [ const TextSpan(text: 'ໝາຍເຫດ: '), note('ການຊຳລະເງິນຕ້ອງໄດ້ຮັບການອະນຸມັດດ້ວຍຕົນເອງໂດຍຜູ້ຄຸມລະບົບພາຍໃນ'), const TextSpan(text: ' '), duraion('24~48 ຊົ່ວໂມງ.'), ]), 
+			'common.reviews' => 'ການທົບທວນ',
+			'common.description' => 'ລາຍລະອຽດ',
+			'common.about' => 'ກ່ຽວກັບ',
+			'common.propertyTypes' => 'ປະເພດອະສັງຫາລິມະຊັບ',
+			'common.features' => 'ຄຸນສົມບັດ',
+			'common.floorPlans' => 'ແຜນຜັງຊັ້ນ',
+			'common.buildingDetails' => 'ລາຍລະອຽດອາຄານ',
+			'common.buildingName' => 'ຊື່ອາຄານ',
+			'common.propertyAddress' => 'ທີ່ຢູ່ອະສັງຫາລິມະຊັບ',
+			'common.completionYear' => 'ປີທີ່ສ້າງສຳເລັດ',
+			'common.lotNumber' => 'ເລກທີດິນ',
+			'common.residentialType' => 'ປະເພດທີ່ຢູ່ອາໄສ',
+			'common.furnishings' => 'ເຄື່ອງເຟີນີເຈີ',
+			'common.floorRange' => 'ລະດັບຊັ້ນ',
+			'common.bedrooms' => 'ຫ້ອງນອນ',
+			'common.bathrooms' => 'ຫ້ອງນໍ້າ',
+			'common.propertySize' => 'ຂະໜາດອະສັງຫາລິມະຊັບ',
+			'common.rentalPeriod' => 'ໄລຍະເວລາເຊົ່າ',
+			'common.securityDeposit' => 'ເງິນປະກັນ',
+			'common.utilityBill' => 'ໃບບິນຄ່າສາທາລະນູປະໂພກ',
+			'common.facilities' => 'ສິ່ງອຳນວຍຄວາມສະດວກ',
+			'common.amenities' => 'ເຄື່ອງອຳນວຍຄວາມສະດວກ',
+			'common.expiringReason' => 'ເຫດຜົນໝົດອາຍຸ',
+			'common.tenantDetails' => 'ລາຍລະອຽດຜູ້ເຊົ່າ',
+			'common.typeOfTenant' => 'ປະເພດຜູ້ເຊົ່າ',
+			'common.tenantName' => 'ຊື່ຜູ້ເຊົ່າ',
+			'common.nidPassport' => 'NID/ໜັງສືຜ່ານແດນ',
+			'common.nidPassportId' => '${_root.common.nidPassport} ID',
+			'common.tenantId' => 'ລະຫັດຜູ້ເຊົ່າ',
+			'common.dateOfBirth' => 'ວັນເດືອນປີເກີດ',
+			'common.gender' => 'ເພດ',
+			'common.nominee' => 'ຜູ້ຖືກແຕ່ງຕັ້ງ',
+			'common.name' => 'ຊື່',
+			'common.optional' => 'ທາງເລືອກ',
+			'common.nomineeName' => '${_root.common.nominee} ${_root.common.name}',
+			'common.nomineeEmail' => '${_root.common.nominee} ${_root.common.email}',
+			'common.nomineeMobile.short' => '${_root.common.nominee} ເບີໂທ. ສັ້ນ',
+			'common.nomineeMobile.full' => '${_root.common.nominee} ${_root.common.mobileNumber}',
+			'common.emergencyContact' => 'ຜູ້ຕິດຕໍ່ສຸກເສີນ',
+			'common.relation' => 'ຄວາມສຳພັນ',
+			'common.relationWith' => '${_root.common.relation} ກັບ',
+			'common.relationWithYou' => '${_root.common.relationWith} ທ່ານ',
+			'common.company' => 'ບໍລິສັດ',
+			'common.companyName' => '${_root.common.company} ${_root.common.name}',
+			'common.companySSMNo' => '${_root.common.company} ເລກທີ SSM',
+			'common.workplace' => 'ບ່ອນເຮັດວຽກ',
+			'common.officePhoneNo' => 'ເບີໂທລະສັບຫ້ອງການ',
+			'common.officeMobileNo' => 'ຫ້ອງການ ${_root.common.mobileNumber}',
+			'common.vehicle' => 'ຍານພາຫະນະ',
+			'common.vehiclesInfo.plain' => 'ຂໍ້ມູນຍານພາຫະນະ',
+			'common.vehiclesInfo.optional' => 'ຂໍ້ມູນຍານພາຫະນະ (${_root.common.optional})',
+			'common.vehiclesType' => '${_root.common.vehicle} ປະເພດ',
+			'common.vehicleRegistrationNo.normal' => 'ເລກທະບຽນຍານພາຫະນະ',
+			'common.vehicleRegistrationNo.short' => 'ເລກທະບຽນ',
+			'common.vehicleRegistrationNo.alt' => 'ປ້າຍທະບຽນ',
+			'common.vehicleBrand' => '${_root.common.vehicle} ຍີ່ຫໍ້',
+			'common.rentProperty' => 'ເຊົ່າອະສັງຫາລິມະຊັບ',
+			'common.propertyDetails' => 'ລາຍລະອຽດອະສັງຫາລິມະຊັບ',
+			'common.propertyId' => 'ລະຫັດອະສັງຫາລິມະຊັບ',
+			'common.propertyType' => 'ປະເພດອະສັງຫາລິມະຊັບ',
+			'common.propertyName' => 'ຊື່ອະສັງຫາລິມະຊັບ',
+			'common.paymentDetails' => 'ລາຍລະອຽດການຊຳລະເງິນ',
+			'common.monthlyRent' => 'ຄ່າເຊົ່າລາຍເດືອນ',
+			'common.thisMonthPayment' => 'ການຊຳລະເດືອນນີ້',
+			'common.totalPaidRent' => 'ຄ່າເຊົ່າທີ່ຈ່າຍທັງໝົດ',
+			'common.dueRent' => 'ຄ່າເຊົ່າທີ່ຄ້າງ',
+			'common.rentStartDate' => 'ເຊົ່າ ${_root.common.startDate}',
+			'common.rentEndDate' => 'ເຊົ່າ ${_root.common.endDate}',
+			'common.status' => 'ສະຖານະ',
+			'common.rentAgreementPdf' => 'ສັນຍາເຊົ່າ (PDF)',
+			'common.noFile' => 'ບໍ່ມີໄຟລ໌',
+			'common.tenantImageOp' => 'ຮູບພາບຜູ້ເຊົ່າ ${_root.common.optional}',
+			'common.addNewVechicle' => 'ເພີ່ມຍານພາຫະນະໃໝ່',
+			'common.uploadNidPassport' => 'ອັບໂຫລດ NID/ໜັງສືຜ່ານແດນ',
+			'common.nidPassportUploadNote' => 'ຈະຮັບສະເພາະໄຟລ໌ຮູບພາບເທົ່ານັ້ນ. ຂີດຈຳກັດໄຟລ໌ສູງສຸດ 2.5 MB.',
+			'common.search' => 'ຄົ້ນຫາ',
+			'common.sortBy' => 'ຈັດລຽງຕາມ',
+			'common.subscription' => 'ສະໝັກໃຊ້',
+			'common.downloading' => 'ກຳລັງດາວໂຫລດ...',
+			'common.downloadSuccess' => 'ດາວໂຫລດໄຟລ໌ສຳເລັດແລ້ວ!',
+			'common.addPropertyBannerTitle' => 'ກຳລັງຊອກຫາຄົນມາເຊົ່າອະສັງຫາລິມະຊັບຂອງທ່ານບໍ?',
+			'common.application' => 'ຄຳຮ້ອງສະໝັກ',
+			'common.tenantHasPaidDeposit' => 'ຜູ້ເຊົ່າໄດ້ຈ່າຍເງິນປະກັນແລ້ວ.',
+			'common.askProcessingRentApplication' => 'ທ່ານແນ່ໃຈບໍ່ວ່າຈະດຳເນີນການຄຳຮ້ອງສະໝັກເຊົ່າອະສັງຫາລິມະຊັບນີ້?',
+			'common.dateAndTime' => 'ວັນທີ ແລະ ເວລາ',
+			'common.applicationDetails' => 'ລາຍລະອຽດຄຳຮ້ອງສະໝັກ',
+			'common.depositStatus' => 'ສະຖານະເງິນປະກັນ',
+			'common.uploadRentAgreement' => 'ອັບໂຫລດສັນຍາເຊົ່າ',
+			'common.uploadFilePDF' => 'ອັບໂຫລດໄຟລ໌ (PDF)',
+			'common.askSelectRentAgreement' => 'ກະລຸນາເລືອກເອກະສານສັນຍາ.',
+			'common.landlordRentAgreementPDF' => 'ສັນຍາເຊົ່າຂອງເຈົ້າຂອງອະສັງຫາລິມະຊັບ (PDF)',
+			'common.tenantRentAgreementPDF' => 'ສັນຍາເຊົ່າຂອງຜູ້ເຊົ່າ (PDF)',
+			'common.landlordApplicationApproveNote' => ({required InlineSpanBuilder note}) => TextSpan(children: [ const TextSpan(text: 'ໝາຍເຫດ: '), note('ອະນຸມັດຄໍາຮ້ອງສະຫມັກຫຼັງຈາກຜູ້ເຊົ່າໄດ້ຊໍາລະເງິນປະກັນແລ້ວເທົ່ານັ້ນ.'), ]), 
+			'common.reasonOfRejection' => 'ເຫດຜົນທີ່ຖືກປະຕິເສດ',
+			'common.youveRejectedThisApplication' => 'ທ່ານໄດ້ປະຕິເສດຄໍາຮ້ອງສະຫມັກນີ້',
+			'common.landlordDetails' => 'ລາຍລະອຽດເຈົ້າຂອງອະສັງຫາລິມະຊັບ',
+			'common.landlordName' => 'ຊື່ເຈົ້າຂອງອະສັງຫາລິມະຊັບ',
+			'common.downloadRentAgreement' => 'ດາວໂຫລດສັນຍາເຊົ່າ',
+			'common.acceptTermsConditions' => ({required InlineSpanBuilder toc}) => TextSpan(children: [ const TextSpan(text: 'ຍອມຮັບ '), toc('ເງື່ອນໄຂ & ຂໍ້ຕົກລົງ'), ]), 
+			'common.tenantAgreementSignNote1' => ({required InlineSpanBuilder note}) => TextSpan(children: [ const TextSpan(text: 'ໝາຍເຫດ: '), note('ກະລຸນາດາວໂຫຼດ ແລະ ອ່ານສັນຍາ. ກະລຸນາສົ່ງສັນຍາທີ່ເຊັນແລ້ວໃຫ້ເຈົ້າຂອງອະສັງຫາລິມະຊັບຜ່ານ WhatsApp ຫຼື ອີເມວ.'), ]), 
+			'common.tenantAgreementSignNote2' => ({required InlineSpanBuilder note}) => TextSpan(children: [ const TextSpan(text: 'ໝາຍເຫດ: '), note('ເຈົ້າຂອງອະສັງຫາລິມະຊັບຈະອະນຸມັດຄຳຮ້ອງສະໝັກ, ເມື່ອຜູ້ເຊົ່າຈ່າຍເງິນປະກັນ, ຄ່າສາທາລະນູປະໂພກ, ແລະ ຄ່າເຊົ່າລ່ວງໜ້າໜຶ່ງເດືອນ.'), ]), 
+			'common.completeRentAgreementPdf' => ({required InlineSpanBuilder complete}) => TextSpan(children: [ const TextSpan(text: 'ສັນຍາເຊົ່າ (PDF) '), complete('ສັນຍາສຳເລັດ'), ]), 
+			'common.tenantApplicationDepositNote' => ({required InlineSpanBuilder note}) => TextSpan(children: [ const TextSpan(text: 'ໝາຍເຫດ: '), note('ເຈົ້າຂອງອະສັງຫາລິມະຊັບຈະອະນຸມັດຄຳຮ້ອງສະໝັກ, ເມື່ອຜູ້ເຊົ່າຈ່າຍເງິນປະກັນ, ຄ່າສາທາລະນູປະໂພກ, ແລະ ຄ່າເຊົ່າລ່ວງໜ້າໜຶ່ງເດືອນ.'), ]), 
+			'common.whatsapp' => 'ວັອດແອັບ',
+			'common.applicationList' => 'ລາຍການຄຳຮ້ອງສະໝັກ',
+			'common.viewDetails' => 'ເບິ່ງລາຍລະອຽດ',
+			'common.searchHint' => '${_root.common.search}...',
+			'common.home' => 'ໜ້າຫຼັກ',
+			'common.dashboard' => 'ແຜງຄວບຄຸມ',
+			'common.tenants' => 'ຜູ້ເຊົ່າ',
+			'common.maintenance' => 'ບໍາລຸງຮັກສາ',
+			'common.maintenanceList' => 'ລາຍການບໍາລຸງຮັກສາ',
+			'common.maintenanceReport' => 'ລາຍງານບໍາລຸງຮັກສາ',
+			'common.labor' => 'ກຳມະກອນ',
+			'common.applications' => 'ຄຳຮ້ອງສະໝັກ',
+			'common.rentInvitation' => 'ຄຳເຊີນເຊົ່າ',
+			'common.payment' => 'ການຊໍາລະເງິນ',
+			'common.rentPayment' => 'ການຊໍາລະຄ່າເຊົ່າ',
+			'common.depositUtilityPayment' => 'ເງິນປະກັນ & ຄ່າສາທາລະນູປະໂພກ',
+			'common.refundRequest' => 'ຄໍາຮ້ອງຂໍຄືນເງິນ',
+			'common.withdrawRequest' => 'ຄໍາຮ້ອງຂໍຖອນເງິນ',
+			'common.myProperty' => 'ອະສັງຫາລິມະຊັບຂອງຂ້ອຍ',
+			'common.myRent' => 'ການເຊົ່າຂອງຂ້ອຍ',
+			'common.wishlist' => 'ລາຍການທີ່ມັກ',
+			'common.properties' => 'ອະສັງຫາລິມະຊັບ',
+			'common.allProperties' => 'ອະສັງຫາລິມະຊັບທັງໝົດ',
+			'common.totalPropery' => 'ອະສັງຫາລິມະຊັບທັງໝົດ',
+			'common.occupied' => 'ມີຜູ້ຢູ່',
+			'common.vacant' => 'ຫວ່າງ',
+			'common.accounting' => 'ບັນຊີ',
+			'common.totalIncome' => 'ລາຍຮັບທັງໝົດ',
+			'common.totalExpense' => 'ຄ່າໃຊ້ຈ່າຍທັງໝົດ',
+			'common.currentBalance' => 'ຍອດເງິນປະຈຸບັນ',
+			'common.totalWithdrawal' => 'ລວມ (ການຖອນເງິນ)',
+			'common.totalProperties' => 'ອະສັງຫາລິມະຊັບທັງໝົດ',
+			'common.totalTenant' => 'ຜູ້ເຊົ່າທັງໝົດ',
+			'common.totalRentPaid' => 'ຄ່າເຊົ່າທີ່ຈ່າຍທັງໝົດ',
+			'common.totalRentDue' => 'ຄ່າເຊົ່າທີ່ຄ້າງທັງໝົດ',
+			'common.totalApplication' => 'ຄຳຮ້ອງສະໝັກທັງໝົດ',
+			'common.pendingApplication' => 'ຄຳຮ້ອງສະໝັກທີ່ລໍຖ້າ',
+			'common.processingApplication' => 'ຄຳຮ້ອງສະໝັກທີ່ກຳລັງດຳເນີນການ',
+			'common.approveApplication' => 'ຄຳຮ້ອງສະໝັກທີ່ຖືກອະນຸມັດ',
+			'common.rejectApplication' => 'ຄຳຮ້ອງສະໝັກທີ່ຖືກປະຕິເສດ',
+			'common.maintenanceCost' => 'ຄ່າບໍາລຸງຮັກສາ',
+			'common.transactionSummary' => 'ສະຫຼຸບການເຮັດທຸລະກຳ',
+			'common.maintenanceRequest' => 'ຄໍາຮ້ອງຂໍບໍາລຸງຮັກສາ',
+			'common.notifications' => 'ການແຈ້ງເຕືອນ',
+			'common.myProperties' => 'ອະສັງຫາລິມະຊັບຂອງຂ້ອຍ',
+			'common.recommendationProperties' => 'ອະສັງຫາລິມະຊັບແນະນຳ',
+			'common.laborList' => 'ລາຍການກຳມະກອນ',
+			'common.addLabor' => 'ເພີ່ມກຳມະກອນ',
+			'common.laborDetails' => 'ລາຍລະອຽດກຳມະກອນ',
+			'common.laborSalary' => 'ເງິນເດືອນກຳມະກອນ',
+			'common.editLabor' => 'ແກ້ໄຂກຳມະກອນ',
+			'common.addNewLabor' => 'ເພີ່ມກຳມະກອນໃໝ່',
+			'common.enterAmount' => 'ໃສ່ຈຳນວນເງິນ',
+			'common.maintenanceDetails' => 'ລາຍລະອຽດການບໍາລຸງຮັກສາ',
+			'common.laborName' => 'ຊື່ກຳມະກອນ',
+			'common.comment' => 'ຄໍາເຫັນ',
+			'common.image' => 'ຮູບພາບ',
+			'common.complete' => 'ສຳເລັດ',
+			'common.details' => 'ລາຍລະອຽດ',
+			'common.title' => 'ຫົວຂໍ້',
+			'common.date' => 'ວັນທີ',
+			'common.reason' => 'ເຫດຜົນ',
+			'common.edit' => 'ແກ້ໄຂ',
+			'common.property' => 'ອະສັງຫາລິມະຊັບ',
+			'common.completeYourProfile' => 'ສຳເລັດໂປຣໄຟລ໌ຂອງທ່ານ',
+			'common.profileImage' => 'ຮູບໂປຣໄຟລ໌',
+			'common.imagePickHint' => 'ສະເພາະຮູບພາບ JPEG & PNG ທີ່ມີຂະໜາດສູງສຸດ 120x120 ພິກເຊລ.',
+			'common.invoiceId' => 'ລະຫັດໃບແຈ້ງໜີ້',
+			'common.depositAmount' => 'ຈຳນວນເງິນປະກັນ',
+			'common.landlordPhone' => 'ເບີໂທລະສັບເຈົ້າຂອງອະສັງຫາລິມະຊັບ',
+			'common.rentalAdvance' => 'ຄ່າເຊົ່າ (ລ່ວງໜ້າ)',
+			'common.totalAmount' => 'ຈຳນວນເງິນທັງໝົດ',
+			'common.rentAmount' => 'ຈຳນວນຄ່າເຊົ່າ',
+			'common.adminCharge' => 'ຄ່າບໍລິການຜູ້ຄຸມລະບົບ',
+			'common.editAccount' => 'ແກ້ໄຂບັນຊີ',
+			'common.addNewAccount' => 'ເພີ່ມບັນຊີໃໝ່',
+			'common.transactionId' => 'ລະຫັດທຸລະກຳ',
+			'common.transactionType' => 'ປະເພດທຸລະກຳ',
+			'common.requestDate' => 'ວັນທີຮ້ອງຂໍ',
+			'common.amount' => 'ຈຳນວນ',
+			'common.fee' => 'ຄ່າທຳນຽມ',
+			'common.paymentStatus' => 'ສະຖານະການຊຳລະເງິນ',
+			'common.generatedTime' => 'ເວລາສ້າງ',
+			'common.systemGeneratedReportHint' => ({required InlineSpan appName}) => TextSpan(children: [ const TextSpan(text: 'ນີ້ແມ່ນລາຍງານທີ່ສ້າງໂດຍລະບົບຂອງ '), appName, ]), 
+			'common.withdrawHistory' => 'ປະຫວັດການຖອນເງິນ',
+			'common.history' => 'ປະຫວັດ',
+			'common.withdrawAmount' => 'ຈຳນວນເງິນຖອນ',
+			'common.availableBalance' => 'ຍອດເງິນທີ່ສາມາດໃຊ້ໄດ້',
+			'common.withdrawCharge' => 'ຄ່າທຳນຽມການຖອນ',
+			'common.paymentMethod' => 'ວິທີການຊຳລະເງິນ',
+			'common.requestSendSuccess' => 'ສົ່ງຄຳຮ້ອງຂໍສຳເລັດແລ້ວ!',
+			'common.paymentReceiptSubmitSuccess' => 'ສົ່ງໃບຮັບເງິນສຳເລັດແລ້ວ.',
+			'common.refundReason' => 'ເຫດຜົນການຄືນເງິນ',
+			'common.note' => 'ໝາຍເຫດ',
+			'common.refundReceiveSuccess' => 'ໄດ້ຮັບການຄືນເງິນສຳເລັດແລ້ວ.',
+			'common.downloadPaymentReceipt' => 'ດາວໂຫລດໃບຮັບເງິນ',
+			'common.invoice' => 'ໃບແຈ້ງໜີ້',
+			'common.selectPropertyToSeeInvoice' => 'ເລືອກອະສັງຫາລິມະຊັບເພື່ອເບິ່ງເລກໃບແຈ້ງໜີ້...',
+			'common.bankAccName' => 'ຊື່ບັນຊີທະນາຄານ',
+			'common.bankName' => 'ຊື່ທະນາຄານ',
+			'common.bankAccNum' => 'ເລກບັນຊີທະນາຄານ',
+			'common.thankYou' => 'ຂອບໃຈ!',
+			'common.basicInfo' => 'ຂໍ້ມູນພື້ນຖານ',
+			'common.descriptionPricing' => 'ລາຍລະອຽດ & ລາຄາ',
+			'common.contact' => 'ຕິດຕໍ່',
+			'common.photos' => 'ຮູບພາບ',
+			'common.successfullySubmitted' => 'ສົ່ງສຳເລັດແລ້ວ!',
+			'common.editProperty' => 'ແກ້ໄຂອະສັງຫາລິມະຊັບ',
+			'common.addNewProperty' => 'ເພີ່ມອະສັງຫາລິມະຊັບໃໝ່',
+			'common.propertyManageRequestSuccess' => 'ໂຄສະນາຂອງທ່ານໄດ້ຖືກສົ່ງເພື່ອທົບທວນແລ້ວ.',
+			'common.postAnotherProperty' => 'ລົງໂຄສະນາອະສັງຫາລິມະຊັບອື່ນ',
+			'common.browseYourProperty' => 'ເບິ່ງອະສັງຫາລິມະຊັບຂອງທ່ານ',
+			'common.stepIndicator' => ({required InlineSpan step, required InlineSpan totalSteps}) => TextSpan(children: [ const TextSpan(text: 'ຂັ້ນຕອນທີ '), step, const TextSpan(text: ' ຈາກ '), totalSteps, ]), 
+			'common.whatWouldYouLikeToPost' => 'ທ່ານຕ້ອງການລົງໂຄສະນາຫຍັງ?',
+			'common.category' => 'ປະເພດ',
+			'common.invalidCategory' => 'ປະເພດບໍ່ຖືກຕ້ອງ',
+			'common.unitNumber' => 'ເລກທີໜ່ວຍ',
+			'common.sqft' => 'ຕາລາງຟຸດ.',
+			'common.propertySizeMustBeGreaterThan0' => 'ຂະໜາດອະສັງຫາລິມະຊັບຄວນໃຫຍ່ກວ່າສູນ',
+			'common.whatAreTheFacility' => 'ສິ່ງອຳນວຍຄວາມສະດວກມີຫຍັງແດ່?',
+			'common.whatAreTheAmenity' => 'ເຄື່ອງອຳນວຍຄວາມສະດວກມີຫຍັງແດ່?',
+			'common.parkingLot' => 'ບ່ອນຈອດລົດ',
+			'common.houseType' => 'ປະເພດເຮືອນ',
+			'common.value' => 'ມູນຄ່າ',
+			'common.unitLotSize' => 'ຂະໜາດໜ່ວຍ / ຕອນ',
+			'common.landSize' => 'ຂະໜາດທີ່ດິນ',
+			'common.acres' => 'ເອເຄີ',
+			'common.roomSize' => 'ຂະໜາດຫ້ອງ',
+			'common.askTenantPreference' => 'ທ່ານມັກຜູ້ເຊົ່າແບບໃດ?',
+			'common.couple' => 'ຄູ່ຮັກ',
+			'common.describeTheProperty' => ({required String propertyType}) => 'ອະທິບາຍ ${propertyType}',
+			'common.adTitle' => 'ຫົວຂໍ້ໂຄສະນາ',
+			'common.minimumRentalPeriod' => 'ໄລຍະເວລາເຊົ່າຂັ້ນຕໍ່າ',
+			'common.whatsappNumber' => '${_root.common.whatsapp} ເບີໂທ',
+			'common.hideOrDisplayEmail' => 'ເຊື່ອງ ຫຼື ສະແດງທີ່ຢູ່ອີເມວ',
+			'common.thankYouForPostingProperty' => ({required String appName}) => 'ຂອບໃຈທີ່ໂພສອະສັງຫາລິມະຊັບໃນ ${appName}!',
+			'common.propertyList' => 'ລາຍການອະສັງຫາລິມະຊັບ',
+			'common.newInviteRent' => 'ຄຳເຊີນເຊົ່າໃໝ່',
+			'common.rentAgreement' => 'ສັນຍາເຊົ່າ',
+			'common.rentDetails' => 'ລາຍລະອຽດການເຊົ່າ',
+			'common.landlordRentInvitationPendingNote' => ({required InlineSpanBuilder note}) => TextSpan(children: [ const TextSpan(text: 'ໝາຍເຫດ: '), note('ກະລຸນາລໍຖ້າໃຫ້ຜູ້ເຊົ່າຕົກລົງຮັບຄຳເຊີນ.'), ]), 
+			'common.rent' => 'ຄ່າເຊົ່າ',
+			'common.editTenant' => 'ແກ້ໄຂຜູ້ເຊົ່າ',
+			'common.addNewTenant' => 'ເພີ່ມຜູ້ເຊົ່າໃໝ່',
+			'common.shareInstallLink' => 'ແບ່ງປັນລິ້ງການຕິດຕັ້ງ',
+			'common.tenantList' => 'ລາຍການຜູ້ເຊົ່າ',
+			'common.editMaintenanceRequest' => 'ແກ້ໄຂຄໍາຮ້ອງຂໍບໍາລຸງຮັກສາ',
+			'common.addNewMaintenance' => 'ເພີ່ມການບໍາລຸງຮັກສາໃໝ່',
+			'common.landlordId' => 'ລະຫັດເຈົ້າຂອງອະສັງຫາລິມະຊັບ',
+			'common.tenantAgrementUnderReviewNote' => ({required InlineSpanBuilder note}) => TextSpan(children: [ const TextSpan(text: 'ໝາຍເຫດ '), note('ສັນຍາຂອງທ່ານກຳລັງຖືກທົບທວນ. ກະລຸນາລໍຖ້າໃຫ້ເຈົ້າຂອງອະສັງຫາລິມະຊັບອະນຸມັດການເຊົ່າຂອງທ່ານ.'), ]), 
+			'common.editReview' => 'ແກ້ໄຂການທົບທວນ',
+			'common.writeAReview' => 'ຂຽນການທົບທວນ',
+			'common.selectRating' => 'ເລືອກຄະແນນ',
+			'common.enterYourOpinion' => 'ໃສ່ຄວາມຄິດເຫັນຂອງທ່ານ',
+			'common.askToEnterReviewMsg' => 'ກະລຸນາໃສ່ຂໍ້ຄວາມທົບທວນ',
+			'common.pressBackAgainToExit' => 'ກົດກັບຄືນອີກຄັ້ງເພື່ອອອກ.',
+			'common.selectPaymentMethod' => 'ເລືອກວິທີການຊໍາລະເງິນ',
+			'common.filter' => 'ກອງ',
+			'common.perMonth' => '/ຕໍ່ເດືອນ',
+			'common.searchHintWithAppName' => ({required String appName}) => 'ຄົ້ນຫາທຸກຢ່າງໃນ ${appName}...',
+			'common.propertyInfo' => 'ຂໍ້ມູນອະສັງຫາລິມະຊັບ',
+			'common.units' => 'ໜ່ວຍ',
+			'common.depositPeriod' => 'ໄລຍະເວລາເງິນປະກັນ',
+			'common.facilitiesList' => 'ລາຍການສິ່ງອຳນວຍຄວາມສະດວກ',
+			'common.facility' => 'ສິ່ງອຳນວຍຄວາມສະດວກ',
+			'common.amenity' => 'ເຄື່ອງອຳນວຍຄວາມສະດວກ',
+			'common.amenitiesList' => 'ລາຍການເຄື່ອງອຳນວຍຄວາມສະດວກ',
+			'common.addNewFacility' => 'ເພີ່ມສິ່ງອຳນວຍຄວາມສະດວກໃໝ່',
+			'common.editFacility' => 'ແກ້ໄຂສິ່ງອຳນວຍຄວາມສະດວກ',
+			'common.facilityName' => 'ຊື່ສິ່ງອຳນວຍຄວາມສະດວກ',
+			'common.amenityName' => 'ຊື່ເຄື່ອງອຳນວຍຄວາມສະດວກ',
+			'common.addNewAmenity' => 'ເພີ່ມເຄື່ອງອຳນວຍຄວາມສະດວກໃໝ່',
+			'common.editAmenity' => 'ແກ້ໄຂເຄື່ອງອຳນວຍຄວາມສະດວກ',
+			'common.family' => 'ຄອບຄົວ',
+			'common.lateFee' => 'ຄ່າທຳນຽມຊ້າ',
+			'common.lateFeeAfterDays' => '${_root.common.lateFee} ຫຼັງ (ວັນ)',
+			'common.propertyPricing' => ({required String propertyType}) => '${propertyType} ລາຄາ',
+			'common.thankYouSoMuchYouHaveJustPublishedYourProperty' => 'ຂອບໃຈຫຼາຍໆ ທ່ານຫາກໍໂພສອະສັງຫາລິມະຊັບຂອງທ່ານແລ້ວ',
+			'common.titleAndDescription' => 'ຫົວຂໍ້ & ລາຍລະອຽດ',
+			'common.rentPricing' => 'ລາຄາຄ່າເຊົ່າ',
+			'common.step' => 'ຂັ້ນຕອນ',
+			'common.of' => 'ຂອງ',
+			'common.pricing' => 'ລາຄາ',
+			'common.sameRentForAllUnit' => 'ຄ່າເຊົ່າເທົ່າກັນສໍາລັບທຸກຫນ່ວຍ',
+			'common.unit' => 'ໜ່ວຍ',
+			'common.pleaseSelectAnUnitFirst' => 'ກະລຸນາເລືອກໜ່ວຍກ່ອນ.',
+			'common.saleAmount' => 'ຈຳນວນຂາຍ',
+			'common.selectCategory' => 'ເລືອກປະເພດ',
+			'common.pleaseSelectACategory' => 'ກະລຸນາເລືອກປະເພດ',
+			'common.pleaseEnterAdTitle' => 'ກະລຸນາໃສ່ຫົວຂໍ້ໂຄສະນາ',
+			'common.addCoverPhoto' => 'ເພີ່ມຮູບໜ້າປົກ',
+			'common.findAProperty' => 'ຊອກຫາອະສັງຫາລິມະຊັບ',
+			'common.categories' => 'ປະເພດ',
+			'common.recmmendedProperties' => 'ອະສັງຫາລິມະຊັບທີ່ແນະນຳ',
+			'common.recentSearch' => 'ການຄົ້ນຫາຫຼ້າສຸດ',
+			'common.pleaseEnterYourAccountNumber' => 'ກະລຸນາໃສ່ເລກບັນຊີຂອງທ່ານ.',
+			'common.pleaseSelectALanguageToContinue' => 'ກະລຸນາເລືອກພາສາເພື່ອສືບຕໍ່.',
+			'common.subscribe' => 'ສະໝັກໃຊ້',
+			'common.noFacilitiesFound' => 'ບໍ່ພົບສິ່ງອຳນວຍຄວາມສະດວກ!',
+			'common.invalidLaborDetailsPleaseTryAgain' => 'ລາຍລະອຽດກຳມະກອນບໍ່ຖືກຕ້ອງ, ກະລຸນາລອງໃໝ່',
+			'common.maintenanceWork' => 'ວຽກງານບໍາລຸງຮັກສາ',
+			'common.selectLabor' => 'ເລືອກກຳມະກອນ',
+			'common.enterMaintenanceCost' => 'ໃສ່ຄ່າບໍາລຸງຮັກສາ',
+			'common.pleaseEnterMaintenanceCost' => 'ກະລຸນາໃສ່ຄ່າບໍາລຸງຮັກສາ',
+			'common.writeComment' => 'ຂຽນຄໍາເຫັນ',
+			'common.maintenancePending' => 'ການບຳລຸງຮັກສາທີ່ລໍຖ້າ',
+			'common.yourEarnings' => 'ລາຍໄດ້ຂອງທ່ານ',
+			'common.totalPaid' => 'ຈ່າຍທັງໝົດ',
+			'common.linkANewBankAccount' => 'ເຊື່ອມຕໍ່ບັນຊີທະນາຄານໃໝ່',
+			'common.payoutRequest' => 'ຄໍາຮ້ອງຂໍຈ່າຍເງິນອອກ',
+			'exceptions.somethingWentWrong' => 'ມີບາງຢ່າງຜິດພາດ, ກະລຸນາລອງໃໝ່',
+			'exceptions.noNidPassport' => 'ບໍ່ໄດ້ໃຫ້ຮູບພາບ NID/ໜັງສືຜ່ານແດນ.',
+			'exceptions.noRentPropertyFound' => 'ບໍ່ພົບອະສັງຫາລິມະຊັບໃຫ້ເຊົ່າສຳລັບຜູ້ເຊົ່າຜູ້ນີ້.',
+			'exceptions.noPropertyFoundWithKeyWord' => 'ບໍ່ພົບອະສັງຫາລິມະຊັບ!\nກະລຸນາລອງຄົ້ນຫາດ້ວຍຄຳສັບອື່ນ',
+			'exceptions.noSubscriptionFoundRefreshPage' => 'ບໍ່ພົບແຜນການສະໝັກໃຊ້!\nກະລຸນາໂຫຼດໜ້າຄືນໃໝ່ ແລະ ລອງໃໝ່.',
+			'exceptions.invalidApiDataRefreshPage' => ({required String dataType}) => 'ຂໍ້ມູນ ${dataType} ບໍ່ຖືກຕ້ອງ! ກະລຸນາໂຫຼດໜ້າຄືນໃໝ່ ແລະ ລອງໃໝ່.',
+			'exceptions.invalidDownloadUrl' => 'ລິ້ງດາວໂຫລດບໍ່ຖືກຕ້ອງ!',
+			'exceptions.failedToSaveFile' => ({required String error}) => 'ບໍ່ສາມາດບັນທຶກໄຟລ໌ໄດ້! ${error}',
+			'exceptions.errorOpeningFile' => ({required String error}) => 'ເກີດຂໍ້ຜິດພາດໃນການເປີດໄຟລ໌! ${error}',
+			'exceptions.noVehicleInfoProvided' => 'ບໍ່ໄດ້ໃຫ້ຂໍ້ມູນຍານພາຫະນະ.',
+			'exceptions.yourApplicationRejected' => 'ຄຳຮ້ອງສະໝັກຂອງທ່ານໄດ້ຖືກປະຕິເສດ',
+			'exceptions.noApplicationFoundHint.template' => ({required String subject}) => 'ບໍ່ພົບຄຳຮ້ອງສະໝັກ!\n${subject} ຈະສະແດງຢູ່ນີ້ເມື່ອມີ.',
+			'exceptions.noApplicationFoundHint.subjects.tenant' => 'ຄຳຮ້ອງສະໝັກຂອງທ່ານ',
+			'exceptions.noApplicationFoundHint.subjects.landlord' => 'ຄຳຮ້ອງສະໝັກຂອງຜູ້ເຊົ່າ',
+			'exceptions.noPropertyFoundHint.landlordHome' => 'ບໍ່ພົບອະສັງຫາລິມະຊັບ!\nກະລຸນາລອງເພີ່ມອະສັງຫາລິມະຊັບເພື່ອເບິ່ງຢູ່ນີ້.',
+			'exceptions.noPropertyFoundHint.tenantRecommended' => 'ບໍ່ພົບອະສັງຫາລິມະຊັບແນະນຳ\nກະລຸນາລອງໃໝ່ພາຍຫຼັງ.',
+			'exceptions.noPropertyFoundHint.tenantAllProperty' => 'ອະສັງຫາລິມະຊັບບໍ່ພ້ອມໃຫ້ບໍລິການ\nກະລຸນາລອງໃໝ່ພາຍຫຼັງ.',
+			'exceptions.noImageProvided' => 'ບໍ່ໄດ້ໃຫ້ຮູບພາບ',
+			'exceptions.noStatusMaintenantFound.landlord' => ({required Object status}) => 'ບໍ່ພົບການບໍາລຸງຮັກສາ ${status}.',
+			'exceptions.noStatusMaintenantFound.tenant' => 'ບໍ່ພົບການບໍາລຸງຮັກສາ! ທ່ານສາມາດສ້າງຄຳຮ້ອງຂໍບໍາລຸງຮັກສາເພື່ອເບິ່ງຢູ່ນີ້.',
+			'exceptions.noDepositFound' => 'ບໍ່ພົບເງິນປະກັນ!\nທ່ານສາມາດເບິ່ງເງິນປະກັນເມື່ອມີ.',
+			'exceptions.noRentPaymentFound' => 'ບໍ່ພົບການຊຳລະຄ່າເຊົ່າ!\nທ່ານສາມາດເບິ່ງການຊຳລະຄ່າເຊົ່າເມື່ອມີ.',
+			'exceptions.transactionSummaryApiException' => 'ບໍ່ສາມາດດຶງຂໍ້ມູນສະຫຼຸບການເຮັດທຸລະກຳໄດ້.',
+			'exceptions.noWithdrawRequestFound' => 'ບໍ່ພົບຄຳຮ້ອງຂໍ!\nກະລຸນາລອງສ້າງຄຳຮ້ອງຂໍຖອນເງິນເພື່ອເບິ່ງຢູ່ນີ້.',
+			'exceptions.withdrawRequestNotApproved' => 'ຄຳຮ້ອງຂໍຖອນເງິນນີ້ບໍ່ໄດ້ຮັບການອະນຸມັດ!.',
+			'exceptions.nonZeroError' => 'ກະລຸນາໃສ່ຈຳນວນທີ່ຖືກຕ້ອງຫຼາຍກວ່າສູນ.',
+			'exceptions.minAmountError' => ({required String minValue}) => 'ຈຳນວນຕ້ອງມີຢ່າງໜ້ອຍ ${minValue}.',
+			'exceptions.maxAmountError' => ({required String maxValue}) => 'ຈຳນວນຕ້ອງບໍ່ເກີນ ${maxValue}.',
+			'exceptions.selectPaymentMethodHint' => 'ກະລຸນາເລືອກວິທີການຊຳລະເງິນກ່ອນ.',
+			'exceptions.noStatusRefundReqFound.landlord' => ({required Object status}) => 'ບໍ່ພົບຄຳຮ້ອງຂໍຄືນເງິນ ${status}!\nທ່ານສາມາດເບິ່ງຄຳຮ້ອງຂໍຄືນເງິນຢູ່ນີ້ເມື່ອມີ.',
+			'exceptions.noStatusRefundReqFound.tenant' => 'ບໍ່ພົບຄຳຮ້ອງຂໍຄືນເງິນ!\nທ່ານສາມາດສ້າງຄຳຮ້ອງຂໍຄືນເງິນເພື່ອເບິ່ງຢູ່ນີ້.',
+			'exceptions.refundRequestHint.inTenantList' => 'ຜູ້ເຊົ່າຈະອະນຸມັດການຄືນເງິນເມື່ອລາວໄດ້ຮັບເງິນຄືນ',
+			'exceptions.refundRequestHint.tenantReqSuccess' => 'ພວກເຮົາຈະທົບທວນຄຳຮ້ອງຂໍຄືນເງິນ ແລະ ອະນຸມັດພາຍໃນ 24 ຊົ່ວໂມງ.',
+			'exceptions.oneToTenRequiredField' => ({required String value}) => 'ກະລຸນາເລືອກຈຳນວນຂອງ ${value}',
+			'exceptions.invalidDateRange' => 'ຊ່ວງວັນທີບໍ່ຖືກຕ້ອງ.',
+			'exceptions.valueMustBeGreaterThanZero' => ({required String value}) => '${value} ຕ້ອງຫຼາຍກວ່າສູນ.',
+			'exceptions.editProperty.rentalChange' => 'ອະສັງຫາລິມະຊັບໃຫ້ເຊົ່າແມ່ນກຳລັງປ່ຽນແປງ. ມັນຕ້ອງຖືກຕ້ອງ (ມີຜົນ) ສຳລັບການຊຳລະຄ່າເຊົ່າຂອງເດືອນຖັດໄປເທົ່ານັ້ນ.',
+			'exceptions.editProperty.deleteOnRent' => 'ອະສັງຫາລິມະຊັບຂອງທ່ານຖືກເຊົ່າໂດຍຜູ້ເຊົ່າແລ້ວ. ບໍ່ສາມາດລຶບໄດ້ຈົນກວ່າຈະຍ້າຍຜູ້ເຊົ່າອອກກ່ອນ',
+			'exceptions.editProperty.alreayRented' => 'ອະສັງຫາລິມະຊັບນີ້ຖືກເຊົ່າແລ້ວ. ກະລຸນາລອງໃໝ່ພາຍຫຼັງ.\nຫຼືທ່ານສາມາດຕິດຕໍ່ເຈົ້າຂອງອະສັງຫາລິມະຊັບເພື່ອຂໍຂໍ້ມູນເພີ່ມເຕີມ.',
+			'exceptions.rentInvitation.landlordNoRentInvitation' => 'ບໍ່ພົບຄຳເຊີນເຊົ່າ!\nກະລຸນາລອງສ້າງຄຳເຊີນເຊົ່າເພື່ອເບິ່ງຢູ່ນີ້.',
+			'exceptions.rentInvitation.tenantNoRentInvitation' => 'ບໍ່ພົບຄຳເຊີນເຊົ່າ!\nທ່ານສາມາດເບິ່ງຄຳເຊີນເຊົ່າຢູ່ນີ້ເມື່ອມີ.',
+			'exceptions.notenantFoundList' => 'ບໍ່ມີຜູ້ເຊົ່າ!\nກະລຸນາລອງເພີ່ມຜູ້ເຊົ່າເພື່ອເບິ່ງຢູ່ນີ້.',
+			'exceptions.noFeaturesProvided' => 'ບໍ່ໄດ້ໃຫ້ຄຸນສົມບັດ.',
+			'exceptions.noNotificationFound' => 'ບໍ່ມີການແຈ້ງເຕືອນ.\nທ່ານສາມາດເບິ່ງການແຈ້ງເຕືອນຂອງທ່ານຢູ່ນີ້ເມື່ອມີ.',
+			'exceptions.noFacilitiesFound' => 'ບໍ່ພົບສິ່ງອຳນວຍຄວາມສະດວກ.',
+			'exceptions.noAmenitiesFound' => 'ບໍ່ພົບເຄື່ອງອຳນວຍຄວາມສະດວກ!',
+			'exceptions.noLaborFound' => 'ບໍ່ພົບກຳມະກອນ\nກະລຸນາລອງໃໝ່ພາຍຫຼັງ.',
+			'exceptions.areYouSureYouWantToRemoveThisUnit' => 'ທ່ານແນ່ໃຈບໍ່ວ່າຕ້ອງການລຶບໜ່ວຍນີ້?',
+			'prompt.logout.title' => _root.common.logout,
+			'prompt.logout.message' => 'ທ່ານແນ່ໃຈບໍ່ວ່າຈະອອກຈາກລະບົບ?',
+			'prompt.application.rejectTitle' => 'ເປັນຫຍັງທ່ານຈຶ່ງປະຕິເສດຄໍາຮ້ອງສະໝັກນີ້?',
+			'prompt.application.applicationSent.successfully' => 'ສົ່ງຄໍາຮ້ອງສະໝັກສຳເລັດແລ້ວ!',
+			'prompt.application.applicationSent.sucessDescription' => 'ທ່ານສາມາດເບິ່ງຄໍາຮ້ອງສະໝັກນີ້ໃນລາຍການຄໍາຮ້ອງສະໝັກຂອງທ່ານ',
+			'prompt.labor.delete.title' => 'ລຶບກຳມະກອນ?',
+			'prompt.labor.delete.description' => 'ທ່ານແນ່ໃຈບໍ່ວ່າຈະລຶບກຳມະກອນຜູ້ນີ້?',
+			'prompt.maintenanceRequest.rejectTitle' => 'ເປັນຫຍັງຄໍາຮ້ອງຂໍນີ້ຈຶ່ງຖືກປະຕິເສດ?',
+			'prompt.maintenanceRequest.processTitle' => 'ທ່ານແນ່ໃຈບໍ່ວ່າຈະດຳເນີນການຄໍາຮ້ອງຂໍບໍາລຸງຮັກສານີ້?',
+			'prompt.maintenanceRequest.completeTitle' => 'ວຽກສຳເລັດແລ້ວບໍ?',
+			'prompt.withdrawMethod.deleteTitle' => 'ລຶບວິທີການຖອນເງິນ?',
+			'prompt.withdrawMethod.deleteDescription' => 'ທ່ານແນ່ໃຈບໍ່ວ່າຈະລຶບວິທີການຖອນເງິນນີ້?',
+			'prompt.unsavedChanges.title' => 'ທ່ານແນ່ໃຈບໍ່ວ່າຈະກັບຄືນ?',
+			'prompt.unsavedChanges.message' => 'ຟີລດ໌ທີ່ປ່ຽນແປງຈະບໍ່ຖືກບັນທຶກ!',
+			'prompt.property.delete.title' => 'ລຶບອະສັງຫາລິມະຊັບ?',
+			'prompt.property.delete.message' => 'ທ່ານແນ່ໃຈບໍ່ວ່າຈະລຶບອະສັງຫາລິມະຊັບນີ້?',
+			'prompt.rentInvitation.landlordApprove.title' => 'ທ່ານແນ່ໃຈບໍ່ວ່າຈະອະນຸມັດການເຊົ່ານີ້?',
+			'prompt.rentInvitation.landlordApprove.description' => 'ໃຫ້ແນ່ໃຈວ່າທ່ານໄດ້ທົບທວນສັນຍາທີ່ເຊັນໂດຍຜູ້ເຊົ່າແລ້ວ.',
+			'prompt.rentInvitation.tenantAccept.title' => 'ທ່ານແນ່ໃຈບໍ່ວ່າຈະຮັບຄຳເຊີນນີ້?',
+			'prompt.rentInvitation.tenantAccept.description' => 'ໃຫ້ແນ່ໃຈວ່າທ່ານໄດ້ດາວໂຫລດໄຟລ໌ສັນຍາ (PDF) ແລ້ວ!',
+			'prompt.sessionExpired.title' => 'ໝົດອາຍຸເຊສຊັນ',
+			'prompt.sessionExpired.message' => 'ເຊສຊັນຂອງທ່ານໝົດອາຍຸແລ້ວ. ກະລຸນາເຂົ້າສູ່ລະບົບໃໝ່',
+			'prompt.sessionExpired.action' => 'ເຂົ້າສູ່ລະບົບ',
+			'prompt.noInternet.title' => 'ບໍ່ມີການເຊື່ອມຕໍ່ອິນເຕີເນັດ',
+			'prompt.noInternet.message' => 'ກະລຸນາກວດສອບການເຊື່ອມຕໍ່ເຄືອຂ່າຍ Wi-Fi/ມືຖືຂອງທ່ານ ແລະລອງໃໝ່',
+			'prompt.noInternet.action' => 'ລອງໃໝ່',
+			'prompt.permissionHandler.title' => 'ຕ້ອງການການອະນຸຍາດ!',
+			'prompt.permissionHandler.message' => 'ທ່ານຈຳເປັນຕ້ອງອະນຸຍາດໃນການຕັ້ງຄ່າແອັບ. ທ່ານຕ້ອງການເປີດການຕັ້ງຄ່າດຽວນີ້ບໍ?',
+			'prompt.imagePicker.title' => 'ເລືອກທາງເລືອກ',
+			'prompt.imagePicker.gallery' => 'ຄັງຮູບພາບ',
+			'prompt.imagePicker.camera' => 'ກ້ອງຖ່າຍຮູບ',
+			'prompt.verificationDialog.title' => 'ຢືນຢັນອີເມວຂອງທ່ານ',
+			'prompt.verificationDialog.message' => 'ພວກເຮົາໄດ້ສົ່ງອີເມວລະຫັດຢືນຢັນແລ້ວ',
+			'prompt.verificationDialog.messageWithEmail' => ({required String? email}) => '${_root.prompt.verificationDialog.message} ເຖິງ ${email}',
+			'prompt.notification.clearTitle' => 'ລຶບລ້າງການແຈ້ງເຕືອນ?',
+			'prompt.notification.clearMessage' => 'ທ່ານແນ່ໃຈບໍ່ວ່າຈະລຶບລ້າງການແຈ້ງເຕືອນທັງໝົດ?',
+			'prompt.genericDeletePrompt.title' => ({required String item}) => 'ທ່ານຕ້ອງການລຶບ ${item} ນີ້ບໍ',
+			'prompt.subscriptionModal.title' => 'ການສະໝັກໃຊ້ໝົດອາຍຸ!',
+			'prompt.subscriptionModal.message' => 'ກະລຸນາສະໝັກໃຊ້ເພື່ອສືບຕໍ່.',
+			'form.fullName.label' => _root.common.fullName,
+			'form.fullName.hint' => 'ໃສ່ ${_root.common.fullName}',
+			'form.fullName.errors.required' => 'ກະລຸນາໃສ່ ${_root.common.fullName} ຂອງທ່ານ',
+			'form.email.label' => _root.common.email,
+			'form.email.hint' => 'ໃສ່ ${_root.common.email} ຂອງທ່ານ',
+			'form.email.errors.required' => 'ກະລຸນາໃສ່ທີ່ຢູ່ ${_root.common.email} ຂອງທ່ານ',
+			'form.email.errors.invalid' => '⦸ ອີເມວບໍ່ຖືກຕ້ອງ, ກະລຸນາລອງໃໝ່',
+			'form.password.label' => _root.common.password,
+			'form.password.hint' => '* * * * * * * *',
+			'form.password.errors.required' => 'ກະລຸນາໃສ່ ${_root.common.password} ຂອງທ່ານ',
+			'form.password.errors.minLength' => ({required Object count}) => 'ລະຫັດຜ່ານຕ້ອງມີຢ່າງໜ້ອຍ ${count} ຕົວອັກສອນ!',
+			'form.confirmPassword.label' => 'ຢືນຢັນ ${_root.common.password}',
+			'form.confirmPassword.hint' => '* * * * * * * *',
+			'form.confirmPassword.errors.required' => 'ກະລຸນາໃສ່ ${_root.common.password} ຂອງທ່ານ',
+			'form.confirmPassword.errors.notMatched' => 'ຢືນຢັນລະຫັດຜ່ານບໍ່ກົງກັນ!',
+			'form.mobileNumber.label' => _root.common.mobileNumber,
+			'form.mobileNumber.hint' => '(+60) 555-0123',
+			'form.mobileNumber.errors.required' => 'ກະລຸນາໃສ່ ${_root.common.mobileNumber} ຂອງທ່ານ',
+			'form.address1.label' => '${_root.common.address} 1',
+			'form.address1.hint' => 'ເລກເຮືອນ ແລະ ຊື່ຖະໜົນ',
+			'form.address1.errors.required' => 'ກະລຸນາໃສ່ ${_root.form.address1.label} ຂອງທ່ານ',
+			'form.address2.label' => '${_root.common.address} 2',
+			'form.address2.hint' => 'ອາພາດເມັ້ນ, ຊຸດ, ຫ້ອງ, ອື່ນໆ',
+			'form.address2.errors.required' => 'ກະລຸນາໃສ່ ${_root.form.address2.label} ຂອງທ່ານ',
+			'form.postalCode.label' => _root.common.postalCode,
+			'form.postalCode.hint' => 'ໃສ່ ${_root.common.postalCode}',
+			'form.postalCode.errors.required' => 'ກະລຸນາໃສ່ ${_root.common.postalCode} ຂອງທ່ານ',
+			'form.city.label' => _root.common.city,
+			'form.city.hint' => 'ໃສ່ຊື່ ${_root.common.city}.',
+			'form.city.errors.required' => 'ກະລຸນາໃສ່ຊື່ ${_root.common.city} ຂອງທ່ານ.',
+			'form.state.label' => _root.common.state,
+			'form.state.hint' => 'ໃສ່ຊື່ ${_root.common.state}.',
+			'form.state.errors.required' => 'ກະລຸນາໃສ່ຊື່ ${_root.common.state} ຂອງທ່ານ.',
+			'form.country.label' => _root.common.country,
+			'form.country.hint' => 'ເລືອກ ${_root.common.country}.',
+			'form.country.errors.required' => 'ກະລຸນາເລືອກ ${_root.common.country} ຂອງທ່ານ',
+			'form.otp.errors.required' => 'ກະລຸນາໃສ່ otp.',
+			'form.otp.errors.invalid' => 'ກະລຸນາໃສ່ otp ທີ່ຖືກຕ້ອງ.',
+			'form.title.label' => 'ຫົວຂໍ້',
+			'form.title.hint' => 'ໃສ່ຫົວຂໍ້',
+			'form.title.errors.required' => 'ກະລຸນາໃສ່ຫົວຂໍ້',
+			'form.date.label' => ({required String label}) => '${label}',
+			'form.date.hint' => ({required String label}) => 'ເລືອກ ${_root.form.date.label(label: label)}',
+			'form.date.errors.required' => ({required String label}) => 'ກະລຸນາເລືອກ ${_root.form.date.label(label: label)}',
+			'form.reason.label' => 'ເຫດຜົນ',
+			'form.reason.hint' => 'ໃສ່ເຫດຜົນ',
+			'form.reason.errors.required' => 'ກະລຸນາໃສ່ເຫດຜົນ',
+			'form.withdrawMethod.label' => _root.common.withdrawMethod,
+			'form.withdrawMethod.hint' => 'ເລືອກ ${_root.common.withdrawMethod}',
+			'form.withdrawMethod.errors.required' => 'ກະລຸນາເລືອກ ${_root.common.withdrawMethod}',
+			'form.fileField.label' => ({required String label}) => '${label}',
+			'form.fileField.hint' => ({required String label}) => 'ອັບໂຫລດ ${label}',
+			'form.fileField.errors.required' => ({required String label}) => 'ກະລຸນາເລືອກ ${label}',
+			'form.note.label' => ({required String note}) => '${note}',
+			'form.note.hint' => ({required String note}) => 'ໃສ່ ${_root.form.note.label(note: note)}',
+			'form.note.errors.required' => ({required String note}) => 'ກະລຸນາໃສ່ ${_root.form.note.label(note: note)}',
+			'form.gender.label' => _root.common.gender,
+			'form.gender.hint' => 'ເລືອກ ${_root.common.gender}',
+			'form.gender.errors.required' => 'ກະລຸນາເລືອກ ${_root.common.gender}',
+			'form.anyField.label' => ({required String label}) => '${label}',
+			'form.anyField.hint' => ({required String label}) => 'ໃສ່ ${_root.form.anyField.label(label: label)}',
+			'form.anyField.errors.required' => ({required String label}) => 'ກະລຸນາໃສ່ ${_root.form.anyField.label(label: label)}',
+			'form.anyField.errors.invalid' => ({required String label}) => 'ກະລຸນາໃສ່ ${_root.form.anyField.label(label: label)} ທີ່ຖືກຕ້ອງ',
+			'form.anyDropdown.label' => ({required String label}) => '${label}',
+			'form.anyDropdown.hint' => ({required String label}) => 'ເລືອກ ${_root.form.anyDropdown.label(label: label)}',
+			'form.anyDropdown.errors.required' => ({required String label}) => 'ກະລຸນາເລືອກ ${_root.form.anyDropdown.label(label: label)}',
+			'form.anyDropdown.errors.invalid' => ({required String label}) => 'ກະລຸນາເລືອກ ${_root.form.anyDropdown.label(label: label)} ທີ່ຖືກຕ້ອງ',
+			'action.next' => 'ຕໍ່ໄປ',
+			'action.getStarted' => 'ເລີ່ມຕົ້ນ',
+			'action.skip' => 'ຂ້າມ',
+			'action.select' => 'ເລືອກ',
+			'action.save' => 'ບັນທຶກ',
+			'action.signIn' => 'ເຂົ້າສູ່ລະບົບ',
+			'action.signUp' => 'ລົງທະບຽນ',
+			'action.kContinue' => 'ສືບຕໍ່',
+			'action.clearAll' => 'ລຶບລ້າງທັງໝົດ',
+			'action.cancelRenting' => _root.common.cancelRenting,
+			'action.send' => 'ສົ່ງ',
+			'action.pay' => 'ຈ່າຍ',
+			'action.remove' => 'ເອົາອອກ',
+			'action.goBack' => 'ກັບຄືນ',
+			'action.buyNow' => 'ຊື້ດຽວນີ້',
+			_ => null,
+		} ?? switch (path) {
+			'action.no' => 'ບໍ່',
+			'action.open' => 'ເປີດ',
+			'action.addProperty' => 'ເພີ່ມອະສັງຫາລິມະຊັບ',
+			'action.process' => 'ດຳເນີນການ',
+			'action.approve' => 'ອະນຸມັດ',
+			'action.reject' => 'ປະຕິເສດ',
+			'action.viewRent' => 'ເບິ່ງການເຊົ່າ',
+			'action.openNavigationMenu' => 'ເປີດເມນູການນຳທາງ',
+			'action.seeAll' => 'ເບິ່ງທັງໝົດ',
+			'action.update' => 'ອັບເດດ',
+			'action.printTransaction' => 'ພິມທຸລະກຳ',
+			'action.payoutRequest' => 'ຄໍາຮ້ອງຂໍຈ່າຍເງິນອອກ',
+			'action.addNew' => '+ ເພີ່ມໃໝ່',
+			'action.sendRequest' => 'ສົ່ງຄໍາຮ້ອງຂໍ',
+			'action.print' => 'ພິມ',
+			'action.requestForRefund' => 'ຮ້ອງຂໍຄືນເງິນ',
+			'action.previous' => 'ກ່ອນໜ້າ',
+			'action.delete' => 'ລຶບ',
+			'action.applyProperty' => 'ສະໝັກເຊົ່າອະສັງຫາລິມະຊັບ',
+			'action.viewApplication' => 'ເບິ່ງຄຳຮ້ອງສະໝັກ',
+			'action.inviteTenant' => 'ເຊີນຜູ້ເຊົ່າ',
+			'action.inviteRent' => 'ເຊີນເຊົ່າ',
+			'action.cancel' => 'ຍົກເລີກ',
+			'action.accept' => 'ຍອມຮັບ',
+			'action.submit' => 'ສົ່ງ',
+			'action.yes' => 'ແມ່ນ',
+			'action.okay' => 'ຕົກລົງ',
+			'action.confirm' => 'ຢືນຢັນ',
+			'action.apply' => 'ສະໝັກ',
+			'action.reset' => 'ຣີເຊັດ',
+			'action.retry' => 'ລອງໃໝ່',
+			'action.viewAll' => 'ເບິ່ງທັງໝົດ',
+			'action.addMore' => 'ເພີ່ມອີກ',
+			'action.done' => 'ສຳເລັດ',
+			'pages.language.appbarTitle' => '${_root.action.select} ${_root.common.language}',
+			'pages.onboard.onboardData.data1.title' => 'ຊອກຫາອະສັງຫາລິມະຊັບຂອງທ່ານ',
+			'pages.onboard.onboardData.data1.description' => 'ພວກເຮົາເຮັດໃຫ້ມັນງ່າຍດາຍທີ່ຈະຊອກຫາສະຖານທີ່ທີ່ເໝາະສົມກັບຊີວິດຂອງທ່ານ — ບໍ່ວ່າຈະເປັນຫ້ອງ, ອາພາດເມັ້ນ, ຫຼືເຮືອນ.',
+			'pages.onboard.onboardData.data2.title' => 'ອາພາດເມັ້ນໃນເມືອງ',
+			'pages.onboard.onboardData.data2.description' => 'ພວກເຮົາປະຢັດເວລາຂອງທ່ານໂດຍການຈັບຄູ່ທ່ານກັບອະສັງຫາລິມະຊັບທີ່ສົມບູນແບບຢ່າງວ່ອງໄວ ກ່ອນທີ່ມັນຈະໝົດໄປ ເພື່ອໃຫ້ທ່ານສາມາດເພີດເພີນກັບເຮືອນໃໝ່ຂອງທ່ານ, ຫຼືລົງລາຍຊື່ຂອງຕົວທ່ານເອງໂດຍບໍ່ເສຍຄ່າ.',
+			'pages.onboard.onboardData.data3.title' => 'ເຮືອນທີ່ສະດວກສະບາຍຂອງທ່ານ',
+			'pages.onboard.onboardData.data3.description' => 'ຖ້າທ່ານກຳລັງຊອກຫາບ່ອນຢູ່ອາໄສ, ລອງເບິ່ງເຮືອນໃຫ້ເຊົ່າຂອງພວກເຮົາ. ພວກເຮົາມີເຮືອນຫຼາກຫຼາຍຊະນິດໃຫ້ທ່ານເລືອກຈາກທົ່ວປະເທດ.',
+			'pages.signIn.title' => 'ຍິນດີຕ້ອນຮັບກັບຄືນ',
+			'pages.signIn.subtitle' => 'ເຂົ້າສູ່ລະບົບດຽວນີ້ເພື່ອເລີ່ມຕົ້ນການເດີນທາງທີ່ໜ້າອັດສະຈັນ.',
+			'pages.signIn.extra.rememberMe' => 'ຈື່ຂ້ອຍໄວ້',
+			'pages.signIn.extra.signUpNavigator' => ({required InlineSpanBuilder getStarted}) => TextSpan(children: [ const TextSpan(text: 'ບໍ່ມີບັນຊີ? '), getStarted(_root.action.getStarted), ]), 
+			'pages.signIn.extra.forgotPassword' => '${_root.common.forgotPassword}?',
+			'pages.forgotPassword.title' => 'ລືມລະຫັດຜ່ານ',
+			'pages.forgotPassword.subtitle' => 'ໃສ່ທີ່ຢູ່ອີເມວຂອງທ່ານເພື່ອເອົາລະຫັດຜ່ານຂອງທ່ານຄືນ.',
+			'pages.otpVerification.title' => 'ການຢືນຢັນ',
+			'pages.otpVerification.subtitle' => ({required String email}) => 'ລະຫັດ 6 ຕົວເລກໄດ້ຖືກສົ່ງໄປທີ່ທີ່ຢູ່ອີເມວຂອງທ່ານ. ${email}',
+			'pages.otpVerification.extra.codeResend.codeSendIn' => ({required Object minutes, required Object seconds}) => 'ລະຫັດຖືກສົ່ງພາຍໃນ ${minutes}:${seconds}',
+			'pages.otpVerification.extra.codeResend.resendCode' => ({required InlineSpanBuilder resendCode}) => TextSpan(children: [ const TextSpan(text: ' '), resendCode('ສົ່ງລະຫັດຄືນ'), const TextSpan(text: ' '), ]), 
+			'pages.resetPassword.title' => 'ຕັ້ງລະຫັດຜ່ານໃໝ່',
+			'pages.resetPassword.subtitle' => 'ຕັ້ງລະຫັດຜ່ານຂອງທ່ານໃໝ່ເພື່ອເອົາຄືນ ແລະເຂົ້າສູ່ລະບົບບັນຊີຂອງທ່ານ',
+			'pages.resetPassword.extra.dialog.title' => 'ປ່ຽນແປງສຳເລັດແລ້ວ!',
+			'pages.resetPassword.extra.dialog.subtitle' => 'ເຂົ້າສູ່ລະບົບດ້ວຍລະຫັດຜ່ານໃໝ່ຂອງທ່ານ.\nກຳລັງສົ່ງທ່ານໄປທີ່ໜ້າເຂົ້າສູ່ລະບົບ...',
+			'pages.signUp.title' => 'ສ້າງບັນຊີ',
+			'pages.signUp.subtitle' => 'ລົງທະບຽນດຽວນີ້ເພື່ອເລີ່ມຕົ້ນການເດີນທາງທີ່ໜ້າອັດສະຈັນ',
+			'pages.signUp.extra.signInNavigator' => ({required InlineSpanBuilder signIn}) => TextSpan(children: [ const TextSpan(text: 'ມີບັນຊີແລ້ວ? '), signIn(_root.action.signIn), ]), 
+			'pages.welcome.title' => 'ທ່ານແມ່ນໃຜ?',
+			'pages.welcome.subtitle' => 'ກະລຸນາເລືອກຕົວເລືອກລຸ່ມນີ້.',
+			'pages.welcome.extra.landlordTag' => 'ຈັດການອະສັງຫາລິມະຊັບຂອງທ່ານເອງ',
+			'pages.welcome.extra.tenantTag' => 'ເຂົ້າສູ່ລະບົບບັນຊີເຊົ່າຂອງທ່ານ',
+			'pages.aboutUs.appbarTitle' => _root.common.aboutUs,
+			'pages.termsAndConditions.appbarTitle' => _root.common.termsAndConditions,
+			'pages.notificationList.appbarTitle' => 'ການແຈ້ງເຕືອນ',
+			'pages.contactUs.appbarTitle' => _root.common.contactUs,
+			'pages.contactUs.extra.messageHint' => 'ຂໍ້ຄວາມ...',
+			'pages.cancelRenting.appbarTitle' => _root.common.cancelRenting,
+			'pages.cancelRenting.title' => 'ເປັນຫຍັງທ່ານຈຶ່ງ ${_root.common.cancelRenting}?',
+			'pages.cancelRenting.form.reason.hint' => 'ຂຽນເຫດຜົນ',
+			'pages.cancelRenting.form.reason.errors.required' => 'ກະລຸນາໃສ່ເຫດຜົນໃນການຍົກເລີກການເຊົ່າ',
+			'pages.invoiceDetails.appbarTitle' => _root.common.viewDetails,
+			'pages.offlinePayment.appbarTitle' => 'ການຊຳລະເງິນແບບອອບໄລນ໌',
+			'pages.offlinePayment.form.paymentNote.label' => 'ໝາຍເຫດການຊຳລະເງິນ (${_root.common.optional})',
+			'pages.offlinePayment.form.paymentNote.hint' => 'ໃສ່ຂໍ້ຄວາມ...',
+			'pages.offlinePayment.extra.payAmount' => ({required InlineSpan amount}) => TextSpan(children: [ const TextSpan(text: 'ຈຳນວນເງິນທີ່ຕ້ອງຈ່າຍ: '), amount, ]), 
+			'pages.offlinePayment.extra.accountHolderName' => 'ຊື່ເຈົ້າຂອງບັນຊີ',
+			'pages.offlinePayment.extra.accountNumber' => 'ເລກບັນຊີ',
+			'pages.offlinePayment.extra.swiftCode' => 'ລະຫັດ Swift',
+			'pages.offlinePayment.extra.branch' => 'ສາຂາ',
+			'pages.offlinePayment.extra.fileTypeHint' => ({required InlineSpanBuilder fileType, required InlineSpanBuilder fileSize}) => TextSpan(children: [ const TextSpan(text: 'ເລືອກໄຟລ໌ '), fileType('JPG, PNG,PDF'), const TextSpan(text: ' ຫຼື '), fileType('DOC'), const TextSpan(text: ' ເທົ່ານັ້ນ. ຂະໜາດໄຟລ໌ '), fileSize('2000 KB'), ]), 
+			'pages.paymentStatus.success.actionButton' => 'ເບິ່ງໃບແຈ້ງໜີ້',
+			'pages.paymentStatus.success.title' => _root.common.thankYou,
+			'pages.paymentStatus.success.description' => 'ພວກເຮົາຈະທົບທວນການຊຳລະເງິນ ແລະ ອະນຸມັດພາຍໃນ 24 ຊົ່ວໂມງ.',
+			'pages.paymentStatus.fail.actionButton' => 'ລອງໃໝ່',
+			'pages.paymentStatus.fail.title' => 'ໂອ້ຍ! ການຊຳລະເງິນບໍ່ສຳເລັດ',
+			'pages.paymentStatus.fail.description' => 'ທຸລະກຳຂອງທ່ານບໍ່ສຳເລັດເນື່ອງຈາກຂໍ້ຜິດພາດທາງດ້ານເຕັກນິກບາງຢ່າງ.',
+			'pages.propertyDetails.extra.landlord' => ({required InlineSpan landlordName}) => TextSpan(children: [ TextSpan(text: '${_root.common.landlord}: '), landlordName, ]), 
+			'pages.propertyDetails.extra.ratingReviews' => ({required InlineSpan rating, required InlineSpanBuilder reviews}) => TextSpan(children: [ rating, const TextSpan(text: ' '), reviews(_root.common.reviews), ]), 
+			'pages.propertyDetails.extra.features' => ({required InlineSpanBuilder fa}) => TextSpan(children: [ const TextSpan(text: 'ຄຸນສົມບັດ '), fa('(ສິ່ງອໍານວຍຄວາມສະດວກ ແລະເຄື່ອງອໍານວຍຄວາມສະດວກ)'), ]), 
+			'pages.propertyDetails.extra.selectRentalPeriod' => 'ເລືອກໄລຍະເວລາເຊົ່າ',
+			'pages.propertyDetails.extra.writeAReview' => '+ ຂຽນຄຳເຫັນ',
+			'pages.search.appbarTitle' => 'ຄົ້ນຫາ',
+			'pages.search.extra.hint' => 'ຄົ້ນຫາທີ່ດິນ, ຫ້ອງແຖວ, ຫ້ອງ...',
+			'pages.search.extra.noRecentSearch' => 'ທ່ານບໍ່ມີການຄົ້ນຫາຫຼ້າສຸດ.',
+			'pages.subscriptionPlan.appbarTitle' => 'ເລືອກແຜນຂອງທ່ານ',
+			'pages.subscriptionPlan.extra.subscriptionPaymentSuccess' => 'ຊຳລະຄ່າສະໝັກສຳເລັດແລ້ວ.\nທ່ານສາມາດເຂົ້າເຖິງຄຸນສົມບັດທີ່ສະໝັກໃຊ້ໄດ້ດຽວນີ້.',
+			'pages.landlordMaintenanceReport.totalMaintenanceCost' => ({required InlineSpan amount}) => TextSpan(children: [ const TextSpan(text: 'ຄ່າໃຊ້ຈ່າຍບໍາລຸງຮັກສາທັງໝົດ: '), amount, ]), 
+			'pages.landlordMaintenanceReport.maintenancePending' => '${_root.common.maintenance} ${_root.enums.maintenanceStatus.pending}',
+			'pages.landlordMaintenanceReport.maintenanceProcessing' => '${_root.common.maintenance} ${_root.enums.maintenanceStatus.processing}',
+			'pages.landlordMaintenanceReport.maintenanceCompleted' => '${_root.common.maintenance} ${_root.enums.maintenanceStatus.completed}',
+			'pages.landlordMaintenanceReport.maintenanceRejected' => '${_root.common.maintenance} ${_root.enums.maintenanceStatus.rejected}',
+			'enums.propertyStatus.allProperty' => 'ອະສັງຫາລິມະຊັບທັງໝົດ',
+			'enums.propertyStatus.pending' => 'ລໍຖ້າ',
+			'enums.propertyStatus.active' => 'ເຄື່ອນໄຫວ',
+			'enums.propertyStatus.inactive' => 'ບໍ່ເຄື່ອນໄຫວ',
+			'enums.propertyStatus.rejected' => 'ຖືກປະຕິເສດ',
+			'enums.propertyType.rent' => 'ເຊົ່າ',
+			'enums.propertyType.sale' => 'ຂາຍ',
+			'enums.propertyCategory.apartment' => 'ອາພາດເມັ້ນ',
+			'enums.propertyCategory.house' => 'ເຮືອນ',
+			'enums.propertyCategory.commercial' => 'ການຄ້າ',
+			'enums.propertyCategory.land' => 'ທີ່ດິນ',
+			'enums.propertyCategory.room' => 'ຫ້ອງ',
+			'enums.propertyCategory.unitOrFlat' => 'ໜ່ວຍ / ຫ້ອງແຖວ',
+			'enums.propertyCategory.bungalow' => 'ເຮືອນບັງກະໂລ',
+			'enums.propertyCategory.plot' => 'ແປງ',
+			'enums.applicationStatus.all' => 'ທັງໝົດ',
+			'enums.applicationStatus.pending' => 'ລໍຖ້າ',
+			'enums.applicationStatus.processing' => 'ກຳລັງດຳເນີນການ',
+			'enums.applicationStatus.approved' => 'ອະນຸມັດແລ້ວ',
+			'enums.applicationStatus.rejected' => 'ຖືກປະຕິເສດ',
+			'enums.myRentStatus.pending' => 'ລໍຖ້າ',
+			'enums.myRentStatus.processing' => 'ກຳລັງດຳເນີນການ',
+			'enums.myRentStatus.active' => 'ເຄື່ອນໄຫວ',
+			'enums.myRentStatus.expired' => 'ໝົດອາຍຸ',
+			'enums.myRentStatus.cancelled' => 'ຖືກຍົກເລີກ',
+			'enums.maintenanceStatus.pending' => 'ລໍຖ້າ',
+			'enums.maintenanceStatus.processing' => 'ກຳລັງດຳເນີນການ',
+			'enums.maintenanceStatus.rejected' => 'ຖືກປະຕິເສດ',
+			'enums.maintenanceStatus.completed' => 'ສຳເລັດ',
+			'enums.tenantProfileType.privateIndividual' => 'ສ່ວນຕົວ (ບຸກຄົນ)',
+			'enums.tenantProfileType.company' => 'ບໍລິສັດ',
+			'enums.tenantType.newTenant' => 'ຜູ້ເຊົ່າໃໝ່',
+			'enums.tenantType.activeTenant' => 'ຜູ້ເຊົ່າທີ່ເຄື່ອນໄຫວ',
+			'enums.tenantType.expiredTenant' => 'ຜູ້ເຊົ່າທີ່ໝົດອາຍຸ',
+			'enums.paymentStatus.all' => 'ທັງໝົດ',
+			'enums.paymentStatus.pending' => 'ລໍຖ້າ',
+			'enums.paymentStatus.paid' => 'ຈ່າຍແລ້ວ',
+			'enums.paymentStatus.unpaid' => 'ບໍ່ໄດ້ຈ່າຍ',
+			'enums.paymentStatus.rejected' => 'ຖືກປະຕິເສດ',
+			'enums.paymentStatus.refund' => 'ຄືນເງິນ',
+			'enums.paymentOptions.onlinePayment' => 'ຊຳລະເງິນອອນໄລນ໌',
+			'enums.paymentOptions.offlinePayment' => 'ຊຳລະເງິນແບບອອບໄລນ໌',
+			'enums.paymentType.securityDeposit' => 'ເງິນປະກັນ',
+			'enums.paymentType.rentPayment' => 'ຊຳລະຄ່າເຊົ່າ',
+			'enums.paymentType.subscription' => 'ການສະໝັກໃຊ້',
+			'enums.gender.male' => 'ຊາຍ',
+			'enums.gender.female' => 'ຍິງ',
+			'enums.gender.other' => 'ອື່ນໆ',
+			'enums.ecRelation.wife' => 'ພັນລະຍາ',
+			'enums.ecRelation.parent' => 'ພໍ່ແມ່',
+			'enums.ecRelation.friend' => 'ເພື່ອນ',
+			'enums.ecRelation.brother' => 'ອ້າຍ/ນ້ອງຊາຍ',
+			'enums.ecRelation.sister' => 'ເອື້ອຍ/ນ້ອງສາວ',
+			'enums.ecRelation.child' => 'ລູກ',
+			'enums.vehicleType.car' => 'ລົດຍົນ',
+			'enums.vehicleType.motorcycles' => 'ລົດຈັກ',
+			'enums.vehicleType.lorry' => 'ລົດບັນທຸກ',
+			'enums.sortBy.lowToHigh' => 'ຕໍ່າຫາສູງ',
+			'enums.sortBy.highToLow' => 'ສູງຫາຕໍ່າ',
+			'enums.residentialType.flat' => 'ຫ້ອງແຖວ',
+			'enums.residentialType.apartment' => 'ອາພາດເມັ້ນ',
+			'enums.residentialType.condominium' => 'ຄອນໂດມີນຽມ',
+			'enums.residentialType.serviceResidence' => 'ທີ່ພັກອາໄສບໍລິການ',
+			'enums.residentialType.studio' => 'ສະຕູດີໂອ',
+			'enums.residentialType.duplex' => 'ເຮືອນດູເພຼັກ',
+			'enums.residentialType.townhouseCondo' => 'ຄອນໂດເຮືອນແຖວ',
+			'enums.residentialType.condo' => 'ຄອນໂດ / ທີ່ພັກອາໄສບໍລິການ / ເພນເຮືອນຊັ້ນສູງ',
+			'enums.residentialType.house' => 'ເຮືອນ',
+			'enums.residentialType.shoplot' => 'ຫ້ອງແຖວຮ້ານຄ້າ',
+			'enums.residentialType.sharing' => 'ແບ່ງປັນເຮືອນ / ຫ້ອງແຖວ',
+			'enums.residentialType.others' => 'ອື່ນໆ',
+			'enums.floorRange.high' => 'ສູງ',
+			'enums.floorRange.medium' => 'ປານກາງ',
+			'enums.floorRange.low' => 'ຕໍ່າ',
+			'enums.furnishings.fullyFurnished' => 'ເຟີນີເຈີຄົບຊຸດ',
+			'enums.furnishings.partiallyFurnished' => 'ເຟີນີເຈີບາງສ່ວນ',
+			'enums.furnishings.notFurnished' => 'ບໍ່ມີເຟີນີເຈີ',
+			'enums.commercialPropertyType.officeSpace' => 'ພື້ນທີ່ຫ້ອງການ',
+			'enums.commercialPropertyType.retailSpace' => 'ພື້ນທີ່ຂາຍຍ່ອຍ',
+			'enums.commercialPropertyType.shopLot' => 'ຫ້ອງແຖວຮ້ານຄ້າ',
+			'enums.commercialPropertyType.warehouseFactory' => 'ສາງ / ໂຮງງານ',
+			'enums.commercialPropertyType.hotelResort' => 'ໂຮງແຮມ / ຣີສອດ',
+			'enums.commercialPropertyType.sofo' => 'Sofo',
+			'enums.commercialPropertyType.soho' => 'Soho',
+			'enums.commercialPropertyType.sovo' => 'Sovo',
+			'enums.commercialPropertyType.others' => 'ອື່ນໆ',
+			'enums.landPropertyType.residential' => 'ທີ່ຢູ່ອາໄສ',
+			'enums.landPropertyType.industrial' => 'ອຸດສາຫະກຳ',
+			'enums.landPropertyType.agricultural' => 'ກະສິກຳ',
+			'enums.landPropertyType.commercial' => 'ການຄ້າ',
+			'enums.landPropertyType.mixedDevelopment' => 'ການພັດທະນາແບບປະສົມ',
+			'enums.landPropertyType.others' => 'ອື່ນໆ',
+			'enums.minimumRentalPeriod.sixMonths' => '6 ເດືອນ',
+			'enums.minimumRentalPeriod.oneYear' => '1 ປີ',
+			'enums.minimumRentalPeriod.oneAndHalfYears' => '1.5 ປີ',
+			'enums.minimumRentalPeriod.twoYears' => '2 ປີ',
+			'enums.minimumRentalPeriod.twoAndHalfYears' => '2.5 ປີ',
+			'enums.dropdownDateFilter.daily' => 'ລາຍວັນ',
+			'enums.dropdownDateFilter.weekly' => 'ລາຍອາທິດ',
+			'enums.dropdownDateFilter.monthly' => 'ລາຍເດືອນ',
+			'enums.dropdownDateFilter.yearly' => 'ລາຍປີ',
+			'enums.dropdownDateFilter.custom' => 'ກຳນົດເອງ',
+			'enums.bungalowType.modern' => 'ທັນສະໄໝ',
+			'enums.bungalowType.cottage' => 'ເຮືອນພັກ',
+			'enums.bungalowType.luxury' => 'ຫຼູຫຼາ',
+			'enums.bungalowType.ecoSmart' => 'ນິເວດ/ສະມາດ',
+			'enums.bungalowType.beachSide' => 'ແຄມທະເລ',
+			'enums.bungalowType.others' => 'ອື່ນໆ',
+			_ => null,
+		};
 	}
 }
-

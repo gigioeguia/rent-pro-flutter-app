@@ -3,6 +3,7 @@
 ///
 // coverage:ignore-file
 // ignore_for_file: type=lint, unused_import
+// dart format off
 
 import 'package:flutter/widgets.dart';
 import 'package:intl/intl.dart';
@@ -10,25 +11,26 @@ import 'package:slang/generated.dart';
 import 'strings.g.dart';
 
 // Path: <root>
-class TranslationsCa implements Translations {
+class TranslationsCa with BaseTranslations<AppLocale, Translations> implements Translations {
 	/// You can call this constructor and build your own translation instance of this locale.
 	/// Constructing via the enum [AppLocale.build] is preferred.
 	TranslationsCa({Map<String, Node>? overrides, PluralResolver? cardinalResolver, PluralResolver? ordinalResolver, TranslationMetadata<AppLocale, Translations>? meta})
 		: assert(overrides == null, 'Set "translation_overrides: true" in order to enable this feature.'),
-		  $meta = meta ?? TranslationMetadata(
+		  _meta = meta ?? TranslationMetadata(
 		    locale: AppLocale.ca,
 		    overrides: overrides ?? {},
 		    cardinalResolver: cardinalResolver,
 		    ordinalResolver: ordinalResolver,
 		  ) {
-		$meta.setFlatMapFunction(_flatMapFunction);
+		_meta.setFlatMapFunction(_flatMapFunction);
 	}
 
 	/// Metadata for the translations of <ca>.
-	@override final TranslationMetadata<AppLocale, Translations> $meta;
+	final TranslationMetadata<AppLocale, Translations> _meta;
+	@override TranslationMetadata<AppLocale, Translations> get $meta => _meta;
 
 	/// Access flat map
-	@override dynamic operator[](String key) => $meta.getTranslation(key);
+	@override dynamic operator[](String key) => _meta.getTranslation(key);
 
 	late final TranslationsCa _root = this; // ignore: unused_field
 
@@ -36,18 +38,18 @@ class TranslationsCa implements Translations {
 	TranslationsCa $copyWith({TranslationMetadata<AppLocale, Translations>? meta}) => TranslationsCa(meta: meta ?? this.$meta);
 
 	// Translations
-	@override late final _TranslationsCommonCa common = _TranslationsCommonCa._(_root);
-	@override late final _TranslationsExceptionsCa exceptions = _TranslationsExceptionsCa._(_root);
-	@override late final _TranslationsPromptCa prompt = _TranslationsPromptCa._(_root);
-	@override late final _TranslationsFormCa form = _TranslationsFormCa._(_root);
-	@override late final _TranslationsActionCa action = _TranslationsActionCa._(_root);
-	@override late final _TranslationsPagesCa pages = _TranslationsPagesCa._(_root);
-	@override late final _TranslationsEnumsCa enums = _TranslationsEnumsCa._(_root);
+	@override late final _Translations$common$ca common = _Translations$common$ca._(_root);
+	@override late final _Translations$exceptions$ca exceptions = _Translations$exceptions$ca._(_root);
+	@override late final _Translations$prompt$ca prompt = _Translations$prompt$ca._(_root);
+	@override late final _Translations$form$ca form = _Translations$form$ca._(_root);
+	@override late final _Translations$action$ca action = _Translations$action$ca._(_root);
+	@override late final _Translations$pages$ca pages = _Translations$pages$ca._(_root);
+	@override late final _Translations$enums$ca enums = _Translations$enums$ca._(_root);
 }
 
 // Path: common
-class _TranslationsCommonCa implements TranslationsCommonEn {
-	_TranslationsCommonCa._(this._root);
+class _Translations$common$ca implements Translations$common$en {
+	_Translations$common$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
@@ -123,7 +125,7 @@ class _TranslationsCommonCa implements TranslationsCommonEn {
 	@override String get optional => 'Opcional';
 	@override String get nomineeName => '${_root.common.nominee} ${_root.common.name}';
 	@override String get nomineeEmail => '${_root.common.nominee} ${_root.common.email}';
-	@override late final _TranslationsCommonNomineeMobileCa nomineeMobile = _TranslationsCommonNomineeMobileCa._(_root);
+	@override late final _Translations$common$nomineeMobile$ca nomineeMobile = _Translations$common$nomineeMobile$ca._(_root);
 	@override String get emergencyContact => 'Contacte d\'Emergència';
 	@override String get relation => 'Relació';
 	@override String get relationWith => '${_root.common.relation} Amb';
@@ -135,9 +137,9 @@ class _TranslationsCommonCa implements TranslationsCommonEn {
 	@override String get officePhoneNo => 'Número de Telèfon d\'Oficina';
 	@override String get officeMobileNo => 'Número ${_root.common.mobileNumber} d\'Oficina';
 	@override String get vehicle => 'Vehicle';
-	@override late final _TranslationsCommonVehiclesInfoCa vehiclesInfo = _TranslationsCommonVehiclesInfoCa._(_root);
+	@override late final _Translations$common$vehiclesInfo$ca vehiclesInfo = _Translations$common$vehiclesInfo$ca._(_root);
 	@override String get vehiclesType => 'Tipus de ${_root.common.vehicle}';
-	@override late final _TranslationsCommonVehicleRegistrationNoCa vehicleRegistrationNo = _TranslationsCommonVehicleRegistrationNoCa._(_root);
+	@override late final _Translations$common$vehicleRegistrationNo$ca vehicleRegistrationNo = _Translations$common$vehicleRegistrationNo$ca._(_root);
 	@override String get vehicleBrand => 'Marca del ${_root.common.vehicle}';
 	@override String get rentProperty => 'Llogar Propietat';
 	@override String get propertyDetails => 'Detalls de la Propietat';
@@ -431,8 +433,8 @@ class _TranslationsCommonCa implements TranslationsCommonEn {
 }
 
 // Path: exceptions
-class _TranslationsExceptionsCa implements TranslationsExceptionsEn {
-	_TranslationsExceptionsCa._(this._root);
+class _Translations$exceptions$ca implements Translations$exceptions$en {
+	_Translations$exceptions$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
@@ -448,10 +450,10 @@ class _TranslationsExceptionsCa implements TranslationsExceptionsEn {
 	@override String errorOpeningFile({required String error}) => 'Error en obrir el fitxer! ${error}';
 	@override String get noVehicleInfoProvided => 'No s\'ha proporcionat informació del vehicle.';
 	@override String get yourApplicationRejected => 'La teva Sol·licitud ha estat rebutjada';
-	@override late final _TranslationsExceptionsNoApplicationFoundHintCa noApplicationFoundHint = _TranslationsExceptionsNoApplicationFoundHintCa._(_root);
-	@override late final _TranslationsExceptionsNoPropertyFoundHintCa noPropertyFoundHint = _TranslationsExceptionsNoPropertyFoundHintCa._(_root);
+	@override late final _Translations$exceptions$noApplicationFoundHint$ca noApplicationFoundHint = _Translations$exceptions$noApplicationFoundHint$ca._(_root);
+	@override late final _Translations$exceptions$noPropertyFoundHint$ca noPropertyFoundHint = _Translations$exceptions$noPropertyFoundHint$ca._(_root);
 	@override String get noImageProvided => 'No s\'ha Proporcionat Cap Imatge';
-	@override late final _TranslationsExceptionsNoStatusMaintenantFoundCa noStatusMaintenantFound = _TranslationsExceptionsNoStatusMaintenantFoundCa._(_root);
+	@override late final _Translations$exceptions$noStatusMaintenantFound$ca noStatusMaintenantFound = _Translations$exceptions$noStatusMaintenantFound$ca._(_root);
 	@override String get noDepositFound => 'No s\'ha trobat cap fiança!\nPots veure les fiances quan estiguen disponibles';
 	@override String get noRentPaymentFound => 'No s\'ha trobat cap pagament de lloguer!\nPots veure els pagaments de lloguer quan estiguen disponibles';
 	@override String get transactionSummaryApiException => 'No s\'ha pogut obtenir el resum de la transacció.';
@@ -461,13 +463,13 @@ class _TranslationsExceptionsCa implements TranslationsExceptionsEn {
 	@override String minAmountError({required String minValue}) => 'L\'import ha de ser com a mínim ${minValue}.';
 	@override String maxAmountError({required String maxValue}) => 'L\'import no ha de superar ${maxValue}.';
 	@override String get selectPaymentMethodHint => 'Si us plau, selecciona un mètode de pagament primer.';
-	@override late final _TranslationsExceptionsNoStatusRefundReqFoundCa noStatusRefundReqFound = _TranslationsExceptionsNoStatusRefundReqFoundCa._(_root);
-	@override late final _TranslationsExceptionsRefundRequestHintCa refundRequestHint = _TranslationsExceptionsRefundRequestHintCa._(_root);
+	@override late final _Translations$exceptions$noStatusRefundReqFound$ca noStatusRefundReqFound = _Translations$exceptions$noStatusRefundReqFound$ca._(_root);
+	@override late final _Translations$exceptions$refundRequestHint$ca refundRequestHint = _Translations$exceptions$refundRequestHint$ca._(_root);
 	@override String oneToTenRequiredField({required String value}) => 'Si us plau, selecciona el número de ${value}';
 	@override String get invalidDateRange => 'Interval de dates no vàlid.';
 	@override String valueMustBeGreaterThanZero({required String value}) => '${value} ha de ser superior a zero.';
-	@override late final _TranslationsExceptionsEditPropertyCa editProperty = _TranslationsExceptionsEditPropertyCa._(_root);
-	@override late final _TranslationsExceptionsRentInvitationCa rentInvitation = _TranslationsExceptionsRentInvitationCa._(_root);
+	@override late final _Translations$exceptions$editProperty$ca editProperty = _Translations$exceptions$editProperty$ca._(_root);
+	@override late final _Translations$exceptions$rentInvitation$ca rentInvitation = _Translations$exceptions$rentInvitation$ca._(_root);
 	@override String get notenantFoundList => 'No hi ha llogaters!\nSi us plau, prova d\'afegir un llogater per a veure\'l aquí.';
 	@override String get noFeaturesProvided => 'No s\'han proporcionat característiques.';
 	@override String get noNotificationFound => 'No hi ha notificacions disponibles.\nPots veure les teves notificacions aquí quan estiguen disponibles.';
@@ -478,63 +480,63 @@ class _TranslationsExceptionsCa implements TranslationsExceptionsEn {
 }
 
 // Path: prompt
-class _TranslationsPromptCa implements TranslationsPromptEn {
-	_TranslationsPromptCa._(this._root);
+class _Translations$prompt$ca implements Translations$prompt$en {
+	_Translations$prompt$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsPromptLogoutCa logout = _TranslationsPromptLogoutCa._(_root);
-	@override late final _TranslationsPromptApplicationCa application = _TranslationsPromptApplicationCa._(_root);
-	@override late final _TranslationsPromptLaborCa labor = _TranslationsPromptLaborCa._(_root);
-	@override late final _TranslationsPromptMaintenanceRequestCa maintenanceRequest = _TranslationsPromptMaintenanceRequestCa._(_root);
-	@override late final _TranslationsPromptWithdrawMethodCa withdrawMethod = _TranslationsPromptWithdrawMethodCa._(_root);
-	@override late final _TranslationsPromptUnsavedChangesCa unsavedChanges = _TranslationsPromptUnsavedChangesCa._(_root);
-	@override late final _TranslationsPromptPropertyCa property = _TranslationsPromptPropertyCa._(_root);
-	@override late final _TranslationsPromptRentInvitationCa rentInvitation = _TranslationsPromptRentInvitationCa._(_root);
-	@override late final _TranslationsPromptSessionExpiredCa sessionExpired = _TranslationsPromptSessionExpiredCa._(_root);
-	@override late final _TranslationsPromptNoInternetCa noInternet = _TranslationsPromptNoInternetCa._(_root);
-	@override late final _TranslationsPromptPermissionHandlerCa permissionHandler = _TranslationsPromptPermissionHandlerCa._(_root);
-	@override late final _TranslationsPromptImagePickerCa imagePicker = _TranslationsPromptImagePickerCa._(_root);
-	@override late final _TranslationsPromptVerificationDialogCa verificationDialog = _TranslationsPromptVerificationDialogCa._(_root);
-	@override late final _TranslationsPromptNotificationCa notification = _TranslationsPromptNotificationCa._(_root);
-	@override late final _TranslationsPromptGenericDeletePromptCa genericDeletePrompt = _TranslationsPromptGenericDeletePromptCa._(_root);
-	@override late final _TranslationsPromptSubscriptionModalCa subscriptionModal = _TranslationsPromptSubscriptionModalCa._(_root);
+	@override late final _Translations$prompt$logout$ca logout = _Translations$prompt$logout$ca._(_root);
+	@override late final _Translations$prompt$application$ca application = _Translations$prompt$application$ca._(_root);
+	@override late final _Translations$prompt$labor$ca labor = _Translations$prompt$labor$ca._(_root);
+	@override late final _Translations$prompt$maintenanceRequest$ca maintenanceRequest = _Translations$prompt$maintenanceRequest$ca._(_root);
+	@override late final _Translations$prompt$withdrawMethod$ca withdrawMethod = _Translations$prompt$withdrawMethod$ca._(_root);
+	@override late final _Translations$prompt$unsavedChanges$ca unsavedChanges = _Translations$prompt$unsavedChanges$ca._(_root);
+	@override late final _Translations$prompt$property$ca property = _Translations$prompt$property$ca._(_root);
+	@override late final _Translations$prompt$rentInvitation$ca rentInvitation = _Translations$prompt$rentInvitation$ca._(_root);
+	@override late final _Translations$prompt$sessionExpired$ca sessionExpired = _Translations$prompt$sessionExpired$ca._(_root);
+	@override late final _Translations$prompt$noInternet$ca noInternet = _Translations$prompt$noInternet$ca._(_root);
+	@override late final _Translations$prompt$permissionHandler$ca permissionHandler = _Translations$prompt$permissionHandler$ca._(_root);
+	@override late final _Translations$prompt$imagePicker$ca imagePicker = _Translations$prompt$imagePicker$ca._(_root);
+	@override late final _Translations$prompt$verificationDialog$ca verificationDialog = _Translations$prompt$verificationDialog$ca._(_root);
+	@override late final _Translations$prompt$notification$ca notification = _Translations$prompt$notification$ca._(_root);
+	@override late final _Translations$prompt$genericDeletePrompt$ca genericDeletePrompt = _Translations$prompt$genericDeletePrompt$ca._(_root);
+	@override late final _Translations$prompt$subscriptionModal$ca subscriptionModal = _Translations$prompt$subscriptionModal$ca._(_root);
 }
 
 // Path: form
-class _TranslationsFormCa implements TranslationsFormEn {
-	_TranslationsFormCa._(this._root);
+class _Translations$form$ca implements Translations$form$en {
+	_Translations$form$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsFormFullNameCa fullName = _TranslationsFormFullNameCa._(_root);
-	@override late final _TranslationsFormEmailCa email = _TranslationsFormEmailCa._(_root);
-	@override late final _TranslationsFormPasswordCa password = _TranslationsFormPasswordCa._(_root);
-	@override late final _TranslationsFormConfirmPasswordCa confirmPassword = _TranslationsFormConfirmPasswordCa._(_root);
-	@override late final _TranslationsFormMobileNumberCa mobileNumber = _TranslationsFormMobileNumberCa._(_root);
-	@override late final _TranslationsFormAddress1Ca address1 = _TranslationsFormAddress1Ca._(_root);
-	@override late final _TranslationsFormAddress2Ca address2 = _TranslationsFormAddress2Ca._(_root);
-	@override late final _TranslationsFormPostalCodeCa postalCode = _TranslationsFormPostalCodeCa._(_root);
-	@override late final _TranslationsFormCityCa city = _TranslationsFormCityCa._(_root);
-	@override late final _TranslationsFormStateCa state = _TranslationsFormStateCa._(_root);
-	@override late final _TranslationsFormCountryCa country = _TranslationsFormCountryCa._(_root);
-	@override late final _TranslationsFormOtpCa otp = _TranslationsFormOtpCa._(_root);
-	@override late final _TranslationsFormTitleCa title = _TranslationsFormTitleCa._(_root);
-	@override late final _TranslationsFormDateCa date = _TranslationsFormDateCa._(_root);
-	@override late final _TranslationsFormReasonCa reason = _TranslationsFormReasonCa._(_root);
-	@override late final _TranslationsFormWithdrawMethodCa withdrawMethod = _TranslationsFormWithdrawMethodCa._(_root);
-	@override late final _TranslationsFormFileFieldCa fileField = _TranslationsFormFileFieldCa._(_root);
-	@override late final _TranslationsFormNoteCa note = _TranslationsFormNoteCa._(_root);
-	@override late final _TranslationsFormGenderCa gender = _TranslationsFormGenderCa._(_root);
-	@override late final _TranslationsFormAnyFieldCa anyField = _TranslationsFormAnyFieldCa._(_root);
-	@override late final _TranslationsFormAnyDropdownCa anyDropdown = _TranslationsFormAnyDropdownCa._(_root);
+	@override late final _Translations$form$fullName$ca fullName = _Translations$form$fullName$ca._(_root);
+	@override late final _Translations$form$email$ca email = _Translations$form$email$ca._(_root);
+	@override late final _Translations$form$password$ca password = _Translations$form$password$ca._(_root);
+	@override late final _Translations$form$confirmPassword$ca confirmPassword = _Translations$form$confirmPassword$ca._(_root);
+	@override late final _Translations$form$mobileNumber$ca mobileNumber = _Translations$form$mobileNumber$ca._(_root);
+	@override late final _Translations$form$address1$ca address1 = _Translations$form$address1$ca._(_root);
+	@override late final _Translations$form$address2$ca address2 = _Translations$form$address2$ca._(_root);
+	@override late final _Translations$form$postalCode$ca postalCode = _Translations$form$postalCode$ca._(_root);
+	@override late final _Translations$form$city$ca city = _Translations$form$city$ca._(_root);
+	@override late final _Translations$form$state$ca state = _Translations$form$state$ca._(_root);
+	@override late final _Translations$form$country$ca country = _Translations$form$country$ca._(_root);
+	@override late final _Translations$form$otp$ca otp = _Translations$form$otp$ca._(_root);
+	@override late final _Translations$form$title$ca title = _Translations$form$title$ca._(_root);
+	@override late final _Translations$form$date$ca date = _Translations$form$date$ca._(_root);
+	@override late final _Translations$form$reason$ca reason = _Translations$form$reason$ca._(_root);
+	@override late final _Translations$form$withdrawMethod$ca withdrawMethod = _Translations$form$withdrawMethod$ca._(_root);
+	@override late final _Translations$form$fileField$ca fileField = _Translations$form$fileField$ca._(_root);
+	@override late final _Translations$form$note$ca note = _Translations$form$note$ca._(_root);
+	@override late final _Translations$form$gender$ca gender = _Translations$form$gender$ca._(_root);
+	@override late final _Translations$form$anyField$ca anyField = _Translations$form$anyField$ca._(_root);
+	@override late final _Translations$form$anyDropdown$ca anyDropdown = _Translations$form$anyDropdown$ca._(_root);
 }
 
 // Path: action
-class _TranslationsActionCa implements TranslationsActionEn {
-	_TranslationsActionCa._(this._root);
+class _Translations$action$ca implements Translations$action$en {
+	_Translations$action$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
@@ -591,69 +593,69 @@ class _TranslationsActionCa implements TranslationsActionEn {
 }
 
 // Path: pages
-class _TranslationsPagesCa implements TranslationsPagesEn {
-	_TranslationsPagesCa._(this._root);
+class _Translations$pages$ca implements Translations$pages$en {
+	_Translations$pages$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsPagesLanguageCa language = _TranslationsPagesLanguageCa._(_root);
-	@override late final _TranslationsPagesOnboardCa onboard = _TranslationsPagesOnboardCa._(_root);
-	@override late final _TranslationsPagesSignInCa signIn = _TranslationsPagesSignInCa._(_root);
-	@override late final _TranslationsPagesForgotPasswordCa forgotPassword = _TranslationsPagesForgotPasswordCa._(_root);
-	@override late final _TranslationsPagesOtpVerificationCa otpVerification = _TranslationsPagesOtpVerificationCa._(_root);
-	@override late final _TranslationsPagesResetPasswordCa resetPassword = _TranslationsPagesResetPasswordCa._(_root);
-	@override late final _TranslationsPagesSignUpCa signUp = _TranslationsPagesSignUpCa._(_root);
-	@override late final _TranslationsPagesWelcomeCa welcome = _TranslationsPagesWelcomeCa._(_root);
-	@override late final _TranslationsPagesAboutUsCa aboutUs = _TranslationsPagesAboutUsCa._(_root);
-	@override late final _TranslationsPagesTermsAndConditionsCa termsAndConditions = _TranslationsPagesTermsAndConditionsCa._(_root);
-	@override late final _TranslationsPagesNotificationListCa notificationList = _TranslationsPagesNotificationListCa._(_root);
-	@override late final _TranslationsPagesContactUsCa contactUs = _TranslationsPagesContactUsCa._(_root);
-	@override late final _TranslationsPagesCancelRentingCa cancelRenting = _TranslationsPagesCancelRentingCa._(_root);
-	@override late final _TranslationsPagesInvoiceDetailsCa invoiceDetails = _TranslationsPagesInvoiceDetailsCa._(_root);
-	@override late final _TranslationsPagesOfflinePaymentCa offlinePayment = _TranslationsPagesOfflinePaymentCa._(_root);
-	@override late final _TranslationsPagesPaymentStatusCa paymentStatus = _TranslationsPagesPaymentStatusCa._(_root);
-	@override late final _TranslationsPagesPropertyDetailsCa propertyDetails = _TranslationsPagesPropertyDetailsCa._(_root);
-	@override late final _TranslationsPagesSearchCa search = _TranslationsPagesSearchCa._(_root);
-	@override late final _TranslationsPagesSubscriptionPlanCa subscriptionPlan = _TranslationsPagesSubscriptionPlanCa._(_root);
-	@override late final _TranslationsPagesLandlordMaintenanceReportCa landlordMaintenanceReport = _TranslationsPagesLandlordMaintenanceReportCa._(_root);
+	@override late final _Translations$pages$language$ca language = _Translations$pages$language$ca._(_root);
+	@override late final _Translations$pages$onboard$ca onboard = _Translations$pages$onboard$ca._(_root);
+	@override late final _Translations$pages$signIn$ca signIn = _Translations$pages$signIn$ca._(_root);
+	@override late final _Translations$pages$forgotPassword$ca forgotPassword = _Translations$pages$forgotPassword$ca._(_root);
+	@override late final _Translations$pages$otpVerification$ca otpVerification = _Translations$pages$otpVerification$ca._(_root);
+	@override late final _Translations$pages$resetPassword$ca resetPassword = _Translations$pages$resetPassword$ca._(_root);
+	@override late final _Translations$pages$signUp$ca signUp = _Translations$pages$signUp$ca._(_root);
+	@override late final _Translations$pages$welcome$ca welcome = _Translations$pages$welcome$ca._(_root);
+	@override late final _Translations$pages$aboutUs$ca aboutUs = _Translations$pages$aboutUs$ca._(_root);
+	@override late final _Translations$pages$termsAndConditions$ca termsAndConditions = _Translations$pages$termsAndConditions$ca._(_root);
+	@override late final _Translations$pages$notificationList$ca notificationList = _Translations$pages$notificationList$ca._(_root);
+	@override late final _Translations$pages$contactUs$ca contactUs = _Translations$pages$contactUs$ca._(_root);
+	@override late final _Translations$pages$cancelRenting$ca cancelRenting = _Translations$pages$cancelRenting$ca._(_root);
+	@override late final _Translations$pages$invoiceDetails$ca invoiceDetails = _Translations$pages$invoiceDetails$ca._(_root);
+	@override late final _Translations$pages$offlinePayment$ca offlinePayment = _Translations$pages$offlinePayment$ca._(_root);
+	@override late final _Translations$pages$paymentStatus$ca paymentStatus = _Translations$pages$paymentStatus$ca._(_root);
+	@override late final _Translations$pages$propertyDetails$ca propertyDetails = _Translations$pages$propertyDetails$ca._(_root);
+	@override late final _Translations$pages$search$ca search = _Translations$pages$search$ca._(_root);
+	@override late final _Translations$pages$subscriptionPlan$ca subscriptionPlan = _Translations$pages$subscriptionPlan$ca._(_root);
+	@override late final _Translations$pages$landlordMaintenanceReport$ca landlordMaintenanceReport = _Translations$pages$landlordMaintenanceReport$ca._(_root);
 }
 
 // Path: enums
-class _TranslationsEnumsCa implements TranslationsEnumsEn {
-	_TranslationsEnumsCa._(this._root);
+class _Translations$enums$ca implements Translations$enums$en {
+	_Translations$enums$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsEnumsPropertyStatusCa propertyStatus = _TranslationsEnumsPropertyStatusCa._(_root);
-	@override late final _TranslationsEnumsPropertyTypeCa propertyType = _TranslationsEnumsPropertyTypeCa._(_root);
-	@override late final _TranslationsEnumsPropertyCategoryCa propertyCategory = _TranslationsEnumsPropertyCategoryCa._(_root);
-	@override late final _TranslationsEnumsApplicationStatusCa applicationStatus = _TranslationsEnumsApplicationStatusCa._(_root);
-	@override late final _TranslationsEnumsMyRentStatusCa myRentStatus = _TranslationsEnumsMyRentStatusCa._(_root);
-	@override late final _TranslationsEnumsMaintenanceStatusCa maintenanceStatus = _TranslationsEnumsMaintenanceStatusCa._(_root);
-	@override late final _TranslationsEnumsTenantProfileTypeCa tenantProfileType = _TranslationsEnumsTenantProfileTypeCa._(_root);
-	@override late final _TranslationsEnumsTenantTypeCa tenantType = _TranslationsEnumsTenantTypeCa._(_root);
-	@override late final _TranslationsEnumsPaymentStatusCa paymentStatus = _TranslationsEnumsPaymentStatusCa._(_root);
-	@override late final _TranslationsEnumsPaymentOptionsCa paymentOptions = _TranslationsEnumsPaymentOptionsCa._(_root);
-	@override late final _TranslationsEnumsPaymentTypeCa paymentType = _TranslationsEnumsPaymentTypeCa._(_root);
-	@override late final _TranslationsEnumsGenderCa gender = _TranslationsEnumsGenderCa._(_root);
-	@override late final _TranslationsEnumsEcRelationCa ecRelation = _TranslationsEnumsEcRelationCa._(_root);
-	@override late final _TranslationsEnumsVehicleTypeCa vehicleType = _TranslationsEnumsVehicleTypeCa._(_root);
-	@override late final _TranslationsEnumsSortByCa sortBy = _TranslationsEnumsSortByCa._(_root);
-	@override late final _TranslationsEnumsResidentialTypeCa residentialType = _TranslationsEnumsResidentialTypeCa._(_root);
-	@override late final _TranslationsEnumsFloorRangeCa floorRange = _TranslationsEnumsFloorRangeCa._(_root);
-	@override late final _TranslationsEnumsFurnishingsCa furnishings = _TranslationsEnumsFurnishingsCa._(_root);
-	@override late final _TranslationsEnumsCommercialPropertyTypeCa commercialPropertyType = _TranslationsEnumsCommercialPropertyTypeCa._(_root);
-	@override late final _TranslationsEnumsLandPropertyTypeCa landPropertyType = _TranslationsEnumsLandPropertyTypeCa._(_root);
-	@override late final _TranslationsEnumsMinimumRentalPeriodCa minimumRentalPeriod = _TranslationsEnumsMinimumRentalPeriodCa._(_root);
-	@override late final _TranslationsEnumsDropdownDateFilterCa dropdownDateFilter = _TranslationsEnumsDropdownDateFilterCa._(_root);
-	@override late final _TranslationsEnumsBungalowTypeCa bungalowType = _TranslationsEnumsBungalowTypeCa._(_root);
+	@override late final _Translations$enums$propertyStatus$ca propertyStatus = _Translations$enums$propertyStatus$ca._(_root);
+	@override late final _Translations$enums$propertyType$ca propertyType = _Translations$enums$propertyType$ca._(_root);
+	@override late final _Translations$enums$propertyCategory$ca propertyCategory = _Translations$enums$propertyCategory$ca._(_root);
+	@override late final _Translations$enums$applicationStatus$ca applicationStatus = _Translations$enums$applicationStatus$ca._(_root);
+	@override late final _Translations$enums$myRentStatus$ca myRentStatus = _Translations$enums$myRentStatus$ca._(_root);
+	@override late final _Translations$enums$maintenanceStatus$ca maintenanceStatus = _Translations$enums$maintenanceStatus$ca._(_root);
+	@override late final _Translations$enums$tenantProfileType$ca tenantProfileType = _Translations$enums$tenantProfileType$ca._(_root);
+	@override late final _Translations$enums$tenantType$ca tenantType = _Translations$enums$tenantType$ca._(_root);
+	@override late final _Translations$enums$paymentStatus$ca paymentStatus = _Translations$enums$paymentStatus$ca._(_root);
+	@override late final _Translations$enums$paymentOptions$ca paymentOptions = _Translations$enums$paymentOptions$ca._(_root);
+	@override late final _Translations$enums$paymentType$ca paymentType = _Translations$enums$paymentType$ca._(_root);
+	@override late final _Translations$enums$gender$ca gender = _Translations$enums$gender$ca._(_root);
+	@override late final _Translations$enums$ecRelation$ca ecRelation = _Translations$enums$ecRelation$ca._(_root);
+	@override late final _Translations$enums$vehicleType$ca vehicleType = _Translations$enums$vehicleType$ca._(_root);
+	@override late final _Translations$enums$sortBy$ca sortBy = _Translations$enums$sortBy$ca._(_root);
+	@override late final _Translations$enums$residentialType$ca residentialType = _Translations$enums$residentialType$ca._(_root);
+	@override late final _Translations$enums$floorRange$ca floorRange = _Translations$enums$floorRange$ca._(_root);
+	@override late final _Translations$enums$furnishings$ca furnishings = _Translations$enums$furnishings$ca._(_root);
+	@override late final _Translations$enums$commercialPropertyType$ca commercialPropertyType = _Translations$enums$commercialPropertyType$ca._(_root);
+	@override late final _Translations$enums$landPropertyType$ca landPropertyType = _Translations$enums$landPropertyType$ca._(_root);
+	@override late final _Translations$enums$minimumRentalPeriod$ca minimumRentalPeriod = _Translations$enums$minimumRentalPeriod$ca._(_root);
+	@override late final _Translations$enums$dropdownDateFilter$ca dropdownDateFilter = _Translations$enums$dropdownDateFilter$ca._(_root);
+	@override late final _Translations$enums$bungalowType$ca bungalowType = _Translations$enums$bungalowType$ca._(_root);
 }
 
 // Path: common.nomineeMobile
-class _TranslationsCommonNomineeMobileCa implements TranslationsCommonNomineeMobileEn {
-	_TranslationsCommonNomineeMobileCa._(this._root);
+class _Translations$common$nomineeMobile$ca implements Translations$common$nomineeMobile$en {
+	_Translations$common$nomineeMobile$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
@@ -663,8 +665,8 @@ class _TranslationsCommonNomineeMobileCa implements TranslationsCommonNomineeMob
 }
 
 // Path: common.vehiclesInfo
-class _TranslationsCommonVehiclesInfoCa implements TranslationsCommonVehiclesInfoEn {
-	_TranslationsCommonVehiclesInfoCa._(this._root);
+class _Translations$common$vehiclesInfo$ca implements Translations$common$vehiclesInfo$en {
+	_Translations$common$vehiclesInfo$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
@@ -674,8 +676,8 @@ class _TranslationsCommonVehiclesInfoCa implements TranslationsCommonVehiclesInf
 }
 
 // Path: common.vehicleRegistrationNo
-class _TranslationsCommonVehicleRegistrationNoCa implements TranslationsCommonVehicleRegistrationNoEn {
-	_TranslationsCommonVehicleRegistrationNoCa._(this._root);
+class _Translations$common$vehicleRegistrationNo$ca implements Translations$common$vehicleRegistrationNo$en {
+	_Translations$common$vehicleRegistrationNo$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
@@ -686,19 +688,19 @@ class _TranslationsCommonVehicleRegistrationNoCa implements TranslationsCommonVe
 }
 
 // Path: exceptions.noApplicationFoundHint
-class _TranslationsExceptionsNoApplicationFoundHintCa implements TranslationsExceptionsNoApplicationFoundHintEn {
-	_TranslationsExceptionsNoApplicationFoundHintCa._(this._root);
+class _Translations$exceptions$noApplicationFoundHint$ca implements Translations$exceptions$noApplicationFoundHint$en {
+	_Translations$exceptions$noApplicationFoundHint$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
 	// Translations
 	@override String template({required String subject}) => 'No s\'ha trobat cap sol·licitud!\n${subject} es mostrarà aquí quan estiga disponible.';
-	@override late final _TranslationsExceptionsNoApplicationFoundHintSubjectsCa subjects = _TranslationsExceptionsNoApplicationFoundHintSubjectsCa._(_root);
+	@override late final _Translations$exceptions$noApplicationFoundHint$subjects$ca subjects = _Translations$exceptions$noApplicationFoundHint$subjects$ca._(_root);
 }
 
 // Path: exceptions.noPropertyFoundHint
-class _TranslationsExceptionsNoPropertyFoundHintCa implements TranslationsExceptionsNoPropertyFoundHintEn {
-	_TranslationsExceptionsNoPropertyFoundHintCa._(this._root);
+class _Translations$exceptions$noPropertyFoundHint$ca implements Translations$exceptions$noPropertyFoundHint$en {
+	_Translations$exceptions$noPropertyFoundHint$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
@@ -709,8 +711,8 @@ class _TranslationsExceptionsNoPropertyFoundHintCa implements TranslationsExcept
 }
 
 // Path: exceptions.noStatusMaintenantFound
-class _TranslationsExceptionsNoStatusMaintenantFoundCa implements TranslationsExceptionsNoStatusMaintenantFoundEn {
-	_TranslationsExceptionsNoStatusMaintenantFoundCa._(this._root);
+class _Translations$exceptions$noStatusMaintenantFound$ca implements Translations$exceptions$noStatusMaintenantFound$en {
+	_Translations$exceptions$noStatusMaintenantFound$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
@@ -720,8 +722,8 @@ class _TranslationsExceptionsNoStatusMaintenantFoundCa implements TranslationsEx
 }
 
 // Path: exceptions.noStatusRefundReqFound
-class _TranslationsExceptionsNoStatusRefundReqFoundCa implements TranslationsExceptionsNoStatusRefundReqFoundEn {
-	_TranslationsExceptionsNoStatusRefundReqFoundCa._(this._root);
+class _Translations$exceptions$noStatusRefundReqFound$ca implements Translations$exceptions$noStatusRefundReqFound$en {
+	_Translations$exceptions$noStatusRefundReqFound$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
@@ -731,8 +733,8 @@ class _TranslationsExceptionsNoStatusRefundReqFoundCa implements TranslationsExc
 }
 
 // Path: exceptions.refundRequestHint
-class _TranslationsExceptionsRefundRequestHintCa implements TranslationsExceptionsRefundRequestHintEn {
-	_TranslationsExceptionsRefundRequestHintCa._(this._root);
+class _Translations$exceptions$refundRequestHint$ca implements Translations$exceptions$refundRequestHint$en {
+	_Translations$exceptions$refundRequestHint$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
@@ -742,8 +744,8 @@ class _TranslationsExceptionsRefundRequestHintCa implements TranslationsExceptio
 }
 
 // Path: exceptions.editProperty
-class _TranslationsExceptionsEditPropertyCa implements TranslationsExceptionsEditPropertyEn {
-	_TranslationsExceptionsEditPropertyCa._(this._root);
+class _Translations$exceptions$editProperty$ca implements Translations$exceptions$editProperty$en {
+	_Translations$exceptions$editProperty$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
@@ -754,8 +756,8 @@ class _TranslationsExceptionsEditPropertyCa implements TranslationsExceptionsEdi
 }
 
 // Path: exceptions.rentInvitation
-class _TranslationsExceptionsRentInvitationCa implements TranslationsExceptionsRentInvitationEn {
-	_TranslationsExceptionsRentInvitationCa._(this._root);
+class _Translations$exceptions$rentInvitation$ca implements Translations$exceptions$rentInvitation$en {
+	_Translations$exceptions$rentInvitation$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
@@ -765,8 +767,8 @@ class _TranslationsExceptionsRentInvitationCa implements TranslationsExceptionsR
 }
 
 // Path: prompt.logout
-class _TranslationsPromptLogoutCa implements TranslationsPromptLogoutEn {
-	_TranslationsPromptLogoutCa._(this._root);
+class _Translations$prompt$logout$ca implements Translations$prompt$logout$en {
+	_Translations$prompt$logout$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
@@ -776,29 +778,29 @@ class _TranslationsPromptLogoutCa implements TranslationsPromptLogoutEn {
 }
 
 // Path: prompt.application
-class _TranslationsPromptApplicationCa implements TranslationsPromptApplicationEn {
-	_TranslationsPromptApplicationCa._(this._root);
+class _Translations$prompt$application$ca implements Translations$prompt$application$en {
+	_Translations$prompt$application$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
 	// Translations
 	@override String get rejectTitle => 'Per què rebutges aquesta sol·licitud?';
-	@override late final _TranslationsPromptApplicationApplicationSentCa applicationSent = _TranslationsPromptApplicationApplicationSentCa._(_root);
+	@override late final _Translations$prompt$application$applicationSent$ca applicationSent = _Translations$prompt$application$applicationSent$ca._(_root);
 }
 
 // Path: prompt.labor
-class _TranslationsPromptLaborCa implements TranslationsPromptLaborEn {
-	_TranslationsPromptLaborCa._(this._root);
+class _Translations$prompt$labor$ca implements Translations$prompt$labor$en {
+	_Translations$prompt$labor$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsPromptLaborDeleteCa delete = _TranslationsPromptLaborDeleteCa._(_root);
+	@override late final _Translations$prompt$labor$delete$ca delete = _Translations$prompt$labor$delete$ca._(_root);
 }
 
 // Path: prompt.maintenanceRequest
-class _TranslationsPromptMaintenanceRequestCa implements TranslationsPromptMaintenanceRequestEn {
-	_TranslationsPromptMaintenanceRequestCa._(this._root);
+class _Translations$prompt$maintenanceRequest$ca implements Translations$prompt$maintenanceRequest$en {
+	_Translations$prompt$maintenanceRequest$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
@@ -809,8 +811,8 @@ class _TranslationsPromptMaintenanceRequestCa implements TranslationsPromptMaint
 }
 
 // Path: prompt.withdrawMethod
-class _TranslationsPromptWithdrawMethodCa implements TranslationsPromptWithdrawMethodEn {
-	_TranslationsPromptWithdrawMethodCa._(this._root);
+class _Translations$prompt$withdrawMethod$ca implements Translations$prompt$withdrawMethod$en {
+	_Translations$prompt$withdrawMethod$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
@@ -820,8 +822,8 @@ class _TranslationsPromptWithdrawMethodCa implements TranslationsPromptWithdrawM
 }
 
 // Path: prompt.unsavedChanges
-class _TranslationsPromptUnsavedChangesCa implements TranslationsPromptUnsavedChangesEn {
-	_TranslationsPromptUnsavedChangesCa._(this._root);
+class _Translations$prompt$unsavedChanges$ca implements Translations$prompt$unsavedChanges$en {
+	_Translations$prompt$unsavedChanges$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
@@ -831,29 +833,29 @@ class _TranslationsPromptUnsavedChangesCa implements TranslationsPromptUnsavedCh
 }
 
 // Path: prompt.property
-class _TranslationsPromptPropertyCa implements TranslationsPromptPropertyEn {
-	_TranslationsPromptPropertyCa._(this._root);
+class _Translations$prompt$property$ca implements Translations$prompt$property$en {
+	_Translations$prompt$property$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsPromptPropertyDeleteCa delete = _TranslationsPromptPropertyDeleteCa._(_root);
+	@override late final _Translations$prompt$property$delete$ca delete = _Translations$prompt$property$delete$ca._(_root);
 }
 
 // Path: prompt.rentInvitation
-class _TranslationsPromptRentInvitationCa implements TranslationsPromptRentInvitationEn {
-	_TranslationsPromptRentInvitationCa._(this._root);
+class _Translations$prompt$rentInvitation$ca implements Translations$prompt$rentInvitation$en {
+	_Translations$prompt$rentInvitation$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsPromptRentInvitationLandlordApproveCa landlordApprove = _TranslationsPromptRentInvitationLandlordApproveCa._(_root);
-	@override late final _TranslationsPromptRentInvitationTenantAcceptCa tenantAccept = _TranslationsPromptRentInvitationTenantAcceptCa._(_root);
+	@override late final _Translations$prompt$rentInvitation$landlordApprove$ca landlordApprove = _Translations$prompt$rentInvitation$landlordApprove$ca._(_root);
+	@override late final _Translations$prompt$rentInvitation$tenantAccept$ca tenantAccept = _Translations$prompt$rentInvitation$tenantAccept$ca._(_root);
 }
 
 // Path: prompt.sessionExpired
-class _TranslationsPromptSessionExpiredCa implements TranslationsPromptSessionExpiredEn {
-	_TranslationsPromptSessionExpiredCa._(this._root);
+class _Translations$prompt$sessionExpired$ca implements Translations$prompt$sessionExpired$en {
+	_Translations$prompt$sessionExpired$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
@@ -864,8 +866,8 @@ class _TranslationsPromptSessionExpiredCa implements TranslationsPromptSessionEx
 }
 
 // Path: prompt.noInternet
-class _TranslationsPromptNoInternetCa implements TranslationsPromptNoInternetEn {
-	_TranslationsPromptNoInternetCa._(this._root);
+class _Translations$prompt$noInternet$ca implements Translations$prompt$noInternet$en {
+	_Translations$prompt$noInternet$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
@@ -876,8 +878,8 @@ class _TranslationsPromptNoInternetCa implements TranslationsPromptNoInternetEn 
 }
 
 // Path: prompt.permissionHandler
-class _TranslationsPromptPermissionHandlerCa implements TranslationsPromptPermissionHandlerEn {
-	_TranslationsPromptPermissionHandlerCa._(this._root);
+class _Translations$prompt$permissionHandler$ca implements Translations$prompt$permissionHandler$en {
+	_Translations$prompt$permissionHandler$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
@@ -887,8 +889,8 @@ class _TranslationsPromptPermissionHandlerCa implements TranslationsPromptPermis
 }
 
 // Path: prompt.imagePicker
-class _TranslationsPromptImagePickerCa implements TranslationsPromptImagePickerEn {
-	_TranslationsPromptImagePickerCa._(this._root);
+class _Translations$prompt$imagePicker$ca implements Translations$prompt$imagePicker$en {
+	_Translations$prompt$imagePicker$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
@@ -899,8 +901,8 @@ class _TranslationsPromptImagePickerCa implements TranslationsPromptImagePickerE
 }
 
 // Path: prompt.verificationDialog
-class _TranslationsPromptVerificationDialogCa implements TranslationsPromptVerificationDialogEn {
-	_TranslationsPromptVerificationDialogCa._(this._root);
+class _Translations$prompt$verificationDialog$ca implements Translations$prompt$verificationDialog$en {
+	_Translations$prompt$verificationDialog$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
@@ -911,8 +913,8 @@ class _TranslationsPromptVerificationDialogCa implements TranslationsPromptVerif
 }
 
 // Path: prompt.notification
-class _TranslationsPromptNotificationCa implements TranslationsPromptNotificationEn {
-	_TranslationsPromptNotificationCa._(this._root);
+class _Translations$prompt$notification$ca implements Translations$prompt$notification$en {
+	_Translations$prompt$notification$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
@@ -922,8 +924,8 @@ class _TranslationsPromptNotificationCa implements TranslationsPromptNotificatio
 }
 
 // Path: prompt.genericDeletePrompt
-class _TranslationsPromptGenericDeletePromptCa implements TranslationsPromptGenericDeletePromptEn {
-	_TranslationsPromptGenericDeletePromptCa._(this._root);
+class _Translations$prompt$genericDeletePrompt$ca implements Translations$prompt$genericDeletePrompt$en {
+	_Translations$prompt$genericDeletePrompt$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
@@ -932,8 +934,8 @@ class _TranslationsPromptGenericDeletePromptCa implements TranslationsPromptGene
 }
 
 // Path: prompt.subscriptionModal
-class _TranslationsPromptSubscriptionModalCa implements TranslationsPromptSubscriptionModalEn {
-	_TranslationsPromptSubscriptionModalCa._(this._root);
+class _Translations$prompt$subscriptionModal$ca implements Translations$prompt$subscriptionModal$en {
+	_Translations$prompt$subscriptionModal$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
@@ -943,258 +945,258 @@ class _TranslationsPromptSubscriptionModalCa implements TranslationsPromptSubscr
 }
 
 // Path: form.fullName
-class _TranslationsFormFullNameCa implements TranslationsFormFullNameEn {
-	_TranslationsFormFullNameCa._(this._root);
+class _Translations$form$fullName$ca implements Translations$form$fullName$en {
+	_Translations$form$fullName$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => _root.common.fullName;
 	@override String get hint => 'Introdueix ${_root.common.fullName}';
-	@override late final _TranslationsFormFullNameErrorsCa errors = _TranslationsFormFullNameErrorsCa._(_root);
+	@override late final _Translations$form$fullName$errors$ca errors = _Translations$form$fullName$errors$ca._(_root);
 }
 
 // Path: form.email
-class _TranslationsFormEmailCa implements TranslationsFormEmailEn {
-	_TranslationsFormEmailCa._(this._root);
+class _Translations$form$email$ca implements Translations$form$email$en {
+	_Translations$form$email$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => _root.common.email;
 	@override String get hint => 'Introdueix el teu ${_root.common.email}';
-	@override late final _TranslationsFormEmailErrorsCa errors = _TranslationsFormEmailErrorsCa._(_root);
+	@override late final _Translations$form$email$errors$ca errors = _Translations$form$email$errors$ca._(_root);
 }
 
 // Path: form.password
-class _TranslationsFormPasswordCa implements TranslationsFormPasswordEn {
-	_TranslationsFormPasswordCa._(this._root);
+class _Translations$form$password$ca implements Translations$form$password$en {
+	_Translations$form$password$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => _root.common.password;
 	@override String get hint => '* * * * * * * *';
-	@override late final _TranslationsFormPasswordErrorsCa errors = _TranslationsFormPasswordErrorsCa._(_root);
+	@override late final _Translations$form$password$errors$ca errors = _Translations$form$password$errors$ca._(_root);
 }
 
 // Path: form.confirmPassword
-class _TranslationsFormConfirmPasswordCa implements TranslationsFormConfirmPasswordEn {
-	_TranslationsFormConfirmPasswordCa._(this._root);
+class _Translations$form$confirmPassword$ca implements Translations$form$confirmPassword$en {
+	_Translations$form$confirmPassword$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => 'Confirma ${_root.common.password}';
 	@override String get hint => '* * * * * * * *';
-	@override late final _TranslationsFormConfirmPasswordErrorsCa errors = _TranslationsFormConfirmPasswordErrorsCa._(_root);
+	@override late final _Translations$form$confirmPassword$errors$ca errors = _Translations$form$confirmPassword$errors$ca._(_root);
 }
 
 // Path: form.mobileNumber
-class _TranslationsFormMobileNumberCa implements TranslationsFormMobileNumberEn {
-	_TranslationsFormMobileNumberCa._(this._root);
+class _Translations$form$mobileNumber$ca implements Translations$form$mobileNumber$en {
+	_Translations$form$mobileNumber$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => _root.common.mobileNumber;
 	@override String get hint => '(+60) 555-0123';
-	@override late final _TranslationsFormMobileNumberErrorsCa errors = _TranslationsFormMobileNumberErrorsCa._(_root);
+	@override late final _Translations$form$mobileNumber$errors$ca errors = _Translations$form$mobileNumber$errors$ca._(_root);
 }
 
 // Path: form.address1
-class _TranslationsFormAddress1Ca implements TranslationsFormAddress1En {
-	_TranslationsFormAddress1Ca._(this._root);
+class _Translations$form$address1$ca implements Translations$form$address1$en {
+	_Translations$form$address1$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => '${_root.common.address} 1';
 	@override String get hint => 'Número de casa i nom del carrer';
-	@override late final _TranslationsFormAddress1ErrorsCa errors = _TranslationsFormAddress1ErrorsCa._(_root);
+	@override late final _Translations$form$address1$errors$ca errors = _Translations$form$address1$errors$ca._(_root);
 }
 
 // Path: form.address2
-class _TranslationsFormAddress2Ca implements TranslationsFormAddress2En {
-	_TranslationsFormAddress2Ca._(this._root);
+class _Translations$form$address2$ca implements Translations$form$address2$en {
+	_Translations$form$address2$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => '${_root.common.address} 2';
 	@override String get hint => 'Apartament, suite, unitat, etc.';
-	@override late final _TranslationsFormAddress2ErrorsCa errors = _TranslationsFormAddress2ErrorsCa._(_root);
+	@override late final _Translations$form$address2$errors$ca errors = _Translations$form$address2$errors$ca._(_root);
 }
 
 // Path: form.postalCode
-class _TranslationsFormPostalCodeCa implements TranslationsFormPostalCodeEn {
-	_TranslationsFormPostalCodeCa._(this._root);
+class _Translations$form$postalCode$ca implements Translations$form$postalCode$en {
+	_Translations$form$postalCode$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => _root.common.postalCode;
 	@override String get hint => 'Introdueix ${_root.common.postalCode}';
-	@override late final _TranslationsFormPostalCodeErrorsCa errors = _TranslationsFormPostalCodeErrorsCa._(_root);
+	@override late final _Translations$form$postalCode$errors$ca errors = _Translations$form$postalCode$errors$ca._(_root);
 }
 
 // Path: form.city
-class _TranslationsFormCityCa implements TranslationsFormCityEn {
-	_TranslationsFormCityCa._(this._root);
+class _Translations$form$city$ca implements Translations$form$city$en {
+	_Translations$form$city$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => _root.common.city;
 	@override String get hint => 'Introdueix el nom de la ${_root.common.city}.';
-	@override late final _TranslationsFormCityErrorsCa errors = _TranslationsFormCityErrorsCa._(_root);
+	@override late final _Translations$form$city$errors$ca errors = _Translations$form$city$errors$ca._(_root);
 }
 
 // Path: form.state
-class _TranslationsFormStateCa implements TranslationsFormStateEn {
-	_TranslationsFormStateCa._(this._root);
+class _Translations$form$state$ca implements Translations$form$state$en {
+	_Translations$form$state$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => _root.common.state;
 	@override String get hint => 'Introdueix el nom de la ${_root.common.state}.';
-	@override late final _TranslationsFormStateErrorsCa errors = _TranslationsFormStateErrorsCa._(_root);
+	@override late final _Translations$form$state$errors$ca errors = _Translations$form$state$errors$ca._(_root);
 }
 
 // Path: form.country
-class _TranslationsFormCountryCa implements TranslationsFormCountryEn {
-	_TranslationsFormCountryCa._(this._root);
+class _Translations$form$country$ca implements Translations$form$country$en {
+	_Translations$form$country$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => _root.common.country;
 	@override String get hint => 'Selecciona ${_root.common.country}.';
-	@override late final _TranslationsFormCountryErrorsCa errors = _TranslationsFormCountryErrorsCa._(_root);
+	@override late final _Translations$form$country$errors$ca errors = _Translations$form$country$errors$ca._(_root);
 }
 
 // Path: form.otp
-class _TranslationsFormOtpCa implements TranslationsFormOtpEn {
-	_TranslationsFormOtpCa._(this._root);
+class _Translations$form$otp$ca implements Translations$form$otp$en {
+	_Translations$form$otp$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsFormOtpErrorsCa errors = _TranslationsFormOtpErrorsCa._(_root);
+	@override late final _Translations$form$otp$errors$ca errors = _Translations$form$otp$errors$ca._(_root);
 }
 
 // Path: form.title
-class _TranslationsFormTitleCa implements TranslationsFormTitleEn {
-	_TranslationsFormTitleCa._(this._root);
+class _Translations$form$title$ca implements Translations$form$title$en {
+	_Translations$form$title$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => 'Títol';
 	@override String get hint => 'Introdueix títol';
-	@override late final _TranslationsFormTitleErrorsCa errors = _TranslationsFormTitleErrorsCa._(_root);
+	@override late final _Translations$form$title$errors$ca errors = _Translations$form$title$errors$ca._(_root);
 }
 
 // Path: form.date
-class _TranslationsFormDateCa implements TranslationsFormDateEn {
-	_TranslationsFormDateCa._(this._root);
+class _Translations$form$date$ca implements Translations$form$date$en {
+	_Translations$form$date$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
 	// Translations
 	@override String label({required String label}) => '${label}';
 	@override String hint({required String label}) => 'Selecciona ${_root.form.date.label(label: label)}';
-	@override late final _TranslationsFormDateErrorsCa errors = _TranslationsFormDateErrorsCa._(_root);
+	@override late final _Translations$form$date$errors$ca errors = _Translations$form$date$errors$ca._(_root);
 }
 
 // Path: form.reason
-class _TranslationsFormReasonCa implements TranslationsFormReasonEn {
-	_TranslationsFormReasonCa._(this._root);
+class _Translations$form$reason$ca implements Translations$form$reason$en {
+	_Translations$form$reason$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => 'Motiu';
 	@override String get hint => 'Introdueix motiu';
-	@override late final _TranslationsFormReasonErrorsCa errors = _TranslationsFormReasonErrorsCa._(_root);
+	@override late final _Translations$form$reason$errors$ca errors = _Translations$form$reason$errors$ca._(_root);
 }
 
 // Path: form.withdrawMethod
-class _TranslationsFormWithdrawMethodCa implements TranslationsFormWithdrawMethodEn {
-	_TranslationsFormWithdrawMethodCa._(this._root);
+class _Translations$form$withdrawMethod$ca implements Translations$form$withdrawMethod$en {
+	_Translations$form$withdrawMethod$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => _root.common.withdrawMethod;
 	@override String get hint => 'Selecciona ${_root.common.withdrawMethod}';
-	@override late final _TranslationsFormWithdrawMethodErrorsCa errors = _TranslationsFormWithdrawMethodErrorsCa._(_root);
+	@override late final _Translations$form$withdrawMethod$errors$ca errors = _Translations$form$withdrawMethod$errors$ca._(_root);
 }
 
 // Path: form.fileField
-class _TranslationsFormFileFieldCa implements TranslationsFormFileFieldEn {
-	_TranslationsFormFileFieldCa._(this._root);
+class _Translations$form$fileField$ca implements Translations$form$fileField$en {
+	_Translations$form$fileField$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
 	// Translations
 	@override String label({required String label}) => '${label}';
 	@override String hint({required String label}) => 'Puja ${label}';
-	@override late final _TranslationsFormFileFieldErrorsCa errors = _TranslationsFormFileFieldErrorsCa._(_root);
+	@override late final _Translations$form$fileField$errors$ca errors = _Translations$form$fileField$errors$ca._(_root);
 }
 
 // Path: form.note
-class _TranslationsFormNoteCa implements TranslationsFormNoteEn {
-	_TranslationsFormNoteCa._(this._root);
+class _Translations$form$note$ca implements Translations$form$note$en {
+	_Translations$form$note$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
 	// Translations
 	@override String label({required String note}) => '${note}';
 	@override String hint({required String note}) => 'Introdueix ${_root.form.note.label(note: note)}';
-	@override late final _TranslationsFormNoteErrorsCa errors = _TranslationsFormNoteErrorsCa._(_root);
+	@override late final _Translations$form$note$errors$ca errors = _Translations$form$note$errors$ca._(_root);
 }
 
 // Path: form.gender
-class _TranslationsFormGenderCa implements TranslationsFormGenderEn {
-	_TranslationsFormGenderCa._(this._root);
+class _Translations$form$gender$ca implements Translations$form$gender$en {
+	_Translations$form$gender$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => _root.common.gender;
 	@override String get hint => 'Selecciona ${_root.common.gender}';
-	@override late final _TranslationsFormGenderErrorsCa errors = _TranslationsFormGenderErrorsCa._(_root);
+	@override late final _Translations$form$gender$errors$ca errors = _Translations$form$gender$errors$ca._(_root);
 }
 
 // Path: form.anyField
-class _TranslationsFormAnyFieldCa implements TranslationsFormAnyFieldEn {
-	_TranslationsFormAnyFieldCa._(this._root);
+class _Translations$form$anyField$ca implements Translations$form$anyField$en {
+	_Translations$form$anyField$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
 	// Translations
 	@override String label({required String label}) => '${label}';
 	@override String hint({required String label}) => 'Introdueix ${_root.form.anyField.label(label: label)}';
-	@override late final _TranslationsFormAnyFieldErrorsCa errors = _TranslationsFormAnyFieldErrorsCa._(_root);
+	@override late final _Translations$form$anyField$errors$ca errors = _Translations$form$anyField$errors$ca._(_root);
 }
 
 // Path: form.anyDropdown
-class _TranslationsFormAnyDropdownCa implements TranslationsFormAnyDropdownEn {
-	_TranslationsFormAnyDropdownCa._(this._root);
+class _Translations$form$anyDropdown$ca implements Translations$form$anyDropdown$en {
+	_Translations$form$anyDropdown$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
 	// Translations
 	@override String label({required String label}) => '${label}';
 	@override String hint({required String label}) => 'Selecciona ${_root.form.anyDropdown.label(label: label)}';
-	@override late final _TranslationsFormAnyDropdownErrorsCa errors = _TranslationsFormAnyDropdownErrorsCa._(_root);
+	@override late final _Translations$form$anyDropdown$errors$ca errors = _Translations$form$anyDropdown$errors$ca._(_root);
 }
 
 // Path: pages.language
-class _TranslationsPagesLanguageCa implements TranslationsPagesLanguageEn {
-	_TranslationsPagesLanguageCa._(this._root);
+class _Translations$pages$language$ca implements Translations$pages$language$en {
+	_Translations$pages$language$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
@@ -1203,30 +1205,30 @@ class _TranslationsPagesLanguageCa implements TranslationsPagesLanguageEn {
 }
 
 // Path: pages.onboard
-class _TranslationsPagesOnboardCa implements TranslationsPagesOnboardEn {
-	_TranslationsPagesOnboardCa._(this._root);
+class _Translations$pages$onboard$ca implements Translations$pages$onboard$en {
+	_Translations$pages$onboard$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsPagesOnboardOnboardDataCa onboardData = _TranslationsPagesOnboardOnboardDataCa._(_root);
+	@override late final _Translations$pages$onboard$onboardData$ca onboardData = _Translations$pages$onboard$onboardData$ca._(_root);
 }
 
 // Path: pages.signIn
-class _TranslationsPagesSignInCa implements TranslationsPagesSignInEn {
-	_TranslationsPagesSignInCa._(this._root);
+class _Translations$pages$signIn$ca implements Translations$pages$signIn$en {
+	_Translations$pages$signIn$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
 	// Translations
 	@override String get title => 'Benvingut de Nou';
 	@override String get subtitle => 'Inicia la Sessió ara per començar un viatge increïble.';
-	@override late final _TranslationsPagesSignInExtraCa extra = _TranslationsPagesSignInExtraCa._(_root);
+	@override late final _Translations$pages$signIn$extra$ca extra = _Translations$pages$signIn$extra$ca._(_root);
 }
 
 // Path: pages.forgotPassword
-class _TranslationsPagesForgotPasswordCa implements TranslationsPagesForgotPasswordEn {
-	_TranslationsPagesForgotPasswordCa._(this._root);
+class _Translations$pages$forgotPassword$ca implements Translations$pages$forgotPassword$en {
+	_Translations$pages$forgotPassword$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
@@ -1236,56 +1238,56 @@ class _TranslationsPagesForgotPasswordCa implements TranslationsPagesForgotPassw
 }
 
 // Path: pages.otpVerification
-class _TranslationsPagesOtpVerificationCa implements TranslationsPagesOtpVerificationEn {
-	_TranslationsPagesOtpVerificationCa._(this._root);
+class _Translations$pages$otpVerification$ca implements Translations$pages$otpVerification$en {
+	_Translations$pages$otpVerification$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
 	// Translations
 	@override String get title => 'Verificació';
 	@override String subtitle({required String email}) => 'S\'ha enviat un PIN de 6 dígits a la teva adreça de correu electrònic. ${email}';
-	@override late final _TranslationsPagesOtpVerificationExtraCa extra = _TranslationsPagesOtpVerificationExtraCa._(_root);
+	@override late final _Translations$pages$otpVerification$extra$ca extra = _Translations$pages$otpVerification$extra$ca._(_root);
 }
 
 // Path: pages.resetPassword
-class _TranslationsPagesResetPasswordCa implements TranslationsPagesResetPasswordEn {
-	_TranslationsPagesResetPasswordCa._(this._root);
+class _Translations$pages$resetPassword$ca implements Translations$pages$resetPassword$en {
+	_Translations$pages$resetPassword$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
 	// Translations
 	@override String get title => 'Restablir contrasenya';
 	@override String get subtitle => 'Restableix la teva contrasenya per a la recuperació i inicia la sessió al teu compte';
-	@override late final _TranslationsPagesResetPasswordExtraCa extra = _TranslationsPagesResetPasswordExtraCa._(_root);
+	@override late final _Translations$pages$resetPassword$extra$ca extra = _Translations$pages$resetPassword$extra$ca._(_root);
 }
 
 // Path: pages.signUp
-class _TranslationsPagesSignUpCa implements TranslationsPagesSignUpEn {
-	_TranslationsPagesSignUpCa._(this._root);
+class _Translations$pages$signUp$ca implements Translations$pages$signUp$en {
+	_Translations$pages$signUp$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
 	// Translations
 	@override String get title => 'Crea un Compte';
 	@override String get subtitle => 'Registra\'t ara per començar un viatge increïble';
-	@override late final _TranslationsPagesSignUpExtraCa extra = _TranslationsPagesSignUpExtraCa._(_root);
+	@override late final _Translations$pages$signUp$extra$ca extra = _Translations$pages$signUp$extra$ca._(_root);
 }
 
 // Path: pages.welcome
-class _TranslationsPagesWelcomeCa implements TranslationsPagesWelcomeEn {
-	_TranslationsPagesWelcomeCa._(this._root);
+class _Translations$pages$welcome$ca implements Translations$pages$welcome$en {
+	_Translations$pages$welcome$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
 	// Translations
 	@override String get title => 'Qui eres?';
 	@override String get subtitle => 'Si us plau, selecciona l\'opció següent.';
-	@override late final _TranslationsPagesWelcomeExtraCa extra = _TranslationsPagesWelcomeExtraCa._(_root);
+	@override late final _Translations$pages$welcome$extra$ca extra = _Translations$pages$welcome$extra$ca._(_root);
 }
 
 // Path: pages.aboutUs
-class _TranslationsPagesAboutUsCa implements TranslationsPagesAboutUsEn {
-	_TranslationsPagesAboutUsCa._(this._root);
+class _Translations$pages$aboutUs$ca implements Translations$pages$aboutUs$en {
+	_Translations$pages$aboutUs$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
@@ -1294,8 +1296,8 @@ class _TranslationsPagesAboutUsCa implements TranslationsPagesAboutUsEn {
 }
 
 // Path: pages.termsAndConditions
-class _TranslationsPagesTermsAndConditionsCa implements TranslationsPagesTermsAndConditionsEn {
-	_TranslationsPagesTermsAndConditionsCa._(this._root);
+class _Translations$pages$termsAndConditions$ca implements Translations$pages$termsAndConditions$en {
+	_Translations$pages$termsAndConditions$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
@@ -1304,8 +1306,8 @@ class _TranslationsPagesTermsAndConditionsCa implements TranslationsPagesTermsAn
 }
 
 // Path: pages.notificationList
-class _TranslationsPagesNotificationListCa implements TranslationsPagesNotificationListEn {
-	_TranslationsPagesNotificationListCa._(this._root);
+class _Translations$pages$notificationList$ca implements Translations$pages$notificationList$en {
+	_Translations$pages$notificationList$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
@@ -1314,31 +1316,31 @@ class _TranslationsPagesNotificationListCa implements TranslationsPagesNotificat
 }
 
 // Path: pages.contactUs
-class _TranslationsPagesContactUsCa implements TranslationsPagesContactUsEn {
-	_TranslationsPagesContactUsCa._(this._root);
+class _Translations$pages$contactUs$ca implements Translations$pages$contactUs$en {
+	_Translations$pages$contactUs$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
 	// Translations
 	@override String get appbarTitle => _root.common.contactUs;
-	@override late final _TranslationsPagesContactUsExtraCa extra = _TranslationsPagesContactUsExtraCa._(_root);
+	@override late final _Translations$pages$contactUs$extra$ca extra = _Translations$pages$contactUs$extra$ca._(_root);
 }
 
 // Path: pages.cancelRenting
-class _TranslationsPagesCancelRentingCa implements TranslationsPagesCancelRentingEn {
-	_TranslationsPagesCancelRentingCa._(this._root);
+class _Translations$pages$cancelRenting$ca implements Translations$pages$cancelRenting$en {
+	_Translations$pages$cancelRenting$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
 	// Translations
 	@override String get appbarTitle => _root.common.cancelRenting;
 	@override String get title => 'Per què ${_root.common.cancelRenting}?';
-	@override late final _TranslationsPagesCancelRentingFormCa form = _TranslationsPagesCancelRentingFormCa._(_root);
+	@override late final _Translations$pages$cancelRenting$form$ca form = _Translations$pages$cancelRenting$form$ca._(_root);
 }
 
 // Path: pages.invoiceDetails
-class _TranslationsPagesInvoiceDetailsCa implements TranslationsPagesInvoiceDetailsEn {
-	_TranslationsPagesInvoiceDetailsCa._(this._root);
+class _Translations$pages$invoiceDetails$ca implements Translations$pages$invoiceDetails$en {
+	_Translations$pages$invoiceDetails$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
@@ -1347,63 +1349,63 @@ class _TranslationsPagesInvoiceDetailsCa implements TranslationsPagesInvoiceDeta
 }
 
 // Path: pages.offlinePayment
-class _TranslationsPagesOfflinePaymentCa implements TranslationsPagesOfflinePaymentEn {
-	_TranslationsPagesOfflinePaymentCa._(this._root);
+class _Translations$pages$offlinePayment$ca implements Translations$pages$offlinePayment$en {
+	_Translations$pages$offlinePayment$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
 	// Translations
 	@override String get appbarTitle => 'Pagament Fora de Línia';
-	@override late final _TranslationsPagesOfflinePaymentFormCa form = _TranslationsPagesOfflinePaymentFormCa._(_root);
-	@override late final _TranslationsPagesOfflinePaymentExtraCa extra = _TranslationsPagesOfflinePaymentExtraCa._(_root);
+	@override late final _Translations$pages$offlinePayment$form$ca form = _Translations$pages$offlinePayment$form$ca._(_root);
+	@override late final _Translations$pages$offlinePayment$extra$ca extra = _Translations$pages$offlinePayment$extra$ca._(_root);
 }
 
 // Path: pages.paymentStatus
-class _TranslationsPagesPaymentStatusCa implements TranslationsPagesPaymentStatusEn {
-	_TranslationsPagesPaymentStatusCa._(this._root);
+class _Translations$pages$paymentStatus$ca implements Translations$pages$paymentStatus$en {
+	_Translations$pages$paymentStatus$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsPagesPaymentStatusSuccessCa success = _TranslationsPagesPaymentStatusSuccessCa._(_root);
-	@override late final _TranslationsPagesPaymentStatusFailCa fail = _TranslationsPagesPaymentStatusFailCa._(_root);
+	@override late final _Translations$pages$paymentStatus$success$ca success = _Translations$pages$paymentStatus$success$ca._(_root);
+	@override late final _Translations$pages$paymentStatus$fail$ca fail = _Translations$pages$paymentStatus$fail$ca._(_root);
 }
 
 // Path: pages.propertyDetails
-class _TranslationsPagesPropertyDetailsCa implements TranslationsPagesPropertyDetailsEn {
-	_TranslationsPagesPropertyDetailsCa._(this._root);
+class _Translations$pages$propertyDetails$ca implements Translations$pages$propertyDetails$en {
+	_Translations$pages$propertyDetails$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsPagesPropertyDetailsExtraCa extra = _TranslationsPagesPropertyDetailsExtraCa._(_root);
+	@override late final _Translations$pages$propertyDetails$extra$ca extra = _Translations$pages$propertyDetails$extra$ca._(_root);
 }
 
 // Path: pages.search
-class _TranslationsPagesSearchCa implements TranslationsPagesSearchEn {
-	_TranslationsPagesSearchCa._(this._root);
+class _Translations$pages$search$ca implements Translations$pages$search$en {
+	_Translations$pages$search$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
 	// Translations
 	@override String get appbarTitle => 'Cerca';
-	@override late final _TranslationsPagesSearchExtraCa extra = _TranslationsPagesSearchExtraCa._(_root);
+	@override late final _Translations$pages$search$extra$ca extra = _Translations$pages$search$extra$ca._(_root);
 }
 
 // Path: pages.subscriptionPlan
-class _TranslationsPagesSubscriptionPlanCa implements TranslationsPagesSubscriptionPlanEn {
-	_TranslationsPagesSubscriptionPlanCa._(this._root);
+class _Translations$pages$subscriptionPlan$ca implements Translations$pages$subscriptionPlan$en {
+	_Translations$pages$subscriptionPlan$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
 	// Translations
 	@override String get appbarTitle => 'Tria el teu Pla';
-	@override late final _TranslationsPagesSubscriptionPlanExtraCa extra = _TranslationsPagesSubscriptionPlanExtraCa._(_root);
+	@override late final _Translations$pages$subscriptionPlan$extra$ca extra = _Translations$pages$subscriptionPlan$extra$ca._(_root);
 }
 
 // Path: pages.landlordMaintenanceReport
-class _TranslationsPagesLandlordMaintenanceReportCa implements TranslationsPagesLandlordMaintenanceReportEn {
-	_TranslationsPagesLandlordMaintenanceReportCa._(this._root);
+class _Translations$pages$landlordMaintenanceReport$ca implements Translations$pages$landlordMaintenanceReport$en {
+	_Translations$pages$landlordMaintenanceReport$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
@@ -1419,8 +1421,8 @@ class _TranslationsPagesLandlordMaintenanceReportCa implements TranslationsPages
 }
 
 // Path: enums.propertyStatus
-class _TranslationsEnumsPropertyStatusCa implements TranslationsEnumsPropertyStatusEn {
-	_TranslationsEnumsPropertyStatusCa._(this._root);
+class _Translations$enums$propertyStatus$ca implements Translations$enums$propertyStatus$en {
+	_Translations$enums$propertyStatus$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
@@ -1433,8 +1435,8 @@ class _TranslationsEnumsPropertyStatusCa implements TranslationsEnumsPropertySta
 }
 
 // Path: enums.propertyType
-class _TranslationsEnumsPropertyTypeCa implements TranslationsEnumsPropertyTypeEn {
-	_TranslationsEnumsPropertyTypeCa._(this._root);
+class _Translations$enums$propertyType$ca implements Translations$enums$propertyType$en {
+	_Translations$enums$propertyType$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
@@ -1444,8 +1446,8 @@ class _TranslationsEnumsPropertyTypeCa implements TranslationsEnumsPropertyTypeE
 }
 
 // Path: enums.propertyCategory
-class _TranslationsEnumsPropertyCategoryCa implements TranslationsEnumsPropertyCategoryEn {
-	_TranslationsEnumsPropertyCategoryCa._(this._root);
+class _Translations$enums$propertyCategory$ca implements Translations$enums$propertyCategory$en {
+	_Translations$enums$propertyCategory$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
@@ -1461,8 +1463,8 @@ class _TranslationsEnumsPropertyCategoryCa implements TranslationsEnumsPropertyC
 }
 
 // Path: enums.applicationStatus
-class _TranslationsEnumsApplicationStatusCa implements TranslationsEnumsApplicationStatusEn {
-	_TranslationsEnumsApplicationStatusCa._(this._root);
+class _Translations$enums$applicationStatus$ca implements Translations$enums$applicationStatus$en {
+	_Translations$enums$applicationStatus$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
@@ -1475,8 +1477,8 @@ class _TranslationsEnumsApplicationStatusCa implements TranslationsEnumsApplicat
 }
 
 // Path: enums.myRentStatus
-class _TranslationsEnumsMyRentStatusCa implements TranslationsEnumsMyRentStatusEn {
-	_TranslationsEnumsMyRentStatusCa._(this._root);
+class _Translations$enums$myRentStatus$ca implements Translations$enums$myRentStatus$en {
+	_Translations$enums$myRentStatus$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
@@ -1489,8 +1491,8 @@ class _TranslationsEnumsMyRentStatusCa implements TranslationsEnumsMyRentStatusE
 }
 
 // Path: enums.maintenanceStatus
-class _TranslationsEnumsMaintenanceStatusCa implements TranslationsEnumsMaintenanceStatusEn {
-	_TranslationsEnumsMaintenanceStatusCa._(this._root);
+class _Translations$enums$maintenanceStatus$ca implements Translations$enums$maintenanceStatus$en {
+	_Translations$enums$maintenanceStatus$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
@@ -1502,8 +1504,8 @@ class _TranslationsEnumsMaintenanceStatusCa implements TranslationsEnumsMaintena
 }
 
 // Path: enums.tenantProfileType
-class _TranslationsEnumsTenantProfileTypeCa implements TranslationsEnumsTenantProfileTypeEn {
-	_TranslationsEnumsTenantProfileTypeCa._(this._root);
+class _Translations$enums$tenantProfileType$ca implements Translations$enums$tenantProfileType$en {
+	_Translations$enums$tenantProfileType$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
@@ -1513,8 +1515,8 @@ class _TranslationsEnumsTenantProfileTypeCa implements TranslationsEnumsTenantPr
 }
 
 // Path: enums.tenantType
-class _TranslationsEnumsTenantTypeCa implements TranslationsEnumsTenantTypeEn {
-	_TranslationsEnumsTenantTypeCa._(this._root);
+class _Translations$enums$tenantType$ca implements Translations$enums$tenantType$en {
+	_Translations$enums$tenantType$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
@@ -1525,8 +1527,8 @@ class _TranslationsEnumsTenantTypeCa implements TranslationsEnumsTenantTypeEn {
 }
 
 // Path: enums.paymentStatus
-class _TranslationsEnumsPaymentStatusCa implements TranslationsEnumsPaymentStatusEn {
-	_TranslationsEnumsPaymentStatusCa._(this._root);
+class _Translations$enums$paymentStatus$ca implements Translations$enums$paymentStatus$en {
+	_Translations$enums$paymentStatus$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
@@ -1540,8 +1542,8 @@ class _TranslationsEnumsPaymentStatusCa implements TranslationsEnumsPaymentStatu
 }
 
 // Path: enums.paymentOptions
-class _TranslationsEnumsPaymentOptionsCa implements TranslationsEnumsPaymentOptionsEn {
-	_TranslationsEnumsPaymentOptionsCa._(this._root);
+class _Translations$enums$paymentOptions$ca implements Translations$enums$paymentOptions$en {
+	_Translations$enums$paymentOptions$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
@@ -1551,8 +1553,8 @@ class _TranslationsEnumsPaymentOptionsCa implements TranslationsEnumsPaymentOpti
 }
 
 // Path: enums.paymentType
-class _TranslationsEnumsPaymentTypeCa implements TranslationsEnumsPaymentTypeEn {
-	_TranslationsEnumsPaymentTypeCa._(this._root);
+class _Translations$enums$paymentType$ca implements Translations$enums$paymentType$en {
+	_Translations$enums$paymentType$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
@@ -1563,8 +1565,8 @@ class _TranslationsEnumsPaymentTypeCa implements TranslationsEnumsPaymentTypeEn 
 }
 
 // Path: enums.gender
-class _TranslationsEnumsGenderCa implements TranslationsEnumsGenderEn {
-	_TranslationsEnumsGenderCa._(this._root);
+class _Translations$enums$gender$ca implements Translations$enums$gender$en {
+	_Translations$enums$gender$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
@@ -1575,8 +1577,8 @@ class _TranslationsEnumsGenderCa implements TranslationsEnumsGenderEn {
 }
 
 // Path: enums.ecRelation
-class _TranslationsEnumsEcRelationCa implements TranslationsEnumsEcRelationEn {
-	_TranslationsEnumsEcRelationCa._(this._root);
+class _Translations$enums$ecRelation$ca implements Translations$enums$ecRelation$en {
+	_Translations$enums$ecRelation$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
@@ -1590,8 +1592,8 @@ class _TranslationsEnumsEcRelationCa implements TranslationsEnumsEcRelationEn {
 }
 
 // Path: enums.vehicleType
-class _TranslationsEnumsVehicleTypeCa implements TranslationsEnumsVehicleTypeEn {
-	_TranslationsEnumsVehicleTypeCa._(this._root);
+class _Translations$enums$vehicleType$ca implements Translations$enums$vehicleType$en {
+	_Translations$enums$vehicleType$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
@@ -1602,8 +1604,8 @@ class _TranslationsEnumsVehicleTypeCa implements TranslationsEnumsVehicleTypeEn 
 }
 
 // Path: enums.sortBy
-class _TranslationsEnumsSortByCa implements TranslationsEnumsSortByEn {
-	_TranslationsEnumsSortByCa._(this._root);
+class _Translations$enums$sortBy$ca implements Translations$enums$sortBy$en {
+	_Translations$enums$sortBy$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
@@ -1613,8 +1615,8 @@ class _TranslationsEnumsSortByCa implements TranslationsEnumsSortByEn {
 }
 
 // Path: enums.residentialType
-class _TranslationsEnumsResidentialTypeCa implements TranslationsEnumsResidentialTypeEn {
-	_TranslationsEnumsResidentialTypeCa._(this._root);
+class _Translations$enums$residentialType$ca implements Translations$enums$residentialType$en {
+	_Translations$enums$residentialType$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
@@ -1634,8 +1636,8 @@ class _TranslationsEnumsResidentialTypeCa implements TranslationsEnumsResidentia
 }
 
 // Path: enums.floorRange
-class _TranslationsEnumsFloorRangeCa implements TranslationsEnumsFloorRangeEn {
-	_TranslationsEnumsFloorRangeCa._(this._root);
+class _Translations$enums$floorRange$ca implements Translations$enums$floorRange$en {
+	_Translations$enums$floorRange$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
@@ -1646,8 +1648,8 @@ class _TranslationsEnumsFloorRangeCa implements TranslationsEnumsFloorRangeEn {
 }
 
 // Path: enums.furnishings
-class _TranslationsEnumsFurnishingsCa implements TranslationsEnumsFurnishingsEn {
-	_TranslationsEnumsFurnishingsCa._(this._root);
+class _Translations$enums$furnishings$ca implements Translations$enums$furnishings$en {
+	_Translations$enums$furnishings$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
@@ -1658,8 +1660,8 @@ class _TranslationsEnumsFurnishingsCa implements TranslationsEnumsFurnishingsEn 
 }
 
 // Path: enums.commercialPropertyType
-class _TranslationsEnumsCommercialPropertyTypeCa implements TranslationsEnumsCommercialPropertyTypeEn {
-	_TranslationsEnumsCommercialPropertyTypeCa._(this._root);
+class _Translations$enums$commercialPropertyType$ca implements Translations$enums$commercialPropertyType$en {
+	_Translations$enums$commercialPropertyType$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
@@ -1676,8 +1678,8 @@ class _TranslationsEnumsCommercialPropertyTypeCa implements TranslationsEnumsCom
 }
 
 // Path: enums.landPropertyType
-class _TranslationsEnumsLandPropertyTypeCa implements TranslationsEnumsLandPropertyTypeEn {
-	_TranslationsEnumsLandPropertyTypeCa._(this._root);
+class _Translations$enums$landPropertyType$ca implements Translations$enums$landPropertyType$en {
+	_Translations$enums$landPropertyType$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
@@ -1691,8 +1693,8 @@ class _TranslationsEnumsLandPropertyTypeCa implements TranslationsEnumsLandPrope
 }
 
 // Path: enums.minimumRentalPeriod
-class _TranslationsEnumsMinimumRentalPeriodCa implements TranslationsEnumsMinimumRentalPeriodEn {
-	_TranslationsEnumsMinimumRentalPeriodCa._(this._root);
+class _Translations$enums$minimumRentalPeriod$ca implements Translations$enums$minimumRentalPeriod$en {
+	_Translations$enums$minimumRentalPeriod$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
@@ -1705,8 +1707,8 @@ class _TranslationsEnumsMinimumRentalPeriodCa implements TranslationsEnumsMinimu
 }
 
 // Path: enums.dropdownDateFilter
-class _TranslationsEnumsDropdownDateFilterCa implements TranslationsEnumsDropdownDateFilterEn {
-	_TranslationsEnumsDropdownDateFilterCa._(this._root);
+class _Translations$enums$dropdownDateFilter$ca implements Translations$enums$dropdownDateFilter$en {
+	_Translations$enums$dropdownDateFilter$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
@@ -1719,8 +1721,8 @@ class _TranslationsEnumsDropdownDateFilterCa implements TranslationsEnumsDropdow
 }
 
 // Path: enums.bungalowType
-class _TranslationsEnumsBungalowTypeCa implements TranslationsEnumsBungalowTypeEn {
-	_TranslationsEnumsBungalowTypeCa._(this._root);
+class _Translations$enums$bungalowType$ca implements Translations$enums$bungalowType$en {
+	_Translations$enums$bungalowType$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
@@ -1734,8 +1736,8 @@ class _TranslationsEnumsBungalowTypeCa implements TranslationsEnumsBungalowTypeE
 }
 
 // Path: exceptions.noApplicationFoundHint.subjects
-class _TranslationsExceptionsNoApplicationFoundHintSubjectsCa implements TranslationsExceptionsNoApplicationFoundHintSubjectsEn {
-	_TranslationsExceptionsNoApplicationFoundHintSubjectsCa._(this._root);
+class _Translations$exceptions$noApplicationFoundHint$subjects$ca implements Translations$exceptions$noApplicationFoundHint$subjects$en {
+	_Translations$exceptions$noApplicationFoundHint$subjects$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
@@ -1745,8 +1747,8 @@ class _TranslationsExceptionsNoApplicationFoundHintSubjectsCa implements Transla
 }
 
 // Path: prompt.application.applicationSent
-class _TranslationsPromptApplicationApplicationSentCa implements TranslationsPromptApplicationApplicationSentEn {
-	_TranslationsPromptApplicationApplicationSentCa._(this._root);
+class _Translations$prompt$application$applicationSent$ca implements Translations$prompt$application$applicationSent$en {
+	_Translations$prompt$application$applicationSent$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
@@ -1756,8 +1758,8 @@ class _TranslationsPromptApplicationApplicationSentCa implements TranslationsPro
 }
 
 // Path: prompt.labor.delete
-class _TranslationsPromptLaborDeleteCa implements TranslationsPromptLaborDeleteEn {
-	_TranslationsPromptLaborDeleteCa._(this._root);
+class _Translations$prompt$labor$delete$ca implements Translations$prompt$labor$delete$en {
+	_Translations$prompt$labor$delete$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
@@ -1767,8 +1769,8 @@ class _TranslationsPromptLaborDeleteCa implements TranslationsPromptLaborDeleteE
 }
 
 // Path: prompt.property.delete
-class _TranslationsPromptPropertyDeleteCa implements TranslationsPromptPropertyDeleteEn {
-	_TranslationsPromptPropertyDeleteCa._(this._root);
+class _Translations$prompt$property$delete$ca implements Translations$prompt$property$delete$en {
+	_Translations$prompt$property$delete$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
@@ -1778,8 +1780,8 @@ class _TranslationsPromptPropertyDeleteCa implements TranslationsPromptPropertyD
 }
 
 // Path: prompt.rentInvitation.landlordApprove
-class _TranslationsPromptRentInvitationLandlordApproveCa implements TranslationsPromptRentInvitationLandlordApproveEn {
-	_TranslationsPromptRentInvitationLandlordApproveCa._(this._root);
+class _Translations$prompt$rentInvitation$landlordApprove$ca implements Translations$prompt$rentInvitation$landlordApprove$en {
+	_Translations$prompt$rentInvitation$landlordApprove$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
@@ -1789,8 +1791,8 @@ class _TranslationsPromptRentInvitationLandlordApproveCa implements Translations
 }
 
 // Path: prompt.rentInvitation.tenantAccept
-class _TranslationsPromptRentInvitationTenantAcceptCa implements TranslationsPromptRentInvitationTenantAcceptEn {
-	_TranslationsPromptRentInvitationTenantAcceptCa._(this._root);
+class _Translations$prompt$rentInvitation$tenantAccept$ca implements Translations$prompt$rentInvitation$tenantAccept$en {
+	_Translations$prompt$rentInvitation$tenantAccept$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
@@ -1800,8 +1802,8 @@ class _TranslationsPromptRentInvitationTenantAcceptCa implements TranslationsPro
 }
 
 // Path: form.fullName.errors
-class _TranslationsFormFullNameErrorsCa implements TranslationsFormFullNameErrorsEn {
-	_TranslationsFormFullNameErrorsCa._(this._root);
+class _Translations$form$fullName$errors$ca implements Translations$form$fullName$errors$en {
+	_Translations$form$fullName$errors$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
@@ -1810,8 +1812,8 @@ class _TranslationsFormFullNameErrorsCa implements TranslationsFormFullNameError
 }
 
 // Path: form.email.errors
-class _TranslationsFormEmailErrorsCa implements TranslationsFormEmailErrorsEn {
-	_TranslationsFormEmailErrorsCa._(this._root);
+class _Translations$form$email$errors$ca implements Translations$form$email$errors$en {
+	_Translations$form$email$errors$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
@@ -1821,8 +1823,8 @@ class _TranslationsFormEmailErrorsCa implements TranslationsFormEmailErrorsEn {
 }
 
 // Path: form.password.errors
-class _TranslationsFormPasswordErrorsCa implements TranslationsFormPasswordErrorsEn {
-	_TranslationsFormPasswordErrorsCa._(this._root);
+class _Translations$form$password$errors$ca implements Translations$form$password$errors$en {
+	_Translations$form$password$errors$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
@@ -1832,8 +1834,8 @@ class _TranslationsFormPasswordErrorsCa implements TranslationsFormPasswordError
 }
 
 // Path: form.confirmPassword.errors
-class _TranslationsFormConfirmPasswordErrorsCa implements TranslationsFormConfirmPasswordErrorsEn {
-	_TranslationsFormConfirmPasswordErrorsCa._(this._root);
+class _Translations$form$confirmPassword$errors$ca implements Translations$form$confirmPassword$errors$en {
+	_Translations$form$confirmPassword$errors$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
@@ -1843,8 +1845,8 @@ class _TranslationsFormConfirmPasswordErrorsCa implements TranslationsFormConfir
 }
 
 // Path: form.mobileNumber.errors
-class _TranslationsFormMobileNumberErrorsCa implements TranslationsFormMobileNumberErrorsEn {
-	_TranslationsFormMobileNumberErrorsCa._(this._root);
+class _Translations$form$mobileNumber$errors$ca implements Translations$form$mobileNumber$errors$en {
+	_Translations$form$mobileNumber$errors$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
@@ -1853,8 +1855,8 @@ class _TranslationsFormMobileNumberErrorsCa implements TranslationsFormMobileNum
 }
 
 // Path: form.address1.errors
-class _TranslationsFormAddress1ErrorsCa implements TranslationsFormAddress1ErrorsEn {
-	_TranslationsFormAddress1ErrorsCa._(this._root);
+class _Translations$form$address1$errors$ca implements Translations$form$address1$errors$en {
+	_Translations$form$address1$errors$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
@@ -1863,8 +1865,8 @@ class _TranslationsFormAddress1ErrorsCa implements TranslationsFormAddress1Error
 }
 
 // Path: form.address2.errors
-class _TranslationsFormAddress2ErrorsCa implements TranslationsFormAddress2ErrorsEn {
-	_TranslationsFormAddress2ErrorsCa._(this._root);
+class _Translations$form$address2$errors$ca implements Translations$form$address2$errors$en {
+	_Translations$form$address2$errors$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
@@ -1873,8 +1875,8 @@ class _TranslationsFormAddress2ErrorsCa implements TranslationsFormAddress2Error
 }
 
 // Path: form.postalCode.errors
-class _TranslationsFormPostalCodeErrorsCa implements TranslationsFormPostalCodeErrorsEn {
-	_TranslationsFormPostalCodeErrorsCa._(this._root);
+class _Translations$form$postalCode$errors$ca implements Translations$form$postalCode$errors$en {
+	_Translations$form$postalCode$errors$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
@@ -1883,8 +1885,8 @@ class _TranslationsFormPostalCodeErrorsCa implements TranslationsFormPostalCodeE
 }
 
 // Path: form.city.errors
-class _TranslationsFormCityErrorsCa implements TranslationsFormCityErrorsEn {
-	_TranslationsFormCityErrorsCa._(this._root);
+class _Translations$form$city$errors$ca implements Translations$form$city$errors$en {
+	_Translations$form$city$errors$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
@@ -1893,8 +1895,8 @@ class _TranslationsFormCityErrorsCa implements TranslationsFormCityErrorsEn {
 }
 
 // Path: form.state.errors
-class _TranslationsFormStateErrorsCa implements TranslationsFormStateErrorsEn {
-	_TranslationsFormStateErrorsCa._(this._root);
+class _Translations$form$state$errors$ca implements Translations$form$state$errors$en {
+	_Translations$form$state$errors$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
@@ -1903,8 +1905,8 @@ class _TranslationsFormStateErrorsCa implements TranslationsFormStateErrorsEn {
 }
 
 // Path: form.country.errors
-class _TranslationsFormCountryErrorsCa implements TranslationsFormCountryErrorsEn {
-	_TranslationsFormCountryErrorsCa._(this._root);
+class _Translations$form$country$errors$ca implements Translations$form$country$errors$en {
+	_Translations$form$country$errors$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
@@ -1913,8 +1915,8 @@ class _TranslationsFormCountryErrorsCa implements TranslationsFormCountryErrorsE
 }
 
 // Path: form.otp.errors
-class _TranslationsFormOtpErrorsCa implements TranslationsFormOtpErrorsEn {
-	_TranslationsFormOtpErrorsCa._(this._root);
+class _Translations$form$otp$errors$ca implements Translations$form$otp$errors$en {
+	_Translations$form$otp$errors$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
@@ -1924,8 +1926,8 @@ class _TranslationsFormOtpErrorsCa implements TranslationsFormOtpErrorsEn {
 }
 
 // Path: form.title.errors
-class _TranslationsFormTitleErrorsCa implements TranslationsFormTitleErrorsEn {
-	_TranslationsFormTitleErrorsCa._(this._root);
+class _Translations$form$title$errors$ca implements Translations$form$title$errors$en {
+	_Translations$form$title$errors$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
@@ -1934,8 +1936,8 @@ class _TranslationsFormTitleErrorsCa implements TranslationsFormTitleErrorsEn {
 }
 
 // Path: form.date.errors
-class _TranslationsFormDateErrorsCa implements TranslationsFormDateErrorsEn {
-	_TranslationsFormDateErrorsCa._(this._root);
+class _Translations$form$date$errors$ca implements Translations$form$date$errors$en {
+	_Translations$form$date$errors$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
@@ -1944,8 +1946,8 @@ class _TranslationsFormDateErrorsCa implements TranslationsFormDateErrorsEn {
 }
 
 // Path: form.reason.errors
-class _TranslationsFormReasonErrorsCa implements TranslationsFormReasonErrorsEn {
-	_TranslationsFormReasonErrorsCa._(this._root);
+class _Translations$form$reason$errors$ca implements Translations$form$reason$errors$en {
+	_Translations$form$reason$errors$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
@@ -1954,8 +1956,8 @@ class _TranslationsFormReasonErrorsCa implements TranslationsFormReasonErrorsEn 
 }
 
 // Path: form.withdrawMethod.errors
-class _TranslationsFormWithdrawMethodErrorsCa implements TranslationsFormWithdrawMethodErrorsEn {
-	_TranslationsFormWithdrawMethodErrorsCa._(this._root);
+class _Translations$form$withdrawMethod$errors$ca implements Translations$form$withdrawMethod$errors$en {
+	_Translations$form$withdrawMethod$errors$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
@@ -1964,8 +1966,8 @@ class _TranslationsFormWithdrawMethodErrorsCa implements TranslationsFormWithdra
 }
 
 // Path: form.fileField.errors
-class _TranslationsFormFileFieldErrorsCa implements TranslationsFormFileFieldErrorsEn {
-	_TranslationsFormFileFieldErrorsCa._(this._root);
+class _Translations$form$fileField$errors$ca implements Translations$form$fileField$errors$en {
+	_Translations$form$fileField$errors$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
@@ -1974,8 +1976,8 @@ class _TranslationsFormFileFieldErrorsCa implements TranslationsFormFileFieldErr
 }
 
 // Path: form.note.errors
-class _TranslationsFormNoteErrorsCa implements TranslationsFormNoteErrorsEn {
-	_TranslationsFormNoteErrorsCa._(this._root);
+class _Translations$form$note$errors$ca implements Translations$form$note$errors$en {
+	_Translations$form$note$errors$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
@@ -1984,8 +1986,8 @@ class _TranslationsFormNoteErrorsCa implements TranslationsFormNoteErrorsEn {
 }
 
 // Path: form.gender.errors
-class _TranslationsFormGenderErrorsCa implements TranslationsFormGenderErrorsEn {
-	_TranslationsFormGenderErrorsCa._(this._root);
+class _Translations$form$gender$errors$ca implements Translations$form$gender$errors$en {
+	_Translations$form$gender$errors$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
@@ -1994,8 +1996,8 @@ class _TranslationsFormGenderErrorsCa implements TranslationsFormGenderErrorsEn 
 }
 
 // Path: form.anyField.errors
-class _TranslationsFormAnyFieldErrorsCa implements TranslationsFormAnyFieldErrorsEn {
-	_TranslationsFormAnyFieldErrorsCa._(this._root);
+class _Translations$form$anyField$errors$ca implements Translations$form$anyField$errors$en {
+	_Translations$form$anyField$errors$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
@@ -2005,8 +2007,8 @@ class _TranslationsFormAnyFieldErrorsCa implements TranslationsFormAnyFieldError
 }
 
 // Path: form.anyDropdown.errors
-class _TranslationsFormAnyDropdownErrorsCa implements TranslationsFormAnyDropdownErrorsEn {
-	_TranslationsFormAnyDropdownErrorsCa._(this._root);
+class _Translations$form$anyDropdown$errors$ca implements Translations$form$anyDropdown$errors$en {
+	_Translations$form$anyDropdown$errors$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
@@ -2016,20 +2018,20 @@ class _TranslationsFormAnyDropdownErrorsCa implements TranslationsFormAnyDropdow
 }
 
 // Path: pages.onboard.onboardData
-class _TranslationsPagesOnboardOnboardDataCa implements TranslationsPagesOnboardOnboardDataEn {
-	_TranslationsPagesOnboardOnboardDataCa._(this._root);
+class _Translations$pages$onboard$onboardData$ca implements Translations$pages$onboard$onboardData$en {
+	_Translations$pages$onboard$onboardData$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsPagesOnboardOnboardDataData1Ca data1 = _TranslationsPagesOnboardOnboardDataData1Ca._(_root);
-	@override late final _TranslationsPagesOnboardOnboardDataData2Ca data2 = _TranslationsPagesOnboardOnboardDataData2Ca._(_root);
-	@override late final _TranslationsPagesOnboardOnboardDataData3Ca data3 = _TranslationsPagesOnboardOnboardDataData3Ca._(_root);
+	@override late final _Translations$pages$onboard$onboardData$data1$ca data1 = _Translations$pages$onboard$onboardData$data1$ca._(_root);
+	@override late final _Translations$pages$onboard$onboardData$data2$ca data2 = _Translations$pages$onboard$onboardData$data2$ca._(_root);
+	@override late final _Translations$pages$onboard$onboardData$data3$ca data3 = _Translations$pages$onboard$onboardData$data3$ca._(_root);
 }
 
 // Path: pages.signIn.extra
-class _TranslationsPagesSignInExtraCa implements TranslationsPagesSignInExtraEn {
-	_TranslationsPagesSignInExtraCa._(this._root);
+class _Translations$pages$signIn$extra$ca implements Translations$pages$signIn$extra$en {
+	_Translations$pages$signIn$extra$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
@@ -2043,28 +2045,28 @@ class _TranslationsPagesSignInExtraCa implements TranslationsPagesSignInExtraEn 
 }
 
 // Path: pages.otpVerification.extra
-class _TranslationsPagesOtpVerificationExtraCa implements TranslationsPagesOtpVerificationExtraEn {
-	_TranslationsPagesOtpVerificationExtraCa._(this._root);
+class _Translations$pages$otpVerification$extra$ca implements Translations$pages$otpVerification$extra$en {
+	_Translations$pages$otpVerification$extra$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsPagesOtpVerificationExtraCodeResendCa codeResend = _TranslationsPagesOtpVerificationExtraCodeResendCa._(_root);
+	@override late final _Translations$pages$otpVerification$extra$codeResend$ca codeResend = _Translations$pages$otpVerification$extra$codeResend$ca._(_root);
 }
 
 // Path: pages.resetPassword.extra
-class _TranslationsPagesResetPasswordExtraCa implements TranslationsPagesResetPasswordExtraEn {
-	_TranslationsPagesResetPasswordExtraCa._(this._root);
+class _Translations$pages$resetPassword$extra$ca implements Translations$pages$resetPassword$extra$en {
+	_Translations$pages$resetPassword$extra$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsPagesResetPasswordExtraDialogCa dialog = _TranslationsPagesResetPasswordExtraDialogCa._(_root);
+	@override late final _Translations$pages$resetPassword$extra$dialog$ca dialog = _Translations$pages$resetPassword$extra$dialog$ca._(_root);
 }
 
 // Path: pages.signUp.extra
-class _TranslationsPagesSignUpExtraCa implements TranslationsPagesSignUpExtraEn {
-	_TranslationsPagesSignUpExtraCa._(this._root);
+class _Translations$pages$signUp$extra$ca implements Translations$pages$signUp$extra$en {
+	_Translations$pages$signUp$extra$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
@@ -2076,8 +2078,8 @@ class _TranslationsPagesSignUpExtraCa implements TranslationsPagesSignUpExtraEn 
 }
 
 // Path: pages.welcome.extra
-class _TranslationsPagesWelcomeExtraCa implements TranslationsPagesWelcomeExtraEn {
-	_TranslationsPagesWelcomeExtraCa._(this._root);
+class _Translations$pages$welcome$extra$ca implements Translations$pages$welcome$extra$en {
+	_Translations$pages$welcome$extra$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
@@ -2087,8 +2089,8 @@ class _TranslationsPagesWelcomeExtraCa implements TranslationsPagesWelcomeExtraE
 }
 
 // Path: pages.contactUs.extra
-class _TranslationsPagesContactUsExtraCa implements TranslationsPagesContactUsExtraEn {
-	_TranslationsPagesContactUsExtraCa._(this._root);
+class _Translations$pages$contactUs$extra$ca implements Translations$pages$contactUs$extra$en {
+	_Translations$pages$contactUs$extra$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
@@ -2097,28 +2099,28 @@ class _TranslationsPagesContactUsExtraCa implements TranslationsPagesContactUsEx
 }
 
 // Path: pages.cancelRenting.form
-class _TranslationsPagesCancelRentingFormCa implements TranslationsPagesCancelRentingFormEn {
-	_TranslationsPagesCancelRentingFormCa._(this._root);
+class _Translations$pages$cancelRenting$form$ca implements Translations$pages$cancelRenting$form$en {
+	_Translations$pages$cancelRenting$form$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsPagesCancelRentingFormReasonCa reason = _TranslationsPagesCancelRentingFormReasonCa._(_root);
+	@override late final _Translations$pages$cancelRenting$form$reason$ca reason = _Translations$pages$cancelRenting$form$reason$ca._(_root);
 }
 
 // Path: pages.offlinePayment.form
-class _TranslationsPagesOfflinePaymentFormCa implements TranslationsPagesOfflinePaymentFormEn {
-	_TranslationsPagesOfflinePaymentFormCa._(this._root);
+class _Translations$pages$offlinePayment$form$ca implements Translations$pages$offlinePayment$form$en {
+	_Translations$pages$offlinePayment$form$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsPagesOfflinePaymentFormPaymentNoteCa paymentNote = _TranslationsPagesOfflinePaymentFormPaymentNoteCa._(_root);
+	@override late final _Translations$pages$offlinePayment$form$paymentNote$ca paymentNote = _Translations$pages$offlinePayment$form$paymentNote$ca._(_root);
 }
 
 // Path: pages.offlinePayment.extra
-class _TranslationsPagesOfflinePaymentExtraCa implements TranslationsPagesOfflinePaymentExtraEn {
-	_TranslationsPagesOfflinePaymentExtraCa._(this._root);
+class _Translations$pages$offlinePayment$extra$ca implements Translations$pages$offlinePayment$extra$en {
+	_Translations$pages$offlinePayment$extra$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
@@ -2142,8 +2144,8 @@ class _TranslationsPagesOfflinePaymentExtraCa implements TranslationsPagesOfflin
 }
 
 // Path: pages.paymentStatus.success
-class _TranslationsPagesPaymentStatusSuccessCa implements TranslationsPagesPaymentStatusSuccessEn {
-	_TranslationsPagesPaymentStatusSuccessCa._(this._root);
+class _Translations$pages$paymentStatus$success$ca implements Translations$pages$paymentStatus$success$en {
+	_Translations$pages$paymentStatus$success$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
@@ -2154,8 +2156,8 @@ class _TranslationsPagesPaymentStatusSuccessCa implements TranslationsPagesPayme
 }
 
 // Path: pages.paymentStatus.fail
-class _TranslationsPagesPaymentStatusFailCa implements TranslationsPagesPaymentStatusFailEn {
-	_TranslationsPagesPaymentStatusFailCa._(this._root);
+class _Translations$pages$paymentStatus$fail$ca implements Translations$pages$paymentStatus$fail$en {
+	_Translations$pages$paymentStatus$fail$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
@@ -2166,8 +2168,8 @@ class _TranslationsPagesPaymentStatusFailCa implements TranslationsPagesPaymentS
 }
 
 // Path: pages.propertyDetails.extra
-class _TranslationsPagesPropertyDetailsExtraCa implements TranslationsPagesPropertyDetailsExtraEn {
-	_TranslationsPagesPropertyDetailsExtraCa._(this._root);
+class _Translations$pages$propertyDetails$extra$ca implements Translations$pages$propertyDetails$extra$en {
+	_Translations$pages$propertyDetails$extra$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
@@ -2190,8 +2192,8 @@ class _TranslationsPagesPropertyDetailsExtraCa implements TranslationsPagesPrope
 }
 
 // Path: pages.search.extra
-class _TranslationsPagesSearchExtraCa implements TranslationsPagesSearchExtraEn {
-	_TranslationsPagesSearchExtraCa._(this._root);
+class _Translations$pages$search$extra$ca implements Translations$pages$search$extra$en {
+	_Translations$pages$search$extra$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
@@ -2201,8 +2203,8 @@ class _TranslationsPagesSearchExtraCa implements TranslationsPagesSearchExtraEn 
 }
 
 // Path: pages.subscriptionPlan.extra
-class _TranslationsPagesSubscriptionPlanExtraCa implements TranslationsPagesSubscriptionPlanExtraEn {
-	_TranslationsPagesSubscriptionPlanExtraCa._(this._root);
+class _Translations$pages$subscriptionPlan$extra$ca implements Translations$pages$subscriptionPlan$extra$en {
+	_Translations$pages$subscriptionPlan$extra$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
@@ -2211,8 +2213,8 @@ class _TranslationsPagesSubscriptionPlanExtraCa implements TranslationsPagesSubs
 }
 
 // Path: pages.onboard.onboardData.data1
-class _TranslationsPagesOnboardOnboardDataData1Ca implements TranslationsPagesOnboardOnboardDataData1En {
-	_TranslationsPagesOnboardOnboardDataData1Ca._(this._root);
+class _Translations$pages$onboard$onboardData$data1$ca implements Translations$pages$onboard$onboardData$data1$en {
+	_Translations$pages$onboard$onboardData$data1$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
@@ -2222,8 +2224,8 @@ class _TranslationsPagesOnboardOnboardDataData1Ca implements TranslationsPagesOn
 }
 
 // Path: pages.onboard.onboardData.data2
-class _TranslationsPagesOnboardOnboardDataData2Ca implements TranslationsPagesOnboardOnboardDataData2En {
-	_TranslationsPagesOnboardOnboardDataData2Ca._(this._root);
+class _Translations$pages$onboard$onboardData$data2$ca implements Translations$pages$onboard$onboardData$data2$en {
+	_Translations$pages$onboard$onboardData$data2$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
@@ -2233,8 +2235,8 @@ class _TranslationsPagesOnboardOnboardDataData2Ca implements TranslationsPagesOn
 }
 
 // Path: pages.onboard.onboardData.data3
-class _TranslationsPagesOnboardOnboardDataData3Ca implements TranslationsPagesOnboardOnboardDataData3En {
-	_TranslationsPagesOnboardOnboardDataData3Ca._(this._root);
+class _Translations$pages$onboard$onboardData$data3$ca implements Translations$pages$onboard$onboardData$data3$en {
+	_Translations$pages$onboard$onboardData$data3$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
@@ -2244,8 +2246,8 @@ class _TranslationsPagesOnboardOnboardDataData3Ca implements TranslationsPagesOn
 }
 
 // Path: pages.otpVerification.extra.codeResend
-class _TranslationsPagesOtpVerificationExtraCodeResendCa implements TranslationsPagesOtpVerificationExtraCodeResendEn {
-	_TranslationsPagesOtpVerificationExtraCodeResendCa._(this._root);
+class _Translations$pages$otpVerification$extra$codeResend$ca implements Translations$pages$otpVerification$extra$codeResend$en {
+	_Translations$pages$otpVerification$extra$codeResend$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
@@ -2259,8 +2261,8 @@ class _TranslationsPagesOtpVerificationExtraCodeResendCa implements Translations
 }
 
 // Path: pages.resetPassword.extra.dialog
-class _TranslationsPagesResetPasswordExtraDialogCa implements TranslationsPagesResetPasswordExtraDialogEn {
-	_TranslationsPagesResetPasswordExtraDialogCa._(this._root);
+class _Translations$pages$resetPassword$extra$dialog$ca implements Translations$pages$resetPassword$extra$dialog$en {
+	_Translations$pages$resetPassword$extra$dialog$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
@@ -2270,19 +2272,19 @@ class _TranslationsPagesResetPasswordExtraDialogCa implements TranslationsPagesR
 }
 
 // Path: pages.cancelRenting.form.reason
-class _TranslationsPagesCancelRentingFormReasonCa implements TranslationsPagesCancelRentingFormReasonEn {
-	_TranslationsPagesCancelRentingFormReasonCa._(this._root);
+class _Translations$pages$cancelRenting$form$reason$ca implements Translations$pages$cancelRenting$form$reason$en {
+	_Translations$pages$cancelRenting$form$reason$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
 	// Translations
 	@override String get hint => 'Escriu el motiu';
-	@override late final _TranslationsPagesCancelRentingFormReasonErrorsCa errors = _TranslationsPagesCancelRentingFormReasonErrorsCa._(_root);
+	@override late final _Translations$pages$cancelRenting$form$reason$errors$ca errors = _Translations$pages$cancelRenting$form$reason$errors$ca._(_root);
 }
 
 // Path: pages.offlinePayment.form.paymentNote
-class _TranslationsPagesOfflinePaymentFormPaymentNoteCa implements TranslationsPagesOfflinePaymentFormPaymentNoteEn {
-	_TranslationsPagesOfflinePaymentFormPaymentNoteCa._(this._root);
+class _Translations$pages$offlinePayment$form$paymentNote$ca implements Translations$pages$offlinePayment$form$paymentNote$en {
+	_Translations$pages$offlinePayment$form$paymentNote$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
@@ -2292,8 +2294,8 @@ class _TranslationsPagesOfflinePaymentFormPaymentNoteCa implements TranslationsP
 }
 
 // Path: pages.cancelRenting.form.reason.errors
-class _TranslationsPagesCancelRentingFormReasonErrorsCa implements TranslationsPagesCancelRentingFormReasonErrorsEn {
-	_TranslationsPagesCancelRentingFormReasonErrorsCa._(this._root);
+class _Translations$pages$cancelRenting$form$reason$errors$ca implements Translations$pages$cancelRenting$form$reason$errors$en {
+	_Translations$pages$cancelRenting$form$reason$errors$ca._(this._root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
@@ -2301,806 +2303,740 @@ class _TranslationsPagesCancelRentingFormReasonErrorsCa implements TranslationsP
 	@override String get required => 'Si us plau, introdueix el motiu de la cancel·lació del lloguer';
 }
 
-/// Flat map(s) containing all translations.
+/// The flat map containing all translations for locale <ca>.
 /// Only for edge cases! For simple maps, use the map function of this library.
+///
+/// The Dart AOT compiler has issues with very large switch statements,
+/// so the map is split into smaller functions (512 entries each).
 extension on TranslationsCa {
 	dynamic _flatMapFunction(String path) {
-		switch (path) {
-			case 'common.profile': return 'Perfil';
-			case 'common.language': return 'Idioma';
-			case 'common.subscriptionPlan': return 'Pla de Subscripció';
-			case 'common.contactUs': return 'Contacta\'ns';
-			case 'common.termsAndConditions': return 'Termes i Condicions';
-			case 'common.aboutUs': return 'Sobre Nosaltres';
-			case 'common.logout': return 'Tanca la Sessió';
-			case 'common.editProfile': return 'Edita el Perfil';
-			case 'common.fullName': return 'Nom Complet';
-			case 'common.email': return 'Correu Electrònic';
-			case 'common.mobileNumber': return 'Número de Mòbil';
-			case 'common.address': return 'Adreça';
-			case 'common.postalCode': return 'Codi Postal';
-			case 'common.city': return 'Ciutat';
-			case 'common.country': return 'País';
-			case 'common.state': return 'Província';
-			case 'common.password': return 'Contrasenya';
-			case 'common.forgotPassword': return 'Has oblidat la contrasenya';
-			case 'common.tenant': return 'Llogater';
-			case 'common.landlord': return 'Propietari';
-			case 'common.cancelRenting': return 'Cancel·lar Lloguer';
-			case 'common.startDate': return 'Data d\'Inici';
-			case 'common.endDate': return 'Data de Fi';
-			case 'common.fromDate': return 'Des de la Data';
-			case 'common.toDate': return 'Fins a la Data';
-			case 'common.online': return 'En Línia';
-			case 'common.bankList': return 'Llista de Bancs';
-			case 'common.withdrawMethod': return 'Mètode de Retirada';
-			case 'common.uploadPaymentReceipt': return 'Puja el Comprovant de Pagament';
-			case 'common.offlinePaymentNote': return ({required InlineSpanBuilder note, required InlineSpanBuilder duraion}) => TextSpan(children: [
-				const TextSpan(text: 'Nota: '),
-				note('El pagament requereix aprovació manual per part de l\'administrador en un termini de'),
-				const TextSpan(text: ' '),
-				duraion('24~48 hores.'),
-			]);
-			case 'common.reviews': return 'Ressenyes';
-			case 'common.description': return 'Descripció';
-			case 'common.about': return 'Sobre';
-			case 'common.propertyTypes': return 'Tipus de Propietat';
-			case 'common.features': return 'Característiques';
-			case 'common.floorPlans': return 'Plànols';
-			case 'common.buildingDetails': return 'Detalls de l\'Edifici';
-			case 'common.buildingName': return 'Nom de l\'Edifici';
-			case 'common.propertyAddress': return 'Adreça de la Propietat';
-			case 'common.completionYear': return 'Any de Finalització';
-			case 'common.lotNumber': return 'Número de Lot';
-			case 'common.residentialType': return 'Tipus Residencial';
-			case 'common.furnishings': return 'Mobiliari';
-			case 'common.floorRange': return 'Rang de Plantes';
-			case 'common.bedrooms': return 'Dormitoris';
-			case 'common.bathrooms': return 'Banys';
-			case 'common.propertySize': return 'Mida de la Propietat';
-			case 'common.rentalPeriod': return 'Període de Lloguer';
-			case 'common.securityDeposit': return 'Fiança';
-			case 'common.utilityBill': return 'Factura de Serveis';
-			case 'common.facilities': return 'Instal·lacions';
-			case 'common.amenities': return 'Comoditats';
-			case 'common.expiringReason': return 'Motiu d\'Expiració';
-			case 'common.tenantDetails': return 'Detalls del Llogater';
-			case 'common.typeOfTenant': return 'Tipus de Llogater';
-			case 'common.tenantName': return 'Nom del Llogater';
-			case 'common.nidPassport': return 'NID/Passaport';
-			case 'common.nidPassportId': return 'ID ${_root.common.nidPassport}';
-			case 'common.tenantId': return 'ID del Llogater';
-			case 'common.dateOfBirth': return 'Data de Naixement';
-			case 'common.gender': return 'Gènere';
-			case 'common.nominee': return 'Beneficiari';
-			case 'common.name': return 'Nom';
-			case 'common.optional': return 'Opcional';
-			case 'common.nomineeName': return '${_root.common.nominee} ${_root.common.name}';
-			case 'common.nomineeEmail': return '${_root.common.nominee} ${_root.common.email}';
-			case 'common.nomineeMobile.short': return 'N. Mòbil ${_root.common.nominee}';
-			case 'common.nomineeMobile.full': return '${_root.common.nominee} ${_root.common.mobileNumber}';
-			case 'common.emergencyContact': return 'Contacte d\'Emergència';
-			case 'common.relation': return 'Relació';
-			case 'common.relationWith': return '${_root.common.relation} Amb';
-			case 'common.relationWithYou': return '${_root.common.relationWith} Tu';
-			case 'common.company': return 'Empresa';
-			case 'common.companyName': return '${_root.common.company} ${_root.common.name}';
-			case 'common.companySSMNo': return 'N. SSM ${_root.common.company}';
-			case 'common.workplace': return 'Lloc de Treball';
-			case 'common.officePhoneNo': return 'Número de Telèfon d\'Oficina';
-			case 'common.officeMobileNo': return 'Número ${_root.common.mobileNumber} d\'Oficina';
-			case 'common.vehicle': return 'Vehicle';
-			case 'common.vehiclesInfo.plain': return 'Informació dels Vehicles';
-			case 'common.vehiclesInfo.optional': return 'Informació dels Vehicles (${_root.common.optional})';
-			case 'common.vehiclesType': return 'Tipus de ${_root.common.vehicle}';
-			case 'common.vehicleRegistrationNo.normal': return 'Número de Matrícula del Vehicle';
-			case 'common.vehicleRegistrationNo.short': return 'N. de Matrícula';
-			case 'common.vehicleRegistrationNo.alt': return 'N. de Placa';
-			case 'common.vehicleBrand': return 'Marca del ${_root.common.vehicle}';
-			case 'common.rentProperty': return 'Llogar Propietat';
-			case 'common.propertyDetails': return 'Detalls de la Propietat';
-			case 'common.propertyId': return 'ID de la Propietat';
-			case 'common.propertyType': return 'Tipus de Propietat';
-			case 'common.propertyName': return 'Nom de la Propietat';
-			case 'common.paymentDetails': return 'Detalls del Pagament';
-			case 'common.monthlyRent': return 'Lloguer Mensual';
-			case 'common.thisMonthPayment': return 'Pagament d\'Aquest Mes';
-			case 'common.totalPaidRent': return 'Lloguer Total Pagat';
-			case 'common.dueRent': return 'Lloguer Pendent';
-			case 'common.rentStartDate': return 'Data ${_root.common.startDate} del Lloguer';
-			case 'common.rentEndDate': return 'Data ${_root.common.endDate} del Lloguer';
-			case 'common.status': return 'Estat';
-			case 'common.rentAgreementPdf': return 'PDF del Contracte de Lloguer';
-			case 'common.noFile': return 'Sense Fitxer';
-			case 'common.tenantImageOp': return 'Imatge del Llogater ${_root.common.optional}';
-			case 'common.addNewVechicle': return 'Afegir Nous Vehicles';
-			case 'common.uploadNidPassport': return 'Pujar NID/Passaport';
-			case 'common.nidPassportUploadNote': return 'Només s\'acceptaran fitxers d\'imatge. Límit de fitxer fins a 2.5 MB.';
-			case 'common.search': return 'Cerca';
-			case 'common.sortBy': return 'Ordena Per';
-			case 'common.subscription': return 'Subscripció';
-			case 'common.downloading': return 'Baixant...';
-			case 'common.downloadSuccess': return 'Fitxer descarregat amb èxit!';
-			case 'common.addPropertyBannerTitle': return 'Busques Llogar la Teva Propietat?';
-			case 'common.application': return 'Sol·licitud';
-			case 'common.tenantHasPaidDeposit': return 'El llogater ha pagat la fiança.';
-			case 'common.askProcessingRentApplication': return 'Estàs segur de processar aquesta sol·licitud de lloguer de propietat?';
-			case 'common.dateAndTime': return 'Data i Hora';
-			case 'common.applicationDetails': return 'Detalls de la Sol·licitud';
-			case 'common.depositStatus': return 'Estat de la Fiança';
-			case 'common.uploadRentAgreement': return 'Pujar Contracte de Lloguer';
-			case 'common.uploadFilePDF': return 'Pujar Fitxer (PDF)';
-			case 'common.askSelectRentAgreement': return 'Si us plau, selecciona un fitxer de document de contracte.';
-			case 'common.landlordRentAgreementPDF': return 'PDF del Contracte de Lloguer del Propietari';
-			case 'common.tenantRentAgreementPDF': return 'PDF del Contracte de Lloguer del Llogater';
-			case 'common.landlordApplicationApproveNote': return ({required InlineSpanBuilder note}) => TextSpan(children: [
-				const TextSpan(text: 'Nota: '),
-				note('Només aprova la sol·licitud després que el llogater haja fet un pagament de la fiança.'),
-			]);
-			case 'common.reasonOfRejection': return 'Motiu del Rebuig';
-			case 'common.youveRejectedThisApplication': return 'Has rebutjat aquesta sol·licitud';
-			case 'common.landlordDetails': return 'Detalls del Propietari';
-			case 'common.landlordName': return 'Nom del Propietari';
-			case 'common.downloadRentAgreement': return 'Descarregar Contracte de Lloguer';
-			case 'common.acceptTermsConditions': return ({required InlineSpanBuilder toc}) => TextSpan(children: [
-				const TextSpan(text: 'Accepta '),
-				toc('Termes i Condicions'),
-			]);
-			case 'common.tenantAgreementSignNote1': return ({required InlineSpanBuilder note}) => TextSpan(children: [
-				const TextSpan(text: 'Nota: '),
-				note('Si us plau, descarrega i llig l\'acord. Envia l\'acord signat al propietari per WhatsApp o correu electrònic.'),
-			]);
-			case 'common.tenantAgreementSignNote2': return ({required InlineSpanBuilder note}) => TextSpan(children: [
-				const TextSpan(text: 'Nota: '),
-				note('El propietari aprova la sol·licitud quan el llogater paga la fiança, els serveis públics i el pagament anticipat del lloguer d\'un mes.'),
-			]);
-			case 'common.completeRentAgreementPdf': return ({required InlineSpanBuilder complete}) => TextSpan(children: [
-				const TextSpan(text: 'Contracte de Lloguer (PDF) '),
-				complete('Acord Complet'),
-			]);
-			case 'common.tenantApplicationDepositNote': return ({required InlineSpanBuilder note}) => TextSpan(children: [
-				const TextSpan(text: 'Nota : '),
-				note('El propietari aprova la sol·licitud quan el llogater paga la fiança, els serveis públics i el pagament anticipat del lloguer d\'un mes.'),
-			]);
-			case 'common.whatsapp': return 'Whatsapp';
-			case 'common.applicationList': return 'Llista de Sol·licituds';
-			case 'common.viewDetails': return 'Mostra Detalls';
-			case 'common.searchHint': return '${_root.common.search}...';
-			case 'common.home': return 'Inici';
-			case 'common.dashboard': return 'Tauler';
-			case 'common.tenants': return 'Llogaters';
-			case 'common.maintenance': return 'Manteniment';
-			case 'common.maintenanceList': return 'Llista de Manteniment';
-			case 'common.maintenanceReport': return 'Informe de Manteniment';
-			case 'common.labor': return 'Mà d\'Obra';
-			case 'common.applications': return 'Sol·licituds';
-			case 'common.rentInvitation': return 'Invitació de Lloguer';
-			case 'common.payment': return 'Pagament';
-			case 'common.rentPayment': return 'Pagament del Lloguer';
-			case 'common.depositUtilityPayment': return 'Pagament de Fiança i Serveis';
-			case 'common.refundRequest': return 'Sol·licitud de Reemborsament';
-			case 'common.withdrawRequest': return 'Sol·licitud de Retirada';
-			case 'common.myProperty': return 'La Meva Propietat';
-			case 'common.myRent': return 'El Meu Lloguer';
-			case 'common.wishlist': return 'Llista de Desitjos';
-			case 'common.properties': return 'Propietats';
-			case 'common.allProperties': return 'Totes les Propietats';
-			case 'common.totalPropery': return 'Total de Propietats';
-			case 'common.occupied': return 'Ocupat';
-			case 'common.vacant': return 'Lliure';
-			case 'common.accounting': return 'Comptabilitat';
-			case 'common.totalIncome': return 'Ingrés Total';
-			case 'common.totalExpense': return 'Despesa Total';
-			case 'common.currentBalance': return 'Saldo Actual';
-			case 'common.totalWithdrawal': return 'Total (Retirada)';
-			case 'common.totalProperties': return 'Total de Propietats';
-			case 'common.totalTenant': return 'Total de Llogaters';
-			case 'common.totalRentPaid': return 'Lloguer Total Pagat';
-			case 'common.totalRentDue': return 'Lloguer Total Pendent';
-			case 'common.totalApplication': return 'Total de Sol·licituds';
-			case 'common.pendingApplication': return 'Sol·licituds Pendents';
-			case 'common.processingApplication': return 'Sol·licituds en Procés';
-			case 'common.approveApplication': return 'Sol·licituds Aprovades';
-			case 'common.rejectApplication': return 'Sol·licituds Rebutjades';
-			case 'common.maintenanceCost': return 'Cost de Manteniment';
-			case 'common.transactionSummary': return 'Resum de la Transacció';
-			case 'common.maintenanceRequest': return 'Sol·licitud de Manteniment';
-			case 'common.notifications': return 'Notificacions';
-			case 'common.myProperties': return 'Les Meves Propietats';
-			case 'common.recommendationProperties': return 'Propietats Recomanades';
-			case 'common.laborList': return 'Llista de Mà d\'Obra';
-			case 'common.addLabor': return 'Afegir Mà d\'Obra';
-			case 'common.laborDetails': return 'Detalls de la Mà d\'Obra';
-			case 'common.laborSalary': return 'Salari de la Mà d\'Obra';
-			case 'common.editLabor': return 'Editar Mà d\'Obra';
-			case 'common.addNewLabor': return 'Afegir Nova Mà d\'Obra';
-			case 'common.enterAmount': return 'Introduir Import';
-			case 'common.maintenanceDetails': return 'Detalls del Manteniment';
-			case 'common.laborName': return 'Nom de la Mà d\'Obra';
-			case 'common.comment': return 'Comentari';
-			case 'common.image': return 'Imatge';
-			case 'common.complete': return 'Completar';
-			case 'common.details': return 'Detalls';
-			case 'common.title': return 'Títol';
-			case 'common.date': return 'Data';
-			case 'common.reason': return 'Motiu';
-			case 'common.edit': return 'Editar';
-			case 'common.property': return 'Propietat';
-			case 'common.completeYourProfile': return 'Completa el teu Perfil';
-			case 'common.profileImage': return 'Imatge de Perfil';
-			case 'common.imagePickHint': return 'Només Imatges JPEG i PNG amb una mida màxima de 120x120 píxels.';
-			case 'common.invoiceId': return 'ID de la Factura';
-			case 'common.depositAmount': return 'Import de la Fiança';
-			case 'common.landlordPhone': return 'Telèfon del Propietari';
-			case 'common.rentalAdvance': return 'Lloguer (Anticipat)';
-			case 'common.totalAmount': return 'Import Total';
-			case 'common.rentAmount': return 'Import del Lloguer';
-			case 'common.adminCharge': return 'Càrrec d\'Administració';
-			case 'common.editAccount': return 'Editar Compte';
-			case 'common.addNewAccount': return 'Afegir Nou Compte';
-			case 'common.transactionId': return 'ID de la Transacció';
-			case 'common.transactionType': return 'Tipus de Transacció';
-			case 'common.requestDate': return 'Data de Sol·licitud';
-			case 'common.amount': return 'Import';
-			case 'common.fee': return 'Comissió';
-			case 'common.paymentStatus': return 'Estat del Pagament';
-			case 'common.generatedTime': return 'Hora de Generació';
-			case 'common.systemGeneratedReportHint': return ({required InlineSpan appName}) => TextSpan(children: [
-				const TextSpan(text: 'Aquest és un informe generat pel sistema de '),
-				appName,
-			]);
-			case 'common.withdrawHistory': return 'Historial de Retirades';
-			case 'common.history': return 'Historial';
-			case 'common.withdrawAmount': return 'Import de Retirada';
-			case 'common.availableBalance': return 'Saldo Disponible';
-			case 'common.withdrawCharge': return 'Càrrec de Retirada';
-			case 'common.paymentMethod': return 'Mètode de Pagament';
-			case 'common.requestSendSuccess': return 'Sol·licitud enviada amb èxit!';
-			case 'common.paymentReceiptSubmitSuccess': return 'Comprovant de pagament enviat amb èxit.';
-			case 'common.refundReason': return 'Motiu del Reemborsament';
-			case 'common.note': return 'Nota';
-			case 'common.refundReceiveSuccess': return 'Reemborsament rebut amb èxit.';
-			case 'common.downloadPaymentReceipt': return 'Descarregar Comprovant de Pagament';
-			case 'common.invoice': return 'Factura';
-			case 'common.selectPropertyToSeeInvoice': return 'Selecciona la propietat per veure el número de factura...';
-			case 'common.bankAccName': return 'Nom del Compte Bancari';
-			case 'common.bankName': return 'Nom del Banc';
-			case 'common.bankAccNum': return 'Número de Compte Bancari';
-			case 'common.thankYou': return 'Gràcies!';
-			case 'common.basicInfo': return 'Informació Bàsica';
-			case 'common.descriptionPricing': return 'Descripció i Preus';
-			case 'common.contact': return 'Contacte';
-			case 'common.photos': return 'Fotos';
-			case 'common.successfullySubmitted': return 'Enviat amb èxit!';
-			case 'common.editProperty': return 'Editar Propietat';
-			case 'common.addNewProperty': return 'Afegir Nova Propietat';
-			case 'common.propertyManageRequestSuccess': return 'El teu anunci ha estat enviat per a revisió.';
-			case 'common.postAnotherProperty': return 'Publicar Una Altra Propietat';
-			case 'common.browseYourProperty': return 'Explora la Teva Propietat';
-			case 'common.stepIndicator': return ({required InlineSpan step, required InlineSpan totalSteps}) => TextSpan(children: [
-				const TextSpan(text: 'Pas '),
-				step,
-				const TextSpan(text: ' de '),
-				totalSteps,
-			]);
-			case 'common.whatWouldYouLikeToPost': return 'Què T\'Agradaria Publicar?';
-			case 'common.category': return 'Categoria';
-			case 'common.invalidCategory': return 'Categoria No Vàlida';
-			case 'common.unitNumber': return 'Número d\'Unitat';
-			case 'common.sqft': return 'peus quadrats';
-			case 'common.propertySizeMustBeGreaterThan0': return 'La mida de la propietat ha de ser superior a zero';
-			case 'common.whatAreTheFacility': return 'Quines són les instal·lacions?';
-			case 'common.whatAreTheAmenity': return 'Quines són les comoditats?';
-			case 'common.parkingLot': return 'Pàrquing';
-			case 'common.houseType': return 'Tipus de Casa';
-			case 'common.value': return 'Valor';
-			case 'common.unitLotSize': return 'Mida de la Unitat / Lot';
-			case 'common.landSize': return 'Mida del Terreny';
-			case 'common.acres': return 'acre(s)';
-			case 'common.roomSize': return 'Mida de l\'Habitació';
-			case 'common.askTenantPreference': return 'Quina és la teva preferència de llogater?';
-			case 'common.couple': return 'Parella';
-			case 'common.describeTheProperty': return ({required String propertyType}) => 'Descriu el ${propertyType}';
-			case 'common.adTitle': return 'Títol de l\'Anunci';
-			case 'common.minimumRentalPeriod': return 'Període Mínim de Lloguer';
-			case 'common.whatsappNumber': return 'Número de ${_root.common.whatsapp}';
-			case 'common.hideOrDisplayEmail': return 'Amaga o mostra l\'adreça de correu electrònic';
-			case 'common.thankYouForPostingProperty': return ({required String appName}) => 'Gràcies per publicar a ${appName}!';
-			case 'common.propertyList': return 'Llista de Propietats';
-			case 'common.newInviteRent': return 'Nova Invitació de Lloguer';
-			case 'common.rentAgreement': return 'Contracte de Lloguer';
-			case 'common.rentDetails': return 'Detalls del Lloguer';
-			case 'common.landlordRentInvitationPendingNote': return ({required InlineSpanBuilder note}) => TextSpan(children: [
-				const TextSpan(text: 'Nota: '),
-				note('Si us plau, espera que el llogater accepte la invitació.'),
-			]);
-			case 'common.rent': return 'Lloguer';
-			case 'common.editTenant': return 'Editar Llogater';
-			case 'common.addNewTenant': return 'Afegir Nou Llogater';
-			case 'common.shareInstallLink': return 'Comparteix l\'enllaç d\'Instal·lació';
-			case 'common.tenantList': return 'Llista de Llogaters';
-			case 'common.editMaintenanceRequest': return 'Editar Sol·licitud de Manteniment';
-			case 'common.addNewMaintenance': return 'Afegir Nou Manteniment';
-			case 'common.landlordId': return 'ID del Propietari';
-			case 'common.tenantAgrementUnderReviewNote': return ({required InlineSpanBuilder note}) => TextSpan(children: [
-				const TextSpan(text: 'Nota '),
-				note('El teu acord està en revisió. Si us plau, espera que el propietari aprove el teu lloguer.'),
-			]);
-			case 'common.editReview': return 'Editar Ressenya';
-			case 'common.writeAReview': return 'Escriure una ressenya';
-			case 'common.selectRating': return 'Selecciona Puntuació';
-			case 'common.enterYourOpinion': return 'Introdueix la Teva Opinió';
-			case 'common.askToEnterReviewMsg': return 'Si us plau, introdueix un missatge de ressenya';
-			case 'common.pressBackAgainToExit': return 'Prem enrere de nou per eixir.';
-			case 'common.selectPaymentMethod': return 'Selecciona Mètode de Pagament';
-			case 'common.filter': return 'Filtre';
-			case 'common.perMonth': return '/1 Mes';
-			case 'common.searchHintWithAppName': return ({required String appName}) => 'Cerca qualsevol cosa a ${appName}...';
-			case 'common.propertyInfo': return 'Informació de la Propietat';
-			case 'common.units': return 'Unitats';
-			case 'common.depositPeriod': return 'Període de Fiança';
-			case 'common.facilitiesList': return 'Llista d\'Instal·lacions';
-			case 'common.facility': return 'Instal·lació';
-			case 'common.amenity': return 'Comoditat';
-			case 'common.amenitiesList': return 'Llista de Comoditats';
-			case 'common.addNewFacility': return 'Afegir Nova Instal·lació';
-			case 'common.editFacility': return 'Editar Instal·lació';
-			case 'common.facilityName': return 'Nom de la Instal·lació';
-			case 'common.amenityName': return 'Nom de la Comoditat';
-			case 'common.addNewAmenity': return 'Afegir Nova Comoditat';
-			case 'common.editAmenity': return 'Editar Comoditat';
-			case 'common.family': return 'Família';
-			case 'common.lateFee': return 'Recàrrec per Retard';
-			case 'common.lateFeeAfterDays': return '${_root.common.lateFee} Després de (Dies)';
-			case 'common.propertyPricing': return ({required String propertyType}) => 'Preus de ${propertyType}';
-			case 'common.thankYouSoMuchYouHaveJustPublishedYourProperty': return 'Moltes gràcies, acabes de publicar la teva propietat';
-			case 'common.titleAndDescription': return 'Títol i Descripció';
-			case 'common.rentPricing': return 'Preus del Lloguer';
-			case 'common.step': return 'Pas';
-			case 'common.of': return 'DE';
-			case 'common.pricing': return 'Preus';
-			case 'common.sameRentForAllUnit': return 'Mateix lloguer per a totes les unitats';
-			case 'common.unit': return 'unitat';
-			case 'common.pleaseSelectAnUnitFirst': return 'Si us plau, selecciona una unitat primer.';
-			case 'common.saleAmount': return 'Import de la Venda';
-			case 'common.selectCategory': return 'Selecciona una Categoria';
-			case 'common.pleaseSelectACategory': return 'Si us plau, selecciona una categoria';
-			case 'common.pleaseEnterAdTitle': return 'Si us plau, introdueix el títol de l\'anunci';
-			case 'common.addCoverPhoto': return 'Afegir Foto de Coberta';
-			case 'common.findAProperty': return 'Troba una propietat';
-			case 'common.categories': return 'Categories';
-			case 'common.recmmendedProperties': return 'Propietats Recomanades';
-			case 'common.recentSearch': return 'Cerca Recent';
-			case 'common.pleaseEnterYourAccountNumber': return 'Si us plau, introdueix el teu número de compte.';
-			case 'common.pleaseSelectALanguageToContinue': return 'Si us plau, selecciona un idioma per continuar.';
-			case 'common.subscribe': return 'Subscriure\'s';
-			case 'common.noFacilitiesFound': return 'No s\'han trobat instal·lacions!';
-			case 'common.invalidLaborDetailsPleaseTryAgain': return 'Detalls de mà d\'obra no vàlids, si us plau, torna a intentar-ho';
-			case 'common.maintenanceWork': return 'Treball de Manteniment';
-			case 'common.selectLabor': return 'Seleccionar Mà d\'Obra';
-			case 'common.enterMaintenanceCost': return 'Introduir cost de manteniment';
-			case 'common.pleaseEnterMaintenanceCost': return 'Si us plau, introdueix el cost de manteniment';
-			case 'common.writeComment': return 'Escriure un comentari';
-			case 'common.maintenancePending': return 'Manteniment Pendent';
-			case 'common.yourEarnings': return 'Els Teus Guanys';
-			case 'common.totalPaid': return 'Total Pagat';
-			case 'common.linkANewBankAccount': return 'Enllaçar un nou compte bancari';
-			case 'common.payoutRequest': return 'Sol·licitud de Pagament';
-			case 'exceptions.somethingWentWrong': return 'Alguna cosa ha anat malament, si us plau, torna a intentar-ho';
-			case 'exceptions.noNidPassport': return 'No s\'ha proporcionat cap imatge NID/Passaport.';
-			case 'exceptions.noRentPropertyFound': return 'No s\'ha trobat cap propietat de lloguer per a aquest llogater.';
-			case 'exceptions.noPropertyFoundWithKeyWord': return 'No s\'ha trobat cap propietat!\nSi us plau, prova amb paraules clau diferents';
-			case 'exceptions.noSubscriptionFoundRefreshPage': return 'No s\'ha trobat cap pla de subscripció!\nSi us plau, actualitza la pàgina i torna a intentar-ho.';
-			case 'exceptions.invalidApiDataRefreshPage': return ({required String dataType}) => 'Informació de ${dataType} no vàlida! Si us plau, actualitza la pàgina i torna a intentar-ho.';
-			case 'exceptions.invalidDownloadUrl': return 'URL de descàrrega no vàlida!';
-			case 'exceptions.failedToSaveFile': return ({required String error}) => 'No s\'ha pogut desar el fitxer! ${error}';
-			case 'exceptions.errorOpeningFile': return ({required String error}) => 'Error en obrir el fitxer! ${error}';
-			case 'exceptions.noVehicleInfoProvided': return 'No s\'ha proporcionat informació del vehicle.';
-			case 'exceptions.yourApplicationRejected': return 'La teva Sol·licitud ha estat rebutjada';
-			case 'exceptions.noApplicationFoundHint.template': return ({required String subject}) => 'No s\'ha trobat cap sol·licitud!\n${subject} es mostrarà aquí quan estiga disponible.';
-			case 'exceptions.noApplicationFoundHint.subjects.tenant': return 'La teva sol·licitud';
-			case 'exceptions.noApplicationFoundHint.subjects.landlord': return 'La sol·licitud del llogater';
-			case 'exceptions.noPropertyFoundHint.landlordHome': return 'No s\'ha trobat cap propietat!\nSi us plau, prova d\'afegir una propietat per a veure-la aquí.';
-			case 'exceptions.noPropertyFoundHint.tenantRecommended': return 'No s\'han trobat Propietats Recomanades\nSi us plau, torna a intentar-ho més tard.';
-			case 'exceptions.noPropertyFoundHint.tenantAllProperty': return 'Propietats no disponibles\nSi us plau, torna a intentar-ho més tard.';
-			case 'exceptions.noImageProvided': return 'No s\'ha Proporcionat Cap Imatge';
-			case 'exceptions.noStatusMaintenantFound.landlord': return ({required Object status}) => 'No s\'ha trobat cap manteniment ${status}.';
-			case 'exceptions.noStatusMaintenantFound.tenant': return 'No s\'ha trobat cap manteniment! Pots crear una sol·licitud de manteniment per a veure-la aquí.';
-			case 'exceptions.noDepositFound': return 'No s\'ha trobat cap fiança!\nPots veure les fiances quan estiguen disponibles';
-			case 'exceptions.noRentPaymentFound': return 'No s\'ha trobat cap pagament de lloguer!\nPots veure els pagaments de lloguer quan estiguen disponibles';
-			case 'exceptions.transactionSummaryApiException': return 'No s\'ha pogut obtenir el resum de la transacció.';
-			case 'exceptions.noWithdrawRequestFound': return 'No s\'ha trobat cap sol·licitud!\nSi us plau, prova de crear una sol·licitud de retirada per a veure-la aquí.';
-			case 'exceptions.withdrawRequestNotApproved': return 'Aquesta sol·licitud de retirada no ha estat aprovada!.';
-			case 'exceptions.nonZeroError': return 'Si us plau, introdueix un import vàlid superior a zero.';
-			case 'exceptions.minAmountError': return ({required String minValue}) => 'L\'import ha de ser com a mínim ${minValue}.';
-			case 'exceptions.maxAmountError': return ({required String maxValue}) => 'L\'import no ha de superar ${maxValue}.';
-			case 'exceptions.selectPaymentMethodHint': return 'Si us plau, selecciona un mètode de pagament primer.';
-			case 'exceptions.noStatusRefundReqFound.landlord': return ({required Object status}) => 'No s\'ha trobat cap sol·licitud de reemborsament ${status}!\nPots veure la sol·licitud de reemborsament aquí quan estiga disponible.';
-			case 'exceptions.noStatusRefundReqFound.tenant': return 'No s\'ha trobat cap sol·licitud de reemborsament!\nPots crear una sol·licitud de reemborsament per a veure-la aquí.';
-			case 'exceptions.refundRequestHint.inTenantList': return 'El llogater aprovarà el reemborsament quan recupere els diners';
-			case 'exceptions.refundRequestHint.tenantReqSuccess': return 'Revisarem la Sol·licitud de Reemborsament i l\'aprovació en un termini de 24 hores.';
-			case 'exceptions.oneToTenRequiredField': return ({required String value}) => 'Si us plau, selecciona el número de ${value}';
-			case 'exceptions.invalidDateRange': return 'Interval de dates no vàlid.';
-			case 'exceptions.valueMustBeGreaterThanZero': return ({required String value}) => '${value} ha de ser superior a zero.';
-			case 'exceptions.editProperty.rentalChange': return 'La propietat de lloguer està canviant. Només ha de ser vàlida (efectiva) per al pagament del lloguer del mes següent.';
-			case 'exceptions.editProperty.deleteOnRent': return 'La teva propietat ja està llogada per un llogater. No es pot eliminar fins que no retires el llogater primer';
-			case 'exceptions.editProperty.alreayRented': return 'Aquesta propietat ja està llogada. Si us plau, torna a intentar-ho més tard.\nO pots contactar amb el propietari per obtenir més informació.';
-			case 'exceptions.rentInvitation.landlordNoRentInvitation': return 'No s\'ha trobat cap invitació de lloguer!\nSi us plau, prova de crear una invitació de lloguer per a veure-la aquí.';
-			case 'exceptions.rentInvitation.tenantNoRentInvitation': return 'No s\'ha trobat cap invitació de lloguer!\nPots veure la invitació de lloguer aquí quan estiga disponible.';
-			case 'exceptions.notenantFoundList': return 'No hi ha llogaters!\nSi us plau, prova d\'afegir un llogater per a veure\'l aquí.';
-			case 'exceptions.noFeaturesProvided': return 'No s\'han proporcionat característiques.';
-			case 'exceptions.noNotificationFound': return 'No hi ha notificacions disponibles.\nPots veure les teves notificacions aquí quan estiguen disponibles.';
-			case 'exceptions.noFacilitiesFound': return 'No s\'han trobat instal·lacions.';
-			case 'exceptions.noAmenitiesFound': return 'No s\'han trobat comoditats!';
-			case 'exceptions.noLaborFound': return 'No s\'ha trobat mà d\'obra\nSi us plau, torna a intentar-ho més tard.';
-			case 'exceptions.areYouSureYouWantToRemoveThisUnit': return 'Estàs segur que vols eliminar aquesta unitat?';
-			case 'prompt.logout.title': return _root.common.logout;
-			case 'prompt.logout.message': return 'Estàs segur de tancar la sessió?';
-			case 'prompt.application.rejectTitle': return 'Per què rebutges aquesta sol·licitud?';
-			case 'prompt.application.applicationSent.successfully': return 'Sol·licitud enviada amb èxit!';
-			case 'prompt.application.applicationSent.sucessDescription': return 'Pots veure aquesta sol·licitud a la teva llista de sol·licituds';
-			case 'prompt.labor.delete.title': return 'Eliminar Mà d\'Obra?';
-			case 'prompt.labor.delete.description': return 'Estàs segur d\'eliminar aquesta mà d\'obra?';
-			case 'prompt.maintenanceRequest.rejectTitle': return 'Per què es rebutja aquesta sol·licitud?';
-			case 'prompt.maintenanceRequest.processTitle': return 'Estàs segur de Processar aquesta sol·licitud de Manteniment?';
-			case 'prompt.maintenanceRequest.completeTitle': return 'Treball completat?';
-			case 'prompt.withdrawMethod.deleteTitle': return 'Eliminar Mètode de Retirada?';
-			case 'prompt.withdrawMethod.deleteDescription': return 'Estàs segur d\'eliminar aquest mètode de retirada?';
-			case 'prompt.unsavedChanges.title': return 'Estàs segur de tornar enrere?';
-			case 'prompt.unsavedChanges.message': return 'Els camps que s\'hagen canviat no es desaran!';
-			case 'prompt.property.delete.title': return 'Eliminar Propietat?';
-			case 'prompt.property.delete.message': return 'Estàs segur d\'eliminar aquesta propietat?';
-			case 'prompt.rentInvitation.landlordApprove.title': return 'Estàs segur d\'aprovar aquest lloguer?';
-			case 'prompt.rentInvitation.landlordApprove.description': return 'Assegura\'t d\'haver revisat l\'acord signat pel llogater.';
-			case 'prompt.rentInvitation.tenantAccept.title': return 'Estàs segur d\'acceptar aquesta invitació?';
-			case 'prompt.rentInvitation.tenantAccept.description': return 'Assegura\'t d\'haver descarregat el fitxer pdf de l\'acord!';
-			case 'prompt.sessionExpired.title': return 'Sessió caducada';
-			case 'prompt.sessionExpired.message': return 'La teva sessió ha caducat. Si us plau, torna a iniciar la sessió';
-			case 'prompt.sessionExpired.action': return 'Inicia la Sessió';
-			case 'prompt.noInternet.title': return 'Sense Connexió a Internet';
-			case 'prompt.noInternet.message': return 'Si us plau, comprova la teva connexió de xarxa mòbil Wi-Fi i torna a intentar-ho';
-			case 'prompt.noInternet.action': return 'Torna a Intentar-ho';
-			case 'prompt.permissionHandler.title': return 'Permís requerit!';
-			case 'prompt.permissionHandler.message': return 'Has de concedir permisos a la configuració de l\'aplicació. T\'agradaria obrir la configuració ara?';
-			case 'prompt.imagePicker.title': return 'Selecciona Opció';
-			case 'prompt.imagePicker.gallery': return 'Galeria';
-			case 'prompt.imagePicker.camera': return 'Càmera';
-			case 'prompt.verificationDialog.title': return 'Verifica el Teu Correu Electrònic';
-			case 'prompt.verificationDialog.message': return 'Hem enviat un correu electrònic amb un codi de verificació';
-			case 'prompt.verificationDialog.messageWithEmail': return ({required String? email}) => '${_root.prompt.verificationDialog.message} a ${email}';
-			case 'prompt.notification.clearTitle': return 'Esborrar notificacions?';
-			case 'prompt.notification.clearMessage': return 'Estàs segur d\'esborrar totes les notificacions?';
-			case 'prompt.genericDeletePrompt.title': return ({required String item}) => 'Vols eliminar aquest ${item}';
-			case 'prompt.subscriptionModal.title': return 'Subscripció Caducada!';
-			case 'prompt.subscriptionModal.message': return 'Si us plau, subscriu-te per continuar.';
-			case 'form.fullName.label': return _root.common.fullName;
-			case 'form.fullName.hint': return 'Introdueix ${_root.common.fullName}';
-			case 'form.fullName.errors.required': return 'Si us plau, introdueix el teu ${_root.common.fullName}';
-			case 'form.email.label': return _root.common.email;
-			case 'form.email.hint': return 'Introdueix el teu ${_root.common.email}';
-			case 'form.email.errors.required': return 'Si us plau, introdueix la teva adreça ${_root.common.email}';
-			case 'form.email.errors.invalid': return '⦸ Correu Electrònic No Vàlid, Si us plau, Torna a Intentar-ho';
-			case 'form.password.label': return _root.common.password;
-			case 'form.password.hint': return '* * * * * * * *';
-			case 'form.password.errors.required': return 'Si us plau, introdueix la teva ${_root.common.password}';
-			case 'form.password.errors.minLength': return ({required Object count}) => 'La contrasenya ha de tindre com a mínim ${count} caràcters!';
-			case 'form.confirmPassword.label': return 'Confirma ${_root.common.password}';
-			case 'form.confirmPassword.hint': return '* * * * * * * *';
-			case 'form.confirmPassword.errors.required': return 'Si us plau, introdueix la teva ${_root.common.password}';
-			case 'form.confirmPassword.errors.notMatched': return 'La confirmació de la contrasenya no coincideix!';
-			case 'form.mobileNumber.label': return _root.common.mobileNumber;
-			case 'form.mobileNumber.hint': return '(+60) 555-0123';
-			case 'form.mobileNumber.errors.required': return 'Si us plau, introdueix el teu ${_root.common.mobileNumber}';
-			case 'form.address1.label': return '${_root.common.address} 1';
-			case 'form.address1.hint': return 'Número de casa i nom del carrer';
-			case 'form.address1.errors.required': return 'Si us plau, introdueix el teu ${_root.form.address1.label}';
-			case 'form.address2.label': return '${_root.common.address} 2';
-			case 'form.address2.hint': return 'Apartament, suite, unitat, etc.';
-			case 'form.address2.errors.required': return 'Si us plau, introdueix el teu ${_root.form.address2.label}';
-			case 'form.postalCode.label': return _root.common.postalCode;
-			case 'form.postalCode.hint': return 'Introdueix ${_root.common.postalCode}';
-			case 'form.postalCode.errors.required': return 'Si us plau, introdueix el teu ${_root.common.postalCode}';
-			case 'form.city.label': return _root.common.city;
-			case 'form.city.hint': return 'Introdueix el nom de la ${_root.common.city}.';
-			case 'form.city.errors.required': return 'Si us plau, introdueix el nom de la teva ${_root.common.city}.';
-			case 'form.state.label': return _root.common.state;
-			case 'form.state.hint': return 'Introdueix el nom de la ${_root.common.state}.';
-			case 'form.state.errors.required': return 'Si us plau, introdueix el nom de la teva ${_root.common.state}.';
-			case 'form.country.label': return _root.common.country;
-			case 'form.country.hint': return 'Selecciona ${_root.common.country}.';
-			case 'form.country.errors.required': return 'Si us plau, selecciona el teu ${_root.common.country}';
-			case 'form.otp.errors.required': return 'Si us plau, introdueix l\'otp.';
-			case 'form.otp.errors.invalid': return 'Si us plau, introdueix l\'otp correcte.';
-			case 'form.title.label': return 'Títol';
-			case 'form.title.hint': return 'Introdueix títol';
-			case 'form.title.errors.required': return 'Si us plau, introdueix títol';
-			case 'form.date.label': return ({required String label}) => '${label}';
-			case 'form.date.hint': return ({required String label}) => 'Selecciona ${_root.form.date.label(label: label)}';
-			case 'form.date.errors.required': return ({required String label}) => 'Si us plau, selecciona ${_root.form.date.label(label: label)}';
-			case 'form.reason.label': return 'Motiu';
-			case 'form.reason.hint': return 'Introdueix motiu';
-			case 'form.reason.errors.required': return 'Si us plau, introdueix motiu';
-			case 'form.withdrawMethod.label': return _root.common.withdrawMethod;
-			case 'form.withdrawMethod.hint': return 'Selecciona ${_root.common.withdrawMethod}';
-			case 'form.withdrawMethod.errors.required': return 'Si us plau, selecciona ${_root.common.withdrawMethod}';
-			case 'form.fileField.label': return ({required String label}) => '${label}';
-			case 'form.fileField.hint': return ({required String label}) => 'Puja ${label}';
-			case 'form.fileField.errors.required': return ({required String label}) => 'Si us plau, selecciona ${label}';
-			case 'form.note.label': return ({required String note}) => '${note}';
-			case 'form.note.hint': return ({required String note}) => 'Introdueix ${_root.form.note.label(note: note)}';
-			case 'form.note.errors.required': return ({required String note}) => 'Si us plau, introdueix ${_root.form.note.label(note: note)}';
-			case 'form.gender.label': return _root.common.gender;
-			case 'form.gender.hint': return 'Selecciona ${_root.common.gender}';
-			case 'form.gender.errors.required': return 'Si us plau, selecciona ${_root.common.gender}';
-			case 'form.anyField.label': return ({required String label}) => '${label}';
-			case 'form.anyField.hint': return ({required String label}) => 'Introdueix ${_root.form.anyField.label(label: label)}';
-			case 'form.anyField.errors.required': return ({required String label}) => 'Si us plau, introdueix ${_root.form.anyField.label(label: label)}';
-			case 'form.anyField.errors.invalid': return ({required String label}) => 'Si us plau, introdueix ${_root.form.anyField.label(label: label)} vàlid';
-			case 'form.anyDropdown.label': return ({required String label}) => '${label}';
-			case 'form.anyDropdown.hint': return ({required String label}) => 'Selecciona ${_root.form.anyDropdown.label(label: label)}';
-			case 'form.anyDropdown.errors.required': return ({required String label}) => 'Si us plau, selecciona ${_root.form.anyDropdown.label(label: label)}';
-			case 'form.anyDropdown.errors.invalid': return ({required String label}) => 'Si us plau, selecciona ${_root.form.anyDropdown.label(label: label)} vàlid';
-			case 'action.next': return 'Següent';
-			case 'action.getStarted': return 'Comença';
-			case 'action.skip': return 'Omet';
-			case 'action.select': return 'Selecciona';
-			case 'action.save': return 'Desa';
-			case 'action.signIn': return 'Inicia la Sessió';
-			case 'action.signUp': return 'Registra\'t';
-			case 'action.kContinue': return 'Continua';
-			case 'action.clearAll': return 'Esborra-ho Tot';
-			case 'action.cancelRenting': return _root.common.cancelRenting;
-			case 'action.send': return 'Envia';
-			case 'action.pay': return 'Paga';
-			case 'action.remove': return 'Elimina';
-			case 'action.goBack': return 'Torna Enrere';
-			case 'action.buyNow': return 'Compra Ara';
-			case 'action.no': return 'No';
-			case 'action.open': return 'Obre';
-			case 'action.addProperty': return 'Afegir Propietat';
-			case 'action.process': return 'Processa';
-			case 'action.approve': return 'Aprova';
-			case 'action.reject': return 'Rebutja';
-			case 'action.viewRent': return 'Mostra Lloguer';
-			case 'action.openNavigationMenu': return 'Obrir menú de navegació';
-			case 'action.seeAll': return 'Mostra-ho Tot';
-			case 'action.update': return 'Actualitza';
-			case 'action.printTransaction': return 'Imprimeix la Transacció';
-			case 'action.payoutRequest': return 'Sol·licitud de Pagament';
-			case 'action.addNew': return '+ Afegir Nou';
-			case 'action.sendRequest': return 'Envia Sol·licitud';
-			case 'action.print': return 'Imprimeix';
-			case 'action.requestForRefund': return 'Sol·licitud de Reemborsament';
-			case 'action.previous': return 'Anterior';
-			case 'action.delete': return 'Elimina';
-			case 'action.applyProperty': return 'Sol·licitar Propietat';
-			case 'action.viewApplication': return 'Mostra Sol·licitud';
-			case 'action.inviteTenant': return 'Convida un Llogater';
-			case 'action.inviteRent': return 'Convida a Llogar';
-			case 'action.cancel': return 'Cancel·la';
-			case 'action.accept': return 'Accepta';
-			case 'action.submit': return 'Envia';
-			case 'action.yes': return 'Sí';
-			case 'action.okay': return 'D\'acord';
-			case 'action.confirm': return 'Confirma';
-			case 'action.apply': return 'Aplica';
-			case 'action.reset': return 'Restableix';
-			case 'action.retry': return 'Torna a Intentar-ho';
-			case 'action.viewAll': return 'Mostra-ho Tot';
-			case 'action.addMore': return 'Afegir Més';
-			case 'action.done': return 'Fet';
-			case 'pages.language.appbarTitle': return '${_root.action.select} ${_root.common.language}';
-			case 'pages.onboard.onboardData.data1.title': return 'Troba la Teva Propietat';
-			case 'pages.onboard.onboardData.data1.description': return 'Hem fet que siga molt fàcil trobar un lloc que s\'adapte a la teva vida — ja siga una habitació, un apartament o una casa.';
-			case 'pages.onboard.onboardData.data2.title': return 'Apartament a la Ciutat';
-			case 'pages.onboard.onboardData.data2.description': return 'T\'estalviem temps combinant-te ràpidament amb la propietat perfecta abans que desaparega, així pots gaudir de la teva nova llar, o llistar la teva de forma gratuïta.';
-			case 'pages.onboard.onboardData.data3.title': return 'La Teva Casa de Confort';
-			case 'pages.onboard.onboardData.data3.description': return 'Si busques un lloc per viure, fes una ullada a les nostres cases de lloguer. Tenim una àmplia gamma de cases per triar a tot el país.';
-			case 'pages.signIn.title': return 'Benvingut de Nou';
-			case 'pages.signIn.subtitle': return 'Inicia la Sessió ara per començar un viatge increïble.';
-			case 'pages.signIn.extra.rememberMe': return 'Recorda\'m';
-			case 'pages.signIn.extra.signUpNavigator': return ({required InlineSpanBuilder getStarted}) => TextSpan(children: [
-				const TextSpan(text: 'No tens un compte? '),
-				getStarted(_root.action.getStarted),
-			]);
-			case 'pages.signIn.extra.forgotPassword': return '${_root.common.forgotPassword}?';
-			case 'pages.forgotPassword.title': return 'Contrasenya oblidada';
-			case 'pages.forgotPassword.subtitle': return 'Introdueix la teva adreça de correu electrònic per recuperar la teva contrasenya.';
-			case 'pages.otpVerification.title': return 'Verificació';
-			case 'pages.otpVerification.subtitle': return ({required String email}) => 'S\'ha enviat un PIN de 6 dígits a la teva adreça de correu electrònic. ${email}';
-			case 'pages.otpVerification.extra.codeResend.codeSendIn': return ({required Object minutes, required Object seconds}) => 'Codi enviat en ${minutes}:${seconds}';
-			case 'pages.otpVerification.extra.codeResend.resendCode': return ({required InlineSpanBuilder resendCode}) => TextSpan(children: [
-				const TextSpan(text: ' '),
-				resendCode('Reenviar codi'),
-				const TextSpan(text: ' '),
-			]);
-			case 'pages.resetPassword.title': return 'Restablir contrasenya';
-			case 'pages.resetPassword.subtitle': return 'Restableix la teva contrasenya per a la recuperació i inicia la sessió al teu compte';
-			case 'pages.resetPassword.extra.dialog.title': return 'Canviada amb èxit!';
-			case 'pages.resetPassword.extra.dialog.subtitle': return 'Inicia la sessió amb la teva nova contrasenya.\n Redirigint a Iniciar Sessió...';
-			case 'pages.signUp.title': return 'Crea un Compte';
-			case 'pages.signUp.subtitle': return 'Registra\'t ara per començar un viatge increïble';
-			case 'pages.signUp.extra.signInNavigator': return ({required InlineSpanBuilder signIn}) => TextSpan(children: [
-				const TextSpan(text: 'Tens un compte? '),
-				signIn(_root.action.signIn),
-			]);
-			case 'pages.welcome.title': return 'Qui eres?';
-			case 'pages.welcome.subtitle': return 'Si us plau, selecciona l\'opció següent.';
-			case 'pages.welcome.extra.landlordTag': return 'Gestiona les teves pròpies propietats';
-			case 'pages.welcome.extra.tenantTag': return 'Inicia la sessió al teu compte de lloguer';
-			case 'pages.aboutUs.appbarTitle': return _root.common.aboutUs;
-			case 'pages.termsAndConditions.appbarTitle': return _root.common.termsAndConditions;
-			case 'pages.notificationList.appbarTitle': return 'Notificacions';
-			case 'pages.contactUs.appbarTitle': return _root.common.contactUs;
-			case 'pages.contactUs.extra.messageHint': return 'Missatge...';
-			case 'pages.cancelRenting.appbarTitle': return _root.common.cancelRenting;
-			case 'pages.cancelRenting.title': return 'Per què ${_root.common.cancelRenting}?';
-			case 'pages.cancelRenting.form.reason.hint': return 'Escriu el motiu';
-			case 'pages.cancelRenting.form.reason.errors.required': return 'Si us plau, introdueix el motiu de la cancel·lació del lloguer';
-			case 'pages.invoiceDetails.appbarTitle': return _root.common.viewDetails;
-			case 'pages.offlinePayment.appbarTitle': return 'Pagament Fora de Línia';
-			case 'pages.offlinePayment.form.paymentNote.label': return 'Nota de Pagament (${_root.common.optional})';
-			case 'pages.offlinePayment.form.paymentNote.hint': return 'Introdueix text...';
-			case 'pages.offlinePayment.extra.payAmount': return ({required InlineSpan amount}) => TextSpan(children: [
-				const TextSpan(text: 'Import a Pagar: '),
-				amount,
-			]);
-			case 'pages.offlinePayment.extra.accountHolderName': return 'Nom del Titular del Compte';
-			case 'pages.offlinePayment.extra.accountNumber': return 'Número de Compte';
-			case 'pages.offlinePayment.extra.swiftCode': return 'Codi Swift';
-			case 'pages.offlinePayment.extra.branch': return 'Sucursal';
-			case 'pages.offlinePayment.extra.fileTypeHint': return ({required InlineSpanBuilder fileType, required InlineSpanBuilder fileSize}) => TextSpan(children: [
-				const TextSpan(text: 'Tria només fitxers en format '),
-				fileType('JPG, PNG,PDF'),
-				const TextSpan(text: ' O '),
-				fileType('DOC'),
-				const TextSpan(text: '. Mida màxima del fitxer '),
-				fileSize('2000 KB'),
-			]);
-			case 'pages.paymentStatus.success.actionButton': return 'Veure Factura';
-			case 'pages.paymentStatus.success.title': return _root.common.thankYou;
-			case 'pages.paymentStatus.success.description': return 'Revisarem el pagament i l\'aprovació en un termini de 24 hores.';
-			case 'pages.paymentStatus.fail.actionButton': return 'Torna a Intentar-ho';
-			case 'pages.paymentStatus.fail.title': return 'Ups! Pagament Fallit';
-			case 'pages.paymentStatus.fail.description': return 'La teva transacció ha fallat a causa d\'un error tècnic.';
-			case 'pages.propertyDetails.extra.landlord': return ({required InlineSpan landlordName}) => TextSpan(children: [
-				TextSpan(text: '${_root.common.landlord}: '),
-				landlordName,
-			]);
-			case 'pages.propertyDetails.extra.ratingReviews': return ({required InlineSpan rating, required InlineSpanBuilder reviews}) => TextSpan(children: [
-				rating,
-				const TextSpan(text: ' '),
-				reviews(_root.common.reviews),
-			]);
-			case 'pages.propertyDetails.extra.features': return ({required InlineSpanBuilder fa}) => TextSpan(children: [
-				const TextSpan(text: 'Característiques '),
-				fa('(Instal·lacions i Comoditats)'),
-			]);
-			case 'pages.propertyDetails.extra.selectRentalPeriod': return 'Selecciona Període de Lloguer';
-			case 'pages.propertyDetails.extra.writeAReview': return '+ Escriu una ressenya';
-			case 'pages.search.appbarTitle': return 'Cerca';
-			case 'pages.search.extra.hint': return 'Cerca parcel·les, apartaments, habitacions...';
-			case 'pages.search.extra.noRecentSearch': return 'No tens cerques recents.';
-			case 'pages.subscriptionPlan.appbarTitle': return 'Tria el teu Pla';
-			case 'pages.subscriptionPlan.extra.subscriptionPaymentSuccess': return 'Pagament de la subscripció amb èxit.\nJa pots accedir a les funcions subscrites.';
-			case 'pages.landlordMaintenanceReport.totalMaintenanceCost': return ({required InlineSpan amount}) => TextSpan(children: [
-				const TextSpan(text: 'Cost Total de Manteniment: '),
-				amount,
-			]);
-			case 'pages.landlordMaintenanceReport.maintenancePending': return 'Manteniment ${_root.enums.maintenanceStatus.pending}';
-			case 'pages.landlordMaintenanceReport.maintenanceProcessing': return 'Manteniment ${_root.enums.maintenanceStatus.processing}';
-			case 'pages.landlordMaintenanceReport.maintenanceCompleted': return 'Manteniment ${_root.enums.maintenanceStatus.completed}';
-			case 'pages.landlordMaintenanceReport.maintenanceRejected': return 'Manteniment ${_root.enums.maintenanceStatus.rejected}';
-			case 'enums.propertyStatus.allProperty': return 'Totes les Propietats';
-			case 'enums.propertyStatus.pending': return 'Pendent';
-			case 'enums.propertyStatus.active': return 'Actiu';
-			case 'enums.propertyStatus.inactive': return 'Inactiu';
-			case 'enums.propertyStatus.rejected': return 'Rebutjat';
-			case 'enums.propertyType.rent': return 'Lloguer';
-			case 'enums.propertyType.sale': return 'Venda';
-			case 'enums.propertyCategory.apartment': return 'Apartament';
-			case 'enums.propertyCategory.house': return 'Casa';
-			case 'enums.propertyCategory.commercial': return 'Comercial';
-			case 'enums.propertyCategory.land': return 'Terreny';
-			case 'enums.propertyCategory.room': return 'Habitació';
-			case 'enums.propertyCategory.unitOrFlat': return 'Unitat / Pis';
-			case 'enums.propertyCategory.bungalow': return 'Bungalou';
-			case 'enums.propertyCategory.plot': return 'Parcel·la';
-			case 'enums.applicationStatus.all': return 'Tot';
-			case 'enums.applicationStatus.pending': return 'Pendent';
-			case 'enums.applicationStatus.processing': return 'En Procés';
-			case 'enums.applicationStatus.approved': return 'Aprovat';
-			case 'enums.applicationStatus.rejected': return 'Rebutjat';
-			case 'enums.myRentStatus.pending': return 'Pendent';
-			case 'enums.myRentStatus.processing': return 'En Procés';
-			case 'enums.myRentStatus.active': return 'Actiu';
-			case 'enums.myRentStatus.expired': return 'Caducat';
-			case 'enums.myRentStatus.cancelled': return 'Cancel·lat';
-			case 'enums.maintenanceStatus.pending': return 'Pendent';
-			case 'enums.maintenanceStatus.processing': return 'En Procés';
-			case 'enums.maintenanceStatus.rejected': return 'Rebutjat';
-			case 'enums.maintenanceStatus.completed': return 'Completat';
-			case 'enums.tenantProfileType.privateIndividual': return 'Privat (Individual)';
-			case 'enums.tenantProfileType.company': return 'Empresa';
-			case 'enums.tenantType.newTenant': return 'Nou Llogater';
-			case 'enums.tenantType.activeTenant': return 'Llogater Actiu';
-			case 'enums.tenantType.expiredTenant': return 'Llogater Caducat';
-			case 'enums.paymentStatus.all': return 'Tot';
-			case 'enums.paymentStatus.pending': return 'Pendent';
-			case 'enums.paymentStatus.paid': return 'Pagat';
-			case 'enums.paymentStatus.unpaid': return 'No Pagat';
-			case 'enums.paymentStatus.rejected': return 'Rebutjat';
-			case 'enums.paymentStatus.refund': return 'Reemborsament';
-			case 'enums.paymentOptions.onlinePayment': return 'Pagament En Línia';
-			case 'enums.paymentOptions.offlinePayment': return 'Pagament Fora de Línia';
-			case 'enums.paymentType.securityDeposit': return 'Fiança';
-			case 'enums.paymentType.rentPayment': return 'Pagament del Lloguer';
-			case 'enums.paymentType.subscription': return 'Subscripció';
-			case 'enums.gender.male': return 'Home';
-			case 'enums.gender.female': return 'Dona';
-			case 'enums.gender.other': return 'Altre';
-			case 'enums.ecRelation.wife': return 'Muller';
-			case 'enums.ecRelation.parent': return 'Pare/Mare';
-			case 'enums.ecRelation.friend': return 'Amic/Amiga';
-			case 'enums.ecRelation.brother': return 'Germà';
-			case 'enums.ecRelation.sister': return 'Germana';
-			case 'enums.ecRelation.child': return 'Fill/Filla';
-			case 'enums.vehicleType.car': return 'Cotxe';
-			case 'enums.vehicleType.motorcycles': return 'Motocicletes';
-			case 'enums.vehicleType.lorry': return 'Camió';
-			case 'enums.sortBy.lowToHigh': return 'Del Més Baix al Més Alt';
-			case 'enums.sortBy.highToLow': return 'Del Més Alt al Més Baix';
-			case 'enums.residentialType.flat': return 'Pis';
-			case 'enums.residentialType.apartment': return 'Apartament';
-			case 'enums.residentialType.condominium': return 'Condomini';
-			case 'enums.residentialType.serviceResidence': return 'Residència de Serveis';
-			case 'enums.residentialType.studio': return 'Estudi';
-			case 'enums.residentialType.duplex': return 'Dúplex';
-			case 'enums.residentialType.townhouseCondo': return 'Condomini Adossat';
-			case 'enums.residentialType.condo': return 'Condomini / Residència de Serveis / Àtic';
-			case 'enums.residentialType.house': return 'Cases';
-			case 'enums.residentialType.shoplot': return 'Local Comercial';
-			case 'enums.residentialType.sharing': return 'Compartir Casa / Pis';
-			case 'enums.residentialType.others': return 'Altres';
-			case 'enums.floorRange.high': return 'Alt';
-			case 'enums.floorRange.medium': return 'Mitjà';
-			case 'enums.floorRange.low': return 'Baix';
-			case 'enums.furnishings.fullyFurnished': return 'Totalment Moblat';
-			case 'enums.furnishings.partiallyFurnished': return 'Parcialment Moblat';
-			case 'enums.furnishings.notFurnished': return 'Sense Mobles';
-			case 'enums.commercialPropertyType.officeSpace': return 'Espai d\'oficina';
-			case 'enums.commercialPropertyType.retailSpace': return 'Espai comercial';
-			case 'enums.commercialPropertyType.shopLot': return 'Local comercial';
-			case 'enums.commercialPropertyType.warehouseFactory': return 'Magatzem / Fàbrica';
-			case 'enums.commercialPropertyType.hotelResort': return 'Hotel / Resort';
-			case 'enums.commercialPropertyType.sofo': return 'Sofo';
-			case 'enums.commercialPropertyType.soho': return 'Soho';
-			case 'enums.commercialPropertyType.sovo': return 'Sovo';
-			case 'enums.commercialPropertyType.others': return 'Altres';
-			case 'enums.landPropertyType.residential': return 'Residencial';
-			case 'enums.landPropertyType.industrial': return 'Industrial';
-			case 'enums.landPropertyType.agricultural': return 'Agrícola';
-			case 'enums.landPropertyType.commercial': return 'Comercial';
-			case 'enums.landPropertyType.mixedDevelopment': return 'Desenvolupament Mixt';
-			case 'enums.landPropertyType.others': return 'Altres';
-			case 'enums.minimumRentalPeriod.sixMonths': return '6 Mesos';
-			case 'enums.minimumRentalPeriod.oneYear': return '1 Any';
-			case 'enums.minimumRentalPeriod.oneAndHalfYears': return '1.5 Anys';
-			case 'enums.minimumRentalPeriod.twoYears': return '2 Anys';
-			case 'enums.minimumRentalPeriod.twoAndHalfYears': return '2.5 Anys';
-			case 'enums.dropdownDateFilter.daily': return 'Diari';
-			case 'enums.dropdownDateFilter.weekly': return 'Setmanal';
-			case 'enums.dropdownDateFilter.monthly': return 'Mensual';
-			case 'enums.dropdownDateFilter.yearly': return 'Anual';
-			case 'enums.dropdownDateFilter.custom': return 'Personalitzat';
-			case 'enums.bungalowType.modern': return 'Modern';
-			case 'enums.bungalowType.cottage': return 'Casa de Camp';
-			case 'enums.bungalowType.luxury': return 'Luxe';
-			case 'enums.bungalowType.ecoSmart': return 'Eco / Intel·ligent';
-			case 'enums.bungalowType.beachSide': return 'A Vora de Mar';
-			case 'enums.bungalowType.others': return 'Altres';
-			default: return null;
-		}
+		return switch (path) {
+			'common.profile' => 'Perfil',
+			'common.language' => 'Idioma',
+			'common.subscriptionPlan' => 'Pla de Subscripció',
+			'common.contactUs' => 'Contacta\'ns',
+			'common.termsAndConditions' => 'Termes i Condicions',
+			'common.aboutUs' => 'Sobre Nosaltres',
+			'common.logout' => 'Tanca la Sessió',
+			'common.editProfile' => 'Edita el Perfil',
+			'common.fullName' => 'Nom Complet',
+			'common.email' => 'Correu Electrònic',
+			'common.mobileNumber' => 'Número de Mòbil',
+			'common.address' => 'Adreça',
+			'common.postalCode' => 'Codi Postal',
+			'common.city' => 'Ciutat',
+			'common.country' => 'País',
+			'common.state' => 'Província',
+			'common.password' => 'Contrasenya',
+			'common.forgotPassword' => 'Has oblidat la contrasenya',
+			'common.tenant' => 'Llogater',
+			'common.landlord' => 'Propietari',
+			'common.cancelRenting' => 'Cancel·lar Lloguer',
+			'common.startDate' => 'Data d\'Inici',
+			'common.endDate' => 'Data de Fi',
+			'common.fromDate' => 'Des de la Data',
+			'common.toDate' => 'Fins a la Data',
+			'common.online' => 'En Línia',
+			'common.bankList' => 'Llista de Bancs',
+			'common.withdrawMethod' => 'Mètode de Retirada',
+			'common.uploadPaymentReceipt' => 'Puja el Comprovant de Pagament',
+			'common.offlinePaymentNote' => ({required InlineSpanBuilder note, required InlineSpanBuilder duraion}) => TextSpan(children: [ const TextSpan(text: 'Nota: '), note('El pagament requereix aprovació manual per part de l\'administrador en un termini de'), const TextSpan(text: ' '), duraion('24~48 hores.'), ]), 
+			'common.reviews' => 'Ressenyes',
+			'common.description' => 'Descripció',
+			'common.about' => 'Sobre',
+			'common.propertyTypes' => 'Tipus de Propietat',
+			'common.features' => 'Característiques',
+			'common.floorPlans' => 'Plànols',
+			'common.buildingDetails' => 'Detalls de l\'Edifici',
+			'common.buildingName' => 'Nom de l\'Edifici',
+			'common.propertyAddress' => 'Adreça de la Propietat',
+			'common.completionYear' => 'Any de Finalització',
+			'common.lotNumber' => 'Número de Lot',
+			'common.residentialType' => 'Tipus Residencial',
+			'common.furnishings' => 'Mobiliari',
+			'common.floorRange' => 'Rang de Plantes',
+			'common.bedrooms' => 'Dormitoris',
+			'common.bathrooms' => 'Banys',
+			'common.propertySize' => 'Mida de la Propietat',
+			'common.rentalPeriod' => 'Període de Lloguer',
+			'common.securityDeposit' => 'Fiança',
+			'common.utilityBill' => 'Factura de Serveis',
+			'common.facilities' => 'Instal·lacions',
+			'common.amenities' => 'Comoditats',
+			'common.expiringReason' => 'Motiu d\'Expiració',
+			'common.tenantDetails' => 'Detalls del Llogater',
+			'common.typeOfTenant' => 'Tipus de Llogater',
+			'common.tenantName' => 'Nom del Llogater',
+			'common.nidPassport' => 'NID/Passaport',
+			'common.nidPassportId' => 'ID ${_root.common.nidPassport}',
+			'common.tenantId' => 'ID del Llogater',
+			'common.dateOfBirth' => 'Data de Naixement',
+			'common.gender' => 'Gènere',
+			'common.nominee' => 'Beneficiari',
+			'common.name' => 'Nom',
+			'common.optional' => 'Opcional',
+			'common.nomineeName' => '${_root.common.nominee} ${_root.common.name}',
+			'common.nomineeEmail' => '${_root.common.nominee} ${_root.common.email}',
+			'common.nomineeMobile.short' => 'N. Mòbil ${_root.common.nominee}',
+			'common.nomineeMobile.full' => '${_root.common.nominee} ${_root.common.mobileNumber}',
+			'common.emergencyContact' => 'Contacte d\'Emergència',
+			'common.relation' => 'Relació',
+			'common.relationWith' => '${_root.common.relation} Amb',
+			'common.relationWithYou' => '${_root.common.relationWith} Tu',
+			'common.company' => 'Empresa',
+			'common.companyName' => '${_root.common.company} ${_root.common.name}',
+			'common.companySSMNo' => 'N. SSM ${_root.common.company}',
+			'common.workplace' => 'Lloc de Treball',
+			'common.officePhoneNo' => 'Número de Telèfon d\'Oficina',
+			'common.officeMobileNo' => 'Número ${_root.common.mobileNumber} d\'Oficina',
+			'common.vehicle' => 'Vehicle',
+			'common.vehiclesInfo.plain' => 'Informació dels Vehicles',
+			'common.vehiclesInfo.optional' => 'Informació dels Vehicles (${_root.common.optional})',
+			'common.vehiclesType' => 'Tipus de ${_root.common.vehicle}',
+			'common.vehicleRegistrationNo.normal' => 'Número de Matrícula del Vehicle',
+			'common.vehicleRegistrationNo.short' => 'N. de Matrícula',
+			'common.vehicleRegistrationNo.alt' => 'N. de Placa',
+			'common.vehicleBrand' => 'Marca del ${_root.common.vehicle}',
+			'common.rentProperty' => 'Llogar Propietat',
+			'common.propertyDetails' => 'Detalls de la Propietat',
+			'common.propertyId' => 'ID de la Propietat',
+			'common.propertyType' => 'Tipus de Propietat',
+			'common.propertyName' => 'Nom de la Propietat',
+			'common.paymentDetails' => 'Detalls del Pagament',
+			'common.monthlyRent' => 'Lloguer Mensual',
+			'common.thisMonthPayment' => 'Pagament d\'Aquest Mes',
+			'common.totalPaidRent' => 'Lloguer Total Pagat',
+			'common.dueRent' => 'Lloguer Pendent',
+			'common.rentStartDate' => 'Data ${_root.common.startDate} del Lloguer',
+			'common.rentEndDate' => 'Data ${_root.common.endDate} del Lloguer',
+			'common.status' => 'Estat',
+			'common.rentAgreementPdf' => 'PDF del Contracte de Lloguer',
+			'common.noFile' => 'Sense Fitxer',
+			'common.tenantImageOp' => 'Imatge del Llogater ${_root.common.optional}',
+			'common.addNewVechicle' => 'Afegir Nous Vehicles',
+			'common.uploadNidPassport' => 'Pujar NID/Passaport',
+			'common.nidPassportUploadNote' => 'Només s\'acceptaran fitxers d\'imatge. Límit de fitxer fins a 2.5 MB.',
+			'common.search' => 'Cerca',
+			'common.sortBy' => 'Ordena Per',
+			'common.subscription' => 'Subscripció',
+			'common.downloading' => 'Baixant...',
+			'common.downloadSuccess' => 'Fitxer descarregat amb èxit!',
+			'common.addPropertyBannerTitle' => 'Busques Llogar la Teva Propietat?',
+			'common.application' => 'Sol·licitud',
+			'common.tenantHasPaidDeposit' => 'El llogater ha pagat la fiança.',
+			'common.askProcessingRentApplication' => 'Estàs segur de processar aquesta sol·licitud de lloguer de propietat?',
+			'common.dateAndTime' => 'Data i Hora',
+			'common.applicationDetails' => 'Detalls de la Sol·licitud',
+			'common.depositStatus' => 'Estat de la Fiança',
+			'common.uploadRentAgreement' => 'Pujar Contracte de Lloguer',
+			'common.uploadFilePDF' => 'Pujar Fitxer (PDF)',
+			'common.askSelectRentAgreement' => 'Si us plau, selecciona un fitxer de document de contracte.',
+			'common.landlordRentAgreementPDF' => 'PDF del Contracte de Lloguer del Propietari',
+			'common.tenantRentAgreementPDF' => 'PDF del Contracte de Lloguer del Llogater',
+			'common.landlordApplicationApproveNote' => ({required InlineSpanBuilder note}) => TextSpan(children: [ const TextSpan(text: 'Nota: '), note('Només aprova la sol·licitud després que el llogater haja fet un pagament de la fiança.'), ]), 
+			'common.reasonOfRejection' => 'Motiu del Rebuig',
+			'common.youveRejectedThisApplication' => 'Has rebutjat aquesta sol·licitud',
+			'common.landlordDetails' => 'Detalls del Propietari',
+			'common.landlordName' => 'Nom del Propietari',
+			'common.downloadRentAgreement' => 'Descarregar Contracte de Lloguer',
+			'common.acceptTermsConditions' => ({required InlineSpanBuilder toc}) => TextSpan(children: [ const TextSpan(text: 'Accepta '), toc('Termes i Condicions'), ]), 
+			'common.tenantAgreementSignNote1' => ({required InlineSpanBuilder note}) => TextSpan(children: [ const TextSpan(text: 'Nota: '), note('Si us plau, descarrega i llig l\'acord. Envia l\'acord signat al propietari per WhatsApp o correu electrònic.'), ]), 
+			'common.tenantAgreementSignNote2' => ({required InlineSpanBuilder note}) => TextSpan(children: [ const TextSpan(text: 'Nota: '), note('El propietari aprova la sol·licitud quan el llogater paga la fiança, els serveis públics i el pagament anticipat del lloguer d\'un mes.'), ]), 
+			'common.completeRentAgreementPdf' => ({required InlineSpanBuilder complete}) => TextSpan(children: [ const TextSpan(text: 'Contracte de Lloguer (PDF) '), complete('Acord Complet'), ]), 
+			'common.tenantApplicationDepositNote' => ({required InlineSpanBuilder note}) => TextSpan(children: [ const TextSpan(text: 'Nota : '), note('El propietari aprova la sol·licitud quan el llogater paga la fiança, els serveis públics i el pagament anticipat del lloguer d\'un mes.'), ]), 
+			'common.whatsapp' => 'Whatsapp',
+			'common.applicationList' => 'Llista de Sol·licituds',
+			'common.viewDetails' => 'Mostra Detalls',
+			'common.searchHint' => '${_root.common.search}...',
+			'common.home' => 'Inici',
+			'common.dashboard' => 'Tauler',
+			'common.tenants' => 'Llogaters',
+			'common.maintenance' => 'Manteniment',
+			'common.maintenanceList' => 'Llista de Manteniment',
+			'common.maintenanceReport' => 'Informe de Manteniment',
+			'common.labor' => 'Mà d\'Obra',
+			'common.applications' => 'Sol·licituds',
+			'common.rentInvitation' => 'Invitació de Lloguer',
+			'common.payment' => 'Pagament',
+			'common.rentPayment' => 'Pagament del Lloguer',
+			'common.depositUtilityPayment' => 'Pagament de Fiança i Serveis',
+			'common.refundRequest' => 'Sol·licitud de Reemborsament',
+			'common.withdrawRequest' => 'Sol·licitud de Retirada',
+			'common.myProperty' => 'La Meva Propietat',
+			'common.myRent' => 'El Meu Lloguer',
+			'common.wishlist' => 'Llista de Desitjos',
+			'common.properties' => 'Propietats',
+			'common.allProperties' => 'Totes les Propietats',
+			'common.totalPropery' => 'Total de Propietats',
+			'common.occupied' => 'Ocupat',
+			'common.vacant' => 'Lliure',
+			'common.accounting' => 'Comptabilitat',
+			'common.totalIncome' => 'Ingrés Total',
+			'common.totalExpense' => 'Despesa Total',
+			'common.currentBalance' => 'Saldo Actual',
+			'common.totalWithdrawal' => 'Total (Retirada)',
+			'common.totalProperties' => 'Total de Propietats',
+			'common.totalTenant' => 'Total de Llogaters',
+			'common.totalRentPaid' => 'Lloguer Total Pagat',
+			'common.totalRentDue' => 'Lloguer Total Pendent',
+			'common.totalApplication' => 'Total de Sol·licituds',
+			'common.pendingApplication' => 'Sol·licituds Pendents',
+			'common.processingApplication' => 'Sol·licituds en Procés',
+			'common.approveApplication' => 'Sol·licituds Aprovades',
+			'common.rejectApplication' => 'Sol·licituds Rebutjades',
+			'common.maintenanceCost' => 'Cost de Manteniment',
+			'common.transactionSummary' => 'Resum de la Transacció',
+			'common.maintenanceRequest' => 'Sol·licitud de Manteniment',
+			'common.notifications' => 'Notificacions',
+			'common.myProperties' => 'Les Meves Propietats',
+			'common.recommendationProperties' => 'Propietats Recomanades',
+			'common.laborList' => 'Llista de Mà d\'Obra',
+			'common.addLabor' => 'Afegir Mà d\'Obra',
+			'common.laborDetails' => 'Detalls de la Mà d\'Obra',
+			'common.laborSalary' => 'Salari de la Mà d\'Obra',
+			'common.editLabor' => 'Editar Mà d\'Obra',
+			'common.addNewLabor' => 'Afegir Nova Mà d\'Obra',
+			'common.enterAmount' => 'Introduir Import',
+			'common.maintenanceDetails' => 'Detalls del Manteniment',
+			'common.laborName' => 'Nom de la Mà d\'Obra',
+			'common.comment' => 'Comentari',
+			'common.image' => 'Imatge',
+			'common.complete' => 'Completar',
+			'common.details' => 'Detalls',
+			'common.title' => 'Títol',
+			'common.date' => 'Data',
+			'common.reason' => 'Motiu',
+			'common.edit' => 'Editar',
+			'common.property' => 'Propietat',
+			'common.completeYourProfile' => 'Completa el teu Perfil',
+			'common.profileImage' => 'Imatge de Perfil',
+			'common.imagePickHint' => 'Només Imatges JPEG i PNG amb una mida màxima de 120x120 píxels.',
+			'common.invoiceId' => 'ID de la Factura',
+			'common.depositAmount' => 'Import de la Fiança',
+			'common.landlordPhone' => 'Telèfon del Propietari',
+			'common.rentalAdvance' => 'Lloguer (Anticipat)',
+			'common.totalAmount' => 'Import Total',
+			'common.rentAmount' => 'Import del Lloguer',
+			'common.adminCharge' => 'Càrrec d\'Administració',
+			'common.editAccount' => 'Editar Compte',
+			'common.addNewAccount' => 'Afegir Nou Compte',
+			'common.transactionId' => 'ID de la Transacció',
+			'common.transactionType' => 'Tipus de Transacció',
+			'common.requestDate' => 'Data de Sol·licitud',
+			'common.amount' => 'Import',
+			'common.fee' => 'Comissió',
+			'common.paymentStatus' => 'Estat del Pagament',
+			'common.generatedTime' => 'Hora de Generació',
+			'common.systemGeneratedReportHint' => ({required InlineSpan appName}) => TextSpan(children: [ const TextSpan(text: 'Aquest és un informe generat pel sistema de '), appName, ]), 
+			'common.withdrawHistory' => 'Historial de Retirades',
+			'common.history' => 'Historial',
+			'common.withdrawAmount' => 'Import de Retirada',
+			'common.availableBalance' => 'Saldo Disponible',
+			'common.withdrawCharge' => 'Càrrec de Retirada',
+			'common.paymentMethod' => 'Mètode de Pagament',
+			'common.requestSendSuccess' => 'Sol·licitud enviada amb èxit!',
+			'common.paymentReceiptSubmitSuccess' => 'Comprovant de pagament enviat amb èxit.',
+			'common.refundReason' => 'Motiu del Reemborsament',
+			'common.note' => 'Nota',
+			'common.refundReceiveSuccess' => 'Reemborsament rebut amb èxit.',
+			'common.downloadPaymentReceipt' => 'Descarregar Comprovant de Pagament',
+			'common.invoice' => 'Factura',
+			'common.selectPropertyToSeeInvoice' => 'Selecciona la propietat per veure el número de factura...',
+			'common.bankAccName' => 'Nom del Compte Bancari',
+			'common.bankName' => 'Nom del Banc',
+			'common.bankAccNum' => 'Número de Compte Bancari',
+			'common.thankYou' => 'Gràcies!',
+			'common.basicInfo' => 'Informació Bàsica',
+			'common.descriptionPricing' => 'Descripció i Preus',
+			'common.contact' => 'Contacte',
+			'common.photos' => 'Fotos',
+			'common.successfullySubmitted' => 'Enviat amb èxit!',
+			'common.editProperty' => 'Editar Propietat',
+			'common.addNewProperty' => 'Afegir Nova Propietat',
+			'common.propertyManageRequestSuccess' => 'El teu anunci ha estat enviat per a revisió.',
+			'common.postAnotherProperty' => 'Publicar Una Altra Propietat',
+			'common.browseYourProperty' => 'Explora la Teva Propietat',
+			'common.stepIndicator' => ({required InlineSpan step, required InlineSpan totalSteps}) => TextSpan(children: [ const TextSpan(text: 'Pas '), step, const TextSpan(text: ' de '), totalSteps, ]), 
+			'common.whatWouldYouLikeToPost' => 'Què T\'Agradaria Publicar?',
+			'common.category' => 'Categoria',
+			'common.invalidCategory' => 'Categoria No Vàlida',
+			'common.unitNumber' => 'Número d\'Unitat',
+			'common.sqft' => 'peus quadrats',
+			'common.propertySizeMustBeGreaterThan0' => 'La mida de la propietat ha de ser superior a zero',
+			'common.whatAreTheFacility' => 'Quines són les instal·lacions?',
+			'common.whatAreTheAmenity' => 'Quines són les comoditats?',
+			'common.parkingLot' => 'Pàrquing',
+			'common.houseType' => 'Tipus de Casa',
+			'common.value' => 'Valor',
+			'common.unitLotSize' => 'Mida de la Unitat / Lot',
+			'common.landSize' => 'Mida del Terreny',
+			'common.acres' => 'acre(s)',
+			'common.roomSize' => 'Mida de l\'Habitació',
+			'common.askTenantPreference' => 'Quina és la teva preferència de llogater?',
+			'common.couple' => 'Parella',
+			'common.describeTheProperty' => ({required String propertyType}) => 'Descriu el ${propertyType}',
+			'common.adTitle' => 'Títol de l\'Anunci',
+			'common.minimumRentalPeriod' => 'Període Mínim de Lloguer',
+			'common.whatsappNumber' => 'Número de ${_root.common.whatsapp}',
+			'common.hideOrDisplayEmail' => 'Amaga o mostra l\'adreça de correu electrònic',
+			'common.thankYouForPostingProperty' => ({required String appName}) => 'Gràcies per publicar a ${appName}!',
+			'common.propertyList' => 'Llista de Propietats',
+			'common.newInviteRent' => 'Nova Invitació de Lloguer',
+			'common.rentAgreement' => 'Contracte de Lloguer',
+			'common.rentDetails' => 'Detalls del Lloguer',
+			'common.landlordRentInvitationPendingNote' => ({required InlineSpanBuilder note}) => TextSpan(children: [ const TextSpan(text: 'Nota: '), note('Si us plau, espera que el llogater accepte la invitació.'), ]), 
+			'common.rent' => 'Lloguer',
+			'common.editTenant' => 'Editar Llogater',
+			'common.addNewTenant' => 'Afegir Nou Llogater',
+			'common.shareInstallLink' => 'Comparteix l\'enllaç d\'Instal·lació',
+			'common.tenantList' => 'Llista de Llogaters',
+			'common.editMaintenanceRequest' => 'Editar Sol·licitud de Manteniment',
+			'common.addNewMaintenance' => 'Afegir Nou Manteniment',
+			'common.landlordId' => 'ID del Propietari',
+			'common.tenantAgrementUnderReviewNote' => ({required InlineSpanBuilder note}) => TextSpan(children: [ const TextSpan(text: 'Nota '), note('El teu acord està en revisió. Si us plau, espera que el propietari aprove el teu lloguer.'), ]), 
+			'common.editReview' => 'Editar Ressenya',
+			'common.writeAReview' => 'Escriure una ressenya',
+			'common.selectRating' => 'Selecciona Puntuació',
+			'common.enterYourOpinion' => 'Introdueix la Teva Opinió',
+			'common.askToEnterReviewMsg' => 'Si us plau, introdueix un missatge de ressenya',
+			'common.pressBackAgainToExit' => 'Prem enrere de nou per eixir.',
+			'common.selectPaymentMethod' => 'Selecciona Mètode de Pagament',
+			'common.filter' => 'Filtre',
+			'common.perMonth' => '/1 Mes',
+			'common.searchHintWithAppName' => ({required String appName}) => 'Cerca qualsevol cosa a ${appName}...',
+			'common.propertyInfo' => 'Informació de la Propietat',
+			'common.units' => 'Unitats',
+			'common.depositPeriod' => 'Període de Fiança',
+			'common.facilitiesList' => 'Llista d\'Instal·lacions',
+			'common.facility' => 'Instal·lació',
+			'common.amenity' => 'Comoditat',
+			'common.amenitiesList' => 'Llista de Comoditats',
+			'common.addNewFacility' => 'Afegir Nova Instal·lació',
+			'common.editFacility' => 'Editar Instal·lació',
+			'common.facilityName' => 'Nom de la Instal·lació',
+			'common.amenityName' => 'Nom de la Comoditat',
+			'common.addNewAmenity' => 'Afegir Nova Comoditat',
+			'common.editAmenity' => 'Editar Comoditat',
+			'common.family' => 'Família',
+			'common.lateFee' => 'Recàrrec per Retard',
+			'common.lateFeeAfterDays' => '${_root.common.lateFee} Després de (Dies)',
+			'common.propertyPricing' => ({required String propertyType}) => 'Preus de ${propertyType}',
+			'common.thankYouSoMuchYouHaveJustPublishedYourProperty' => 'Moltes gràcies, acabes de publicar la teva propietat',
+			'common.titleAndDescription' => 'Títol i Descripció',
+			'common.rentPricing' => 'Preus del Lloguer',
+			'common.step' => 'Pas',
+			'common.of' => 'DE',
+			'common.pricing' => 'Preus',
+			'common.sameRentForAllUnit' => 'Mateix lloguer per a totes les unitats',
+			'common.unit' => 'unitat',
+			'common.pleaseSelectAnUnitFirst' => 'Si us plau, selecciona una unitat primer.',
+			'common.saleAmount' => 'Import de la Venda',
+			'common.selectCategory' => 'Selecciona una Categoria',
+			'common.pleaseSelectACategory' => 'Si us plau, selecciona una categoria',
+			'common.pleaseEnterAdTitle' => 'Si us plau, introdueix el títol de l\'anunci',
+			'common.addCoverPhoto' => 'Afegir Foto de Coberta',
+			'common.findAProperty' => 'Troba una propietat',
+			'common.categories' => 'Categories',
+			'common.recmmendedProperties' => 'Propietats Recomanades',
+			'common.recentSearch' => 'Cerca Recent',
+			'common.pleaseEnterYourAccountNumber' => 'Si us plau, introdueix el teu número de compte.',
+			'common.pleaseSelectALanguageToContinue' => 'Si us plau, selecciona un idioma per continuar.',
+			'common.subscribe' => 'Subscriure\'s',
+			'common.noFacilitiesFound' => 'No s\'han trobat instal·lacions!',
+			'common.invalidLaborDetailsPleaseTryAgain' => 'Detalls de mà d\'obra no vàlids, si us plau, torna a intentar-ho',
+			'common.maintenanceWork' => 'Treball de Manteniment',
+			'common.selectLabor' => 'Seleccionar Mà d\'Obra',
+			'common.enterMaintenanceCost' => 'Introduir cost de manteniment',
+			'common.pleaseEnterMaintenanceCost' => 'Si us plau, introdueix el cost de manteniment',
+			'common.writeComment' => 'Escriure un comentari',
+			'common.maintenancePending' => 'Manteniment Pendent',
+			'common.yourEarnings' => 'Els Teus Guanys',
+			'common.totalPaid' => 'Total Pagat',
+			'common.linkANewBankAccount' => 'Enllaçar un nou compte bancari',
+			'common.payoutRequest' => 'Sol·licitud de Pagament',
+			'exceptions.somethingWentWrong' => 'Alguna cosa ha anat malament, si us plau, torna a intentar-ho',
+			'exceptions.noNidPassport' => 'No s\'ha proporcionat cap imatge NID/Passaport.',
+			'exceptions.noRentPropertyFound' => 'No s\'ha trobat cap propietat de lloguer per a aquest llogater.',
+			'exceptions.noPropertyFoundWithKeyWord' => 'No s\'ha trobat cap propietat!\nSi us plau, prova amb paraules clau diferents',
+			'exceptions.noSubscriptionFoundRefreshPage' => 'No s\'ha trobat cap pla de subscripció!\nSi us plau, actualitza la pàgina i torna a intentar-ho.',
+			'exceptions.invalidApiDataRefreshPage' => ({required String dataType}) => 'Informació de ${dataType} no vàlida! Si us plau, actualitza la pàgina i torna a intentar-ho.',
+			'exceptions.invalidDownloadUrl' => 'URL de descàrrega no vàlida!',
+			'exceptions.failedToSaveFile' => ({required String error}) => 'No s\'ha pogut desar el fitxer! ${error}',
+			'exceptions.errorOpeningFile' => ({required String error}) => 'Error en obrir el fitxer! ${error}',
+			'exceptions.noVehicleInfoProvided' => 'No s\'ha proporcionat informació del vehicle.',
+			'exceptions.yourApplicationRejected' => 'La teva Sol·licitud ha estat rebutjada',
+			'exceptions.noApplicationFoundHint.template' => ({required String subject}) => 'No s\'ha trobat cap sol·licitud!\n${subject} es mostrarà aquí quan estiga disponible.',
+			'exceptions.noApplicationFoundHint.subjects.tenant' => 'La teva sol·licitud',
+			'exceptions.noApplicationFoundHint.subjects.landlord' => 'La sol·licitud del llogater',
+			'exceptions.noPropertyFoundHint.landlordHome' => 'No s\'ha trobat cap propietat!\nSi us plau, prova d\'afegir una propietat per a veure-la aquí.',
+			'exceptions.noPropertyFoundHint.tenantRecommended' => 'No s\'han trobat Propietats Recomanades\nSi us plau, torna a intentar-ho més tard.',
+			'exceptions.noPropertyFoundHint.tenantAllProperty' => 'Propietats no disponibles\nSi us plau, torna a intentar-ho més tard.',
+			'exceptions.noImageProvided' => 'No s\'ha Proporcionat Cap Imatge',
+			'exceptions.noStatusMaintenantFound.landlord' => ({required Object status}) => 'No s\'ha trobat cap manteniment ${status}.',
+			'exceptions.noStatusMaintenantFound.tenant' => 'No s\'ha trobat cap manteniment! Pots crear una sol·licitud de manteniment per a veure-la aquí.',
+			'exceptions.noDepositFound' => 'No s\'ha trobat cap fiança!\nPots veure les fiances quan estiguen disponibles',
+			'exceptions.noRentPaymentFound' => 'No s\'ha trobat cap pagament de lloguer!\nPots veure els pagaments de lloguer quan estiguen disponibles',
+			'exceptions.transactionSummaryApiException' => 'No s\'ha pogut obtenir el resum de la transacció.',
+			'exceptions.noWithdrawRequestFound' => 'No s\'ha trobat cap sol·licitud!\nSi us plau, prova de crear una sol·licitud de retirada per a veure-la aquí.',
+			'exceptions.withdrawRequestNotApproved' => 'Aquesta sol·licitud de retirada no ha estat aprovada!.',
+			'exceptions.nonZeroError' => 'Si us plau, introdueix un import vàlid superior a zero.',
+			'exceptions.minAmountError' => ({required String minValue}) => 'L\'import ha de ser com a mínim ${minValue}.',
+			'exceptions.maxAmountError' => ({required String maxValue}) => 'L\'import no ha de superar ${maxValue}.',
+			'exceptions.selectPaymentMethodHint' => 'Si us plau, selecciona un mètode de pagament primer.',
+			'exceptions.noStatusRefundReqFound.landlord' => ({required Object status}) => 'No s\'ha trobat cap sol·licitud de reemborsament ${status}!\nPots veure la sol·licitud de reemborsament aquí quan estiga disponible.',
+			'exceptions.noStatusRefundReqFound.tenant' => 'No s\'ha trobat cap sol·licitud de reemborsament!\nPots crear una sol·licitud de reemborsament per a veure-la aquí.',
+			'exceptions.refundRequestHint.inTenantList' => 'El llogater aprovarà el reemborsament quan recupere els diners',
+			'exceptions.refundRequestHint.tenantReqSuccess' => 'Revisarem la Sol·licitud de Reemborsament i l\'aprovació en un termini de 24 hores.',
+			'exceptions.oneToTenRequiredField' => ({required String value}) => 'Si us plau, selecciona el número de ${value}',
+			'exceptions.invalidDateRange' => 'Interval de dates no vàlid.',
+			'exceptions.valueMustBeGreaterThanZero' => ({required String value}) => '${value} ha de ser superior a zero.',
+			'exceptions.editProperty.rentalChange' => 'La propietat de lloguer està canviant. Només ha de ser vàlida (efectiva) per al pagament del lloguer del mes següent.',
+			'exceptions.editProperty.deleteOnRent' => 'La teva propietat ja està llogada per un llogater. No es pot eliminar fins que no retires el llogater primer',
+			'exceptions.editProperty.alreayRented' => 'Aquesta propietat ja està llogada. Si us plau, torna a intentar-ho més tard.\nO pots contactar amb el propietari per obtenir més informació.',
+			'exceptions.rentInvitation.landlordNoRentInvitation' => 'No s\'ha trobat cap invitació de lloguer!\nSi us plau, prova de crear una invitació de lloguer per a veure-la aquí.',
+			'exceptions.rentInvitation.tenantNoRentInvitation' => 'No s\'ha trobat cap invitació de lloguer!\nPots veure la invitació de lloguer aquí quan estiga disponible.',
+			'exceptions.notenantFoundList' => 'No hi ha llogaters!\nSi us plau, prova d\'afegir un llogater per a veure\'l aquí.',
+			'exceptions.noFeaturesProvided' => 'No s\'han proporcionat característiques.',
+			'exceptions.noNotificationFound' => 'No hi ha notificacions disponibles.\nPots veure les teves notificacions aquí quan estiguen disponibles.',
+			'exceptions.noFacilitiesFound' => 'No s\'han trobat instal·lacions.',
+			'exceptions.noAmenitiesFound' => 'No s\'han trobat comoditats!',
+			'exceptions.noLaborFound' => 'No s\'ha trobat mà d\'obra\nSi us plau, torna a intentar-ho més tard.',
+			'exceptions.areYouSureYouWantToRemoveThisUnit' => 'Estàs segur que vols eliminar aquesta unitat?',
+			'prompt.logout.title' => _root.common.logout,
+			'prompt.logout.message' => 'Estàs segur de tancar la sessió?',
+			'prompt.application.rejectTitle' => 'Per què rebutges aquesta sol·licitud?',
+			'prompt.application.applicationSent.successfully' => 'Sol·licitud enviada amb èxit!',
+			'prompt.application.applicationSent.sucessDescription' => 'Pots veure aquesta sol·licitud a la teva llista de sol·licituds',
+			'prompt.labor.delete.title' => 'Eliminar Mà d\'Obra?',
+			'prompt.labor.delete.description' => 'Estàs segur d\'eliminar aquesta mà d\'obra?',
+			'prompt.maintenanceRequest.rejectTitle' => 'Per què es rebutja aquesta sol·licitud?',
+			'prompt.maintenanceRequest.processTitle' => 'Estàs segur de Processar aquesta sol·licitud de Manteniment?',
+			'prompt.maintenanceRequest.completeTitle' => 'Treball completat?',
+			'prompt.withdrawMethod.deleteTitle' => 'Eliminar Mètode de Retirada?',
+			'prompt.withdrawMethod.deleteDescription' => 'Estàs segur d\'eliminar aquest mètode de retirada?',
+			'prompt.unsavedChanges.title' => 'Estàs segur de tornar enrere?',
+			'prompt.unsavedChanges.message' => 'Els camps que s\'hagen canviat no es desaran!',
+			'prompt.property.delete.title' => 'Eliminar Propietat?',
+			'prompt.property.delete.message' => 'Estàs segur d\'eliminar aquesta propietat?',
+			'prompt.rentInvitation.landlordApprove.title' => 'Estàs segur d\'aprovar aquest lloguer?',
+			'prompt.rentInvitation.landlordApprove.description' => 'Assegura\'t d\'haver revisat l\'acord signat pel llogater.',
+			'prompt.rentInvitation.tenantAccept.title' => 'Estàs segur d\'acceptar aquesta invitació?',
+			'prompt.rentInvitation.tenantAccept.description' => 'Assegura\'t d\'haver descarregat el fitxer pdf de l\'acord!',
+			'prompt.sessionExpired.title' => 'Sessió caducada',
+			'prompt.sessionExpired.message' => 'La teva sessió ha caducat. Si us plau, torna a iniciar la sessió',
+			'prompt.sessionExpired.action' => 'Inicia la Sessió',
+			'prompt.noInternet.title' => 'Sense Connexió a Internet',
+			'prompt.noInternet.message' => 'Si us plau, comprova la teva connexió de xarxa mòbil Wi-Fi i torna a intentar-ho',
+			'prompt.noInternet.action' => 'Torna a Intentar-ho',
+			'prompt.permissionHandler.title' => 'Permís requerit!',
+			'prompt.permissionHandler.message' => 'Has de concedir permisos a la configuració de l\'aplicació. T\'agradaria obrir la configuració ara?',
+			'prompt.imagePicker.title' => 'Selecciona Opció',
+			'prompt.imagePicker.gallery' => 'Galeria',
+			'prompt.imagePicker.camera' => 'Càmera',
+			'prompt.verificationDialog.title' => 'Verifica el Teu Correu Electrònic',
+			'prompt.verificationDialog.message' => 'Hem enviat un correu electrònic amb un codi de verificació',
+			'prompt.verificationDialog.messageWithEmail' => ({required String? email}) => '${_root.prompt.verificationDialog.message} a ${email}',
+			'prompt.notification.clearTitle' => 'Esborrar notificacions?',
+			'prompt.notification.clearMessage' => 'Estàs segur d\'esborrar totes les notificacions?',
+			'prompt.genericDeletePrompt.title' => ({required String item}) => 'Vols eliminar aquest ${item}',
+			'prompt.subscriptionModal.title' => 'Subscripció Caducada!',
+			'prompt.subscriptionModal.message' => 'Si us plau, subscriu-te per continuar.',
+			'form.fullName.label' => _root.common.fullName,
+			'form.fullName.hint' => 'Introdueix ${_root.common.fullName}',
+			'form.fullName.errors.required' => 'Si us plau, introdueix el teu ${_root.common.fullName}',
+			'form.email.label' => _root.common.email,
+			'form.email.hint' => 'Introdueix el teu ${_root.common.email}',
+			'form.email.errors.required' => 'Si us plau, introdueix la teva adreça ${_root.common.email}',
+			'form.email.errors.invalid' => '⦸ Correu Electrònic No Vàlid, Si us plau, Torna a Intentar-ho',
+			'form.password.label' => _root.common.password,
+			'form.password.hint' => '* * * * * * * *',
+			'form.password.errors.required' => 'Si us plau, introdueix la teva ${_root.common.password}',
+			'form.password.errors.minLength' => ({required Object count}) => 'La contrasenya ha de tindre com a mínim ${count} caràcters!',
+			'form.confirmPassword.label' => 'Confirma ${_root.common.password}',
+			'form.confirmPassword.hint' => '* * * * * * * *',
+			'form.confirmPassword.errors.required' => 'Si us plau, introdueix la teva ${_root.common.password}',
+			'form.confirmPassword.errors.notMatched' => 'La confirmació de la contrasenya no coincideix!',
+			'form.mobileNumber.label' => _root.common.mobileNumber,
+			'form.mobileNumber.hint' => '(+60) 555-0123',
+			'form.mobileNumber.errors.required' => 'Si us plau, introdueix el teu ${_root.common.mobileNumber}',
+			'form.address1.label' => '${_root.common.address} 1',
+			'form.address1.hint' => 'Número de casa i nom del carrer',
+			'form.address1.errors.required' => 'Si us plau, introdueix el teu ${_root.form.address1.label}',
+			'form.address2.label' => '${_root.common.address} 2',
+			'form.address2.hint' => 'Apartament, suite, unitat, etc.',
+			'form.address2.errors.required' => 'Si us plau, introdueix el teu ${_root.form.address2.label}',
+			'form.postalCode.label' => _root.common.postalCode,
+			'form.postalCode.hint' => 'Introdueix ${_root.common.postalCode}',
+			'form.postalCode.errors.required' => 'Si us plau, introdueix el teu ${_root.common.postalCode}',
+			'form.city.label' => _root.common.city,
+			'form.city.hint' => 'Introdueix el nom de la ${_root.common.city}.',
+			'form.city.errors.required' => 'Si us plau, introdueix el nom de la teva ${_root.common.city}.',
+			'form.state.label' => _root.common.state,
+			'form.state.hint' => 'Introdueix el nom de la ${_root.common.state}.',
+			'form.state.errors.required' => 'Si us plau, introdueix el nom de la teva ${_root.common.state}.',
+			'form.country.label' => _root.common.country,
+			'form.country.hint' => 'Selecciona ${_root.common.country}.',
+			'form.country.errors.required' => 'Si us plau, selecciona el teu ${_root.common.country}',
+			'form.otp.errors.required' => 'Si us plau, introdueix l\'otp.',
+			'form.otp.errors.invalid' => 'Si us plau, introdueix l\'otp correcte.',
+			'form.title.label' => 'Títol',
+			'form.title.hint' => 'Introdueix títol',
+			'form.title.errors.required' => 'Si us plau, introdueix títol',
+			'form.date.label' => ({required String label}) => '${label}',
+			'form.date.hint' => ({required String label}) => 'Selecciona ${_root.form.date.label(label: label)}',
+			'form.date.errors.required' => ({required String label}) => 'Si us plau, selecciona ${_root.form.date.label(label: label)}',
+			'form.reason.label' => 'Motiu',
+			'form.reason.hint' => 'Introdueix motiu',
+			'form.reason.errors.required' => 'Si us plau, introdueix motiu',
+			'form.withdrawMethod.label' => _root.common.withdrawMethod,
+			'form.withdrawMethod.hint' => 'Selecciona ${_root.common.withdrawMethod}',
+			'form.withdrawMethod.errors.required' => 'Si us plau, selecciona ${_root.common.withdrawMethod}',
+			'form.fileField.label' => ({required String label}) => '${label}',
+			'form.fileField.hint' => ({required String label}) => 'Puja ${label}',
+			'form.fileField.errors.required' => ({required String label}) => 'Si us plau, selecciona ${label}',
+			'form.note.label' => ({required String note}) => '${note}',
+			'form.note.hint' => ({required String note}) => 'Introdueix ${_root.form.note.label(note: note)}',
+			'form.note.errors.required' => ({required String note}) => 'Si us plau, introdueix ${_root.form.note.label(note: note)}',
+			'form.gender.label' => _root.common.gender,
+			'form.gender.hint' => 'Selecciona ${_root.common.gender}',
+			'form.gender.errors.required' => 'Si us plau, selecciona ${_root.common.gender}',
+			'form.anyField.label' => ({required String label}) => '${label}',
+			'form.anyField.hint' => ({required String label}) => 'Introdueix ${_root.form.anyField.label(label: label)}',
+			'form.anyField.errors.required' => ({required String label}) => 'Si us plau, introdueix ${_root.form.anyField.label(label: label)}',
+			'form.anyField.errors.invalid' => ({required String label}) => 'Si us plau, introdueix ${_root.form.anyField.label(label: label)} vàlid',
+			'form.anyDropdown.label' => ({required String label}) => '${label}',
+			'form.anyDropdown.hint' => ({required String label}) => 'Selecciona ${_root.form.anyDropdown.label(label: label)}',
+			'form.anyDropdown.errors.required' => ({required String label}) => 'Si us plau, selecciona ${_root.form.anyDropdown.label(label: label)}',
+			'form.anyDropdown.errors.invalid' => ({required String label}) => 'Si us plau, selecciona ${_root.form.anyDropdown.label(label: label)} vàlid',
+			'action.next' => 'Següent',
+			'action.getStarted' => 'Comença',
+			'action.skip' => 'Omet',
+			'action.select' => 'Selecciona',
+			'action.save' => 'Desa',
+			'action.signIn' => 'Inicia la Sessió',
+			'action.signUp' => 'Registra\'t',
+			'action.kContinue' => 'Continua',
+			'action.clearAll' => 'Esborra-ho Tot',
+			'action.cancelRenting' => _root.common.cancelRenting,
+			'action.send' => 'Envia',
+			'action.pay' => 'Paga',
+			'action.remove' => 'Elimina',
+			'action.goBack' => 'Torna Enrere',
+			'action.buyNow' => 'Compra Ara',
+			_ => null,
+		} ?? switch (path) {
+			'action.no' => 'No',
+			'action.open' => 'Obre',
+			'action.addProperty' => 'Afegir Propietat',
+			'action.process' => 'Processa',
+			'action.approve' => 'Aprova',
+			'action.reject' => 'Rebutja',
+			'action.viewRent' => 'Mostra Lloguer',
+			'action.openNavigationMenu' => 'Obrir menú de navegació',
+			'action.seeAll' => 'Mostra-ho Tot',
+			'action.update' => 'Actualitza',
+			'action.printTransaction' => 'Imprimeix la Transacció',
+			'action.payoutRequest' => 'Sol·licitud de Pagament',
+			'action.addNew' => '+ Afegir Nou',
+			'action.sendRequest' => 'Envia Sol·licitud',
+			'action.print' => 'Imprimeix',
+			'action.requestForRefund' => 'Sol·licitud de Reemborsament',
+			'action.previous' => 'Anterior',
+			'action.delete' => 'Elimina',
+			'action.applyProperty' => 'Sol·licitar Propietat',
+			'action.viewApplication' => 'Mostra Sol·licitud',
+			'action.inviteTenant' => 'Convida un Llogater',
+			'action.inviteRent' => 'Convida a Llogar',
+			'action.cancel' => 'Cancel·la',
+			'action.accept' => 'Accepta',
+			'action.submit' => 'Envia',
+			'action.yes' => 'Sí',
+			'action.okay' => 'D\'acord',
+			'action.confirm' => 'Confirma',
+			'action.apply' => 'Aplica',
+			'action.reset' => 'Restableix',
+			'action.retry' => 'Torna a Intentar-ho',
+			'action.viewAll' => 'Mostra-ho Tot',
+			'action.addMore' => 'Afegir Més',
+			'action.done' => 'Fet',
+			'pages.language.appbarTitle' => '${_root.action.select} ${_root.common.language}',
+			'pages.onboard.onboardData.data1.title' => 'Troba la Teva Propietat',
+			'pages.onboard.onboardData.data1.description' => 'Hem fet que siga molt fàcil trobar un lloc que s\'adapte a la teva vida — ja siga una habitació, un apartament o una casa.',
+			'pages.onboard.onboardData.data2.title' => 'Apartament a la Ciutat',
+			'pages.onboard.onboardData.data2.description' => 'T\'estalviem temps combinant-te ràpidament amb la propietat perfecta abans que desaparega, així pots gaudir de la teva nova llar, o llistar la teva de forma gratuïta.',
+			'pages.onboard.onboardData.data3.title' => 'La Teva Casa de Confort',
+			'pages.onboard.onboardData.data3.description' => 'Si busques un lloc per viure, fes una ullada a les nostres cases de lloguer. Tenim una àmplia gamma de cases per triar a tot el país.',
+			'pages.signIn.title' => 'Benvingut de Nou',
+			'pages.signIn.subtitle' => 'Inicia la Sessió ara per començar un viatge increïble.',
+			'pages.signIn.extra.rememberMe' => 'Recorda\'m',
+			'pages.signIn.extra.signUpNavigator' => ({required InlineSpanBuilder getStarted}) => TextSpan(children: [ const TextSpan(text: 'No tens un compte? '), getStarted(_root.action.getStarted), ]), 
+			'pages.signIn.extra.forgotPassword' => '${_root.common.forgotPassword}?',
+			'pages.forgotPassword.title' => 'Contrasenya oblidada',
+			'pages.forgotPassword.subtitle' => 'Introdueix la teva adreça de correu electrònic per recuperar la teva contrasenya.',
+			'pages.otpVerification.title' => 'Verificació',
+			'pages.otpVerification.subtitle' => ({required String email}) => 'S\'ha enviat un PIN de 6 dígits a la teva adreça de correu electrònic. ${email}',
+			'pages.otpVerification.extra.codeResend.codeSendIn' => ({required Object minutes, required Object seconds}) => 'Codi enviat en ${minutes}:${seconds}',
+			'pages.otpVerification.extra.codeResend.resendCode' => ({required InlineSpanBuilder resendCode}) => TextSpan(children: [ const TextSpan(text: ' '), resendCode('Reenviar codi'), const TextSpan(text: ' '), ]), 
+			'pages.resetPassword.title' => 'Restablir contrasenya',
+			'pages.resetPassword.subtitle' => 'Restableix la teva contrasenya per a la recuperació i inicia la sessió al teu compte',
+			'pages.resetPassword.extra.dialog.title' => 'Canviada amb èxit!',
+			'pages.resetPassword.extra.dialog.subtitle' => 'Inicia la sessió amb la teva nova contrasenya.\n Redirigint a Iniciar Sessió...',
+			'pages.signUp.title' => 'Crea un Compte',
+			'pages.signUp.subtitle' => 'Registra\'t ara per començar un viatge increïble',
+			'pages.signUp.extra.signInNavigator' => ({required InlineSpanBuilder signIn}) => TextSpan(children: [ const TextSpan(text: 'Tens un compte? '), signIn(_root.action.signIn), ]), 
+			'pages.welcome.title' => 'Qui eres?',
+			'pages.welcome.subtitle' => 'Si us plau, selecciona l\'opció següent.',
+			'pages.welcome.extra.landlordTag' => 'Gestiona les teves pròpies propietats',
+			'pages.welcome.extra.tenantTag' => 'Inicia la sessió al teu compte de lloguer',
+			'pages.aboutUs.appbarTitle' => _root.common.aboutUs,
+			'pages.termsAndConditions.appbarTitle' => _root.common.termsAndConditions,
+			'pages.notificationList.appbarTitle' => 'Notificacions',
+			'pages.contactUs.appbarTitle' => _root.common.contactUs,
+			'pages.contactUs.extra.messageHint' => 'Missatge...',
+			'pages.cancelRenting.appbarTitle' => _root.common.cancelRenting,
+			'pages.cancelRenting.title' => 'Per què ${_root.common.cancelRenting}?',
+			'pages.cancelRenting.form.reason.hint' => 'Escriu el motiu',
+			'pages.cancelRenting.form.reason.errors.required' => 'Si us plau, introdueix el motiu de la cancel·lació del lloguer',
+			'pages.invoiceDetails.appbarTitle' => _root.common.viewDetails,
+			'pages.offlinePayment.appbarTitle' => 'Pagament Fora de Línia',
+			'pages.offlinePayment.form.paymentNote.label' => 'Nota de Pagament (${_root.common.optional})',
+			'pages.offlinePayment.form.paymentNote.hint' => 'Introdueix text...',
+			'pages.offlinePayment.extra.payAmount' => ({required InlineSpan amount}) => TextSpan(children: [ const TextSpan(text: 'Import a Pagar: '), amount, ]), 
+			'pages.offlinePayment.extra.accountHolderName' => 'Nom del Titular del Compte',
+			'pages.offlinePayment.extra.accountNumber' => 'Número de Compte',
+			'pages.offlinePayment.extra.swiftCode' => 'Codi Swift',
+			'pages.offlinePayment.extra.branch' => 'Sucursal',
+			'pages.offlinePayment.extra.fileTypeHint' => ({required InlineSpanBuilder fileType, required InlineSpanBuilder fileSize}) => TextSpan(children: [ const TextSpan(text: 'Tria només fitxers en format '), fileType('JPG, PNG,PDF'), const TextSpan(text: ' O '), fileType('DOC'), const TextSpan(text: '. Mida màxima del fitxer '), fileSize('2000 KB'), ]), 
+			'pages.paymentStatus.success.actionButton' => 'Veure Factura',
+			'pages.paymentStatus.success.title' => _root.common.thankYou,
+			'pages.paymentStatus.success.description' => 'Revisarem el pagament i l\'aprovació en un termini de 24 hores.',
+			'pages.paymentStatus.fail.actionButton' => 'Torna a Intentar-ho',
+			'pages.paymentStatus.fail.title' => 'Ups! Pagament Fallit',
+			'pages.paymentStatus.fail.description' => 'La teva transacció ha fallat a causa d\'un error tècnic.',
+			'pages.propertyDetails.extra.landlord' => ({required InlineSpan landlordName}) => TextSpan(children: [ TextSpan(text: '${_root.common.landlord}: '), landlordName, ]), 
+			'pages.propertyDetails.extra.ratingReviews' => ({required InlineSpan rating, required InlineSpanBuilder reviews}) => TextSpan(children: [ rating, const TextSpan(text: ' '), reviews(_root.common.reviews), ]), 
+			'pages.propertyDetails.extra.features' => ({required InlineSpanBuilder fa}) => TextSpan(children: [ const TextSpan(text: 'Característiques '), fa('(Instal·lacions i Comoditats)'), ]), 
+			'pages.propertyDetails.extra.selectRentalPeriod' => 'Selecciona Període de Lloguer',
+			'pages.propertyDetails.extra.writeAReview' => '+ Escriu una ressenya',
+			'pages.search.appbarTitle' => 'Cerca',
+			'pages.search.extra.hint' => 'Cerca parcel·les, apartaments, habitacions...',
+			'pages.search.extra.noRecentSearch' => 'No tens cerques recents.',
+			'pages.subscriptionPlan.appbarTitle' => 'Tria el teu Pla',
+			'pages.subscriptionPlan.extra.subscriptionPaymentSuccess' => 'Pagament de la subscripció amb èxit.\nJa pots accedir a les funcions subscrites.',
+			'pages.landlordMaintenanceReport.totalMaintenanceCost' => ({required InlineSpan amount}) => TextSpan(children: [ const TextSpan(text: 'Cost Total de Manteniment: '), amount, ]), 
+			'pages.landlordMaintenanceReport.maintenancePending' => 'Manteniment ${_root.enums.maintenanceStatus.pending}',
+			'pages.landlordMaintenanceReport.maintenanceProcessing' => 'Manteniment ${_root.enums.maintenanceStatus.processing}',
+			'pages.landlordMaintenanceReport.maintenanceCompleted' => 'Manteniment ${_root.enums.maintenanceStatus.completed}',
+			'pages.landlordMaintenanceReport.maintenanceRejected' => 'Manteniment ${_root.enums.maintenanceStatus.rejected}',
+			'enums.propertyStatus.allProperty' => 'Totes les Propietats',
+			'enums.propertyStatus.pending' => 'Pendent',
+			'enums.propertyStatus.active' => 'Actiu',
+			'enums.propertyStatus.inactive' => 'Inactiu',
+			'enums.propertyStatus.rejected' => 'Rebutjat',
+			'enums.propertyType.rent' => 'Lloguer',
+			'enums.propertyType.sale' => 'Venda',
+			'enums.propertyCategory.apartment' => 'Apartament',
+			'enums.propertyCategory.house' => 'Casa',
+			'enums.propertyCategory.commercial' => 'Comercial',
+			'enums.propertyCategory.land' => 'Terreny',
+			'enums.propertyCategory.room' => 'Habitació',
+			'enums.propertyCategory.unitOrFlat' => 'Unitat / Pis',
+			'enums.propertyCategory.bungalow' => 'Bungalou',
+			'enums.propertyCategory.plot' => 'Parcel·la',
+			'enums.applicationStatus.all' => 'Tot',
+			'enums.applicationStatus.pending' => 'Pendent',
+			'enums.applicationStatus.processing' => 'En Procés',
+			'enums.applicationStatus.approved' => 'Aprovat',
+			'enums.applicationStatus.rejected' => 'Rebutjat',
+			'enums.myRentStatus.pending' => 'Pendent',
+			'enums.myRentStatus.processing' => 'En Procés',
+			'enums.myRentStatus.active' => 'Actiu',
+			'enums.myRentStatus.expired' => 'Caducat',
+			'enums.myRentStatus.cancelled' => 'Cancel·lat',
+			'enums.maintenanceStatus.pending' => 'Pendent',
+			'enums.maintenanceStatus.processing' => 'En Procés',
+			'enums.maintenanceStatus.rejected' => 'Rebutjat',
+			'enums.maintenanceStatus.completed' => 'Completat',
+			'enums.tenantProfileType.privateIndividual' => 'Privat (Individual)',
+			'enums.tenantProfileType.company' => 'Empresa',
+			'enums.tenantType.newTenant' => 'Nou Llogater',
+			'enums.tenantType.activeTenant' => 'Llogater Actiu',
+			'enums.tenantType.expiredTenant' => 'Llogater Caducat',
+			'enums.paymentStatus.all' => 'Tot',
+			'enums.paymentStatus.pending' => 'Pendent',
+			'enums.paymentStatus.paid' => 'Pagat',
+			'enums.paymentStatus.unpaid' => 'No Pagat',
+			'enums.paymentStatus.rejected' => 'Rebutjat',
+			'enums.paymentStatus.refund' => 'Reemborsament',
+			'enums.paymentOptions.onlinePayment' => 'Pagament En Línia',
+			'enums.paymentOptions.offlinePayment' => 'Pagament Fora de Línia',
+			'enums.paymentType.securityDeposit' => 'Fiança',
+			'enums.paymentType.rentPayment' => 'Pagament del Lloguer',
+			'enums.paymentType.subscription' => 'Subscripció',
+			'enums.gender.male' => 'Home',
+			'enums.gender.female' => 'Dona',
+			'enums.gender.other' => 'Altre',
+			'enums.ecRelation.wife' => 'Muller',
+			'enums.ecRelation.parent' => 'Pare/Mare',
+			'enums.ecRelation.friend' => 'Amic/Amiga',
+			'enums.ecRelation.brother' => 'Germà',
+			'enums.ecRelation.sister' => 'Germana',
+			'enums.ecRelation.child' => 'Fill/Filla',
+			'enums.vehicleType.car' => 'Cotxe',
+			'enums.vehicleType.motorcycles' => 'Motocicletes',
+			'enums.vehicleType.lorry' => 'Camió',
+			'enums.sortBy.lowToHigh' => 'Del Més Baix al Més Alt',
+			'enums.sortBy.highToLow' => 'Del Més Alt al Més Baix',
+			'enums.residentialType.flat' => 'Pis',
+			'enums.residentialType.apartment' => 'Apartament',
+			'enums.residentialType.condominium' => 'Condomini',
+			'enums.residentialType.serviceResidence' => 'Residència de Serveis',
+			'enums.residentialType.studio' => 'Estudi',
+			'enums.residentialType.duplex' => 'Dúplex',
+			'enums.residentialType.townhouseCondo' => 'Condomini Adossat',
+			'enums.residentialType.condo' => 'Condomini / Residència de Serveis / Àtic',
+			'enums.residentialType.house' => 'Cases',
+			'enums.residentialType.shoplot' => 'Local Comercial',
+			'enums.residentialType.sharing' => 'Compartir Casa / Pis',
+			'enums.residentialType.others' => 'Altres',
+			'enums.floorRange.high' => 'Alt',
+			'enums.floorRange.medium' => 'Mitjà',
+			'enums.floorRange.low' => 'Baix',
+			'enums.furnishings.fullyFurnished' => 'Totalment Moblat',
+			'enums.furnishings.partiallyFurnished' => 'Parcialment Moblat',
+			'enums.furnishings.notFurnished' => 'Sense Mobles',
+			'enums.commercialPropertyType.officeSpace' => 'Espai d\'oficina',
+			'enums.commercialPropertyType.retailSpace' => 'Espai comercial',
+			'enums.commercialPropertyType.shopLot' => 'Local comercial',
+			'enums.commercialPropertyType.warehouseFactory' => 'Magatzem / Fàbrica',
+			'enums.commercialPropertyType.hotelResort' => 'Hotel / Resort',
+			'enums.commercialPropertyType.sofo' => 'Sofo',
+			'enums.commercialPropertyType.soho' => 'Soho',
+			'enums.commercialPropertyType.sovo' => 'Sovo',
+			'enums.commercialPropertyType.others' => 'Altres',
+			'enums.landPropertyType.residential' => 'Residencial',
+			'enums.landPropertyType.industrial' => 'Industrial',
+			'enums.landPropertyType.agricultural' => 'Agrícola',
+			'enums.landPropertyType.commercial' => 'Comercial',
+			'enums.landPropertyType.mixedDevelopment' => 'Desenvolupament Mixt',
+			'enums.landPropertyType.others' => 'Altres',
+			'enums.minimumRentalPeriod.sixMonths' => '6 Mesos',
+			'enums.minimumRentalPeriod.oneYear' => '1 Any',
+			'enums.minimumRentalPeriod.oneAndHalfYears' => '1.5 Anys',
+			'enums.minimumRentalPeriod.twoYears' => '2 Anys',
+			'enums.minimumRentalPeriod.twoAndHalfYears' => '2.5 Anys',
+			'enums.dropdownDateFilter.daily' => 'Diari',
+			'enums.dropdownDateFilter.weekly' => 'Setmanal',
+			'enums.dropdownDateFilter.monthly' => 'Mensual',
+			'enums.dropdownDateFilter.yearly' => 'Anual',
+			'enums.dropdownDateFilter.custom' => 'Personalitzat',
+			'enums.bungalowType.modern' => 'Modern',
+			'enums.bungalowType.cottage' => 'Casa de Camp',
+			'enums.bungalowType.luxury' => 'Luxe',
+			'enums.bungalowType.ecoSmart' => 'Eco / Intel·ligent',
+			'enums.bungalowType.beachSide' => 'A Vora de Mar',
+			'enums.bungalowType.others' => 'Altres',
+			_ => null,
+		};
 	}
 }
-

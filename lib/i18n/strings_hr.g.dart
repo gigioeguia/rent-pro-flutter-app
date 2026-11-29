@@ -3,6 +3,7 @@
 ///
 // coverage:ignore-file
 // ignore_for_file: type=lint, unused_import
+// dart format off
 
 import 'package:flutter/widgets.dart';
 import 'package:intl/intl.dart';
@@ -10,25 +11,26 @@ import 'package:slang/generated.dart';
 import 'strings.g.dart';
 
 // Path: <root>
-class TranslationsHr implements Translations {
+class TranslationsHr with BaseTranslations<AppLocale, Translations> implements Translations {
 	/// You can call this constructor and build your own translation instance of this locale.
 	/// Constructing via the enum [AppLocale.build] is preferred.
 	TranslationsHr({Map<String, Node>? overrides, PluralResolver? cardinalResolver, PluralResolver? ordinalResolver, TranslationMetadata<AppLocale, Translations>? meta})
 		: assert(overrides == null, 'Set "translation_overrides: true" in order to enable this feature.'),
-		  $meta = meta ?? TranslationMetadata(
+		  _meta = meta ?? TranslationMetadata(
 		    locale: AppLocale.hr,
 		    overrides: overrides ?? {},
 		    cardinalResolver: cardinalResolver,
 		    ordinalResolver: ordinalResolver,
 		  ) {
-		$meta.setFlatMapFunction(_flatMapFunction);
+		_meta.setFlatMapFunction(_flatMapFunction);
 	}
 
 	/// Metadata for the translations of <hr>.
-	@override final TranslationMetadata<AppLocale, Translations> $meta;
+	final TranslationMetadata<AppLocale, Translations> _meta;
+	@override TranslationMetadata<AppLocale, Translations> get $meta => _meta;
 
 	/// Access flat map
-	@override dynamic operator[](String key) => $meta.getTranslation(key);
+	@override dynamic operator[](String key) => _meta.getTranslation(key);
 
 	late final TranslationsHr _root = this; // ignore: unused_field
 
@@ -36,18 +38,18 @@ class TranslationsHr implements Translations {
 	TranslationsHr $copyWith({TranslationMetadata<AppLocale, Translations>? meta}) => TranslationsHr(meta: meta ?? this.$meta);
 
 	// Translations
-	@override late final _TranslationsCommonHr common = _TranslationsCommonHr._(_root);
-	@override late final _TranslationsExceptionsHr exceptions = _TranslationsExceptionsHr._(_root);
-	@override late final _TranslationsPromptHr prompt = _TranslationsPromptHr._(_root);
-	@override late final _TranslationsFormHr form = _TranslationsFormHr._(_root);
-	@override late final _TranslationsActionHr action = _TranslationsActionHr._(_root);
-	@override late final _TranslationsPagesHr pages = _TranslationsPagesHr._(_root);
-	@override late final _TranslationsEnumsHr enums = _TranslationsEnumsHr._(_root);
+	@override late final _Translations$common$hr common = _Translations$common$hr._(_root);
+	@override late final _Translations$exceptions$hr exceptions = _Translations$exceptions$hr._(_root);
+	@override late final _Translations$prompt$hr prompt = _Translations$prompt$hr._(_root);
+	@override late final _Translations$form$hr form = _Translations$form$hr._(_root);
+	@override late final _Translations$action$hr action = _Translations$action$hr._(_root);
+	@override late final _Translations$pages$hr pages = _Translations$pages$hr._(_root);
+	@override late final _Translations$enums$hr enums = _Translations$enums$hr._(_root);
 }
 
 // Path: common
-class _TranslationsCommonHr implements TranslationsCommonEn {
-	_TranslationsCommonHr._(this._root);
+class _Translations$common$hr implements Translations$common$en {
+	_Translations$common$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
@@ -123,7 +125,7 @@ class _TranslationsCommonHr implements TranslationsCommonEn {
 	@override String get optional => 'Izborno';
 	@override String get nomineeName => '${_root.common.nominee} ${_root.common.name}';
 	@override String get nomineeEmail => '${_root.common.nominee} ${_root.common.email}';
-	@override late final _TranslationsCommonNomineeMobileHr nomineeMobile = _TranslationsCommonNomineeMobileHr._(_root);
+	@override late final _Translations$common$nomineeMobile$hr nomineeMobile = _Translations$common$nomineeMobile$hr._(_root);
 	@override String get emergencyContact => 'Hitni Kontakt';
 	@override String get relation => 'Odnos';
 	@override String get relationWith => '${_root.common.relation} s';
@@ -135,9 +137,9 @@ class _TranslationsCommonHr implements TranslationsCommonEn {
 	@override String get officePhoneNo => 'Uredski Broj Telefona';
 	@override String get officeMobileNo => 'Uredski ${_root.common.mobileNumber}';
 	@override String get vehicle => 'Vozilo';
-	@override late final _TranslationsCommonVehiclesInfoHr vehiclesInfo = _TranslationsCommonVehiclesInfoHr._(_root);
+	@override late final _Translations$common$vehiclesInfo$hr vehiclesInfo = _Translations$common$vehiclesInfo$hr._(_root);
 	@override String get vehiclesType => '${_root.common.vehicle} Vrsta';
-	@override late final _TranslationsCommonVehicleRegistrationNoHr vehicleRegistrationNo = _TranslationsCommonVehicleRegistrationNoHr._(_root);
+	@override late final _Translations$common$vehicleRegistrationNo$hr vehicleRegistrationNo = _Translations$common$vehicleRegistrationNo$hr._(_root);
 	@override String get vehicleBrand => '${_root.common.vehicle} Marka';
 	@override String get rentProperty => 'Iznajmi Nekretninu';
 	@override String get propertyDetails => 'Detalji Nekretnine';
@@ -431,8 +433,8 @@ class _TranslationsCommonHr implements TranslationsCommonEn {
 }
 
 // Path: exceptions
-class _TranslationsExceptionsHr implements TranslationsExceptionsEn {
-	_TranslationsExceptionsHr._(this._root);
+class _Translations$exceptions$hr implements Translations$exceptions$en {
+	_Translations$exceptions$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
@@ -448,10 +450,10 @@ class _TranslationsExceptionsHr implements TranslationsExceptionsEn {
 	@override String errorOpeningFile({required String error}) => 'Greška pri otvaranju datoteke! ${error}';
 	@override String get noVehicleInfoProvided => 'Nisu dostavljene informacije o vozilu.';
 	@override String get yourApplicationRejected => 'Vaša Prijava je odbijena';
-	@override late final _TranslationsExceptionsNoApplicationFoundHintHr noApplicationFoundHint = _TranslationsExceptionsNoApplicationFoundHintHr._(_root);
-	@override late final _TranslationsExceptionsNoPropertyFoundHintHr noPropertyFoundHint = _TranslationsExceptionsNoPropertyFoundHintHr._(_root);
+	@override late final _Translations$exceptions$noApplicationFoundHint$hr noApplicationFoundHint = _Translations$exceptions$noApplicationFoundHint$hr._(_root);
+	@override late final _Translations$exceptions$noPropertyFoundHint$hr noPropertyFoundHint = _Translations$exceptions$noPropertyFoundHint$hr._(_root);
 	@override String get noImageProvided => 'Nije Dostavljena Slika';
-	@override late final _TranslationsExceptionsNoStatusMaintenantFoundHr noStatusMaintenantFound = _TranslationsExceptionsNoStatusMaintenantFoundHr._(_root);
+	@override late final _Translations$exceptions$noStatusMaintenantFound$hr noStatusMaintenantFound = _Translations$exceptions$noStatusMaintenantFound$hr._(_root);
 	@override String get noDepositFound => 'Nije pronađen sigurnosni polog!\nMolimo možete vidjeti sigurnosne pologe kada budu dostupni';
 	@override String get noRentPaymentFound => 'Nije pronađeno plaćanje najamnine!\nMolimo možete vidjeti plaćanja najamnine kada budu dostupna';
 	@override String get transactionSummaryApiException => 'Nije uspjelo dohvaćanje sažetka transakcija.';
@@ -461,13 +463,13 @@ class _TranslationsExceptionsHr implements TranslationsExceptionsEn {
 	@override String minAmountError({required String minValue}) => 'Iznos mora biti najmanje ${minValue}.';
 	@override String maxAmountError({required String maxValue}) => 'Iznos ne smije prelaziti ${maxValue}.';
 	@override String get selectPaymentMethodHint => 'Molimo prvo odaberite način plaćanja.';
-	@override late final _TranslationsExceptionsNoStatusRefundReqFoundHr noStatusRefundReqFound = _TranslationsExceptionsNoStatusRefundReqFoundHr._(_root);
-	@override late final _TranslationsExceptionsRefundRequestHintHr refundRequestHint = _TranslationsExceptionsRefundRequestHintHr._(_root);
+	@override late final _Translations$exceptions$noStatusRefundReqFound$hr noStatusRefundReqFound = _Translations$exceptions$noStatusRefundReqFound$hr._(_root);
+	@override late final _Translations$exceptions$refundRequestHint$hr refundRequestHint = _Translations$exceptions$refundRequestHint$hr._(_root);
 	@override String oneToTenRequiredField({required String value}) => 'Molimo odaberite broj ${value}';
 	@override String get invalidDateRange => 'Nevažeći raspon datuma.';
 	@override String valueMustBeGreaterThanZero({required String value}) => '${value} mora biti veće od nule.';
-	@override late final _TranslationsExceptionsEditPropertyHr editProperty = _TranslationsExceptionsEditPropertyHr._(_root);
-	@override late final _TranslationsExceptionsRentInvitationHr rentInvitation = _TranslationsExceptionsRentInvitationHr._(_root);
+	@override late final _Translations$exceptions$editProperty$hr editProperty = _Translations$exceptions$editProperty$hr._(_root);
+	@override late final _Translations$exceptions$rentInvitation$hr rentInvitation = _Translations$exceptions$rentInvitation$hr._(_root);
 	@override String get notenantFoundList => 'Nema najmoprimaca!\nMolimo pokušajte dodati najmoprimca da ga vidite ovdje.';
 	@override String get noFeaturesProvided => 'Nisu dostavljene značajke.';
 	@override String get noNotificationFound => 'Nema dostupnih obavijesti.\nOvdje možete vidjeti svoju obavijest kada bude dostupna.';
@@ -478,63 +480,63 @@ class _TranslationsExceptionsHr implements TranslationsExceptionsEn {
 }
 
 // Path: prompt
-class _TranslationsPromptHr implements TranslationsPromptEn {
-	_TranslationsPromptHr._(this._root);
+class _Translations$prompt$hr implements Translations$prompt$en {
+	_Translations$prompt$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsPromptLogoutHr logout = _TranslationsPromptLogoutHr._(_root);
-	@override late final _TranslationsPromptApplicationHr application = _TranslationsPromptApplicationHr._(_root);
-	@override late final _TranslationsPromptLaborHr labor = _TranslationsPromptLaborHr._(_root);
-	@override late final _TranslationsPromptMaintenanceRequestHr maintenanceRequest = _TranslationsPromptMaintenanceRequestHr._(_root);
-	@override late final _TranslationsPromptWithdrawMethodHr withdrawMethod = _TranslationsPromptWithdrawMethodHr._(_root);
-	@override late final _TranslationsPromptUnsavedChangesHr unsavedChanges = _TranslationsPromptUnsavedChangesHr._(_root);
-	@override late final _TranslationsPromptPropertyHr property = _TranslationsPromptPropertyHr._(_root);
-	@override late final _TranslationsPromptRentInvitationHr rentInvitation = _TranslationsPromptRentInvitationHr._(_root);
-	@override late final _TranslationsPromptSessionExpiredHr sessionExpired = _TranslationsPromptSessionExpiredHr._(_root);
-	@override late final _TranslationsPromptNoInternetHr noInternet = _TranslationsPromptNoInternetHr._(_root);
-	@override late final _TranslationsPromptPermissionHandlerHr permissionHandler = _TranslationsPromptPermissionHandlerHr._(_root);
-	@override late final _TranslationsPromptImagePickerHr imagePicker = _TranslationsPromptImagePickerHr._(_root);
-	@override late final _TranslationsPromptVerificationDialogHr verificationDialog = _TranslationsPromptVerificationDialogHr._(_root);
-	@override late final _TranslationsPromptNotificationHr notification = _TranslationsPromptNotificationHr._(_root);
-	@override late final _TranslationsPromptGenericDeletePromptHr genericDeletePrompt = _TranslationsPromptGenericDeletePromptHr._(_root);
-	@override late final _TranslationsPromptSubscriptionModalHr subscriptionModal = _TranslationsPromptSubscriptionModalHr._(_root);
+	@override late final _Translations$prompt$logout$hr logout = _Translations$prompt$logout$hr._(_root);
+	@override late final _Translations$prompt$application$hr application = _Translations$prompt$application$hr._(_root);
+	@override late final _Translations$prompt$labor$hr labor = _Translations$prompt$labor$hr._(_root);
+	@override late final _Translations$prompt$maintenanceRequest$hr maintenanceRequest = _Translations$prompt$maintenanceRequest$hr._(_root);
+	@override late final _Translations$prompt$withdrawMethod$hr withdrawMethod = _Translations$prompt$withdrawMethod$hr._(_root);
+	@override late final _Translations$prompt$unsavedChanges$hr unsavedChanges = _Translations$prompt$unsavedChanges$hr._(_root);
+	@override late final _Translations$prompt$property$hr property = _Translations$prompt$property$hr._(_root);
+	@override late final _Translations$prompt$rentInvitation$hr rentInvitation = _Translations$prompt$rentInvitation$hr._(_root);
+	@override late final _Translations$prompt$sessionExpired$hr sessionExpired = _Translations$prompt$sessionExpired$hr._(_root);
+	@override late final _Translations$prompt$noInternet$hr noInternet = _Translations$prompt$noInternet$hr._(_root);
+	@override late final _Translations$prompt$permissionHandler$hr permissionHandler = _Translations$prompt$permissionHandler$hr._(_root);
+	@override late final _Translations$prompt$imagePicker$hr imagePicker = _Translations$prompt$imagePicker$hr._(_root);
+	@override late final _Translations$prompt$verificationDialog$hr verificationDialog = _Translations$prompt$verificationDialog$hr._(_root);
+	@override late final _Translations$prompt$notification$hr notification = _Translations$prompt$notification$hr._(_root);
+	@override late final _Translations$prompt$genericDeletePrompt$hr genericDeletePrompt = _Translations$prompt$genericDeletePrompt$hr._(_root);
+	@override late final _Translations$prompt$subscriptionModal$hr subscriptionModal = _Translations$prompt$subscriptionModal$hr._(_root);
 }
 
 // Path: form
-class _TranslationsFormHr implements TranslationsFormEn {
-	_TranslationsFormHr._(this._root);
+class _Translations$form$hr implements Translations$form$en {
+	_Translations$form$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsFormFullNameHr fullName = _TranslationsFormFullNameHr._(_root);
-	@override late final _TranslationsFormEmailHr email = _TranslationsFormEmailHr._(_root);
-	@override late final _TranslationsFormPasswordHr password = _TranslationsFormPasswordHr._(_root);
-	@override late final _TranslationsFormConfirmPasswordHr confirmPassword = _TranslationsFormConfirmPasswordHr._(_root);
-	@override late final _TranslationsFormMobileNumberHr mobileNumber = _TranslationsFormMobileNumberHr._(_root);
-	@override late final _TranslationsFormAddress1Hr address1 = _TranslationsFormAddress1Hr._(_root);
-	@override late final _TranslationsFormAddress2Hr address2 = _TranslationsFormAddress2Hr._(_root);
-	@override late final _TranslationsFormPostalCodeHr postalCode = _TranslationsFormPostalCodeHr._(_root);
-	@override late final _TranslationsFormCityHr city = _TranslationsFormCityHr._(_root);
-	@override late final _TranslationsFormStateHr state = _TranslationsFormStateHr._(_root);
-	@override late final _TranslationsFormCountryHr country = _TranslationsFormCountryHr._(_root);
-	@override late final _TranslationsFormOtpHr otp = _TranslationsFormOtpHr._(_root);
-	@override late final _TranslationsFormTitleHr title = _TranslationsFormTitleHr._(_root);
-	@override late final _TranslationsFormDateHr date = _TranslationsFormDateHr._(_root);
-	@override late final _TranslationsFormReasonHr reason = _TranslationsFormReasonHr._(_root);
-	@override late final _TranslationsFormWithdrawMethodHr withdrawMethod = _TranslationsFormWithdrawMethodHr._(_root);
-	@override late final _TranslationsFormFileFieldHr fileField = _TranslationsFormFileFieldHr._(_root);
-	@override late final _TranslationsFormNoteHr note = _TranslationsFormNoteHr._(_root);
-	@override late final _TranslationsFormGenderHr gender = _TranslationsFormGenderHr._(_root);
-	@override late final _TranslationsFormAnyFieldHr anyField = _TranslationsFormAnyFieldHr._(_root);
-	@override late final _TranslationsFormAnyDropdownHr anyDropdown = _TranslationsFormAnyDropdownHr._(_root);
+	@override late final _Translations$form$fullName$hr fullName = _Translations$form$fullName$hr._(_root);
+	@override late final _Translations$form$email$hr email = _Translations$form$email$hr._(_root);
+	@override late final _Translations$form$password$hr password = _Translations$form$password$hr._(_root);
+	@override late final _Translations$form$confirmPassword$hr confirmPassword = _Translations$form$confirmPassword$hr._(_root);
+	@override late final _Translations$form$mobileNumber$hr mobileNumber = _Translations$form$mobileNumber$hr._(_root);
+	@override late final _Translations$form$address1$hr address1 = _Translations$form$address1$hr._(_root);
+	@override late final _Translations$form$address2$hr address2 = _Translations$form$address2$hr._(_root);
+	@override late final _Translations$form$postalCode$hr postalCode = _Translations$form$postalCode$hr._(_root);
+	@override late final _Translations$form$city$hr city = _Translations$form$city$hr._(_root);
+	@override late final _Translations$form$state$hr state = _Translations$form$state$hr._(_root);
+	@override late final _Translations$form$country$hr country = _Translations$form$country$hr._(_root);
+	@override late final _Translations$form$otp$hr otp = _Translations$form$otp$hr._(_root);
+	@override late final _Translations$form$title$hr title = _Translations$form$title$hr._(_root);
+	@override late final _Translations$form$date$hr date = _Translations$form$date$hr._(_root);
+	@override late final _Translations$form$reason$hr reason = _Translations$form$reason$hr._(_root);
+	@override late final _Translations$form$withdrawMethod$hr withdrawMethod = _Translations$form$withdrawMethod$hr._(_root);
+	@override late final _Translations$form$fileField$hr fileField = _Translations$form$fileField$hr._(_root);
+	@override late final _Translations$form$note$hr note = _Translations$form$note$hr._(_root);
+	@override late final _Translations$form$gender$hr gender = _Translations$form$gender$hr._(_root);
+	@override late final _Translations$form$anyField$hr anyField = _Translations$form$anyField$hr._(_root);
+	@override late final _Translations$form$anyDropdown$hr anyDropdown = _Translations$form$anyDropdown$hr._(_root);
 }
 
 // Path: action
-class _TranslationsActionHr implements TranslationsActionEn {
-	_TranslationsActionHr._(this._root);
+class _Translations$action$hr implements Translations$action$en {
+	_Translations$action$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
@@ -591,69 +593,69 @@ class _TranslationsActionHr implements TranslationsActionEn {
 }
 
 // Path: pages
-class _TranslationsPagesHr implements TranslationsPagesEn {
-	_TranslationsPagesHr._(this._root);
+class _Translations$pages$hr implements Translations$pages$en {
+	_Translations$pages$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsPagesLanguageHr language = _TranslationsPagesLanguageHr._(_root);
-	@override late final _TranslationsPagesOnboardHr onboard = _TranslationsPagesOnboardHr._(_root);
-	@override late final _TranslationsPagesSignInHr signIn = _TranslationsPagesSignInHr._(_root);
-	@override late final _TranslationsPagesForgotPasswordHr forgotPassword = _TranslationsPagesForgotPasswordHr._(_root);
-	@override late final _TranslationsPagesOtpVerificationHr otpVerification = _TranslationsPagesOtpVerificationHr._(_root);
-	@override late final _TranslationsPagesResetPasswordHr resetPassword = _TranslationsPagesResetPasswordHr._(_root);
-	@override late final _TranslationsPagesSignUpHr signUp = _TranslationsPagesSignUpHr._(_root);
-	@override late final _TranslationsPagesWelcomeHr welcome = _TranslationsPagesWelcomeHr._(_root);
-	@override late final _TranslationsPagesAboutUsHr aboutUs = _TranslationsPagesAboutUsHr._(_root);
-	@override late final _TranslationsPagesTermsAndConditionsHr termsAndConditions = _TranslationsPagesTermsAndConditionsHr._(_root);
-	@override late final _TranslationsPagesNotificationListHr notificationList = _TranslationsPagesNotificationListHr._(_root);
-	@override late final _TranslationsPagesContactUsHr contactUs = _TranslationsPagesContactUsHr._(_root);
-	@override late final _TranslationsPagesCancelRentingHr cancelRenting = _TranslationsPagesCancelRentingHr._(_root);
-	@override late final _TranslationsPagesInvoiceDetailsHr invoiceDetails = _TranslationsPagesInvoiceDetailsHr._(_root);
-	@override late final _TranslationsPagesOfflinePaymentHr offlinePayment = _TranslationsPagesOfflinePaymentHr._(_root);
-	@override late final _TranslationsPagesPaymentStatusHr paymentStatus = _TranslationsPagesPaymentStatusHr._(_root);
-	@override late final _TranslationsPagesPropertyDetailsHr propertyDetails = _TranslationsPagesPropertyDetailsHr._(_root);
-	@override late final _TranslationsPagesSearchHr search = _TranslationsPagesSearchHr._(_root);
-	@override late final _TranslationsPagesSubscriptionPlanHr subscriptionPlan = _TranslationsPagesSubscriptionPlanHr._(_root);
-	@override late final _TranslationsPagesLandlordMaintenanceReportHr landlordMaintenanceReport = _TranslationsPagesLandlordMaintenanceReportHr._(_root);
+	@override late final _Translations$pages$language$hr language = _Translations$pages$language$hr._(_root);
+	@override late final _Translations$pages$onboard$hr onboard = _Translations$pages$onboard$hr._(_root);
+	@override late final _Translations$pages$signIn$hr signIn = _Translations$pages$signIn$hr._(_root);
+	@override late final _Translations$pages$forgotPassword$hr forgotPassword = _Translations$pages$forgotPassword$hr._(_root);
+	@override late final _Translations$pages$otpVerification$hr otpVerification = _Translations$pages$otpVerification$hr._(_root);
+	@override late final _Translations$pages$resetPassword$hr resetPassword = _Translations$pages$resetPassword$hr._(_root);
+	@override late final _Translations$pages$signUp$hr signUp = _Translations$pages$signUp$hr._(_root);
+	@override late final _Translations$pages$welcome$hr welcome = _Translations$pages$welcome$hr._(_root);
+	@override late final _Translations$pages$aboutUs$hr aboutUs = _Translations$pages$aboutUs$hr._(_root);
+	@override late final _Translations$pages$termsAndConditions$hr termsAndConditions = _Translations$pages$termsAndConditions$hr._(_root);
+	@override late final _Translations$pages$notificationList$hr notificationList = _Translations$pages$notificationList$hr._(_root);
+	@override late final _Translations$pages$contactUs$hr contactUs = _Translations$pages$contactUs$hr._(_root);
+	@override late final _Translations$pages$cancelRenting$hr cancelRenting = _Translations$pages$cancelRenting$hr._(_root);
+	@override late final _Translations$pages$invoiceDetails$hr invoiceDetails = _Translations$pages$invoiceDetails$hr._(_root);
+	@override late final _Translations$pages$offlinePayment$hr offlinePayment = _Translations$pages$offlinePayment$hr._(_root);
+	@override late final _Translations$pages$paymentStatus$hr paymentStatus = _Translations$pages$paymentStatus$hr._(_root);
+	@override late final _Translations$pages$propertyDetails$hr propertyDetails = _Translations$pages$propertyDetails$hr._(_root);
+	@override late final _Translations$pages$search$hr search = _Translations$pages$search$hr._(_root);
+	@override late final _Translations$pages$subscriptionPlan$hr subscriptionPlan = _Translations$pages$subscriptionPlan$hr._(_root);
+	@override late final _Translations$pages$landlordMaintenanceReport$hr landlordMaintenanceReport = _Translations$pages$landlordMaintenanceReport$hr._(_root);
 }
 
 // Path: enums
-class _TranslationsEnumsHr implements TranslationsEnumsEn {
-	_TranslationsEnumsHr._(this._root);
+class _Translations$enums$hr implements Translations$enums$en {
+	_Translations$enums$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsEnumsPropertyStatusHr propertyStatus = _TranslationsEnumsPropertyStatusHr._(_root);
-	@override late final _TranslationsEnumsPropertyTypeHr propertyType = _TranslationsEnumsPropertyTypeHr._(_root);
-	@override late final _TranslationsEnumsPropertyCategoryHr propertyCategory = _TranslationsEnumsPropertyCategoryHr._(_root);
-	@override late final _TranslationsEnumsApplicationStatusHr applicationStatus = _TranslationsEnumsApplicationStatusHr._(_root);
-	@override late final _TranslationsEnumsMyRentStatusHr myRentStatus = _TranslationsEnumsMyRentStatusHr._(_root);
-	@override late final _TranslationsEnumsMaintenanceStatusHr maintenanceStatus = _TranslationsEnumsMaintenanceStatusHr._(_root);
-	@override late final _TranslationsEnumsTenantProfileTypeHr tenantProfileType = _TranslationsEnumsTenantProfileTypeHr._(_root);
-	@override late final _TranslationsEnumsTenantTypeHr tenantType = _TranslationsEnumsTenantTypeHr._(_root);
-	@override late final _TranslationsEnumsPaymentStatusHr paymentStatus = _TranslationsEnumsPaymentStatusHr._(_root);
-	@override late final _TranslationsEnumsPaymentOptionsHr paymentOptions = _TranslationsEnumsPaymentOptionsHr._(_root);
-	@override late final _TranslationsEnumsPaymentTypeHr paymentType = _TranslationsEnumsPaymentTypeHr._(_root);
-	@override late final _TranslationsEnumsGenderHr gender = _TranslationsEnumsGenderHr._(_root);
-	@override late final _TranslationsEnumsEcRelationHr ecRelation = _TranslationsEnumsEcRelationHr._(_root);
-	@override late final _TranslationsEnumsVehicleTypeHr vehicleType = _TranslationsEnumsVehicleTypeHr._(_root);
-	@override late final _TranslationsEnumsSortByHr sortBy = _TranslationsEnumsSortByHr._(_root);
-	@override late final _TranslationsEnumsResidentialTypeHr residentialType = _TranslationsEnumsResidentialTypeHr._(_root);
-	@override late final _TranslationsEnumsFloorRangeHr floorRange = _TranslationsEnumsFloorRangeHr._(_root);
-	@override late final _TranslationsEnumsFurnishingsHr furnishings = _TranslationsEnumsFurnishingsHr._(_root);
-	@override late final _TranslationsEnumsCommercialPropertyTypeHr commercialPropertyType = _TranslationsEnumsCommercialPropertyTypeHr._(_root);
-	@override late final _TranslationsEnumsLandPropertyTypeHr landPropertyType = _TranslationsEnumsLandPropertyTypeHr._(_root);
-	@override late final _TranslationsEnumsMinimumRentalPeriodHr minimumRentalPeriod = _TranslationsEnumsMinimumRentalPeriodHr._(_root);
-	@override late final _TranslationsEnumsDropdownDateFilterHr dropdownDateFilter = _TranslationsEnumsDropdownDateFilterHr._(_root);
-	@override late final _TranslationsEnumsBungalowTypeHr bungalowType = _TranslationsEnumsBungalowTypeHr._(_root);
+	@override late final _Translations$enums$propertyStatus$hr propertyStatus = _Translations$enums$propertyStatus$hr._(_root);
+	@override late final _Translations$enums$propertyType$hr propertyType = _Translations$enums$propertyType$hr._(_root);
+	@override late final _Translations$enums$propertyCategory$hr propertyCategory = _Translations$enums$propertyCategory$hr._(_root);
+	@override late final _Translations$enums$applicationStatus$hr applicationStatus = _Translations$enums$applicationStatus$hr._(_root);
+	@override late final _Translations$enums$myRentStatus$hr myRentStatus = _Translations$enums$myRentStatus$hr._(_root);
+	@override late final _Translations$enums$maintenanceStatus$hr maintenanceStatus = _Translations$enums$maintenanceStatus$hr._(_root);
+	@override late final _Translations$enums$tenantProfileType$hr tenantProfileType = _Translations$enums$tenantProfileType$hr._(_root);
+	@override late final _Translations$enums$tenantType$hr tenantType = _Translations$enums$tenantType$hr._(_root);
+	@override late final _Translations$enums$paymentStatus$hr paymentStatus = _Translations$enums$paymentStatus$hr._(_root);
+	@override late final _Translations$enums$paymentOptions$hr paymentOptions = _Translations$enums$paymentOptions$hr._(_root);
+	@override late final _Translations$enums$paymentType$hr paymentType = _Translations$enums$paymentType$hr._(_root);
+	@override late final _Translations$enums$gender$hr gender = _Translations$enums$gender$hr._(_root);
+	@override late final _Translations$enums$ecRelation$hr ecRelation = _Translations$enums$ecRelation$hr._(_root);
+	@override late final _Translations$enums$vehicleType$hr vehicleType = _Translations$enums$vehicleType$hr._(_root);
+	@override late final _Translations$enums$sortBy$hr sortBy = _Translations$enums$sortBy$hr._(_root);
+	@override late final _Translations$enums$residentialType$hr residentialType = _Translations$enums$residentialType$hr._(_root);
+	@override late final _Translations$enums$floorRange$hr floorRange = _Translations$enums$floorRange$hr._(_root);
+	@override late final _Translations$enums$furnishings$hr furnishings = _Translations$enums$furnishings$hr._(_root);
+	@override late final _Translations$enums$commercialPropertyType$hr commercialPropertyType = _Translations$enums$commercialPropertyType$hr._(_root);
+	@override late final _Translations$enums$landPropertyType$hr landPropertyType = _Translations$enums$landPropertyType$hr._(_root);
+	@override late final _Translations$enums$minimumRentalPeriod$hr minimumRentalPeriod = _Translations$enums$minimumRentalPeriod$hr._(_root);
+	@override late final _Translations$enums$dropdownDateFilter$hr dropdownDateFilter = _Translations$enums$dropdownDateFilter$hr._(_root);
+	@override late final _Translations$enums$bungalowType$hr bungalowType = _Translations$enums$bungalowType$hr._(_root);
 }
 
 // Path: common.nomineeMobile
-class _TranslationsCommonNomineeMobileHr implements TranslationsCommonNomineeMobileEn {
-	_TranslationsCommonNomineeMobileHr._(this._root);
+class _Translations$common$nomineeMobile$hr implements Translations$common$nomineeMobile$en {
+	_Translations$common$nomineeMobile$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
@@ -663,8 +665,8 @@ class _TranslationsCommonNomineeMobileHr implements TranslationsCommonNomineeMob
 }
 
 // Path: common.vehiclesInfo
-class _TranslationsCommonVehiclesInfoHr implements TranslationsCommonVehiclesInfoEn {
-	_TranslationsCommonVehiclesInfoHr._(this._root);
+class _Translations$common$vehiclesInfo$hr implements Translations$common$vehiclesInfo$en {
+	_Translations$common$vehiclesInfo$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
@@ -674,8 +676,8 @@ class _TranslationsCommonVehiclesInfoHr implements TranslationsCommonVehiclesInf
 }
 
 // Path: common.vehicleRegistrationNo
-class _TranslationsCommonVehicleRegistrationNoHr implements TranslationsCommonVehicleRegistrationNoEn {
-	_TranslationsCommonVehicleRegistrationNoHr._(this._root);
+class _Translations$common$vehicleRegistrationNo$hr implements Translations$common$vehicleRegistrationNo$en {
+	_Translations$common$vehicleRegistrationNo$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
@@ -686,19 +688,19 @@ class _TranslationsCommonVehicleRegistrationNoHr implements TranslationsCommonVe
 }
 
 // Path: exceptions.noApplicationFoundHint
-class _TranslationsExceptionsNoApplicationFoundHintHr implements TranslationsExceptionsNoApplicationFoundHintEn {
-	_TranslationsExceptionsNoApplicationFoundHintHr._(this._root);
+class _Translations$exceptions$noApplicationFoundHint$hr implements Translations$exceptions$noApplicationFoundHint$en {
+	_Translations$exceptions$noApplicationFoundHint$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
 	// Translations
 	@override String template({required String subject}) => 'Nije pronađena prijava!\n${subject} će biti prikazana ovdje kada bude dostupna.';
-	@override late final _TranslationsExceptionsNoApplicationFoundHintSubjectsHr subjects = _TranslationsExceptionsNoApplicationFoundHintSubjectsHr._(_root);
+	@override late final _Translations$exceptions$noApplicationFoundHint$subjects$hr subjects = _Translations$exceptions$noApplicationFoundHint$subjects$hr._(_root);
 }
 
 // Path: exceptions.noPropertyFoundHint
-class _TranslationsExceptionsNoPropertyFoundHintHr implements TranslationsExceptionsNoPropertyFoundHintEn {
-	_TranslationsExceptionsNoPropertyFoundHintHr._(this._root);
+class _Translations$exceptions$noPropertyFoundHint$hr implements Translations$exceptions$noPropertyFoundHint$en {
+	_Translations$exceptions$noPropertyFoundHint$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
@@ -709,8 +711,8 @@ class _TranslationsExceptionsNoPropertyFoundHintHr implements TranslationsExcept
 }
 
 // Path: exceptions.noStatusMaintenantFound
-class _TranslationsExceptionsNoStatusMaintenantFoundHr implements TranslationsExceptionsNoStatusMaintenantFoundEn {
-	_TranslationsExceptionsNoStatusMaintenantFoundHr._(this._root);
+class _Translations$exceptions$noStatusMaintenantFound$hr implements Translations$exceptions$noStatusMaintenantFound$en {
+	_Translations$exceptions$noStatusMaintenantFound$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
@@ -720,8 +722,8 @@ class _TranslationsExceptionsNoStatusMaintenantFoundHr implements TranslationsEx
 }
 
 // Path: exceptions.noStatusRefundReqFound
-class _TranslationsExceptionsNoStatusRefundReqFoundHr implements TranslationsExceptionsNoStatusRefundReqFoundEn {
-	_TranslationsExceptionsNoStatusRefundReqFoundHr._(this._root);
+class _Translations$exceptions$noStatusRefundReqFound$hr implements Translations$exceptions$noStatusRefundReqFound$en {
+	_Translations$exceptions$noStatusRefundReqFound$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
@@ -731,8 +733,8 @@ class _TranslationsExceptionsNoStatusRefundReqFoundHr implements TranslationsExc
 }
 
 // Path: exceptions.refundRequestHint
-class _TranslationsExceptionsRefundRequestHintHr implements TranslationsExceptionsRefundRequestHintEn {
-	_TranslationsExceptionsRefundRequestHintHr._(this._root);
+class _Translations$exceptions$refundRequestHint$hr implements Translations$exceptions$refundRequestHint$en {
+	_Translations$exceptions$refundRequestHint$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
@@ -742,8 +744,8 @@ class _TranslationsExceptionsRefundRequestHintHr implements TranslationsExceptio
 }
 
 // Path: exceptions.editProperty
-class _TranslationsExceptionsEditPropertyHr implements TranslationsExceptionsEditPropertyEn {
-	_TranslationsExceptionsEditPropertyHr._(this._root);
+class _Translations$exceptions$editProperty$hr implements Translations$exceptions$editProperty$en {
+	_Translations$exceptions$editProperty$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
@@ -754,8 +756,8 @@ class _TranslationsExceptionsEditPropertyHr implements TranslationsExceptionsEdi
 }
 
 // Path: exceptions.rentInvitation
-class _TranslationsExceptionsRentInvitationHr implements TranslationsExceptionsRentInvitationEn {
-	_TranslationsExceptionsRentInvitationHr._(this._root);
+class _Translations$exceptions$rentInvitation$hr implements Translations$exceptions$rentInvitation$en {
+	_Translations$exceptions$rentInvitation$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
@@ -765,8 +767,8 @@ class _TranslationsExceptionsRentInvitationHr implements TranslationsExceptionsR
 }
 
 // Path: prompt.logout
-class _TranslationsPromptLogoutHr implements TranslationsPromptLogoutEn {
-	_TranslationsPromptLogoutHr._(this._root);
+class _Translations$prompt$logout$hr implements Translations$prompt$logout$en {
+	_Translations$prompt$logout$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
@@ -776,29 +778,29 @@ class _TranslationsPromptLogoutHr implements TranslationsPromptLogoutEn {
 }
 
 // Path: prompt.application
-class _TranslationsPromptApplicationHr implements TranslationsPromptApplicationEn {
-	_TranslationsPromptApplicationHr._(this._root);
+class _Translations$prompt$application$hr implements Translations$prompt$application$en {
+	_Translations$prompt$application$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
 	// Translations
 	@override String get rejectTitle => 'Zašto odbijate ovu prijavu?';
-	@override late final _TranslationsPromptApplicationApplicationSentHr applicationSent = _TranslationsPromptApplicationApplicationSentHr._(_root);
+	@override late final _Translations$prompt$application$applicationSent$hr applicationSent = _Translations$prompt$application$applicationSent$hr._(_root);
 }
 
 // Path: prompt.labor
-class _TranslationsPromptLaborHr implements TranslationsPromptLaborEn {
-	_TranslationsPromptLaborHr._(this._root);
+class _Translations$prompt$labor$hr implements Translations$prompt$labor$en {
+	_Translations$prompt$labor$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsPromptLaborDeleteHr delete = _TranslationsPromptLaborDeleteHr._(_root);
+	@override late final _Translations$prompt$labor$delete$hr delete = _Translations$prompt$labor$delete$hr._(_root);
 }
 
 // Path: prompt.maintenanceRequest
-class _TranslationsPromptMaintenanceRequestHr implements TranslationsPromptMaintenanceRequestEn {
-	_TranslationsPromptMaintenanceRequestHr._(this._root);
+class _Translations$prompt$maintenanceRequest$hr implements Translations$prompt$maintenanceRequest$en {
+	_Translations$prompt$maintenanceRequest$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
@@ -809,8 +811,8 @@ class _TranslationsPromptMaintenanceRequestHr implements TranslationsPromptMaint
 }
 
 // Path: prompt.withdrawMethod
-class _TranslationsPromptWithdrawMethodHr implements TranslationsPromptWithdrawMethodEn {
-	_TranslationsPromptWithdrawMethodHr._(this._root);
+class _Translations$prompt$withdrawMethod$hr implements Translations$prompt$withdrawMethod$en {
+	_Translations$prompt$withdrawMethod$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
@@ -820,8 +822,8 @@ class _TranslationsPromptWithdrawMethodHr implements TranslationsPromptWithdrawM
 }
 
 // Path: prompt.unsavedChanges
-class _TranslationsPromptUnsavedChangesHr implements TranslationsPromptUnsavedChangesEn {
-	_TranslationsPromptUnsavedChangesHr._(this._root);
+class _Translations$prompt$unsavedChanges$hr implements Translations$prompt$unsavedChanges$en {
+	_Translations$prompt$unsavedChanges$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
@@ -831,29 +833,29 @@ class _TranslationsPromptUnsavedChangesHr implements TranslationsPromptUnsavedCh
 }
 
 // Path: prompt.property
-class _TranslationsPromptPropertyHr implements TranslationsPromptPropertyEn {
-	_TranslationsPromptPropertyHr._(this._root);
+class _Translations$prompt$property$hr implements Translations$prompt$property$en {
+	_Translations$prompt$property$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsPromptPropertyDeleteHr delete = _TranslationsPromptPropertyDeleteHr._(_root);
+	@override late final _Translations$prompt$property$delete$hr delete = _Translations$prompt$property$delete$hr._(_root);
 }
 
 // Path: prompt.rentInvitation
-class _TranslationsPromptRentInvitationHr implements TranslationsPromptRentInvitationEn {
-	_TranslationsPromptRentInvitationHr._(this._root);
+class _Translations$prompt$rentInvitation$hr implements Translations$prompt$rentInvitation$en {
+	_Translations$prompt$rentInvitation$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsPromptRentInvitationLandlordApproveHr landlordApprove = _TranslationsPromptRentInvitationLandlordApproveHr._(_root);
-	@override late final _TranslationsPromptRentInvitationTenantAcceptHr tenantAccept = _TranslationsPromptRentInvitationTenantAcceptHr._(_root);
+	@override late final _Translations$prompt$rentInvitation$landlordApprove$hr landlordApprove = _Translations$prompt$rentInvitation$landlordApprove$hr._(_root);
+	@override late final _Translations$prompt$rentInvitation$tenantAccept$hr tenantAccept = _Translations$prompt$rentInvitation$tenantAccept$hr._(_root);
 }
 
 // Path: prompt.sessionExpired
-class _TranslationsPromptSessionExpiredHr implements TranslationsPromptSessionExpiredEn {
-	_TranslationsPromptSessionExpiredHr._(this._root);
+class _Translations$prompt$sessionExpired$hr implements Translations$prompt$sessionExpired$en {
+	_Translations$prompt$sessionExpired$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
@@ -864,8 +866,8 @@ class _TranslationsPromptSessionExpiredHr implements TranslationsPromptSessionEx
 }
 
 // Path: prompt.noInternet
-class _TranslationsPromptNoInternetHr implements TranslationsPromptNoInternetEn {
-	_TranslationsPromptNoInternetHr._(this._root);
+class _Translations$prompt$noInternet$hr implements Translations$prompt$noInternet$en {
+	_Translations$prompt$noInternet$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
@@ -876,8 +878,8 @@ class _TranslationsPromptNoInternetHr implements TranslationsPromptNoInternetEn 
 }
 
 // Path: prompt.permissionHandler
-class _TranslationsPromptPermissionHandlerHr implements TranslationsPromptPermissionHandlerEn {
-	_TranslationsPromptPermissionHandlerHr._(this._root);
+class _Translations$prompt$permissionHandler$hr implements Translations$prompt$permissionHandler$en {
+	_Translations$prompt$permissionHandler$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
@@ -887,8 +889,8 @@ class _TranslationsPromptPermissionHandlerHr implements TranslationsPromptPermis
 }
 
 // Path: prompt.imagePicker
-class _TranslationsPromptImagePickerHr implements TranslationsPromptImagePickerEn {
-	_TranslationsPromptImagePickerHr._(this._root);
+class _Translations$prompt$imagePicker$hr implements Translations$prompt$imagePicker$en {
+	_Translations$prompt$imagePicker$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
@@ -899,8 +901,8 @@ class _TranslationsPromptImagePickerHr implements TranslationsPromptImagePickerE
 }
 
 // Path: prompt.verificationDialog
-class _TranslationsPromptVerificationDialogHr implements TranslationsPromptVerificationDialogEn {
-	_TranslationsPromptVerificationDialogHr._(this._root);
+class _Translations$prompt$verificationDialog$hr implements Translations$prompt$verificationDialog$en {
+	_Translations$prompt$verificationDialog$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
@@ -911,8 +913,8 @@ class _TranslationsPromptVerificationDialogHr implements TranslationsPromptVerif
 }
 
 // Path: prompt.notification
-class _TranslationsPromptNotificationHr implements TranslationsPromptNotificationEn {
-	_TranslationsPromptNotificationHr._(this._root);
+class _Translations$prompt$notification$hr implements Translations$prompt$notification$en {
+	_Translations$prompt$notification$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
@@ -922,8 +924,8 @@ class _TranslationsPromptNotificationHr implements TranslationsPromptNotificatio
 }
 
 // Path: prompt.genericDeletePrompt
-class _TranslationsPromptGenericDeletePromptHr implements TranslationsPromptGenericDeletePromptEn {
-	_TranslationsPromptGenericDeletePromptHr._(this._root);
+class _Translations$prompt$genericDeletePrompt$hr implements Translations$prompt$genericDeletePrompt$en {
+	_Translations$prompt$genericDeletePrompt$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
@@ -932,8 +934,8 @@ class _TranslationsPromptGenericDeletePromptHr implements TranslationsPromptGene
 }
 
 // Path: prompt.subscriptionModal
-class _TranslationsPromptSubscriptionModalHr implements TranslationsPromptSubscriptionModalEn {
-	_TranslationsPromptSubscriptionModalHr._(this._root);
+class _Translations$prompt$subscriptionModal$hr implements Translations$prompt$subscriptionModal$en {
+	_Translations$prompt$subscriptionModal$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
@@ -943,258 +945,258 @@ class _TranslationsPromptSubscriptionModalHr implements TranslationsPromptSubscr
 }
 
 // Path: form.fullName
-class _TranslationsFormFullNameHr implements TranslationsFormFullNameEn {
-	_TranslationsFormFullNameHr._(this._root);
+class _Translations$form$fullName$hr implements Translations$form$fullName$en {
+	_Translations$form$fullName$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => _root.common.fullName;
 	@override String get hint => 'Unesite ${_root.common.fullName}';
-	@override late final _TranslationsFormFullNameErrorsHr errors = _TranslationsFormFullNameErrorsHr._(_root);
+	@override late final _Translations$form$fullName$errors$hr errors = _Translations$form$fullName$errors$hr._(_root);
 }
 
 // Path: form.email
-class _TranslationsFormEmailHr implements TranslationsFormEmailEn {
-	_TranslationsFormEmailHr._(this._root);
+class _Translations$form$email$hr implements Translations$form$email$en {
+	_Translations$form$email$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => _root.common.email;
 	@override String get hint => 'Unesite svoju ${_root.common.email}';
-	@override late final _TranslationsFormEmailErrorsHr errors = _TranslationsFormEmailErrorsHr._(_root);
+	@override late final _Translations$form$email$errors$hr errors = _Translations$form$email$errors$hr._(_root);
 }
 
 // Path: form.password
-class _TranslationsFormPasswordHr implements TranslationsFormPasswordEn {
-	_TranslationsFormPasswordHr._(this._root);
+class _Translations$form$password$hr implements Translations$form$password$en {
+	_Translations$form$password$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => _root.common.password;
 	@override String get hint => '* * * * * * * *';
-	@override late final _TranslationsFormPasswordErrorsHr errors = _TranslationsFormPasswordErrorsHr._(_root);
+	@override late final _Translations$form$password$errors$hr errors = _Translations$form$password$errors$hr._(_root);
 }
 
 // Path: form.confirmPassword
-class _TranslationsFormConfirmPasswordHr implements TranslationsFormConfirmPasswordEn {
-	_TranslationsFormConfirmPasswordHr._(this._root);
+class _Translations$form$confirmPassword$hr implements Translations$form$confirmPassword$en {
+	_Translations$form$confirmPassword$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => 'Potvrdi ${_root.common.password}';
 	@override String get hint => '* * * * * * * *';
-	@override late final _TranslationsFormConfirmPasswordErrorsHr errors = _TranslationsFormConfirmPasswordErrorsHr._(_root);
+	@override late final _Translations$form$confirmPassword$errors$hr errors = _Translations$form$confirmPassword$errors$hr._(_root);
 }
 
 // Path: form.mobileNumber
-class _TranslationsFormMobileNumberHr implements TranslationsFormMobileNumberEn {
-	_TranslationsFormMobileNumberHr._(this._root);
+class _Translations$form$mobileNumber$hr implements Translations$form$mobileNumber$en {
+	_Translations$form$mobileNumber$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => _root.common.mobileNumber;
 	@override String get hint => '(+60) 555-0123';
-	@override late final _TranslationsFormMobileNumberErrorsHr errors = _TranslationsFormMobileNumberErrorsHr._(_root);
+	@override late final _Translations$form$mobileNumber$errors$hr errors = _Translations$form$mobileNumber$errors$hr._(_root);
 }
 
 // Path: form.address1
-class _TranslationsFormAddress1Hr implements TranslationsFormAddress1En {
-	_TranslationsFormAddress1Hr._(this._root);
+class _Translations$form$address1$hr implements Translations$form$address1$en {
+	_Translations$form$address1$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => '${_root.common.address} 1';
 	@override String get hint => 'Kućni broj i naziv ulice';
-	@override late final _TranslationsFormAddress1ErrorsHr errors = _TranslationsFormAddress1ErrorsHr._(_root);
+	@override late final _Translations$form$address1$errors$hr errors = _Translations$form$address1$errors$hr._(_root);
 }
 
 // Path: form.address2
-class _TranslationsFormAddress2Hr implements TranslationsFormAddress2En {
-	_TranslationsFormAddress2Hr._(this._root);
+class _Translations$form$address2$hr implements Translations$form$address2$en {
+	_Translations$form$address2$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => '${_root.common.address} 2';
 	@override String get hint => 'Stan, apartman, jedinica, itd.';
-	@override late final _TranslationsFormAddress2ErrorsHr errors = _TranslationsFormAddress2ErrorsHr._(_root);
+	@override late final _Translations$form$address2$errors$hr errors = _Translations$form$address2$errors$hr._(_root);
 }
 
 // Path: form.postalCode
-class _TranslationsFormPostalCodeHr implements TranslationsFormPostalCodeEn {
-	_TranslationsFormPostalCodeHr._(this._root);
+class _Translations$form$postalCode$hr implements Translations$form$postalCode$en {
+	_Translations$form$postalCode$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => _root.common.postalCode;
 	@override String get hint => 'Unesite ${_root.common.postalCode}';
-	@override late final _TranslationsFormPostalCodeErrorsHr errors = _TranslationsFormPostalCodeErrorsHr._(_root);
+	@override late final _Translations$form$postalCode$errors$hr errors = _Translations$form$postalCode$errors$hr._(_root);
 }
 
 // Path: form.city
-class _TranslationsFormCityHr implements TranslationsFormCityEn {
-	_TranslationsFormCityHr._(this._root);
+class _Translations$form$city$hr implements Translations$form$city$en {
+	_Translations$form$city$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => _root.common.city;
 	@override String get hint => 'Unesite naziv ${_root.common.city}.';
-	@override late final _TranslationsFormCityErrorsHr errors = _TranslationsFormCityErrorsHr._(_root);
+	@override late final _Translations$form$city$errors$hr errors = _Translations$form$city$errors$hr._(_root);
 }
 
 // Path: form.state
-class _TranslationsFormStateHr implements TranslationsFormStateEn {
-	_TranslationsFormStateHr._(this._root);
+class _Translations$form$state$hr implements Translations$form$state$en {
+	_Translations$form$state$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => _root.common.state;
 	@override String get hint => 'Unesite naziv ${_root.common.state}.';
-	@override late final _TranslationsFormStateErrorsHr errors = _TranslationsFormStateErrorsHr._(_root);
+	@override late final _Translations$form$state$errors$hr errors = _Translations$form$state$errors$hr._(_root);
 }
 
 // Path: form.country
-class _TranslationsFormCountryHr implements TranslationsFormCountryEn {
-	_TranslationsFormCountryHr._(this._root);
+class _Translations$form$country$hr implements Translations$form$country$en {
+	_Translations$form$country$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => _root.common.country;
 	@override String get hint => 'Odaberite ${_root.common.country}.';
-	@override late final _TranslationsFormCountryErrorsHr errors = _TranslationsFormCountryErrorsHr._(_root);
+	@override late final _Translations$form$country$errors$hr errors = _Translations$form$country$errors$hr._(_root);
 }
 
 // Path: form.otp
-class _TranslationsFormOtpHr implements TranslationsFormOtpEn {
-	_TranslationsFormOtpHr._(this._root);
+class _Translations$form$otp$hr implements Translations$form$otp$en {
+	_Translations$form$otp$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsFormOtpErrorsHr errors = _TranslationsFormOtpErrorsHr._(_root);
+	@override late final _Translations$form$otp$errors$hr errors = _Translations$form$otp$errors$hr._(_root);
 }
 
 // Path: form.title
-class _TranslationsFormTitleHr implements TranslationsFormTitleEn {
-	_TranslationsFormTitleHr._(this._root);
+class _Translations$form$title$hr implements Translations$form$title$en {
+	_Translations$form$title$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => 'Naslov';
 	@override String get hint => 'Unesite naslov';
-	@override late final _TranslationsFormTitleErrorsHr errors = _TranslationsFormTitleErrorsHr._(_root);
+	@override late final _Translations$form$title$errors$hr errors = _Translations$form$title$errors$hr._(_root);
 }
 
 // Path: form.date
-class _TranslationsFormDateHr implements TranslationsFormDateEn {
-	_TranslationsFormDateHr._(this._root);
+class _Translations$form$date$hr implements Translations$form$date$en {
+	_Translations$form$date$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
 	// Translations
 	@override String label({required String label}) => '${label}';
 	@override String hint({required String label}) => 'Odaberite ${_root.form.date.label(label: label)}';
-	@override late final _TranslationsFormDateErrorsHr errors = _TranslationsFormDateErrorsHr._(_root);
+	@override late final _Translations$form$date$errors$hr errors = _Translations$form$date$errors$hr._(_root);
 }
 
 // Path: form.reason
-class _TranslationsFormReasonHr implements TranslationsFormReasonEn {
-	_TranslationsFormReasonHr._(this._root);
+class _Translations$form$reason$hr implements Translations$form$reason$en {
+	_Translations$form$reason$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => 'Razlog';
 	@override String get hint => 'Unesite razlog';
-	@override late final _TranslationsFormReasonErrorsHr errors = _TranslationsFormReasonErrorsHr._(_root);
+	@override late final _Translations$form$reason$errors$hr errors = _Translations$form$reason$errors$hr._(_root);
 }
 
 // Path: form.withdrawMethod
-class _TranslationsFormWithdrawMethodHr implements TranslationsFormWithdrawMethodEn {
-	_TranslationsFormWithdrawMethodHr._(this._root);
+class _Translations$form$withdrawMethod$hr implements Translations$form$withdrawMethod$en {
+	_Translations$form$withdrawMethod$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => _root.common.withdrawMethod;
 	@override String get hint => 'Odaberite ${_root.common.withdrawMethod}';
-	@override late final _TranslationsFormWithdrawMethodErrorsHr errors = _TranslationsFormWithdrawMethodErrorsHr._(_root);
+	@override late final _Translations$form$withdrawMethod$errors$hr errors = _Translations$form$withdrawMethod$errors$hr._(_root);
 }
 
 // Path: form.fileField
-class _TranslationsFormFileFieldHr implements TranslationsFormFileFieldEn {
-	_TranslationsFormFileFieldHr._(this._root);
+class _Translations$form$fileField$hr implements Translations$form$fileField$en {
+	_Translations$form$fileField$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
 	// Translations
 	@override String label({required String label}) => '${label}';
 	@override String hint({required String label}) => 'Učitaj ${label}';
-	@override late final _TranslationsFormFileFieldErrorsHr errors = _TranslationsFormFileFieldErrorsHr._(_root);
+	@override late final _Translations$form$fileField$errors$hr errors = _Translations$form$fileField$errors$hr._(_root);
 }
 
 // Path: form.note
-class _TranslationsFormNoteHr implements TranslationsFormNoteEn {
-	_TranslationsFormNoteHr._(this._root);
+class _Translations$form$note$hr implements Translations$form$note$en {
+	_Translations$form$note$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
 	// Translations
 	@override String label({required String note}) => '${note}';
 	@override String hint({required String note}) => 'Unesite ${_root.form.note.label(note: note)}';
-	@override late final _TranslationsFormNoteErrorsHr errors = _TranslationsFormNoteErrorsHr._(_root);
+	@override late final _Translations$form$note$errors$hr errors = _Translations$form$note$errors$hr._(_root);
 }
 
 // Path: form.gender
-class _TranslationsFormGenderHr implements TranslationsFormGenderEn {
-	_TranslationsFormGenderHr._(this._root);
+class _Translations$form$gender$hr implements Translations$form$gender$en {
+	_Translations$form$gender$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => _root.common.gender;
 	@override String get hint => 'Odaberite ${_root.common.gender}';
-	@override late final _TranslationsFormGenderErrorsHr errors = _TranslationsFormGenderErrorsHr._(_root);
+	@override late final _Translations$form$gender$errors$hr errors = _Translations$form$gender$errors$hr._(_root);
 }
 
 // Path: form.anyField
-class _TranslationsFormAnyFieldHr implements TranslationsFormAnyFieldEn {
-	_TranslationsFormAnyFieldHr._(this._root);
+class _Translations$form$anyField$hr implements Translations$form$anyField$en {
+	_Translations$form$anyField$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
 	// Translations
 	@override String label({required String label}) => '${label}';
 	@override String hint({required String label}) => 'Unesite ${_root.form.anyField.label(label: label)}';
-	@override late final _TranslationsFormAnyFieldErrorsHr errors = _TranslationsFormAnyFieldErrorsHr._(_root);
+	@override late final _Translations$form$anyField$errors$hr errors = _Translations$form$anyField$errors$hr._(_root);
 }
 
 // Path: form.anyDropdown
-class _TranslationsFormAnyDropdownHr implements TranslationsFormAnyDropdownEn {
-	_TranslationsFormAnyDropdownHr._(this._root);
+class _Translations$form$anyDropdown$hr implements Translations$form$anyDropdown$en {
+	_Translations$form$anyDropdown$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
 	// Translations
 	@override String label({required String label}) => '${label}';
 	@override String hint({required String label}) => 'Odaberite ${_root.form.anyDropdown.label(label: label)}';
-	@override late final _TranslationsFormAnyDropdownErrorsHr errors = _TranslationsFormAnyDropdownErrorsHr._(_root);
+	@override late final _Translations$form$anyDropdown$errors$hr errors = _Translations$form$anyDropdown$errors$hr._(_root);
 }
 
 // Path: pages.language
-class _TranslationsPagesLanguageHr implements TranslationsPagesLanguageEn {
-	_TranslationsPagesLanguageHr._(this._root);
+class _Translations$pages$language$hr implements Translations$pages$language$en {
+	_Translations$pages$language$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
@@ -1203,30 +1205,30 @@ class _TranslationsPagesLanguageHr implements TranslationsPagesLanguageEn {
 }
 
 // Path: pages.onboard
-class _TranslationsPagesOnboardHr implements TranslationsPagesOnboardEn {
-	_TranslationsPagesOnboardHr._(this._root);
+class _Translations$pages$onboard$hr implements Translations$pages$onboard$en {
+	_Translations$pages$onboard$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsPagesOnboardOnboardDataHr onboardData = _TranslationsPagesOnboardOnboardDataHr._(_root);
+	@override late final _Translations$pages$onboard$onboardData$hr onboardData = _Translations$pages$onboard$onboardData$hr._(_root);
 }
 
 // Path: pages.signIn
-class _TranslationsPagesSignInHr implements TranslationsPagesSignInEn {
-	_TranslationsPagesSignInHr._(this._root);
+class _Translations$pages$signIn$hr implements Translations$pages$signIn$en {
+	_Translations$pages$signIn$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
 	// Translations
 	@override String get title => 'Dobrodošli Natrag';
 	@override String get subtitle => 'Prijavite se sada za početak nevjerojatnog putovanja.';
-	@override late final _TranslationsPagesSignInExtraHr extra = _TranslationsPagesSignInExtraHr._(_root);
+	@override late final _Translations$pages$signIn$extra$hr extra = _Translations$pages$signIn$extra$hr._(_root);
 }
 
 // Path: pages.forgotPassword
-class _TranslationsPagesForgotPasswordHr implements TranslationsPagesForgotPasswordEn {
-	_TranslationsPagesForgotPasswordHr._(this._root);
+class _Translations$pages$forgotPassword$hr implements Translations$pages$forgotPassword$en {
+	_Translations$pages$forgotPassword$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
@@ -1236,56 +1238,56 @@ class _TranslationsPagesForgotPasswordHr implements TranslationsPagesForgotPassw
 }
 
 // Path: pages.otpVerification
-class _TranslationsPagesOtpVerificationHr implements TranslationsPagesOtpVerificationEn {
-	_TranslationsPagesOtpVerificationHr._(this._root);
+class _Translations$pages$otpVerification$hr implements Translations$pages$otpVerification$en {
+	_Translations$pages$otpVerification$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
 	// Translations
 	@override String get title => 'Potvrda';
 	@override String subtitle({required String email}) => '6-znamenkasti PIN poslan je na vašu e-mail adresu. ${email}';
-	@override late final _TranslationsPagesOtpVerificationExtraHr extra = _TranslationsPagesOtpVerificationExtraHr._(_root);
+	@override late final _Translations$pages$otpVerification$extra$hr extra = _Translations$pages$otpVerification$extra$hr._(_root);
 }
 
 // Path: pages.resetPassword
-class _TranslationsPagesResetPasswordHr implements TranslationsPagesResetPasswordEn {
-	_TranslationsPagesResetPasswordHr._(this._root);
+class _Translations$pages$resetPassword$hr implements Translations$pages$resetPassword$en {
+	_Translations$pages$resetPassword$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
 	// Translations
 	@override String get title => 'Resetiraj lozinku';
 	@override String get subtitle => 'Resetirajte svoju lozinku za oporavak i prijavu na svoj račun';
-	@override late final _TranslationsPagesResetPasswordExtraHr extra = _TranslationsPagesResetPasswordExtraHr._(_root);
+	@override late final _Translations$pages$resetPassword$extra$hr extra = _Translations$pages$resetPassword$extra$hr._(_root);
 }
 
 // Path: pages.signUp
-class _TranslationsPagesSignUpHr implements TranslationsPagesSignUpEn {
-	_TranslationsPagesSignUpHr._(this._root);
+class _Translations$pages$signUp$hr implements Translations$pages$signUp$en {
+	_Translations$pages$signUp$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
 	// Translations
 	@override String get title => 'Kreiraj Račun';
 	@override String get subtitle => 'Registrirajte se sada za početak nevjerojatnog putovanja';
-	@override late final _TranslationsPagesSignUpExtraHr extra = _TranslationsPagesSignUpExtraHr._(_root);
+	@override late final _Translations$pages$signUp$extra$hr extra = _Translations$pages$signUp$extra$hr._(_root);
 }
 
 // Path: pages.welcome
-class _TranslationsPagesWelcomeHr implements TranslationsPagesWelcomeEn {
-	_TranslationsPagesWelcomeHr._(this._root);
+class _Translations$pages$welcome$hr implements Translations$pages$welcome$en {
+	_Translations$pages$welcome$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
 	// Translations
 	@override String get title => 'Tko ste vi?';
 	@override String get subtitle => 'Molimo odaberite opciju ispod.';
-	@override late final _TranslationsPagesWelcomeExtraHr extra = _TranslationsPagesWelcomeExtraHr._(_root);
+	@override late final _Translations$pages$welcome$extra$hr extra = _Translations$pages$welcome$extra$hr._(_root);
 }
 
 // Path: pages.aboutUs
-class _TranslationsPagesAboutUsHr implements TranslationsPagesAboutUsEn {
-	_TranslationsPagesAboutUsHr._(this._root);
+class _Translations$pages$aboutUs$hr implements Translations$pages$aboutUs$en {
+	_Translations$pages$aboutUs$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
@@ -1294,8 +1296,8 @@ class _TranslationsPagesAboutUsHr implements TranslationsPagesAboutUsEn {
 }
 
 // Path: pages.termsAndConditions
-class _TranslationsPagesTermsAndConditionsHr implements TranslationsPagesTermsAndConditionsEn {
-	_TranslationsPagesTermsAndConditionsHr._(this._root);
+class _Translations$pages$termsAndConditions$hr implements Translations$pages$termsAndConditions$en {
+	_Translations$pages$termsAndConditions$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
@@ -1304,8 +1306,8 @@ class _TranslationsPagesTermsAndConditionsHr implements TranslationsPagesTermsAn
 }
 
 // Path: pages.notificationList
-class _TranslationsPagesNotificationListHr implements TranslationsPagesNotificationListEn {
-	_TranslationsPagesNotificationListHr._(this._root);
+class _Translations$pages$notificationList$hr implements Translations$pages$notificationList$en {
+	_Translations$pages$notificationList$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
@@ -1314,31 +1316,31 @@ class _TranslationsPagesNotificationListHr implements TranslationsPagesNotificat
 }
 
 // Path: pages.contactUs
-class _TranslationsPagesContactUsHr implements TranslationsPagesContactUsEn {
-	_TranslationsPagesContactUsHr._(this._root);
+class _Translations$pages$contactUs$hr implements Translations$pages$contactUs$en {
+	_Translations$pages$contactUs$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
 	// Translations
 	@override String get appbarTitle => _root.common.contactUs;
-	@override late final _TranslationsPagesContactUsExtraHr extra = _TranslationsPagesContactUsExtraHr._(_root);
+	@override late final _Translations$pages$contactUs$extra$hr extra = _Translations$pages$contactUs$extra$hr._(_root);
 }
 
 // Path: pages.cancelRenting
-class _TranslationsPagesCancelRentingHr implements TranslationsPagesCancelRentingEn {
-	_TranslationsPagesCancelRentingHr._(this._root);
+class _Translations$pages$cancelRenting$hr implements Translations$pages$cancelRenting$en {
+	_Translations$pages$cancelRenting$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
 	// Translations
 	@override String get appbarTitle => _root.common.cancelRenting;
 	@override String get title => 'Zašto ${_root.common.cancelRenting}?';
-	@override late final _TranslationsPagesCancelRentingFormHr form = _TranslationsPagesCancelRentingFormHr._(_root);
+	@override late final _Translations$pages$cancelRenting$form$hr form = _Translations$pages$cancelRenting$form$hr._(_root);
 }
 
 // Path: pages.invoiceDetails
-class _TranslationsPagesInvoiceDetailsHr implements TranslationsPagesInvoiceDetailsEn {
-	_TranslationsPagesInvoiceDetailsHr._(this._root);
+class _Translations$pages$invoiceDetails$hr implements Translations$pages$invoiceDetails$en {
+	_Translations$pages$invoiceDetails$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
@@ -1347,63 +1349,63 @@ class _TranslationsPagesInvoiceDetailsHr implements TranslationsPagesInvoiceDeta
 }
 
 // Path: pages.offlinePayment
-class _TranslationsPagesOfflinePaymentHr implements TranslationsPagesOfflinePaymentEn {
-	_TranslationsPagesOfflinePaymentHr._(this._root);
+class _Translations$pages$offlinePayment$hr implements Translations$pages$offlinePayment$en {
+	_Translations$pages$offlinePayment$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
 	// Translations
 	@override String get appbarTitle => 'Izvanmrežno Plaćanje';
-	@override late final _TranslationsPagesOfflinePaymentFormHr form = _TranslationsPagesOfflinePaymentFormHr._(_root);
-	@override late final _TranslationsPagesOfflinePaymentExtraHr extra = _TranslationsPagesOfflinePaymentExtraHr._(_root);
+	@override late final _Translations$pages$offlinePayment$form$hr form = _Translations$pages$offlinePayment$form$hr._(_root);
+	@override late final _Translations$pages$offlinePayment$extra$hr extra = _Translations$pages$offlinePayment$extra$hr._(_root);
 }
 
 // Path: pages.paymentStatus
-class _TranslationsPagesPaymentStatusHr implements TranslationsPagesPaymentStatusEn {
-	_TranslationsPagesPaymentStatusHr._(this._root);
+class _Translations$pages$paymentStatus$hr implements Translations$pages$paymentStatus$en {
+	_Translations$pages$paymentStatus$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsPagesPaymentStatusSuccessHr success = _TranslationsPagesPaymentStatusSuccessHr._(_root);
-	@override late final _TranslationsPagesPaymentStatusFailHr fail = _TranslationsPagesPaymentStatusFailHr._(_root);
+	@override late final _Translations$pages$paymentStatus$success$hr success = _Translations$pages$paymentStatus$success$hr._(_root);
+	@override late final _Translations$pages$paymentStatus$fail$hr fail = _Translations$pages$paymentStatus$fail$hr._(_root);
 }
 
 // Path: pages.propertyDetails
-class _TranslationsPagesPropertyDetailsHr implements TranslationsPagesPropertyDetailsEn {
-	_TranslationsPagesPropertyDetailsHr._(this._root);
+class _Translations$pages$propertyDetails$hr implements Translations$pages$propertyDetails$en {
+	_Translations$pages$propertyDetails$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsPagesPropertyDetailsExtraHr extra = _TranslationsPagesPropertyDetailsExtraHr._(_root);
+	@override late final _Translations$pages$propertyDetails$extra$hr extra = _Translations$pages$propertyDetails$extra$hr._(_root);
 }
 
 // Path: pages.search
-class _TranslationsPagesSearchHr implements TranslationsPagesSearchEn {
-	_TranslationsPagesSearchHr._(this._root);
+class _Translations$pages$search$hr implements Translations$pages$search$en {
+	_Translations$pages$search$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
 	// Translations
 	@override String get appbarTitle => 'Pretraživanje';
-	@override late final _TranslationsPagesSearchExtraHr extra = _TranslationsPagesSearchExtraHr._(_root);
+	@override late final _Translations$pages$search$extra$hr extra = _Translations$pages$search$extra$hr._(_root);
 }
 
 // Path: pages.subscriptionPlan
-class _TranslationsPagesSubscriptionPlanHr implements TranslationsPagesSubscriptionPlanEn {
-	_TranslationsPagesSubscriptionPlanHr._(this._root);
+class _Translations$pages$subscriptionPlan$hr implements Translations$pages$subscriptionPlan$en {
+	_Translations$pages$subscriptionPlan$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
 	// Translations
 	@override String get appbarTitle => 'Odaberite Svoj Plan';
-	@override late final _TranslationsPagesSubscriptionPlanExtraHr extra = _TranslationsPagesSubscriptionPlanExtraHr._(_root);
+	@override late final _Translations$pages$subscriptionPlan$extra$hr extra = _Translations$pages$subscriptionPlan$extra$hr._(_root);
 }
 
 // Path: pages.landlordMaintenanceReport
-class _TranslationsPagesLandlordMaintenanceReportHr implements TranslationsPagesLandlordMaintenanceReportEn {
-	_TranslationsPagesLandlordMaintenanceReportHr._(this._root);
+class _Translations$pages$landlordMaintenanceReport$hr implements Translations$pages$landlordMaintenanceReport$en {
+	_Translations$pages$landlordMaintenanceReport$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
@@ -1419,8 +1421,8 @@ class _TranslationsPagesLandlordMaintenanceReportHr implements TranslationsPages
 }
 
 // Path: enums.propertyStatus
-class _TranslationsEnumsPropertyStatusHr implements TranslationsEnumsPropertyStatusEn {
-	_TranslationsEnumsPropertyStatusHr._(this._root);
+class _Translations$enums$propertyStatus$hr implements Translations$enums$propertyStatus$en {
+	_Translations$enums$propertyStatus$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
@@ -1433,8 +1435,8 @@ class _TranslationsEnumsPropertyStatusHr implements TranslationsEnumsPropertySta
 }
 
 // Path: enums.propertyType
-class _TranslationsEnumsPropertyTypeHr implements TranslationsEnumsPropertyTypeEn {
-	_TranslationsEnumsPropertyTypeHr._(this._root);
+class _Translations$enums$propertyType$hr implements Translations$enums$propertyType$en {
+	_Translations$enums$propertyType$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
@@ -1444,8 +1446,8 @@ class _TranslationsEnumsPropertyTypeHr implements TranslationsEnumsPropertyTypeE
 }
 
 // Path: enums.propertyCategory
-class _TranslationsEnumsPropertyCategoryHr implements TranslationsEnumsPropertyCategoryEn {
-	_TranslationsEnumsPropertyCategoryHr._(this._root);
+class _Translations$enums$propertyCategory$hr implements Translations$enums$propertyCategory$en {
+	_Translations$enums$propertyCategory$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
@@ -1461,8 +1463,8 @@ class _TranslationsEnumsPropertyCategoryHr implements TranslationsEnumsPropertyC
 }
 
 // Path: enums.applicationStatus
-class _TranslationsEnumsApplicationStatusHr implements TranslationsEnumsApplicationStatusEn {
-	_TranslationsEnumsApplicationStatusHr._(this._root);
+class _Translations$enums$applicationStatus$hr implements Translations$enums$applicationStatus$en {
+	_Translations$enums$applicationStatus$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
@@ -1475,8 +1477,8 @@ class _TranslationsEnumsApplicationStatusHr implements TranslationsEnumsApplicat
 }
 
 // Path: enums.myRentStatus
-class _TranslationsEnumsMyRentStatusHr implements TranslationsEnumsMyRentStatusEn {
-	_TranslationsEnumsMyRentStatusHr._(this._root);
+class _Translations$enums$myRentStatus$hr implements Translations$enums$myRentStatus$en {
+	_Translations$enums$myRentStatus$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
@@ -1489,8 +1491,8 @@ class _TranslationsEnumsMyRentStatusHr implements TranslationsEnumsMyRentStatusE
 }
 
 // Path: enums.maintenanceStatus
-class _TranslationsEnumsMaintenanceStatusHr implements TranslationsEnumsMaintenanceStatusEn {
-	_TranslationsEnumsMaintenanceStatusHr._(this._root);
+class _Translations$enums$maintenanceStatus$hr implements Translations$enums$maintenanceStatus$en {
+	_Translations$enums$maintenanceStatus$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
@@ -1502,8 +1504,8 @@ class _TranslationsEnumsMaintenanceStatusHr implements TranslationsEnumsMaintena
 }
 
 // Path: enums.tenantProfileType
-class _TranslationsEnumsTenantProfileTypeHr implements TranslationsEnumsTenantProfileTypeEn {
-	_TranslationsEnumsTenantProfileTypeHr._(this._root);
+class _Translations$enums$tenantProfileType$hr implements Translations$enums$tenantProfileType$en {
+	_Translations$enums$tenantProfileType$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
@@ -1513,8 +1515,8 @@ class _TranslationsEnumsTenantProfileTypeHr implements TranslationsEnumsTenantPr
 }
 
 // Path: enums.tenantType
-class _TranslationsEnumsTenantTypeHr implements TranslationsEnumsTenantTypeEn {
-	_TranslationsEnumsTenantTypeHr._(this._root);
+class _Translations$enums$tenantType$hr implements Translations$enums$tenantType$en {
+	_Translations$enums$tenantType$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
@@ -1525,8 +1527,8 @@ class _TranslationsEnumsTenantTypeHr implements TranslationsEnumsTenantTypeEn {
 }
 
 // Path: enums.paymentStatus
-class _TranslationsEnumsPaymentStatusHr implements TranslationsEnumsPaymentStatusEn {
-	_TranslationsEnumsPaymentStatusHr._(this._root);
+class _Translations$enums$paymentStatus$hr implements Translations$enums$paymentStatus$en {
+	_Translations$enums$paymentStatus$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
@@ -1540,8 +1542,8 @@ class _TranslationsEnumsPaymentStatusHr implements TranslationsEnumsPaymentStatu
 }
 
 // Path: enums.paymentOptions
-class _TranslationsEnumsPaymentOptionsHr implements TranslationsEnumsPaymentOptionsEn {
-	_TranslationsEnumsPaymentOptionsHr._(this._root);
+class _Translations$enums$paymentOptions$hr implements Translations$enums$paymentOptions$en {
+	_Translations$enums$paymentOptions$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
@@ -1551,8 +1553,8 @@ class _TranslationsEnumsPaymentOptionsHr implements TranslationsEnumsPaymentOpti
 }
 
 // Path: enums.paymentType
-class _TranslationsEnumsPaymentTypeHr implements TranslationsEnumsPaymentTypeEn {
-	_TranslationsEnumsPaymentTypeHr._(this._root);
+class _Translations$enums$paymentType$hr implements Translations$enums$paymentType$en {
+	_Translations$enums$paymentType$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
@@ -1563,8 +1565,8 @@ class _TranslationsEnumsPaymentTypeHr implements TranslationsEnumsPaymentTypeEn 
 }
 
 // Path: enums.gender
-class _TranslationsEnumsGenderHr implements TranslationsEnumsGenderEn {
-	_TranslationsEnumsGenderHr._(this._root);
+class _Translations$enums$gender$hr implements Translations$enums$gender$en {
+	_Translations$enums$gender$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
@@ -1575,8 +1577,8 @@ class _TranslationsEnumsGenderHr implements TranslationsEnumsGenderEn {
 }
 
 // Path: enums.ecRelation
-class _TranslationsEnumsEcRelationHr implements TranslationsEnumsEcRelationEn {
-	_TranslationsEnumsEcRelationHr._(this._root);
+class _Translations$enums$ecRelation$hr implements Translations$enums$ecRelation$en {
+	_Translations$enums$ecRelation$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
@@ -1590,8 +1592,8 @@ class _TranslationsEnumsEcRelationHr implements TranslationsEnumsEcRelationEn {
 }
 
 // Path: enums.vehicleType
-class _TranslationsEnumsVehicleTypeHr implements TranslationsEnumsVehicleTypeEn {
-	_TranslationsEnumsVehicleTypeHr._(this._root);
+class _Translations$enums$vehicleType$hr implements Translations$enums$vehicleType$en {
+	_Translations$enums$vehicleType$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
@@ -1602,8 +1604,8 @@ class _TranslationsEnumsVehicleTypeHr implements TranslationsEnumsVehicleTypeEn 
 }
 
 // Path: enums.sortBy
-class _TranslationsEnumsSortByHr implements TranslationsEnumsSortByEn {
-	_TranslationsEnumsSortByHr._(this._root);
+class _Translations$enums$sortBy$hr implements Translations$enums$sortBy$en {
+	_Translations$enums$sortBy$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
@@ -1613,8 +1615,8 @@ class _TranslationsEnumsSortByHr implements TranslationsEnumsSortByEn {
 }
 
 // Path: enums.residentialType
-class _TranslationsEnumsResidentialTypeHr implements TranslationsEnumsResidentialTypeEn {
-	_TranslationsEnumsResidentialTypeHr._(this._root);
+class _Translations$enums$residentialType$hr implements Translations$enums$residentialType$en {
+	_Translations$enums$residentialType$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
@@ -1634,8 +1636,8 @@ class _TranslationsEnumsResidentialTypeHr implements TranslationsEnumsResidentia
 }
 
 // Path: enums.floorRange
-class _TranslationsEnumsFloorRangeHr implements TranslationsEnumsFloorRangeEn {
-	_TranslationsEnumsFloorRangeHr._(this._root);
+class _Translations$enums$floorRange$hr implements Translations$enums$floorRange$en {
+	_Translations$enums$floorRange$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
@@ -1646,8 +1648,8 @@ class _TranslationsEnumsFloorRangeHr implements TranslationsEnumsFloorRangeEn {
 }
 
 // Path: enums.furnishings
-class _TranslationsEnumsFurnishingsHr implements TranslationsEnumsFurnishingsEn {
-	_TranslationsEnumsFurnishingsHr._(this._root);
+class _Translations$enums$furnishings$hr implements Translations$enums$furnishings$en {
+	_Translations$enums$furnishings$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
@@ -1658,8 +1660,8 @@ class _TranslationsEnumsFurnishingsHr implements TranslationsEnumsFurnishingsEn 
 }
 
 // Path: enums.commercialPropertyType
-class _TranslationsEnumsCommercialPropertyTypeHr implements TranslationsEnumsCommercialPropertyTypeEn {
-	_TranslationsEnumsCommercialPropertyTypeHr._(this._root);
+class _Translations$enums$commercialPropertyType$hr implements Translations$enums$commercialPropertyType$en {
+	_Translations$enums$commercialPropertyType$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
@@ -1676,8 +1678,8 @@ class _TranslationsEnumsCommercialPropertyTypeHr implements TranslationsEnumsCom
 }
 
 // Path: enums.landPropertyType
-class _TranslationsEnumsLandPropertyTypeHr implements TranslationsEnumsLandPropertyTypeEn {
-	_TranslationsEnumsLandPropertyTypeHr._(this._root);
+class _Translations$enums$landPropertyType$hr implements Translations$enums$landPropertyType$en {
+	_Translations$enums$landPropertyType$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
@@ -1691,8 +1693,8 @@ class _TranslationsEnumsLandPropertyTypeHr implements TranslationsEnumsLandPrope
 }
 
 // Path: enums.minimumRentalPeriod
-class _TranslationsEnumsMinimumRentalPeriodHr implements TranslationsEnumsMinimumRentalPeriodEn {
-	_TranslationsEnumsMinimumRentalPeriodHr._(this._root);
+class _Translations$enums$minimumRentalPeriod$hr implements Translations$enums$minimumRentalPeriod$en {
+	_Translations$enums$minimumRentalPeriod$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
@@ -1705,8 +1707,8 @@ class _TranslationsEnumsMinimumRentalPeriodHr implements TranslationsEnumsMinimu
 }
 
 // Path: enums.dropdownDateFilter
-class _TranslationsEnumsDropdownDateFilterHr implements TranslationsEnumsDropdownDateFilterEn {
-	_TranslationsEnumsDropdownDateFilterHr._(this._root);
+class _Translations$enums$dropdownDateFilter$hr implements Translations$enums$dropdownDateFilter$en {
+	_Translations$enums$dropdownDateFilter$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
@@ -1719,8 +1721,8 @@ class _TranslationsEnumsDropdownDateFilterHr implements TranslationsEnumsDropdow
 }
 
 // Path: enums.bungalowType
-class _TranslationsEnumsBungalowTypeHr implements TranslationsEnumsBungalowTypeEn {
-	_TranslationsEnumsBungalowTypeHr._(this._root);
+class _Translations$enums$bungalowType$hr implements Translations$enums$bungalowType$en {
+	_Translations$enums$bungalowType$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
@@ -1734,8 +1736,8 @@ class _TranslationsEnumsBungalowTypeHr implements TranslationsEnumsBungalowTypeE
 }
 
 // Path: exceptions.noApplicationFoundHint.subjects
-class _TranslationsExceptionsNoApplicationFoundHintSubjectsHr implements TranslationsExceptionsNoApplicationFoundHintSubjectsEn {
-	_TranslationsExceptionsNoApplicationFoundHintSubjectsHr._(this._root);
+class _Translations$exceptions$noApplicationFoundHint$subjects$hr implements Translations$exceptions$noApplicationFoundHint$subjects$en {
+	_Translations$exceptions$noApplicationFoundHint$subjects$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
@@ -1745,8 +1747,8 @@ class _TranslationsExceptionsNoApplicationFoundHintSubjectsHr implements Transla
 }
 
 // Path: prompt.application.applicationSent
-class _TranslationsPromptApplicationApplicationSentHr implements TranslationsPromptApplicationApplicationSentEn {
-	_TranslationsPromptApplicationApplicationSentHr._(this._root);
+class _Translations$prompt$application$applicationSent$hr implements Translations$prompt$application$applicationSent$en {
+	_Translations$prompt$application$applicationSent$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
@@ -1756,8 +1758,8 @@ class _TranslationsPromptApplicationApplicationSentHr implements TranslationsPro
 }
 
 // Path: prompt.labor.delete
-class _TranslationsPromptLaborDeleteHr implements TranslationsPromptLaborDeleteEn {
-	_TranslationsPromptLaborDeleteHr._(this._root);
+class _Translations$prompt$labor$delete$hr implements Translations$prompt$labor$delete$en {
+	_Translations$prompt$labor$delete$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
@@ -1767,8 +1769,8 @@ class _TranslationsPromptLaborDeleteHr implements TranslationsPromptLaborDeleteE
 }
 
 // Path: prompt.property.delete
-class _TranslationsPromptPropertyDeleteHr implements TranslationsPromptPropertyDeleteEn {
-	_TranslationsPromptPropertyDeleteHr._(this._root);
+class _Translations$prompt$property$delete$hr implements Translations$prompt$property$delete$en {
+	_Translations$prompt$property$delete$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
@@ -1778,8 +1780,8 @@ class _TranslationsPromptPropertyDeleteHr implements TranslationsPromptPropertyD
 }
 
 // Path: prompt.rentInvitation.landlordApprove
-class _TranslationsPromptRentInvitationLandlordApproveHr implements TranslationsPromptRentInvitationLandlordApproveEn {
-	_TranslationsPromptRentInvitationLandlordApproveHr._(this._root);
+class _Translations$prompt$rentInvitation$landlordApprove$hr implements Translations$prompt$rentInvitation$landlordApprove$en {
+	_Translations$prompt$rentInvitation$landlordApprove$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
@@ -1789,8 +1791,8 @@ class _TranslationsPromptRentInvitationLandlordApproveHr implements Translations
 }
 
 // Path: prompt.rentInvitation.tenantAccept
-class _TranslationsPromptRentInvitationTenantAcceptHr implements TranslationsPromptRentInvitationTenantAcceptEn {
-	_TranslationsPromptRentInvitationTenantAcceptHr._(this._root);
+class _Translations$prompt$rentInvitation$tenantAccept$hr implements Translations$prompt$rentInvitation$tenantAccept$en {
+	_Translations$prompt$rentInvitation$tenantAccept$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
@@ -1800,8 +1802,8 @@ class _TranslationsPromptRentInvitationTenantAcceptHr implements TranslationsPro
 }
 
 // Path: form.fullName.errors
-class _TranslationsFormFullNameErrorsHr implements TranslationsFormFullNameErrorsEn {
-	_TranslationsFormFullNameErrorsHr._(this._root);
+class _Translations$form$fullName$errors$hr implements Translations$form$fullName$errors$en {
+	_Translations$form$fullName$errors$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
@@ -1810,8 +1812,8 @@ class _TranslationsFormFullNameErrorsHr implements TranslationsFormFullNameError
 }
 
 // Path: form.email.errors
-class _TranslationsFormEmailErrorsHr implements TranslationsFormEmailErrorsEn {
-	_TranslationsFormEmailErrorsHr._(this._root);
+class _Translations$form$email$errors$hr implements Translations$form$email$errors$en {
+	_Translations$form$email$errors$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
@@ -1821,8 +1823,8 @@ class _TranslationsFormEmailErrorsHr implements TranslationsFormEmailErrorsEn {
 }
 
 // Path: form.password.errors
-class _TranslationsFormPasswordErrorsHr implements TranslationsFormPasswordErrorsEn {
-	_TranslationsFormPasswordErrorsHr._(this._root);
+class _Translations$form$password$errors$hr implements Translations$form$password$errors$en {
+	_Translations$form$password$errors$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
@@ -1832,8 +1834,8 @@ class _TranslationsFormPasswordErrorsHr implements TranslationsFormPasswordError
 }
 
 // Path: form.confirmPassword.errors
-class _TranslationsFormConfirmPasswordErrorsHr implements TranslationsFormConfirmPasswordErrorsEn {
-	_TranslationsFormConfirmPasswordErrorsHr._(this._root);
+class _Translations$form$confirmPassword$errors$hr implements Translations$form$confirmPassword$errors$en {
+	_Translations$form$confirmPassword$errors$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
@@ -1843,8 +1845,8 @@ class _TranslationsFormConfirmPasswordErrorsHr implements TranslationsFormConfir
 }
 
 // Path: form.mobileNumber.errors
-class _TranslationsFormMobileNumberErrorsHr implements TranslationsFormMobileNumberErrorsEn {
-	_TranslationsFormMobileNumberErrorsHr._(this._root);
+class _Translations$form$mobileNumber$errors$hr implements Translations$form$mobileNumber$errors$en {
+	_Translations$form$mobileNumber$errors$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
@@ -1853,8 +1855,8 @@ class _TranslationsFormMobileNumberErrorsHr implements TranslationsFormMobileNum
 }
 
 // Path: form.address1.errors
-class _TranslationsFormAddress1ErrorsHr implements TranslationsFormAddress1ErrorsEn {
-	_TranslationsFormAddress1ErrorsHr._(this._root);
+class _Translations$form$address1$errors$hr implements Translations$form$address1$errors$en {
+	_Translations$form$address1$errors$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
@@ -1863,8 +1865,8 @@ class _TranslationsFormAddress1ErrorsHr implements TranslationsFormAddress1Error
 }
 
 // Path: form.address2.errors
-class _TranslationsFormAddress2ErrorsHr implements TranslationsFormAddress2ErrorsEn {
-	_TranslationsFormAddress2ErrorsHr._(this._root);
+class _Translations$form$address2$errors$hr implements Translations$form$address2$errors$en {
+	_Translations$form$address2$errors$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
@@ -1873,8 +1875,8 @@ class _TranslationsFormAddress2ErrorsHr implements TranslationsFormAddress2Error
 }
 
 // Path: form.postalCode.errors
-class _TranslationsFormPostalCodeErrorsHr implements TranslationsFormPostalCodeErrorsEn {
-	_TranslationsFormPostalCodeErrorsHr._(this._root);
+class _Translations$form$postalCode$errors$hr implements Translations$form$postalCode$errors$en {
+	_Translations$form$postalCode$errors$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
@@ -1883,8 +1885,8 @@ class _TranslationsFormPostalCodeErrorsHr implements TranslationsFormPostalCodeE
 }
 
 // Path: form.city.errors
-class _TranslationsFormCityErrorsHr implements TranslationsFormCityErrorsEn {
-	_TranslationsFormCityErrorsHr._(this._root);
+class _Translations$form$city$errors$hr implements Translations$form$city$errors$en {
+	_Translations$form$city$errors$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
@@ -1893,8 +1895,8 @@ class _TranslationsFormCityErrorsHr implements TranslationsFormCityErrorsEn {
 }
 
 // Path: form.state.errors
-class _TranslationsFormStateErrorsHr implements TranslationsFormStateErrorsEn {
-	_TranslationsFormStateErrorsHr._(this._root);
+class _Translations$form$state$errors$hr implements Translations$form$state$errors$en {
+	_Translations$form$state$errors$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
@@ -1903,8 +1905,8 @@ class _TranslationsFormStateErrorsHr implements TranslationsFormStateErrorsEn {
 }
 
 // Path: form.country.errors
-class _TranslationsFormCountryErrorsHr implements TranslationsFormCountryErrorsEn {
-	_TranslationsFormCountryErrorsHr._(this._root);
+class _Translations$form$country$errors$hr implements Translations$form$country$errors$en {
+	_Translations$form$country$errors$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
@@ -1913,8 +1915,8 @@ class _TranslationsFormCountryErrorsHr implements TranslationsFormCountryErrorsE
 }
 
 // Path: form.otp.errors
-class _TranslationsFormOtpErrorsHr implements TranslationsFormOtpErrorsEn {
-	_TranslationsFormOtpErrorsHr._(this._root);
+class _Translations$form$otp$errors$hr implements Translations$form$otp$errors$en {
+	_Translations$form$otp$errors$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
@@ -1924,8 +1926,8 @@ class _TranslationsFormOtpErrorsHr implements TranslationsFormOtpErrorsEn {
 }
 
 // Path: form.title.errors
-class _TranslationsFormTitleErrorsHr implements TranslationsFormTitleErrorsEn {
-	_TranslationsFormTitleErrorsHr._(this._root);
+class _Translations$form$title$errors$hr implements Translations$form$title$errors$en {
+	_Translations$form$title$errors$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
@@ -1934,8 +1936,8 @@ class _TranslationsFormTitleErrorsHr implements TranslationsFormTitleErrorsEn {
 }
 
 // Path: form.date.errors
-class _TranslationsFormDateErrorsHr implements TranslationsFormDateErrorsEn {
-	_TranslationsFormDateErrorsHr._(this._root);
+class _Translations$form$date$errors$hr implements Translations$form$date$errors$en {
+	_Translations$form$date$errors$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
@@ -1944,8 +1946,8 @@ class _TranslationsFormDateErrorsHr implements TranslationsFormDateErrorsEn {
 }
 
 // Path: form.reason.errors
-class _TranslationsFormReasonErrorsHr implements TranslationsFormReasonErrorsEn {
-	_TranslationsFormReasonErrorsHr._(this._root);
+class _Translations$form$reason$errors$hr implements Translations$form$reason$errors$en {
+	_Translations$form$reason$errors$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
@@ -1954,8 +1956,8 @@ class _TranslationsFormReasonErrorsHr implements TranslationsFormReasonErrorsEn 
 }
 
 // Path: form.withdrawMethod.errors
-class _TranslationsFormWithdrawMethodErrorsHr implements TranslationsFormWithdrawMethodErrorsEn {
-	_TranslationsFormWithdrawMethodErrorsHr._(this._root);
+class _Translations$form$withdrawMethod$errors$hr implements Translations$form$withdrawMethod$errors$en {
+	_Translations$form$withdrawMethod$errors$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
@@ -1964,8 +1966,8 @@ class _TranslationsFormWithdrawMethodErrorsHr implements TranslationsFormWithdra
 }
 
 // Path: form.fileField.errors
-class _TranslationsFormFileFieldErrorsHr implements TranslationsFormFileFieldErrorsEn {
-	_TranslationsFormFileFieldErrorsHr._(this._root);
+class _Translations$form$fileField$errors$hr implements Translations$form$fileField$errors$en {
+	_Translations$form$fileField$errors$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
@@ -1974,8 +1976,8 @@ class _TranslationsFormFileFieldErrorsHr implements TranslationsFormFileFieldErr
 }
 
 // Path: form.note.errors
-class _TranslationsFormNoteErrorsHr implements TranslationsFormNoteErrorsEn {
-	_TranslationsFormNoteErrorsHr._(this._root);
+class _Translations$form$note$errors$hr implements Translations$form$note$errors$en {
+	_Translations$form$note$errors$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
@@ -1984,8 +1986,8 @@ class _TranslationsFormNoteErrorsHr implements TranslationsFormNoteErrorsEn {
 }
 
 // Path: form.gender.errors
-class _TranslationsFormGenderErrorsHr implements TranslationsFormGenderErrorsEn {
-	_TranslationsFormGenderErrorsHr._(this._root);
+class _Translations$form$gender$errors$hr implements Translations$form$gender$errors$en {
+	_Translations$form$gender$errors$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
@@ -1994,8 +1996,8 @@ class _TranslationsFormGenderErrorsHr implements TranslationsFormGenderErrorsEn 
 }
 
 // Path: form.anyField.errors
-class _TranslationsFormAnyFieldErrorsHr implements TranslationsFormAnyFieldErrorsEn {
-	_TranslationsFormAnyFieldErrorsHr._(this._root);
+class _Translations$form$anyField$errors$hr implements Translations$form$anyField$errors$en {
+	_Translations$form$anyField$errors$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
@@ -2005,8 +2007,8 @@ class _TranslationsFormAnyFieldErrorsHr implements TranslationsFormAnyFieldError
 }
 
 // Path: form.anyDropdown.errors
-class _TranslationsFormAnyDropdownErrorsHr implements TranslationsFormAnyDropdownErrorsEn {
-	_TranslationsFormAnyDropdownErrorsHr._(this._root);
+class _Translations$form$anyDropdown$errors$hr implements Translations$form$anyDropdown$errors$en {
+	_Translations$form$anyDropdown$errors$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
@@ -2016,20 +2018,20 @@ class _TranslationsFormAnyDropdownErrorsHr implements TranslationsFormAnyDropdow
 }
 
 // Path: pages.onboard.onboardData
-class _TranslationsPagesOnboardOnboardDataHr implements TranslationsPagesOnboardOnboardDataEn {
-	_TranslationsPagesOnboardOnboardDataHr._(this._root);
+class _Translations$pages$onboard$onboardData$hr implements Translations$pages$onboard$onboardData$en {
+	_Translations$pages$onboard$onboardData$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsPagesOnboardOnboardDataData1Hr data1 = _TranslationsPagesOnboardOnboardDataData1Hr._(_root);
-	@override late final _TranslationsPagesOnboardOnboardDataData2Hr data2 = _TranslationsPagesOnboardOnboardDataData2Hr._(_root);
-	@override late final _TranslationsPagesOnboardOnboardDataData3Hr data3 = _TranslationsPagesOnboardOnboardDataData3Hr._(_root);
+	@override late final _Translations$pages$onboard$onboardData$data1$hr data1 = _Translations$pages$onboard$onboardData$data1$hr._(_root);
+	@override late final _Translations$pages$onboard$onboardData$data2$hr data2 = _Translations$pages$onboard$onboardData$data2$hr._(_root);
+	@override late final _Translations$pages$onboard$onboardData$data3$hr data3 = _Translations$pages$onboard$onboardData$data3$hr._(_root);
 }
 
 // Path: pages.signIn.extra
-class _TranslationsPagesSignInExtraHr implements TranslationsPagesSignInExtraEn {
-	_TranslationsPagesSignInExtraHr._(this._root);
+class _Translations$pages$signIn$extra$hr implements Translations$pages$signIn$extra$en {
+	_Translations$pages$signIn$extra$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
@@ -2043,28 +2045,28 @@ class _TranslationsPagesSignInExtraHr implements TranslationsPagesSignInExtraEn 
 }
 
 // Path: pages.otpVerification.extra
-class _TranslationsPagesOtpVerificationExtraHr implements TranslationsPagesOtpVerificationExtraEn {
-	_TranslationsPagesOtpVerificationExtraHr._(this._root);
+class _Translations$pages$otpVerification$extra$hr implements Translations$pages$otpVerification$extra$en {
+	_Translations$pages$otpVerification$extra$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsPagesOtpVerificationExtraCodeResendHr codeResend = _TranslationsPagesOtpVerificationExtraCodeResendHr._(_root);
+	@override late final _Translations$pages$otpVerification$extra$codeResend$hr codeResend = _Translations$pages$otpVerification$extra$codeResend$hr._(_root);
 }
 
 // Path: pages.resetPassword.extra
-class _TranslationsPagesResetPasswordExtraHr implements TranslationsPagesResetPasswordExtraEn {
-	_TranslationsPagesResetPasswordExtraHr._(this._root);
+class _Translations$pages$resetPassword$extra$hr implements Translations$pages$resetPassword$extra$en {
+	_Translations$pages$resetPassword$extra$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsPagesResetPasswordExtraDialogHr dialog = _TranslationsPagesResetPasswordExtraDialogHr._(_root);
+	@override late final _Translations$pages$resetPassword$extra$dialog$hr dialog = _Translations$pages$resetPassword$extra$dialog$hr._(_root);
 }
 
 // Path: pages.signUp.extra
-class _TranslationsPagesSignUpExtraHr implements TranslationsPagesSignUpExtraEn {
-	_TranslationsPagesSignUpExtraHr._(this._root);
+class _Translations$pages$signUp$extra$hr implements Translations$pages$signUp$extra$en {
+	_Translations$pages$signUp$extra$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
@@ -2076,8 +2078,8 @@ class _TranslationsPagesSignUpExtraHr implements TranslationsPagesSignUpExtraEn 
 }
 
 // Path: pages.welcome.extra
-class _TranslationsPagesWelcomeExtraHr implements TranslationsPagesWelcomeExtraEn {
-	_TranslationsPagesWelcomeExtraHr._(this._root);
+class _Translations$pages$welcome$extra$hr implements Translations$pages$welcome$extra$en {
+	_Translations$pages$welcome$extra$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
@@ -2087,8 +2089,8 @@ class _TranslationsPagesWelcomeExtraHr implements TranslationsPagesWelcomeExtraE
 }
 
 // Path: pages.contactUs.extra
-class _TranslationsPagesContactUsExtraHr implements TranslationsPagesContactUsExtraEn {
-	_TranslationsPagesContactUsExtraHr._(this._root);
+class _Translations$pages$contactUs$extra$hr implements Translations$pages$contactUs$extra$en {
+	_Translations$pages$contactUs$extra$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
@@ -2097,28 +2099,28 @@ class _TranslationsPagesContactUsExtraHr implements TranslationsPagesContactUsEx
 }
 
 // Path: pages.cancelRenting.form
-class _TranslationsPagesCancelRentingFormHr implements TranslationsPagesCancelRentingFormEn {
-	_TranslationsPagesCancelRentingFormHr._(this._root);
+class _Translations$pages$cancelRenting$form$hr implements Translations$pages$cancelRenting$form$en {
+	_Translations$pages$cancelRenting$form$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsPagesCancelRentingFormReasonHr reason = _TranslationsPagesCancelRentingFormReasonHr._(_root);
+	@override late final _Translations$pages$cancelRenting$form$reason$hr reason = _Translations$pages$cancelRenting$form$reason$hr._(_root);
 }
 
 // Path: pages.offlinePayment.form
-class _TranslationsPagesOfflinePaymentFormHr implements TranslationsPagesOfflinePaymentFormEn {
-	_TranslationsPagesOfflinePaymentFormHr._(this._root);
+class _Translations$pages$offlinePayment$form$hr implements Translations$pages$offlinePayment$form$en {
+	_Translations$pages$offlinePayment$form$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsPagesOfflinePaymentFormPaymentNoteHr paymentNote = _TranslationsPagesOfflinePaymentFormPaymentNoteHr._(_root);
+	@override late final _Translations$pages$offlinePayment$form$paymentNote$hr paymentNote = _Translations$pages$offlinePayment$form$paymentNote$hr._(_root);
 }
 
 // Path: pages.offlinePayment.extra
-class _TranslationsPagesOfflinePaymentExtraHr implements TranslationsPagesOfflinePaymentExtraEn {
-	_TranslationsPagesOfflinePaymentExtraHr._(this._root);
+class _Translations$pages$offlinePayment$extra$hr implements Translations$pages$offlinePayment$extra$en {
+	_Translations$pages$offlinePayment$extra$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
@@ -2142,8 +2144,8 @@ class _TranslationsPagesOfflinePaymentExtraHr implements TranslationsPagesOfflin
 }
 
 // Path: pages.paymentStatus.success
-class _TranslationsPagesPaymentStatusSuccessHr implements TranslationsPagesPaymentStatusSuccessEn {
-	_TranslationsPagesPaymentStatusSuccessHr._(this._root);
+class _Translations$pages$paymentStatus$success$hr implements Translations$pages$paymentStatus$success$en {
+	_Translations$pages$paymentStatus$success$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
@@ -2154,8 +2156,8 @@ class _TranslationsPagesPaymentStatusSuccessHr implements TranslationsPagesPayme
 }
 
 // Path: pages.paymentStatus.fail
-class _TranslationsPagesPaymentStatusFailHr implements TranslationsPagesPaymentStatusFailEn {
-	_TranslationsPagesPaymentStatusFailHr._(this._root);
+class _Translations$pages$paymentStatus$fail$hr implements Translations$pages$paymentStatus$fail$en {
+	_Translations$pages$paymentStatus$fail$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
@@ -2166,8 +2168,8 @@ class _TranslationsPagesPaymentStatusFailHr implements TranslationsPagesPaymentS
 }
 
 // Path: pages.propertyDetails.extra
-class _TranslationsPagesPropertyDetailsExtraHr implements TranslationsPagesPropertyDetailsExtraEn {
-	_TranslationsPagesPropertyDetailsExtraHr._(this._root);
+class _Translations$pages$propertyDetails$extra$hr implements Translations$pages$propertyDetails$extra$en {
+	_Translations$pages$propertyDetails$extra$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
@@ -2190,8 +2192,8 @@ class _TranslationsPagesPropertyDetailsExtraHr implements TranslationsPagesPrope
 }
 
 // Path: pages.search.extra
-class _TranslationsPagesSearchExtraHr implements TranslationsPagesSearchExtraEn {
-	_TranslationsPagesSearchExtraHr._(this._root);
+class _Translations$pages$search$extra$hr implements Translations$pages$search$extra$en {
+	_Translations$pages$search$extra$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
@@ -2201,8 +2203,8 @@ class _TranslationsPagesSearchExtraHr implements TranslationsPagesSearchExtraEn 
 }
 
 // Path: pages.subscriptionPlan.extra
-class _TranslationsPagesSubscriptionPlanExtraHr implements TranslationsPagesSubscriptionPlanExtraEn {
-	_TranslationsPagesSubscriptionPlanExtraHr._(this._root);
+class _Translations$pages$subscriptionPlan$extra$hr implements Translations$pages$subscriptionPlan$extra$en {
+	_Translations$pages$subscriptionPlan$extra$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
@@ -2211,8 +2213,8 @@ class _TranslationsPagesSubscriptionPlanExtraHr implements TranslationsPagesSubs
 }
 
 // Path: pages.onboard.onboardData.data1
-class _TranslationsPagesOnboardOnboardDataData1Hr implements TranslationsPagesOnboardOnboardDataData1En {
-	_TranslationsPagesOnboardOnboardDataData1Hr._(this._root);
+class _Translations$pages$onboard$onboardData$data1$hr implements Translations$pages$onboard$onboardData$data1$en {
+	_Translations$pages$onboard$onboardData$data1$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
@@ -2222,8 +2224,8 @@ class _TranslationsPagesOnboardOnboardDataData1Hr implements TranslationsPagesOn
 }
 
 // Path: pages.onboard.onboardData.data2
-class _TranslationsPagesOnboardOnboardDataData2Hr implements TranslationsPagesOnboardOnboardDataData2En {
-	_TranslationsPagesOnboardOnboardDataData2Hr._(this._root);
+class _Translations$pages$onboard$onboardData$data2$hr implements Translations$pages$onboard$onboardData$data2$en {
+	_Translations$pages$onboard$onboardData$data2$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
@@ -2233,8 +2235,8 @@ class _TranslationsPagesOnboardOnboardDataData2Hr implements TranslationsPagesOn
 }
 
 // Path: pages.onboard.onboardData.data3
-class _TranslationsPagesOnboardOnboardDataData3Hr implements TranslationsPagesOnboardOnboardDataData3En {
-	_TranslationsPagesOnboardOnboardDataData3Hr._(this._root);
+class _Translations$pages$onboard$onboardData$data3$hr implements Translations$pages$onboard$onboardData$data3$en {
+	_Translations$pages$onboard$onboardData$data3$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
@@ -2244,8 +2246,8 @@ class _TranslationsPagesOnboardOnboardDataData3Hr implements TranslationsPagesOn
 }
 
 // Path: pages.otpVerification.extra.codeResend
-class _TranslationsPagesOtpVerificationExtraCodeResendHr implements TranslationsPagesOtpVerificationExtraCodeResendEn {
-	_TranslationsPagesOtpVerificationExtraCodeResendHr._(this._root);
+class _Translations$pages$otpVerification$extra$codeResend$hr implements Translations$pages$otpVerification$extra$codeResend$en {
+	_Translations$pages$otpVerification$extra$codeResend$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
@@ -2259,8 +2261,8 @@ class _TranslationsPagesOtpVerificationExtraCodeResendHr implements Translations
 }
 
 // Path: pages.resetPassword.extra.dialog
-class _TranslationsPagesResetPasswordExtraDialogHr implements TranslationsPagesResetPasswordExtraDialogEn {
-	_TranslationsPagesResetPasswordExtraDialogHr._(this._root);
+class _Translations$pages$resetPassword$extra$dialog$hr implements Translations$pages$resetPassword$extra$dialog$en {
+	_Translations$pages$resetPassword$extra$dialog$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
@@ -2270,19 +2272,19 @@ class _TranslationsPagesResetPasswordExtraDialogHr implements TranslationsPagesR
 }
 
 // Path: pages.cancelRenting.form.reason
-class _TranslationsPagesCancelRentingFormReasonHr implements TranslationsPagesCancelRentingFormReasonEn {
-	_TranslationsPagesCancelRentingFormReasonHr._(this._root);
+class _Translations$pages$cancelRenting$form$reason$hr implements Translations$pages$cancelRenting$form$reason$en {
+	_Translations$pages$cancelRenting$form$reason$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
 	// Translations
 	@override String get hint => 'Napiši razlog';
-	@override late final _TranslationsPagesCancelRentingFormReasonErrorsHr errors = _TranslationsPagesCancelRentingFormReasonErrorsHr._(_root);
+	@override late final _Translations$pages$cancelRenting$form$reason$errors$hr errors = _Translations$pages$cancelRenting$form$reason$errors$hr._(_root);
 }
 
 // Path: pages.offlinePayment.form.paymentNote
-class _TranslationsPagesOfflinePaymentFormPaymentNoteHr implements TranslationsPagesOfflinePaymentFormPaymentNoteEn {
-	_TranslationsPagesOfflinePaymentFormPaymentNoteHr._(this._root);
+class _Translations$pages$offlinePayment$form$paymentNote$hr implements Translations$pages$offlinePayment$form$paymentNote$en {
+	_Translations$pages$offlinePayment$form$paymentNote$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
@@ -2292,8 +2294,8 @@ class _TranslationsPagesOfflinePaymentFormPaymentNoteHr implements TranslationsP
 }
 
 // Path: pages.cancelRenting.form.reason.errors
-class _TranslationsPagesCancelRentingFormReasonErrorsHr implements TranslationsPagesCancelRentingFormReasonErrorsEn {
-	_TranslationsPagesCancelRentingFormReasonErrorsHr._(this._root);
+class _Translations$pages$cancelRenting$form$reason$errors$hr implements Translations$pages$cancelRenting$form$reason$errors$en {
+	_Translations$pages$cancelRenting$form$reason$errors$hr._(this._root);
 
 	final TranslationsHr _root; // ignore: unused_field
 
@@ -2301,806 +2303,740 @@ class _TranslationsPagesCancelRentingFormReasonErrorsHr implements TranslationsP
 	@override String get required => 'Molimo unesite razlog za otkazivanje najma';
 }
 
-/// Flat map(s) containing all translations.
+/// The flat map containing all translations for locale <hr>.
 /// Only for edge cases! For simple maps, use the map function of this library.
+///
+/// The Dart AOT compiler has issues with very large switch statements,
+/// so the map is split into smaller functions (512 entries each).
 extension on TranslationsHr {
 	dynamic _flatMapFunction(String path) {
-		switch (path) {
-			case 'common.profile': return 'Profil';
-			case 'common.language': return 'Jezik';
-			case 'common.subscriptionPlan': return 'Pretplatnički Plan';
-			case 'common.contactUs': return 'Kontaktirajte Nas';
-			case 'common.termsAndConditions': return 'Uvjeti i Odredbe';
-			case 'common.aboutUs': return 'O Nama';
-			case 'common.logout': return 'Odjava';
-			case 'common.editProfile': return 'Uredi Profil';
-			case 'common.fullName': return 'Puno Ime';
-			case 'common.email': return 'E-pošta';
-			case 'common.mobileNumber': return 'Broj Mobitela';
-			case 'common.address': return 'Adresa';
-			case 'common.postalCode': return 'Poštanski Broj';
-			case 'common.city': return 'Grad';
-			case 'common.country': return 'Država';
-			case 'common.state': return 'Županija/Regija';
-			case 'common.password': return 'Lozinka';
-			case 'common.forgotPassword': return 'Zaboravljena lozinka';
-			case 'common.tenant': return 'Najmoprimac';
-			case 'common.landlord': return 'Najmodavac';
-			case 'common.cancelRenting': return 'Otkaži Najam';
-			case 'common.startDate': return 'Datum Početka';
-			case 'common.endDate': return 'Datum Završetka';
-			case 'common.fromDate': return 'Od Datuma';
-			case 'common.toDate': return 'Do Datuma';
-			case 'common.online': return 'Online';
-			case 'common.bankList': return 'Popis Banaka';
-			case 'common.withdrawMethod': return 'Metoda Isplate';
-			case 'common.uploadPaymentReceipt': return 'Učitaj Potvrdu o Plaćanju';
-			case 'common.offlinePaymentNote': return ({required InlineSpanBuilder note, required InlineSpanBuilder duraion}) => TextSpan(children: [
-				const TextSpan(text: 'Napomena: '),
-				note('Plaćanje zahtijeva ručno odobrenje od strane administratora unutar'),
-				const TextSpan(text: ' '),
-				duraion('24~48 sati.'),
-			]);
-			case 'common.reviews': return 'Recenzije';
-			case 'common.description': return 'Opis';
-			case 'common.about': return 'O';
-			case 'common.propertyTypes': return 'Vrste Nekretnina';
-			case 'common.features': return 'Značajke';
-			case 'common.floorPlans': return 'Tlocrti';
-			case 'common.buildingDetails': return 'Detalji Zgrade';
-			case 'common.buildingName': return 'Naziv Zgrade';
-			case 'common.propertyAddress': return 'Adresa Nekretnine';
-			case 'common.completionYear': return 'Godina Završetka';
-			case 'common.lotNumber': return 'Broj Čestice';
-			case 'common.residentialType': return 'Vrsta Stanovanja';
-			case 'common.furnishings': return 'Namještaj';
-			case 'common.floorRange': return 'Raspon Katova';
-			case 'common.bedrooms': return 'Spavaće Sobe';
-			case 'common.bathrooms': return 'Kupaonice';
-			case 'common.propertySize': return 'Veličina Nekretnine';
-			case 'common.rentalPeriod': return 'Razdoblje Najma';
-			case 'common.securityDeposit': return 'Sigurnosni Polog';
-			case 'common.utilityBill': return 'Račun za Režije';
-			case 'common.facilities': return 'Sadržaji (Facilities)';
-			case 'common.amenities': return 'Udobnosti (Amenities)';
-			case 'common.expiringReason': return 'Razlog Isteka';
-			case 'common.tenantDetails': return 'Detalji Najmoprimca';
-			case 'common.typeOfTenant': return 'Vrsta Najmoprimca';
-			case 'common.tenantName': return 'Ime Najmoprimca';
-			case 'common.nidPassport': return 'OIB/Putovnica';
-			case 'common.nidPassportId': return '${_root.common.nidPassport} ID';
-			case 'common.tenantId': return 'ID Najmoprimca';
-			case 'common.dateOfBirth': return 'Datum Rođenja';
-			case 'common.gender': return 'Spol';
-			case 'common.nominee': return 'Opunomoćenik';
-			case 'common.name': return 'Ime';
-			case 'common.optional': return 'Izborno';
-			case 'common.nomineeName': return '${_root.common.nominee} ${_root.common.name}';
-			case 'common.nomineeEmail': return '${_root.common.nominee} ${_root.common.email}';
-			case 'common.nomineeMobile.short': return '${_root.common.nominee} Br. Mob.';
-			case 'common.nomineeMobile.full': return '${_root.common.nominee} ${_root.common.mobileNumber}';
-			case 'common.emergencyContact': return 'Hitni Kontakt';
-			case 'common.relation': return 'Odnos';
-			case 'common.relationWith': return '${_root.common.relation} s';
-			case 'common.relationWithYou': return '${_root.common.relationWith} Vama';
-			case 'common.company': return 'Tvrtka';
-			case 'common.companyName': return '${_root.common.company} ${_root.common.name}';
-			case 'common.companySSMNo': return '${_root.common.company} SSM Br.';
-			case 'common.workplace': return 'Radno Mjesto';
-			case 'common.officePhoneNo': return 'Uredski Broj Telefona';
-			case 'common.officeMobileNo': return 'Uredski ${_root.common.mobileNumber}';
-			case 'common.vehicle': return 'Vozilo';
-			case 'common.vehiclesInfo.plain': return 'Informacije o Vozilima';
-			case 'common.vehiclesInfo.optional': return 'Informacije o Vozilima (${_root.common.optional})';
-			case 'common.vehiclesType': return '${_root.common.vehicle} Vrsta';
-			case 'common.vehicleRegistrationNo.normal': return 'Reg. Br. Vozila';
-			case 'common.vehicleRegistrationNo.short': return 'Reg. Br.';
-			case 'common.vehicleRegistrationNo.alt': return 'Br. Pločica';
-			case 'common.vehicleBrand': return '${_root.common.vehicle} Marka';
-			case 'common.rentProperty': return 'Iznajmi Nekretninu';
-			case 'common.propertyDetails': return 'Detalji Nekretnine';
-			case 'common.propertyId': return 'ID Nekretnine';
-			case 'common.propertyType': return 'Vrsta Nekretnine';
-			case 'common.propertyName': return 'Naziv Nekretnine';
-			case 'common.paymentDetails': return 'Detalji Plaćanja';
-			case 'common.monthlyRent': return 'Mjesečna Najamnina';
-			case 'common.thisMonthPayment': return 'Plaćanje za Ovaj Mjesec';
-			case 'common.totalPaidRent': return 'Ukupno Plaćena Najamnina';
-			case 'common.dueRent': return 'Dug za Najam';
-			case 'common.rentStartDate': return 'Najam ${_root.common.startDate}';
-			case 'common.rentEndDate': return 'Najam ${_root.common.endDate}';
-			case 'common.status': return 'Status';
-			case 'common.rentAgreementPdf': return 'PDF Ugovor o Najmu';
-			case 'common.noFile': return 'Nema Datoteke';
-			case 'common.tenantImageOp': return 'Slika Najmoprimca ${_root.common.optional}';
-			case 'common.addNewVechicle': return 'Dodaj Nova Vozila';
-			case 'common.uploadNidPassport': return 'Učitaj OIB/Putovnicu';
-			case 'common.nidPassportUploadNote': return 'Prihvaća se samo slikovna datoteka. Ograničenje datoteke do 2.5 MB.';
-			case 'common.search': return 'Traži';
-			case 'common.sortBy': return 'Sortiraj Po';
-			case 'common.subscription': return 'Pretplata';
-			case 'common.downloading': return 'Preuzimanje...';
-			case 'common.downloadSuccess': return 'Datoteka uspješno preuzeta!';
-			case 'common.addPropertyBannerTitle': return 'Želite Iznajmiti Svoju Nekretninu?';
-			case 'common.application': return 'Prijava';
-			case 'common.tenantHasPaidDeposit': return 'Najmoprimac je platio polog.';
-			case 'common.askProcessingRentApplication': return 'Jeste li sigurni da želite obraditi ovaj zahtjev za najam nekretnine?';
-			case 'common.dateAndTime': return 'Datum i Vrijeme';
-			case 'common.applicationDetails': return 'Detalji Prijave';
-			case 'common.depositStatus': return 'Status Pologa';
-			case 'common.uploadRentAgreement': return 'Učitaj Ugovor o Najmu';
-			case 'common.uploadFilePDF': return 'Učitaj Datoteku (PDF)';
-			case 'common.askSelectRentAgreement': return 'Molimo odaberite datoteku dokumenta sporazuma.';
-			case 'common.landlordRentAgreementPDF': return 'PDF Ugovor o Najmu Najmodavca';
-			case 'common.tenantRentAgreementPDF': return 'PDF Ugovor o Najmu Najmoprimca';
-			case 'common.landlordApplicationApproveNote': return ({required InlineSpanBuilder note}) => TextSpan(children: [
-				const TextSpan(text: 'Napomena: '),
-				note('Odobrite prijavu tek nakon što najmoprimac izvrši plaćanje pologa.'),
-			]);
-			case 'common.reasonOfRejection': return 'Razlog Odbijanja';
-			case 'common.youveRejectedThisApplication': return 'Odbili ste ovu prijavu';
-			case 'common.landlordDetails': return 'Detalji Najmodavca';
-			case 'common.landlordName': return 'Ime Najmodavca';
-			case 'common.downloadRentAgreement': return 'Preuzmi Ugovor o Najmu';
-			case 'common.acceptTermsConditions': return ({required InlineSpanBuilder toc}) => TextSpan(children: [
-				const TextSpan(text: 'Prihvatite '),
-				toc('Uvjete i Odredbe'),
-			]);
-			case 'common.tenantAgreementSignNote1': return ({required InlineSpanBuilder note}) => TextSpan(children: [
-				const TextSpan(text: 'Napomena: '),
-				note('Molimo preuzmite i pročitajte ugovor. Potpisani ugovor pošaljite najmodavcu putem WhatsAppa ili e-pošte.'),
-			]);
-			case 'common.tenantAgreementSignNote2': return ({required InlineSpanBuilder note}) => TextSpan(children: [
-				const TextSpan(text: 'Napomena: '),
-				note('Najmodavac odobrava prijavu, kada najmoprimac plati polog za sigurnost, režije i jednomjesečnu avansnu najamninu.'),
-			]);
-			case 'common.completeRentAgreementPdf': return ({required InlineSpanBuilder complete}) => TextSpan(children: [
-				const TextSpan(text: 'Ugovor o Najmu (PDF) '),
-				complete('Cjelovit Ugovor'),
-			]);
-			case 'common.tenantApplicationDepositNote': return ({required InlineSpanBuilder note}) => TextSpan(children: [
-				const TextSpan(text: 'Napomena: '),
-				note('Najmodavac odobrava prijavu, kada najmoprimac plati polog za sigurnost, režije i jednomjesečnu avansnu najamninu.'),
-			]);
-			case 'common.whatsapp': return 'Whatsapp';
-			case 'common.applicationList': return 'Popis Prijava';
-			case 'common.viewDetails': return 'Prikaži Detalje';
-			case 'common.searchHint': return '${_root.common.search}...';
-			case 'common.home': return 'Početna';
-			case 'common.dashboard': return 'Nadzorna Ploča';
-			case 'common.tenants': return 'Najmoprimci';
-			case 'common.maintenance': return 'Održavanje';
-			case 'common.maintenanceList': return 'Popis Održavanja';
-			case 'common.maintenanceReport': return 'Izvješće o Održavanju';
-			case 'common.labor': return 'Radnik';
-			case 'common.applications': return 'Prijave';
-			case 'common.rentInvitation': return 'Pozivnica za Najam';
-			case 'common.payment': return 'Plaćanje';
-			case 'common.rentPayment': return 'Plaćanje Najamnine';
-			case 'common.depositUtilityPayment': return 'Plaćanje Pologa i Režija';
-			case 'common.refundRequest': return 'Zahtjev za Povrat Novca';
-			case 'common.withdrawRequest': return 'Zahtjev za Isplatu';
-			case 'common.myProperty': return 'Moja Nekretnina';
-			case 'common.myRent': return 'Moj Najam';
-			case 'common.wishlist': return 'Lista Želja';
-			case 'common.properties': return 'Nekretnine';
-			case 'common.allProperties': return 'Sve Nekretnine';
-			case 'common.totalPropery': return 'Ukupno Nekretnina';
-			case 'common.occupied': return 'Zauzeta';
-			case 'common.vacant': return 'Slobodna';
-			case 'common.accounting': return 'Računovodstvo';
-			case 'common.totalIncome': return 'Ukupni Prihod';
-			case 'common.totalExpense': return 'Ukupni Trošak';
-			case 'common.currentBalance': return 'Trenutno Stanje';
-			case 'common.totalWithdrawal': return 'Ukupno (Isplata)';
-			case 'common.totalProperties': return 'Ukupno Nekretnina';
-			case 'common.totalTenant': return 'Ukupno Najmoprimaca';
-			case 'common.totalRentPaid': return 'Ukupno Plaćen Najam';
-			case 'common.totalRentDue': return 'Ukupno Dugovan Najam';
-			case 'common.totalApplication': return 'Ukupno Prijava';
-			case 'common.pendingApplication': return 'Prijava na Čekanju';
-			case 'common.processingApplication': return 'Prijava u Obradi';
-			case 'common.approveApplication': return 'Odobri Prijavu';
-			case 'common.rejectApplication': return 'Odbij Prijavu';
-			case 'common.maintenanceCost': return 'Trošak Održavanja';
-			case 'common.transactionSummary': return 'Sažetak Transakcija';
-			case 'common.maintenanceRequest': return 'Zahtjev za Održavanje';
-			case 'common.notifications': return 'Obavijesti';
-			case 'common.myProperties': return 'Moje Nekretnine';
-			case 'common.recommendationProperties': return 'Preporučene Nekretnine';
-			case 'common.laborList': return 'Popis Radnika';
-			case 'common.addLabor': return 'Dodaj Radnika';
-			case 'common.laborDetails': return 'Detalji Radnika';
-			case 'common.laborSalary': return 'Plaća Radnika';
-			case 'common.editLabor': return 'Uredi Radnika';
-			case 'common.addNewLabor': return 'Dodaj Novog Radnika';
-			case 'common.enterAmount': return 'Unesite Iznos';
-			case 'common.maintenanceDetails': return 'Detalji Održavanja';
-			case 'common.laborName': return 'Ime Radnika';
-			case 'common.comment': return 'Komentar';
-			case 'common.image': return 'Slika';
-			case 'common.complete': return 'Dovrši';
-			case 'common.details': return 'Detalji';
-			case 'common.title': return 'Naslov';
-			case 'common.date': return 'Datum';
-			case 'common.reason': return 'Razlog';
-			case 'common.edit': return 'Uredi';
-			case 'common.property': return 'Nekretnina';
-			case 'common.completeYourProfile': return 'Dovršite Svoj Profil';
-			case 'common.profileImage': return 'Slika Profila';
-			case 'common.imagePickHint': return 'Samo JPEG i PNG slika s max. veličinom od 120x120 piksela.';
-			case 'common.invoiceId': return 'ID Računa';
-			case 'common.depositAmount': return 'Iznos Pologa';
-			case 'common.landlordPhone': return 'Telefon Najmodavca';
-			case 'common.rentalAdvance': return 'Najam (Avans)';
-			case 'common.totalAmount': return 'Ukupni Iznos';
-			case 'common.rentAmount': return 'Iznos Najamnine';
-			case 'common.adminCharge': return 'Administrativna Naknada';
-			case 'common.editAccount': return 'Uredi Račun';
-			case 'common.addNewAccount': return 'Dodaj Novi Račun';
-			case 'common.transactionId': return 'ID Transakcije';
-			case 'common.transactionType': return 'Vrsta Transakcije';
-			case 'common.requestDate': return 'Datum Zahtjeva';
-			case 'common.amount': return 'Iznos';
-			case 'common.fee': return 'Naknada';
-			case 'common.paymentStatus': return 'Status Plaćanja';
-			case 'common.generatedTime': return 'Generirano Vrijeme';
-			case 'common.systemGeneratedReportHint': return ({required InlineSpan appName}) => TextSpan(children: [
-				const TextSpan(text: 'Ovo je izvješće generirano od strane sustava '),
-				appName,
-			]);
-			case 'common.withdrawHistory': return 'Povijest Isplata';
-			case 'common.history': return 'Povijest';
-			case 'common.withdrawAmount': return 'Iznos Isplate';
-			case 'common.availableBalance': return 'Dostupno Stanje';
-			case 'common.withdrawCharge': return 'Naknada za Isplatu';
-			case 'common.paymentMethod': return 'Metoda Plaćanja';
-			case 'common.requestSendSuccess': return 'Zahtjev uspješno poslan!';
-			case 'common.paymentReceiptSubmitSuccess': return 'Potvrda o plaćanju uspješno predana.';
-			case 'common.refundReason': return 'Razlog Povrata Novca';
-			case 'common.note': return 'Napomena';
-			case 'common.refundReceiveSuccess': return 'Povrat novca uspješno primljen.';
-			case 'common.downloadPaymentReceipt': return 'Preuzmi Potvrdu o Plaćanju';
-			case 'common.invoice': return 'Račun';
-			case 'common.selectPropertyToSeeInvoice': return 'Odaberite nekretninu da vidite broj računa...';
-			case 'common.bankAccName': return 'Ime Bankovnog Računa';
-			case 'common.bankName': return 'Naziv Banke';
-			case 'common.bankAccNum': return 'Broj Bankovnog Računa';
-			case 'common.thankYou': return 'Hvala Vam!';
-			case 'common.basicInfo': return 'Osnovne Informacije';
-			case 'common.descriptionPricing': return 'Opis i Cijene';
-			case 'common.contact': return 'Kontakt';
-			case 'common.photos': return 'Fotografije';
-			case 'common.successfullySubmitted': return 'Uspješno predano!';
-			case 'common.editProperty': return 'Uredi Nekretninu';
-			case 'common.addNewProperty': return 'Dodaj Novu Nekretninu';
-			case 'common.propertyManageRequestSuccess': return 'Vaš je oglas predan na pregled.';
-			case 'common.postAnotherProperty': return 'Objavi Drugu Nekretninu';
-			case 'common.browseYourProperty': return 'Pregledaj Svoju Nekretninu';
-			case 'common.stepIndicator': return ({required InlineSpan step, required InlineSpan totalSteps}) => TextSpan(children: [
-				const TextSpan(text: 'Korak '),
-				step,
-				const TextSpan(text: ' od '),
-				totalSteps,
-			]);
-			case 'common.whatWouldYouLikeToPost': return 'Što biste željeli objaviti?';
-			case 'common.category': return 'Kategorija';
-			case 'common.invalidCategory': return 'Nevažeća Kategorija';
-			case 'common.unitNumber': return 'Broj Jedinice';
-			case 'common.sqft': return 'kv.ft.';
-			case 'common.propertySizeMustBeGreaterThan0': return 'Veličina nekretnine mora biti veća od nule';
-			case 'common.whatAreTheFacility': return 'Koji su sadržaji?';
-			case 'common.whatAreTheAmenity': return 'Koje su udobnosti?';
-			case 'common.parkingLot': return 'Parkiralište';
-			case 'common.houseType': return 'Tip Kuće';
-			case 'common.value': return 'Vrijednost';
-			case 'common.unitLotSize': return 'Veličina Jedinice / Čestice';
-			case 'common.landSize': return 'Veličina Zemljišta';
-			case 'common.acres': return 'jutro(a)';
-			case 'common.roomSize': return 'Veličina Sobe';
-			case 'common.askTenantPreference': return 'Koja je vaša preferencija najmoprimca?';
-			case 'common.couple': return 'Par';
-			case 'common.describeTheProperty': return ({required String propertyType}) => 'Opišite ${propertyType}';
-			case 'common.adTitle': return 'Naslov Oglasa';
-			case 'common.minimumRentalPeriod': return 'Minimalno Razdoblje Najma';
-			case 'common.whatsappNumber': return '${_root.common.whatsapp} Broj';
-			case 'common.hideOrDisplayEmail': return 'Sakrij ili prikaži adresu e-pošte';
-			case 'common.thankYouForPostingProperty': return ({required String appName}) => 'Hvala Vam što ste objavili na ${appName}!';
-			case 'common.propertyList': return 'Popis Nekretnina';
-			case 'common.newInviteRent': return 'Nova Pozivnica za Najam';
-			case 'common.rentAgreement': return 'Ugovor o Najmu';
-			case 'common.rentDetails': return 'Detalji Najma';
-			case 'common.landlordRentInvitationPendingNote': return ({required InlineSpanBuilder note}) => TextSpan(children: [
-				const TextSpan(text: 'Napomena: '),
-				note('Molimo pričekajte da najmoprimac prihvati pozivnicu.'),
-			]);
-			case 'common.rent': return 'Najam';
-			case 'common.editTenant': return 'Uredi Najmoprimca';
-			case 'common.addNewTenant': return 'Dodaj Novog Najmoprimca';
-			case 'common.shareInstallLink': return 'Podijeli Poveznicu za Instalaciju';
-			case 'common.tenantList': return 'Popis Najmoprimaca';
-			case 'common.editMaintenanceRequest': return 'Uredi Zahtjev za Održavanje';
-			case 'common.addNewMaintenance': return 'Dodaj Novo Održavanje';
-			case 'common.landlordId': return 'ID Najmodavca';
-			case 'common.tenantAgrementUnderReviewNote': return ({required InlineSpanBuilder note}) => TextSpan(children: [
-				const TextSpan(text: 'Napomena '),
-				note('Vaš je sporazum na pregledu. Molimo pričekajte dok najmodavac ne odobri vaš najam.'),
-			]);
-			case 'common.editReview': return 'Uredi Recenziju';
-			case 'common.writeAReview': return 'Napiši Recenziju';
-			case 'common.selectRating': return 'Odaberite Ocjenu';
-			case 'common.enterYourOpinion': return 'Unesite Svoje Mišljenje';
-			case 'common.askToEnterReviewMsg': return 'Molimo unesite poruku za recenziju';
-			case 'common.pressBackAgainToExit': return 'Ponovno pritisnite natrag za izlaz.';
-			case 'common.selectPaymentMethod': return 'Odaberite Metodu Plaćanja';
-			case 'common.filter': return 'Filter';
-			case 'common.perMonth': return '/1 Mjesec';
-			case 'common.searchHintWithAppName': return ({required String appName}) => 'Pretražite bilo što u ${appName}...';
-			case 'common.propertyInfo': return 'Informacije o Nekretnini';
-			case 'common.units': return 'Jedinice';
-			case 'common.depositPeriod': return 'Razdoblje Pologa';
-			case 'common.facilitiesList': return 'Popis Sadržaja';
-			case 'common.facility': return 'Sadržaj';
-			case 'common.amenity': return 'Udobnost';
-			case 'common.amenitiesList': return 'Popis Udobnosti';
-			case 'common.addNewFacility': return 'Dodaj Novi Sadržaj';
-			case 'common.editFacility': return 'Uredi Sadržaj';
-			case 'common.facilityName': return 'Naziv Sadržaja';
-			case 'common.amenityName': return 'Naziv Udobnosti';
-			case 'common.addNewAmenity': return 'Dodaj Novu Udobnost';
-			case 'common.editAmenity': return 'Uredi Udobnost';
-			case 'common.family': return 'Obitelj';
-			case 'common.lateFee': return 'Zatezna Naknada';
-			case 'common.lateFeeAfterDays': return '${_root.common.lateFee} Nakon (Dana)';
-			case 'common.propertyPricing': return ({required String propertyType}) => 'Cijene ${propertyType}';
-			case 'common.thankYouSoMuchYouHaveJustPublishedYourProperty': return 'Puno vam hvala što ste upravo objavili svoju nekretninu';
-			case 'common.titleAndDescription': return 'Naslov i Opis';
-			case 'common.rentPricing': return 'Cijena Najamnine';
-			case 'common.step': return 'Korak';
-			case 'common.of': return 'OD';
-			case 'common.pricing': return 'Cijene';
-			case 'common.sameRentForAllUnit': return 'Ista najamnina za sve jedinice';
-			case 'common.unit': return 'jedinica';
-			case 'common.pleaseSelectAnUnitFirst': return 'Molimo prvo odaberite jedinicu.';
-			case 'common.saleAmount': return 'Iznos Prodaje';
-			case 'common.selectCategory': return 'Odaberite Kategoriju';
-			case 'common.pleaseSelectACategory': return 'Molimo odaberite kategoriju';
-			case 'common.pleaseEnterAdTitle': return 'Molimo unesite naslov oglasa';
-			case 'common.addCoverPhoto': return 'Dodaj Naslovnu Fotografiju';
-			case 'common.findAProperty': return 'Pronađi nekretninu';
-			case 'common.categories': return 'Kategorije';
-			case 'common.recmmendedProperties': return 'Preporučene Nekretnine';
-			case 'common.recentSearch': return 'Nedavna Pretraga';
-			case 'common.pleaseEnterYourAccountNumber': return 'Molimo unesite svoj broj računa.';
-			case 'common.pleaseSelectALanguageToContinue': return 'Molimo odaberite jezik za nastavak.';
-			case 'common.subscribe': return 'Pretplati se';
-			case 'common.noFacilitiesFound': return 'Nisu pronađeni sadržaji!';
-			case 'common.invalidLaborDetailsPleaseTryAgain': return 'Nevažeći detalji radnika, molimo pokušajte ponovo';
-			case 'common.maintenanceWork': return 'Radovi na održavanju';
-			case 'common.selectLabor': return 'Odaberite Radnika';
-			case 'common.enterMaintenanceCost': return 'Unesite trošak održavanja';
-			case 'common.pleaseEnterMaintenanceCost': return 'Molimo unesite trošak održavanja';
-			case 'common.writeComment': return 'Napišite komentar';
-			case 'common.maintenancePending': return 'Održavanje na Čekanju';
-			case 'common.yourEarnings': return 'Vaša Zarada';
-			case 'common.totalPaid': return 'Ukupno Plaćeno';
-			case 'common.linkANewBankAccount': return 'Poveži novi bankovni račun';
-			case 'common.payoutRequest': return 'Zahtjev za Isplatu';
-			case 'exceptions.somethingWentWrong': return 'Nešto je pošlo po zlu, molimo pokušajte ponovo';
-			case 'exceptions.noNidPassport': return 'Nije dostavljena slika OIB/Putovnice.';
-			case 'exceptions.noRentPropertyFound': return 'Nije pronađena nekretnina za najam za ovog najmoprimca.';
-			case 'exceptions.noPropertyFoundWithKeyWord': return 'Nije pronađena nekretnina!\nMolimo pokušajte s drugim ključnim riječima';
-			case 'exceptions.noSubscriptionFoundRefreshPage': return 'Nije pronađen pretplatnički plan!\nMolimo osvježite stranicu i pokušajte ponovo.';
-			case 'exceptions.invalidApiDataRefreshPage': return ({required String dataType}) => 'Nevažeća ${dataType} informacija! Molimo osvježite stranicu i pokušajte ponovo.';
-			case 'exceptions.invalidDownloadUrl': return 'Nevažeći URL za preuzimanje!';
-			case 'exceptions.failedToSaveFile': return ({required String error}) => 'Nije uspjelo spremanje datoteke! ${error}';
-			case 'exceptions.errorOpeningFile': return ({required String error}) => 'Greška pri otvaranju datoteke! ${error}';
-			case 'exceptions.noVehicleInfoProvided': return 'Nisu dostavljene informacije o vozilu.';
-			case 'exceptions.yourApplicationRejected': return 'Vaša Prijava je odbijena';
-			case 'exceptions.noApplicationFoundHint.template': return ({required String subject}) => 'Nije pronađena prijava!\n${subject} će biti prikazana ovdje kada bude dostupna.';
-			case 'exceptions.noApplicationFoundHint.subjects.tenant': return 'Vaša prijava';
-			case 'exceptions.noApplicationFoundHint.subjects.landlord': return 'Prijava Najmoprimca';
-			case 'exceptions.noPropertyFoundHint.landlordHome': return 'Nije pronađena nekretnina!\nMolimo pokušajte dodati nekretninu da je vidite ovdje.';
-			case 'exceptions.noPropertyFoundHint.tenantRecommended': return 'Nisu pronađene Preporučene Nekretnine\nMolimo pokušajte ponovo kasnije.';
-			case 'exceptions.noPropertyFoundHint.tenantAllProperty': return 'Nekretnine nisu dostupne\nMolimo pokušajte ponovo kasnije.';
-			case 'exceptions.noImageProvided': return 'Nije Dostavljena Slika';
-			case 'exceptions.noStatusMaintenantFound.landlord': return ({required Object status}) => 'Nije pronađeno ${status} održavanje.';
-			case 'exceptions.noStatusMaintenantFound.tenant': return 'Nije pronađeno održavanje! Možete kreirati zahtjev za održavanje da ga vidite ovdje.';
-			case 'exceptions.noDepositFound': return 'Nije pronađen sigurnosni polog!\nMolimo možete vidjeti sigurnosne pologe kada budu dostupni';
-			case 'exceptions.noRentPaymentFound': return 'Nije pronađeno plaćanje najamnine!\nMolimo možete vidjeti plaćanja najamnine kada budu dostupna';
-			case 'exceptions.transactionSummaryApiException': return 'Nije uspjelo dohvaćanje sažetka transakcija.';
-			case 'exceptions.noWithdrawRequestFound': return 'Nije pronađen zahtjev!\nMolimo pokušajte kreirati zahtjev za isplatu da ga vidite ovdje.';
-			case 'exceptions.withdrawRequestNotApproved': return 'Ovaj zahtjev za isplatu nije odobren!.';
-			case 'exceptions.nonZeroError': return 'Molimo unesite važeći iznos veći od nule.';
-			case 'exceptions.minAmountError': return ({required String minValue}) => 'Iznos mora biti najmanje ${minValue}.';
-			case 'exceptions.maxAmountError': return ({required String maxValue}) => 'Iznos ne smije prelaziti ${maxValue}.';
-			case 'exceptions.selectPaymentMethodHint': return 'Molimo prvo odaberite način plaćanja.';
-			case 'exceptions.noStatusRefundReqFound.landlord': return ({required Object status}) => 'Nije pronađen ${status} zahtjev za povrat novca!\nOvdje možete vidjeti zahtjev za povrat novca kada bude dostupan.';
-			case 'exceptions.noStatusRefundReqFound.tenant': return 'Nije pronađen zahtjev za povrat novca!\nMožete kreirati zahtjev za povrat novca da ga vidite ovdje.';
-			case 'exceptions.refundRequestHint.inTenantList': return 'Najmoprimac će odobriti povrat novca kada dobije novac natrag';
-			case 'exceptions.refundRequestHint.tenantReqSuccess': return 'Pregledat ćemo zahtjev za povrat novca i odobriti ga unutar 24 sata.';
-			case 'exceptions.oneToTenRequiredField': return ({required String value}) => 'Molimo odaberite broj ${value}';
-			case 'exceptions.invalidDateRange': return 'Nevažeći raspon datuma.';
-			case 'exceptions.valueMustBeGreaterThanZero': return ({required String value}) => '${value} mora biti veće od nule.';
-			case 'exceptions.editProperty.rentalChange': return 'Nekretnina za najam se mijenja. Mora biti važeća (učinkovita) samo za plaćanje najma sljedećeg mjeseca.';
-			case 'exceptions.editProperty.deleteOnRent': return 'Vašu nekretninu već iznajmljuje najmoprimac. Ne može se izbrisati dok se najmoprimac prvo ne ukloni';
-			case 'exceptions.editProperty.alreayRented': return 'Ova nekretnina je već iznajmljena. Molimo pokušajte ponovo kasnije.\nIli možete kontaktirati najmodavca za više informacija.';
-			case 'exceptions.rentInvitation.landlordNoRentInvitation': return 'Nije pronađena pozivnica za najam!\nMolimo pokušajte kreirati pozivnicu za najam da je vidite ovdje.';
-			case 'exceptions.rentInvitation.tenantNoRentInvitation': return 'Nije pronađena pozivnica za najam!\nOvdje možete vidjeti pozivnicu za najam kada bude dostupna.';
-			case 'exceptions.notenantFoundList': return 'Nema najmoprimaca!\nMolimo pokušajte dodati najmoprimca da ga vidite ovdje.';
-			case 'exceptions.noFeaturesProvided': return 'Nisu dostavljene značajke.';
-			case 'exceptions.noNotificationFound': return 'Nema dostupnih obavijesti.\nOvdje možete vidjeti svoju obavijest kada bude dostupna.';
-			case 'exceptions.noFacilitiesFound': return 'Nisu pronađeni sadržaji.';
-			case 'exceptions.noAmenitiesFound': return 'Nisu pronađene udobnosti!';
-			case 'exceptions.noLaborFound': return 'Nije pronađen radnik\nMolimo pokušajte ponovo kasnije.';
-			case 'exceptions.areYouSureYouWantToRemoveThisUnit': return 'Jeste li sigurni da želite ukloniti ovu jedinicu?';
-			case 'prompt.logout.title': return _root.common.logout;
-			case 'prompt.logout.message': return 'Jeste li sigurni da se želite odjaviti?';
-			case 'prompt.application.rejectTitle': return 'Zašto odbijate ovu prijavu?';
-			case 'prompt.application.applicationSent.successfully': return 'Prijava uspješno poslana!';
-			case 'prompt.application.applicationSent.sucessDescription': return 'Ovu prijavu možete vidjeti na svom popisu prijava';
-			case 'prompt.labor.delete.title': return 'Izbrisati Radnika?';
-			case 'prompt.labor.delete.description': return 'Jeste li sigurni da želite izbrisati ovog radnika?';
-			case 'prompt.maintenanceRequest.rejectTitle': return 'Zašto je ovaj zahtjev odbijen?';
-			case 'prompt.maintenanceRequest.processTitle': return 'Jeste li sigurni da obrađujete ovaj Zahtjev za Održavanje?';
-			case 'prompt.maintenanceRequest.completeTitle': return 'Posao završen?';
-			case 'prompt.withdrawMethod.deleteTitle': return 'Izbrisati Metodu Isplate?';
-			case 'prompt.withdrawMethod.deleteDescription': return 'Jeste li sigurni da želite izbrisati ovu metodu isplate?';
-			case 'prompt.unsavedChanges.title': return 'Jeste li sigurni da se želite vratiti?';
-			case 'prompt.unsavedChanges.message': return 'Promijenjena polja neće biti spremljena!';
-			case 'prompt.property.delete.title': return 'Izbrisati Nekretninu?';
-			case 'prompt.property.delete.message': return 'Jeste li sigurni da želite izbrisati ovu nekretninu?';
-			case 'prompt.rentInvitation.landlordApprove.title': return 'Jeste li sigurni da želite odobriti ovaj najam?';
-			case 'prompt.rentInvitation.landlordApprove.description': return 'Provjerite jeste li pregledali ugovor koji je potpisao najmoprimac.';
-			case 'prompt.rentInvitation.tenantAccept.title': return 'Jeste li sigurni da želite prihvatiti ovu pozivnicu?';
-			case 'prompt.rentInvitation.tenantAccept.description': return 'Provjerite jeste li preuzeli PDF datoteku sporazuma!';
-			case 'prompt.sessionExpired.title': return 'Sesija istekla';
-			case 'prompt.sessionExpired.message': return 'Vaša sesija je istekla. Molimo prijavite se ponovo';
-			case 'prompt.sessionExpired.action': return 'Prijavi se';
-			case 'prompt.noInternet.title': return 'Nema Internetske Veze';
-			case 'prompt.noInternet.message': return 'Molimo provjerite svoju Wi-Fi ili mobilnu mrežnu vezu i pokušajte ponovo';
-			case 'prompt.noInternet.action': return 'Pokušaj Ponovo';
-			case 'prompt.permissionHandler.title': return 'Dopuštenje potrebno!';
-			case 'prompt.permissionHandler.message': return 'Morate dodijeliti dopuštenja u postavkama aplikacije. Želite li sada otvoriti postavke?';
-			case 'prompt.imagePicker.title': return 'Odaberite Opciju';
-			case 'prompt.imagePicker.gallery': return 'Galerija';
-			case 'prompt.imagePicker.camera': return 'Kamera';
-			case 'prompt.verificationDialog.title': return 'Potvrdite Svoju E-poštu';
-			case 'prompt.verificationDialog.message': return 'Poslali smo e-poštu s kodom za potvrdu';
-			case 'prompt.verificationDialog.messageWithEmail': return ({required String? email}) => '${_root.prompt.verificationDialog.message} na ${email}';
-			case 'prompt.notification.clearTitle': return 'Izbrisati obavijesti?';
-			case 'prompt.notification.clearMessage': return 'Jeste li sigurni da želite izbrisati sve obavijesti?';
-			case 'prompt.genericDeletePrompt.title': return ({required String item}) => 'Želite li izbrisati ovaj ${item}';
-			case 'prompt.subscriptionModal.title': return 'Pretplata Istekla!';
-			case 'prompt.subscriptionModal.message': return 'Molimo pretplatite se za nastavak.';
-			case 'form.fullName.label': return _root.common.fullName;
-			case 'form.fullName.hint': return 'Unesite ${_root.common.fullName}';
-			case 'form.fullName.errors.required': return 'Molimo unesite svoje ${_root.common.fullName}';
-			case 'form.email.label': return _root.common.email;
-			case 'form.email.hint': return 'Unesite svoju ${_root.common.email}';
-			case 'form.email.errors.required': return 'Molimo unesite svoju ${_root.common.email} adresu';
-			case 'form.email.errors.invalid': return '⦸ Nevažeća E-pošta, Molimo Pokušajte Ponovo';
-			case 'form.password.label': return _root.common.password;
-			case 'form.password.hint': return '* * * * * * * *';
-			case 'form.password.errors.required': return 'Molimo unesite svoju ${_root.common.password}';
-			case 'form.password.errors.minLength': return ({required Object count}) => 'Lozinka mora imati najmanje ${count} znakova!';
-			case 'form.confirmPassword.label': return 'Potvrdi ${_root.common.password}';
-			case 'form.confirmPassword.hint': return '* * * * * * * *';
-			case 'form.confirmPassword.errors.required': return 'Molimo unesite svoju ${_root.common.password}';
-			case 'form.confirmPassword.errors.notMatched': return 'Potvrda lozinke se ne podudara!';
-			case 'form.mobileNumber.label': return _root.common.mobileNumber;
-			case 'form.mobileNumber.hint': return '(+60) 555-0123';
-			case 'form.mobileNumber.errors.required': return 'Molimo unesite svoj ${_root.common.mobileNumber}';
-			case 'form.address1.label': return '${_root.common.address} 1';
-			case 'form.address1.hint': return 'Kućni broj i naziv ulice';
-			case 'form.address1.errors.required': return 'Molimo unesite svoju ${_root.form.address1.label}';
-			case 'form.address2.label': return '${_root.common.address} 2';
-			case 'form.address2.hint': return 'Stan, apartman, jedinica, itd.';
-			case 'form.address2.errors.required': return 'Molimo unesite svoju ${_root.form.address2.label}';
-			case 'form.postalCode.label': return _root.common.postalCode;
-			case 'form.postalCode.hint': return 'Unesite ${_root.common.postalCode}';
-			case 'form.postalCode.errors.required': return 'Molimo unesite svoj ${_root.common.postalCode}';
-			case 'form.city.label': return _root.common.city;
-			case 'form.city.hint': return 'Unesite naziv ${_root.common.city}.';
-			case 'form.city.errors.required': return 'Molimo unesite naziv svog ${_root.common.city}.';
-			case 'form.state.label': return _root.common.state;
-			case 'form.state.hint': return 'Unesite naziv ${_root.common.state}.';
-			case 'form.state.errors.required': return 'Molimo unesite naziv svoje ${_root.common.state}.';
-			case 'form.country.label': return _root.common.country;
-			case 'form.country.hint': return 'Odaberite ${_root.common.country}.';
-			case 'form.country.errors.required': return 'Molimo odaberite svoju ${_root.common.country}';
-			case 'form.otp.errors.required': return 'Molimo unesite OTP.';
-			case 'form.otp.errors.invalid': return 'Molimo unesite ispravan OTP.';
-			case 'form.title.label': return 'Naslov';
-			case 'form.title.hint': return 'Unesite naslov';
-			case 'form.title.errors.required': return 'Molimo unesite naslov';
-			case 'form.date.label': return ({required String label}) => '${label}';
-			case 'form.date.hint': return ({required String label}) => 'Odaberite ${_root.form.date.label(label: label)}';
-			case 'form.date.errors.required': return ({required String label}) => 'Molimo odaberite ${_root.form.date.label(label: label)}';
-			case 'form.reason.label': return 'Razlog';
-			case 'form.reason.hint': return 'Unesite razlog';
-			case 'form.reason.errors.required': return 'Molimo unesite razlog';
-			case 'form.withdrawMethod.label': return _root.common.withdrawMethod;
-			case 'form.withdrawMethod.hint': return 'Odaberite ${_root.common.withdrawMethod}';
-			case 'form.withdrawMethod.errors.required': return 'Molimo odaberite ${_root.common.withdrawMethod}';
-			case 'form.fileField.label': return ({required String label}) => '${label}';
-			case 'form.fileField.hint': return ({required String label}) => 'Učitaj ${label}';
-			case 'form.fileField.errors.required': return ({required String label}) => 'Molimo odaberite ${label}';
-			case 'form.note.label': return ({required String note}) => '${note}';
-			case 'form.note.hint': return ({required String note}) => 'Unesite ${_root.form.note.label(note: note)}';
-			case 'form.note.errors.required': return ({required String note}) => 'Molimo unesite ${_root.form.note.label(note: note)}';
-			case 'form.gender.label': return _root.common.gender;
-			case 'form.gender.hint': return 'Odaberite ${_root.common.gender}';
-			case 'form.gender.errors.required': return 'Molimo odaberite ${_root.common.gender}';
-			case 'form.anyField.label': return ({required String label}) => '${label}';
-			case 'form.anyField.hint': return ({required String label}) => 'Unesite ${_root.form.anyField.label(label: label)}';
-			case 'form.anyField.errors.required': return ({required String label}) => 'Molimo unesite ${_root.form.anyField.label(label: label)}';
-			case 'form.anyField.errors.invalid': return ({required String label}) => 'Molimo unesite važeći ${_root.form.anyField.label(label: label)}';
-			case 'form.anyDropdown.label': return ({required String label}) => '${label}';
-			case 'form.anyDropdown.hint': return ({required String label}) => 'Odaberite ${_root.form.anyDropdown.label(label: label)}';
-			case 'form.anyDropdown.errors.required': return ({required String label}) => 'Molimo odaberite ${_root.form.anyDropdown.label(label: label)}';
-			case 'form.anyDropdown.errors.invalid': return ({required String label}) => 'Molimo odaberite važeći ${_root.form.anyDropdown.label(label: label)}';
-			case 'action.next': return 'Dalje';
-			case 'action.getStarted': return 'Započnite';
-			case 'action.skip': return 'Preskoči';
-			case 'action.select': return 'Odaberi';
-			case 'action.save': return 'Spremi';
-			case 'action.signIn': return 'Prijavi se';
-			case 'action.signUp': return 'Registriraj se';
-			case 'action.kContinue': return 'Nastavi';
-			case 'action.clearAll': return 'Očisti Sve';
-			case 'action.cancelRenting': return _root.common.cancelRenting;
-			case 'action.send': return 'Pošalji';
-			case 'action.pay': return 'Plati';
-			case 'action.remove': return 'Ukloni';
-			case 'action.goBack': return 'Idi Natrag';
-			case 'action.buyNow': return 'Kupi Sada';
-			case 'action.no': return 'Ne';
-			case 'action.open': return 'Otvori';
-			case 'action.addProperty': return 'Dodaj Nekretninu';
-			case 'action.process': return 'Obrađuj';
-			case 'action.approve': return 'Odobri';
-			case 'action.reject': return 'Odbij';
-			case 'action.viewRent': return 'Prikaži Najam';
-			case 'action.openNavigationMenu': return 'Otvori navigacijski izbornik';
-			case 'action.seeAll': return 'Vidi Sve';
-			case 'action.update': return 'Ažuriraj';
-			case 'action.printTransaction': return 'Ispiši Transakciju';
-			case 'action.payoutRequest': return 'Zahtjev za Isplatu';
-			case 'action.addNew': return '+ Dodaj Novo';
-			case 'action.sendRequest': return 'Pošalji Zahtjev';
-			case 'action.print': return 'Ispiši';
-			case 'action.requestForRefund': return 'Zahtjev za Povrat Novca';
-			case 'action.previous': return 'Prethodno';
-			case 'action.delete': return 'Izbriši';
-			case 'action.applyProperty': return 'Prijavi se za Nekretninu';
-			case 'action.viewApplication': return 'Prikaži Prijavu';
-			case 'action.inviteTenant': return 'Pozovi Najmoprimca';
-			case 'action.inviteRent': return 'Pozovi na Najam';
-			case 'action.cancel': return 'Otkaži';
-			case 'action.accept': return 'Prihvati';
-			case 'action.submit': return 'Predaj';
-			case 'action.yes': return 'Da';
-			case 'action.okay': return 'U redu';
-			case 'action.confirm': return 'Potvrdi';
-			case 'action.apply': return 'Primijeni';
-			case 'action.reset': return 'Poništi';
-			case 'action.retry': return 'Pokušaj Ponovo';
-			case 'action.viewAll': return 'Prikaži Sve';
-			case 'action.addMore': return 'Dodaj Još';
-			case 'action.done': return 'Gotovo';
-			case 'pages.language.appbarTitle': return '${_root.action.select} ${_root.common.language}';
-			case 'pages.onboard.onboardData.data1.title': return 'Pronađite Svoju Nekretninu';
-			case 'pages.onboard.onboardData.data1.description': return 'Pojednostavili smo pronalazak mjesta koje odgovara vašem životu — bilo da se radi o sobi, stanu ili kući.';
-			case 'pages.onboard.onboardData.data2.title': return 'Stan u Gradu';
-			case 'pages.onboard.onboardData.data2.description': return 'Štedimo vam vrijeme brzim spajanjem s savršenom nekretninom prije nego što nestane, tako da možete uživati u svom novom domu, ili besplatno oglasiti vlastitu.';
-			case 'pages.onboard.onboardData.data3.title': return 'Vaš Udoban Dom';
-			case 'pages.onboard.onboardData.data3.description': return 'Ako tražite mjesto za život, pogledajte naše kuće za najam. Imamo širok izbor kuća diljem zemlje koje možete odabrati.';
-			case 'pages.signIn.title': return 'Dobrodošli Natrag';
-			case 'pages.signIn.subtitle': return 'Prijavite se sada za početak nevjerojatnog putovanja.';
-			case 'pages.signIn.extra.rememberMe': return 'Zapamti Me';
-			case 'pages.signIn.extra.signUpNavigator': return ({required InlineSpanBuilder getStarted}) => TextSpan(children: [
-				const TextSpan(text: 'Nemate račun? '),
-				getStarted(_root.action.getStarted),
-			]);
-			case 'pages.signIn.extra.forgotPassword': return '${_root.common.forgotPassword}?';
-			case 'pages.forgotPassword.title': return 'Zaboravljena lozinka';
-			case 'pages.forgotPassword.subtitle': return 'Unesite svoju e-mail adresu za oporavak lozinke.';
-			case 'pages.otpVerification.title': return 'Potvrda';
-			case 'pages.otpVerification.subtitle': return ({required String email}) => '6-znamenkasti PIN poslan je na vašu e-mail adresu. ${email}';
-			case 'pages.otpVerification.extra.codeResend.codeSendIn': return ({required Object minutes, required Object seconds}) => 'Kod je poslan za ${minutes}:${seconds}';
-			case 'pages.otpVerification.extra.codeResend.resendCode': return ({required InlineSpanBuilder resendCode}) => TextSpan(children: [
-				const TextSpan(text: ' '),
-				resendCode('Ponovno pošalji kod'),
-				const TextSpan(text: ' '),
-			]);
-			case 'pages.resetPassword.title': return 'Resetiraj lozinku';
-			case 'pages.resetPassword.subtitle': return 'Resetirajte svoju lozinku za oporavak i prijavu na svoj račun';
-			case 'pages.resetPassword.extra.dialog.title': return 'Uspješno promijenjeno!';
-			case 'pages.resetPassword.extra.dialog.subtitle': return 'Prijavite se s novom lozinkom.\n Preusmjeravamo vas na Prijavu...';
-			case 'pages.signUp.title': return 'Kreiraj Račun';
-			case 'pages.signUp.subtitle': return 'Registrirajte se sada za početak nevjerojatnog putovanja';
-			case 'pages.signUp.extra.signInNavigator': return ({required InlineSpanBuilder signIn}) => TextSpan(children: [
-				const TextSpan(text: 'Imate račun? '),
-				signIn(_root.action.signIn),
-			]);
-			case 'pages.welcome.title': return 'Tko ste vi?';
-			case 'pages.welcome.subtitle': return 'Molimo odaberite opciju ispod.';
-			case 'pages.welcome.extra.landlordTag': return 'Upravljajte vlastitim nekretninama';
-			case 'pages.welcome.extra.tenantTag': return 'Prijavite se na svoj račun za najam';
-			case 'pages.aboutUs.appbarTitle': return _root.common.aboutUs;
-			case 'pages.termsAndConditions.appbarTitle': return _root.common.termsAndConditions;
-			case 'pages.notificationList.appbarTitle': return 'Obavijesti';
-			case 'pages.contactUs.appbarTitle': return _root.common.contactUs;
-			case 'pages.contactUs.extra.messageHint': return 'Poruka...';
-			case 'pages.cancelRenting.appbarTitle': return _root.common.cancelRenting;
-			case 'pages.cancelRenting.title': return 'Zašto ${_root.common.cancelRenting}?';
-			case 'pages.cancelRenting.form.reason.hint': return 'Napiši razlog';
-			case 'pages.cancelRenting.form.reason.errors.required': return 'Molimo unesite razlog za otkazivanje najma';
-			case 'pages.invoiceDetails.appbarTitle': return _root.common.viewDetails;
-			case 'pages.offlinePayment.appbarTitle': return 'Izvanmrežno Plaćanje';
-			case 'pages.offlinePayment.form.paymentNote.label': return 'Napomena o Plaćanju (${_root.common.optional})';
-			case 'pages.offlinePayment.form.paymentNote.hint': return 'Unesite neki tekst...';
-			case 'pages.offlinePayment.extra.payAmount': return ({required InlineSpan amount}) => TextSpan(children: [
-				const TextSpan(text: 'Iznos Plaćanja: '),
-				amount,
-			]);
-			case 'pages.offlinePayment.extra.accountHolderName': return 'Ime Vlasnika Računa';
-			case 'pages.offlinePayment.extra.accountNumber': return 'Broj Računa';
-			case 'pages.offlinePayment.extra.swiftCode': return 'SWIFT Kod';
-			case 'pages.offlinePayment.extra.branch': return 'Poslovnica';
-			case 'pages.offlinePayment.extra.fileTypeHint': return ({required InlineSpanBuilder fileType, required InlineSpanBuilder fileSize}) => TextSpan(children: [
-				const TextSpan(text: 'Odaberite samo '),
-				fileType('JPG, PNG,PDF'),
-				const TextSpan(text: ' Ili '),
-				fileType('DOC'),
-				const TextSpan(text: ' format datoteke. Veličina datoteke '),
-				fileSize('2000 KB'),
-			]);
-			case 'pages.paymentStatus.success.actionButton': return 'Prikaži Račun';
-			case 'pages.paymentStatus.success.title': return _root.common.thankYou;
-			case 'pages.paymentStatus.success.description': return 'Pregledat ćemo plaćanje i odobriti ga unutar 24 sata.';
-			case 'pages.paymentStatus.fail.actionButton': return 'Pokušaj Ponovo';
-			case 'pages.paymentStatus.fail.title': return 'Ups! Plaćanje Nije Uspjelo';
-			case 'pages.paymentStatus.fail.description': return 'Vaša transakcija nije uspjela zbog tehničke pogreške.';
-			case 'pages.propertyDetails.extra.landlord': return ({required InlineSpan landlordName}) => TextSpan(children: [
-				TextSpan(text: '${_root.common.landlord}: '),
-				landlordName,
-			]);
-			case 'pages.propertyDetails.extra.ratingReviews': return ({required InlineSpan rating, required InlineSpanBuilder reviews}) => TextSpan(children: [
-				rating,
-				const TextSpan(text: ' '),
-				reviews(_root.common.reviews),
-			]);
-			case 'pages.propertyDetails.extra.features': return ({required InlineSpanBuilder fa}) => TextSpan(children: [
-				const TextSpan(text: 'Značajke '),
-				fa('(Sadržaji i Udobnosti)'),
-			]);
-			case 'pages.propertyDetails.extra.selectRentalPeriod': return 'Odaberite Razdoblje Najma';
-			case 'pages.propertyDetails.extra.writeAReview': return '+ Napišite recenziju';
-			case 'pages.search.appbarTitle': return 'Pretraživanje';
-			case 'pages.search.extra.hint': return 'Pretražite parcele, stanove, sobe...';
-			case 'pages.search.extra.noRecentSearch': return 'Nemate nedavnih pretraživanja.';
-			case 'pages.subscriptionPlan.appbarTitle': return 'Odaberite Svoj Plan';
-			case 'pages.subscriptionPlan.extra.subscriptionPaymentSuccess': return 'Plaćanje pretplate uspješno.\nSada možete pristupiti pretplaćenim značajkama.';
-			case 'pages.landlordMaintenanceReport.totalMaintenanceCost': return ({required InlineSpan amount}) => TextSpan(children: [
-				const TextSpan(text: 'Ukupni Trošak Održavanja: '),
-				amount,
-			]);
-			case 'pages.landlordMaintenanceReport.maintenancePending': return '${_root.common.maintenance} ${_root.enums.maintenanceStatus.pending}';
-			case 'pages.landlordMaintenanceReport.maintenanceProcessing': return '${_root.common.maintenance} ${_root.enums.maintenanceStatus.processing}';
-			case 'pages.landlordMaintenanceReport.maintenanceCompleted': return '${_root.common.maintenance} ${_root.enums.maintenanceStatus.completed}';
-			case 'pages.landlordMaintenanceReport.maintenanceRejected': return '${_root.common.maintenance} ${_root.enums.maintenanceStatus.rejected}';
-			case 'enums.propertyStatus.allProperty': return 'Sve Nekretnine';
-			case 'enums.propertyStatus.pending': return 'Na čekanju';
-			case 'enums.propertyStatus.active': return 'Aktivno';
-			case 'enums.propertyStatus.inactive': return 'Neaktivno';
-			case 'enums.propertyStatus.rejected': return 'Odbijeno';
-			case 'enums.propertyType.rent': return 'Najam';
-			case 'enums.propertyType.sale': return 'Prodaja';
-			case 'enums.propertyCategory.apartment': return 'Stan';
-			case 'enums.propertyCategory.house': return 'Kuća';
-			case 'enums.propertyCategory.commercial': return 'Poslovno';
-			case 'enums.propertyCategory.land': return 'Zemljište';
-			case 'enums.propertyCategory.room': return 'Soba';
-			case 'enums.propertyCategory.unitOrFlat': return 'Jedinica / Stan';
-			case 'enums.propertyCategory.bungalow': return 'Bungalov';
-			case 'enums.propertyCategory.plot': return 'Parcela';
-			case 'enums.applicationStatus.all': return 'Sve';
-			case 'enums.applicationStatus.pending': return 'Na čekanju';
-			case 'enums.applicationStatus.processing': return 'U obradi';
-			case 'enums.applicationStatus.approved': return 'Odobreno';
-			case 'enums.applicationStatus.rejected': return 'Odbijeno';
-			case 'enums.myRentStatus.pending': return 'Na čekanju';
-			case 'enums.myRentStatus.processing': return 'U obradi';
-			case 'enums.myRentStatus.active': return 'Aktivno';
-			case 'enums.myRentStatus.expired': return 'Isteklo';
-			case 'enums.myRentStatus.cancelled': return 'Otkazano';
-			case 'enums.maintenanceStatus.pending': return 'Na čekanju';
-			case 'enums.maintenanceStatus.processing': return 'U obradi';
-			case 'enums.maintenanceStatus.rejected': return 'Odbijeno';
-			case 'enums.maintenanceStatus.completed': return 'Završeno';
-			case 'enums.tenantProfileType.privateIndividual': return 'Privatno (Pojedinac)';
-			case 'enums.tenantProfileType.company': return 'Tvrtka';
-			case 'enums.tenantType.newTenant': return 'Novi Najmoprimac';
-			case 'enums.tenantType.activeTenant': return 'Aktivan Najmoprimac';
-			case 'enums.tenantType.expiredTenant': return 'Istekao Najmoprimac';
-			case 'enums.paymentStatus.all': return 'Sve';
-			case 'enums.paymentStatus.pending': return 'Na čekanju';
-			case 'enums.paymentStatus.paid': return 'Plaćeno';
-			case 'enums.paymentStatus.unpaid': return 'Neplaćeno';
-			case 'enums.paymentStatus.rejected': return 'Odbijeno';
-			case 'enums.paymentStatus.refund': return 'Povrat novca';
-			case 'enums.paymentOptions.onlinePayment': return 'Online Plaćanje';
-			case 'enums.paymentOptions.offlinePayment': return 'Izvanmrežno Plaćanje';
-			case 'enums.paymentType.securityDeposit': return 'Sigurnosni Polog';
-			case 'enums.paymentType.rentPayment': return 'Plaćanje Najamnine';
-			case 'enums.paymentType.subscription': return 'Pretplata';
-			case 'enums.gender.male': return 'Muški';
-			case 'enums.gender.female': return 'Ženski';
-			case 'enums.gender.other': return 'Ostalo';
-			case 'enums.ecRelation.wife': return 'Supruga';
-			case 'enums.ecRelation.parent': return 'Roditelj';
-			case 'enums.ecRelation.friend': return 'Prijatelj';
-			case 'enums.ecRelation.brother': return 'Brat';
-			case 'enums.ecRelation.sister': return 'Sestra';
-			case 'enums.ecRelation.child': return 'Dijete';
-			case 'enums.vehicleType.car': return 'Automobil';
-			case 'enums.vehicleType.motorcycles': return 'Motocikli';
-			case 'enums.vehicleType.lorry': return 'Kamion';
-			case 'enums.sortBy.lowToHigh': return 'Nisko prema Visokom';
-			case 'enums.sortBy.highToLow': return 'Visoko prema Niskom';
-			case 'enums.residentialType.flat': return 'Stan (Flat)';
-			case 'enums.residentialType.apartment': return 'Apartman';
-			case 'enums.residentialType.condominium': return 'Etažni Vlasnički Stan';
-			case 'enums.residentialType.serviceResidence': return 'Servisirani Smještaj';
-			case 'enums.residentialType.studio': return 'Garsonijera';
-			case 'enums.residentialType.duplex': return 'Dvoetažni Stan';
-			case 'enums.residentialType.townhouseCondo': return 'Kuća u Nizu (Condo)';
-			case 'enums.residentialType.condo': return 'Etažni Stan / Servisirani Smještaj / Penthouse';
-			case 'enums.residentialType.house': return 'Kuće';
-			case 'enums.residentialType.shoplot': return 'Poslovni Prostor';
-			case 'enums.residentialType.sharing': return 'Dijeljenje kuće / stana';
-			case 'enums.residentialType.others': return 'Ostalo';
-			case 'enums.floorRange.high': return 'Visoko';
-			case 'enums.floorRange.medium': return 'Srednje';
-			case 'enums.floorRange.low': return 'Nisko';
-			case 'enums.furnishings.fullyFurnished': return 'Potpuno Namješteno';
-			case 'enums.furnishings.partiallyFurnished': return 'Djelomično Namješteno';
-			case 'enums.furnishings.notFurnished': return 'Nenamješteno';
-			case 'enums.commercialPropertyType.officeSpace': return 'Uredski prostor';
-			case 'enums.commercialPropertyType.retailSpace': return 'Maloprodajni prostor';
-			case 'enums.commercialPropertyType.shopLot': return 'Poslovni prostor (Shop lot)';
-			case 'enums.commercialPropertyType.warehouseFactory': return 'Skladište / Tvornica';
-			case 'enums.commercialPropertyType.hotelResort': return 'Hotel / Odmaralište';
-			case 'enums.commercialPropertyType.sofo': return 'SOFO (Mali ured, Fleksibilni ured)';
-			case 'enums.commercialPropertyType.soho': return 'SOHO (Mali ured, Kućni ured)';
-			case 'enums.commercialPropertyType.sovo': return 'SOVO (Mali ured, Uredski prostor)';
-			case 'enums.commercialPropertyType.others': return 'Ostalo';
-			case 'enums.landPropertyType.residential': return 'Stambeno';
-			case 'enums.landPropertyType.industrial': return 'Industrijsko';
-			case 'enums.landPropertyType.agricultural': return 'Poljoprivredno';
-			case 'enums.landPropertyType.commercial': return 'Poslovno';
-			case 'enums.landPropertyType.mixedDevelopment': return 'Mješoviti Razvoj';
-			case 'enums.landPropertyType.others': return 'Ostalo';
-			case 'enums.minimumRentalPeriod.sixMonths': return '6 Mjeseci';
-			case 'enums.minimumRentalPeriod.oneYear': return '1 Godina';
-			case 'enums.minimumRentalPeriod.oneAndHalfYears': return '1.5 Godina';
-			case 'enums.minimumRentalPeriod.twoYears': return '2 Godine';
-			case 'enums.minimumRentalPeriod.twoAndHalfYears': return '2.5 Godina';
-			case 'enums.dropdownDateFilter.daily': return 'Dnevno';
-			case 'enums.dropdownDateFilter.weekly': return 'Tjedno';
-			case 'enums.dropdownDateFilter.monthly': return 'Mjesečno';
-			case 'enums.dropdownDateFilter.yearly': return 'Godišnje';
-			case 'enums.dropdownDateFilter.custom': return 'Prilagođeno';
-			case 'enums.bungalowType.modern': return 'Moderno';
-			case 'enums.bungalowType.cottage': return 'Vikendica';
-			case 'enums.bungalowType.luxury': return 'Luksuzno';
-			case 'enums.bungalowType.ecoSmart': return 'Eko / Pametno';
-			case 'enums.bungalowType.beachSide': return 'Uz Plažu';
-			case 'enums.bungalowType.others': return 'Ostalo';
-			default: return null;
-		}
+		return switch (path) {
+			'common.profile' => 'Profil',
+			'common.language' => 'Jezik',
+			'common.subscriptionPlan' => 'Pretplatnički Plan',
+			'common.contactUs' => 'Kontaktirajte Nas',
+			'common.termsAndConditions' => 'Uvjeti i Odredbe',
+			'common.aboutUs' => 'O Nama',
+			'common.logout' => 'Odjava',
+			'common.editProfile' => 'Uredi Profil',
+			'common.fullName' => 'Puno Ime',
+			'common.email' => 'E-pošta',
+			'common.mobileNumber' => 'Broj Mobitela',
+			'common.address' => 'Adresa',
+			'common.postalCode' => 'Poštanski Broj',
+			'common.city' => 'Grad',
+			'common.country' => 'Država',
+			'common.state' => 'Županija/Regija',
+			'common.password' => 'Lozinka',
+			'common.forgotPassword' => 'Zaboravljena lozinka',
+			'common.tenant' => 'Najmoprimac',
+			'common.landlord' => 'Najmodavac',
+			'common.cancelRenting' => 'Otkaži Najam',
+			'common.startDate' => 'Datum Početka',
+			'common.endDate' => 'Datum Završetka',
+			'common.fromDate' => 'Od Datuma',
+			'common.toDate' => 'Do Datuma',
+			'common.online' => 'Online',
+			'common.bankList' => 'Popis Banaka',
+			'common.withdrawMethod' => 'Metoda Isplate',
+			'common.uploadPaymentReceipt' => 'Učitaj Potvrdu o Plaćanju',
+			'common.offlinePaymentNote' => ({required InlineSpanBuilder note, required InlineSpanBuilder duraion}) => TextSpan(children: [ const TextSpan(text: 'Napomena: '), note('Plaćanje zahtijeva ručno odobrenje od strane administratora unutar'), const TextSpan(text: ' '), duraion('24~48 sati.'), ]), 
+			'common.reviews' => 'Recenzije',
+			'common.description' => 'Opis',
+			'common.about' => 'O',
+			'common.propertyTypes' => 'Vrste Nekretnina',
+			'common.features' => 'Značajke',
+			'common.floorPlans' => 'Tlocrti',
+			'common.buildingDetails' => 'Detalji Zgrade',
+			'common.buildingName' => 'Naziv Zgrade',
+			'common.propertyAddress' => 'Adresa Nekretnine',
+			'common.completionYear' => 'Godina Završetka',
+			'common.lotNumber' => 'Broj Čestice',
+			'common.residentialType' => 'Vrsta Stanovanja',
+			'common.furnishings' => 'Namještaj',
+			'common.floorRange' => 'Raspon Katova',
+			'common.bedrooms' => 'Spavaće Sobe',
+			'common.bathrooms' => 'Kupaonice',
+			'common.propertySize' => 'Veličina Nekretnine',
+			'common.rentalPeriod' => 'Razdoblje Najma',
+			'common.securityDeposit' => 'Sigurnosni Polog',
+			'common.utilityBill' => 'Račun za Režije',
+			'common.facilities' => 'Sadržaji (Facilities)',
+			'common.amenities' => 'Udobnosti (Amenities)',
+			'common.expiringReason' => 'Razlog Isteka',
+			'common.tenantDetails' => 'Detalji Najmoprimca',
+			'common.typeOfTenant' => 'Vrsta Najmoprimca',
+			'common.tenantName' => 'Ime Najmoprimca',
+			'common.nidPassport' => 'OIB/Putovnica',
+			'common.nidPassportId' => '${_root.common.nidPassport} ID',
+			'common.tenantId' => 'ID Najmoprimca',
+			'common.dateOfBirth' => 'Datum Rođenja',
+			'common.gender' => 'Spol',
+			'common.nominee' => 'Opunomoćenik',
+			'common.name' => 'Ime',
+			'common.optional' => 'Izborno',
+			'common.nomineeName' => '${_root.common.nominee} ${_root.common.name}',
+			'common.nomineeEmail' => '${_root.common.nominee} ${_root.common.email}',
+			'common.nomineeMobile.short' => '${_root.common.nominee} Br. Mob.',
+			'common.nomineeMobile.full' => '${_root.common.nominee} ${_root.common.mobileNumber}',
+			'common.emergencyContact' => 'Hitni Kontakt',
+			'common.relation' => 'Odnos',
+			'common.relationWith' => '${_root.common.relation} s',
+			'common.relationWithYou' => '${_root.common.relationWith} Vama',
+			'common.company' => 'Tvrtka',
+			'common.companyName' => '${_root.common.company} ${_root.common.name}',
+			'common.companySSMNo' => '${_root.common.company} SSM Br.',
+			'common.workplace' => 'Radno Mjesto',
+			'common.officePhoneNo' => 'Uredski Broj Telefona',
+			'common.officeMobileNo' => 'Uredski ${_root.common.mobileNumber}',
+			'common.vehicle' => 'Vozilo',
+			'common.vehiclesInfo.plain' => 'Informacije o Vozilima',
+			'common.vehiclesInfo.optional' => 'Informacije o Vozilima (${_root.common.optional})',
+			'common.vehiclesType' => '${_root.common.vehicle} Vrsta',
+			'common.vehicleRegistrationNo.normal' => 'Reg. Br. Vozila',
+			'common.vehicleRegistrationNo.short' => 'Reg. Br.',
+			'common.vehicleRegistrationNo.alt' => 'Br. Pločica',
+			'common.vehicleBrand' => '${_root.common.vehicle} Marka',
+			'common.rentProperty' => 'Iznajmi Nekretninu',
+			'common.propertyDetails' => 'Detalji Nekretnine',
+			'common.propertyId' => 'ID Nekretnine',
+			'common.propertyType' => 'Vrsta Nekretnine',
+			'common.propertyName' => 'Naziv Nekretnine',
+			'common.paymentDetails' => 'Detalji Plaćanja',
+			'common.monthlyRent' => 'Mjesečna Najamnina',
+			'common.thisMonthPayment' => 'Plaćanje za Ovaj Mjesec',
+			'common.totalPaidRent' => 'Ukupno Plaćena Najamnina',
+			'common.dueRent' => 'Dug za Najam',
+			'common.rentStartDate' => 'Najam ${_root.common.startDate}',
+			'common.rentEndDate' => 'Najam ${_root.common.endDate}',
+			'common.status' => 'Status',
+			'common.rentAgreementPdf' => 'PDF Ugovor o Najmu',
+			'common.noFile' => 'Nema Datoteke',
+			'common.tenantImageOp' => 'Slika Najmoprimca ${_root.common.optional}',
+			'common.addNewVechicle' => 'Dodaj Nova Vozila',
+			'common.uploadNidPassport' => 'Učitaj OIB/Putovnicu',
+			'common.nidPassportUploadNote' => 'Prihvaća se samo slikovna datoteka. Ograničenje datoteke do 2.5 MB.',
+			'common.search' => 'Traži',
+			'common.sortBy' => 'Sortiraj Po',
+			'common.subscription' => 'Pretplata',
+			'common.downloading' => 'Preuzimanje...',
+			'common.downloadSuccess' => 'Datoteka uspješno preuzeta!',
+			'common.addPropertyBannerTitle' => 'Želite Iznajmiti Svoju Nekretninu?',
+			'common.application' => 'Prijava',
+			'common.tenantHasPaidDeposit' => 'Najmoprimac je platio polog.',
+			'common.askProcessingRentApplication' => 'Jeste li sigurni da želite obraditi ovaj zahtjev za najam nekretnine?',
+			'common.dateAndTime' => 'Datum i Vrijeme',
+			'common.applicationDetails' => 'Detalji Prijave',
+			'common.depositStatus' => 'Status Pologa',
+			'common.uploadRentAgreement' => 'Učitaj Ugovor o Najmu',
+			'common.uploadFilePDF' => 'Učitaj Datoteku (PDF)',
+			'common.askSelectRentAgreement' => 'Molimo odaberite datoteku dokumenta sporazuma.',
+			'common.landlordRentAgreementPDF' => 'PDF Ugovor o Najmu Najmodavca',
+			'common.tenantRentAgreementPDF' => 'PDF Ugovor o Najmu Najmoprimca',
+			'common.landlordApplicationApproveNote' => ({required InlineSpanBuilder note}) => TextSpan(children: [ const TextSpan(text: 'Napomena: '), note('Odobrite prijavu tek nakon što najmoprimac izvrši plaćanje pologa.'), ]), 
+			'common.reasonOfRejection' => 'Razlog Odbijanja',
+			'common.youveRejectedThisApplication' => 'Odbili ste ovu prijavu',
+			'common.landlordDetails' => 'Detalji Najmodavca',
+			'common.landlordName' => 'Ime Najmodavca',
+			'common.downloadRentAgreement' => 'Preuzmi Ugovor o Najmu',
+			'common.acceptTermsConditions' => ({required InlineSpanBuilder toc}) => TextSpan(children: [ const TextSpan(text: 'Prihvatite '), toc('Uvjete i Odredbe'), ]), 
+			'common.tenantAgreementSignNote1' => ({required InlineSpanBuilder note}) => TextSpan(children: [ const TextSpan(text: 'Napomena: '), note('Molimo preuzmite i pročitajte ugovor. Potpisani ugovor pošaljite najmodavcu putem WhatsAppa ili e-pošte.'), ]), 
+			'common.tenantAgreementSignNote2' => ({required InlineSpanBuilder note}) => TextSpan(children: [ const TextSpan(text: 'Napomena: '), note('Najmodavac odobrava prijavu, kada najmoprimac plati polog za sigurnost, režije i jednomjesečnu avansnu najamninu.'), ]), 
+			'common.completeRentAgreementPdf' => ({required InlineSpanBuilder complete}) => TextSpan(children: [ const TextSpan(text: 'Ugovor o Najmu (PDF) '), complete('Cjelovit Ugovor'), ]), 
+			'common.tenantApplicationDepositNote' => ({required InlineSpanBuilder note}) => TextSpan(children: [ const TextSpan(text: 'Napomena: '), note('Najmodavac odobrava prijavu, kada najmoprimac plati polog za sigurnost, režije i jednomjesečnu avansnu najamninu.'), ]), 
+			'common.whatsapp' => 'Whatsapp',
+			'common.applicationList' => 'Popis Prijava',
+			'common.viewDetails' => 'Prikaži Detalje',
+			'common.searchHint' => '${_root.common.search}...',
+			'common.home' => 'Početna',
+			'common.dashboard' => 'Nadzorna Ploča',
+			'common.tenants' => 'Najmoprimci',
+			'common.maintenance' => 'Održavanje',
+			'common.maintenanceList' => 'Popis Održavanja',
+			'common.maintenanceReport' => 'Izvješće o Održavanju',
+			'common.labor' => 'Radnik',
+			'common.applications' => 'Prijave',
+			'common.rentInvitation' => 'Pozivnica za Najam',
+			'common.payment' => 'Plaćanje',
+			'common.rentPayment' => 'Plaćanje Najamnine',
+			'common.depositUtilityPayment' => 'Plaćanje Pologa i Režija',
+			'common.refundRequest' => 'Zahtjev za Povrat Novca',
+			'common.withdrawRequest' => 'Zahtjev za Isplatu',
+			'common.myProperty' => 'Moja Nekretnina',
+			'common.myRent' => 'Moj Najam',
+			'common.wishlist' => 'Lista Želja',
+			'common.properties' => 'Nekretnine',
+			'common.allProperties' => 'Sve Nekretnine',
+			'common.totalPropery' => 'Ukupno Nekretnina',
+			'common.occupied' => 'Zauzeta',
+			'common.vacant' => 'Slobodna',
+			'common.accounting' => 'Računovodstvo',
+			'common.totalIncome' => 'Ukupni Prihod',
+			'common.totalExpense' => 'Ukupni Trošak',
+			'common.currentBalance' => 'Trenutno Stanje',
+			'common.totalWithdrawal' => 'Ukupno (Isplata)',
+			'common.totalProperties' => 'Ukupno Nekretnina',
+			'common.totalTenant' => 'Ukupno Najmoprimaca',
+			'common.totalRentPaid' => 'Ukupno Plaćen Najam',
+			'common.totalRentDue' => 'Ukupno Dugovan Najam',
+			'common.totalApplication' => 'Ukupno Prijava',
+			'common.pendingApplication' => 'Prijava na Čekanju',
+			'common.processingApplication' => 'Prijava u Obradi',
+			'common.approveApplication' => 'Odobri Prijavu',
+			'common.rejectApplication' => 'Odbij Prijavu',
+			'common.maintenanceCost' => 'Trošak Održavanja',
+			'common.transactionSummary' => 'Sažetak Transakcija',
+			'common.maintenanceRequest' => 'Zahtjev za Održavanje',
+			'common.notifications' => 'Obavijesti',
+			'common.myProperties' => 'Moje Nekretnine',
+			'common.recommendationProperties' => 'Preporučene Nekretnine',
+			'common.laborList' => 'Popis Radnika',
+			'common.addLabor' => 'Dodaj Radnika',
+			'common.laborDetails' => 'Detalji Radnika',
+			'common.laborSalary' => 'Plaća Radnika',
+			'common.editLabor' => 'Uredi Radnika',
+			'common.addNewLabor' => 'Dodaj Novog Radnika',
+			'common.enterAmount' => 'Unesite Iznos',
+			'common.maintenanceDetails' => 'Detalji Održavanja',
+			'common.laborName' => 'Ime Radnika',
+			'common.comment' => 'Komentar',
+			'common.image' => 'Slika',
+			'common.complete' => 'Dovrši',
+			'common.details' => 'Detalji',
+			'common.title' => 'Naslov',
+			'common.date' => 'Datum',
+			'common.reason' => 'Razlog',
+			'common.edit' => 'Uredi',
+			'common.property' => 'Nekretnina',
+			'common.completeYourProfile' => 'Dovršite Svoj Profil',
+			'common.profileImage' => 'Slika Profila',
+			'common.imagePickHint' => 'Samo JPEG i PNG slika s max. veličinom od 120x120 piksela.',
+			'common.invoiceId' => 'ID Računa',
+			'common.depositAmount' => 'Iznos Pologa',
+			'common.landlordPhone' => 'Telefon Najmodavca',
+			'common.rentalAdvance' => 'Najam (Avans)',
+			'common.totalAmount' => 'Ukupni Iznos',
+			'common.rentAmount' => 'Iznos Najamnine',
+			'common.adminCharge' => 'Administrativna Naknada',
+			'common.editAccount' => 'Uredi Račun',
+			'common.addNewAccount' => 'Dodaj Novi Račun',
+			'common.transactionId' => 'ID Transakcije',
+			'common.transactionType' => 'Vrsta Transakcije',
+			'common.requestDate' => 'Datum Zahtjeva',
+			'common.amount' => 'Iznos',
+			'common.fee' => 'Naknada',
+			'common.paymentStatus' => 'Status Plaćanja',
+			'common.generatedTime' => 'Generirano Vrijeme',
+			'common.systemGeneratedReportHint' => ({required InlineSpan appName}) => TextSpan(children: [ const TextSpan(text: 'Ovo je izvješće generirano od strane sustava '), appName, ]), 
+			'common.withdrawHistory' => 'Povijest Isplata',
+			'common.history' => 'Povijest',
+			'common.withdrawAmount' => 'Iznos Isplate',
+			'common.availableBalance' => 'Dostupno Stanje',
+			'common.withdrawCharge' => 'Naknada za Isplatu',
+			'common.paymentMethod' => 'Metoda Plaćanja',
+			'common.requestSendSuccess' => 'Zahtjev uspješno poslan!',
+			'common.paymentReceiptSubmitSuccess' => 'Potvrda o plaćanju uspješno predana.',
+			'common.refundReason' => 'Razlog Povrata Novca',
+			'common.note' => 'Napomena',
+			'common.refundReceiveSuccess' => 'Povrat novca uspješno primljen.',
+			'common.downloadPaymentReceipt' => 'Preuzmi Potvrdu o Plaćanju',
+			'common.invoice' => 'Račun',
+			'common.selectPropertyToSeeInvoice' => 'Odaberite nekretninu da vidite broj računa...',
+			'common.bankAccName' => 'Ime Bankovnog Računa',
+			'common.bankName' => 'Naziv Banke',
+			'common.bankAccNum' => 'Broj Bankovnog Računa',
+			'common.thankYou' => 'Hvala Vam!',
+			'common.basicInfo' => 'Osnovne Informacije',
+			'common.descriptionPricing' => 'Opis i Cijene',
+			'common.contact' => 'Kontakt',
+			'common.photos' => 'Fotografije',
+			'common.successfullySubmitted' => 'Uspješno predano!',
+			'common.editProperty' => 'Uredi Nekretninu',
+			'common.addNewProperty' => 'Dodaj Novu Nekretninu',
+			'common.propertyManageRequestSuccess' => 'Vaš je oglas predan na pregled.',
+			'common.postAnotherProperty' => 'Objavi Drugu Nekretninu',
+			'common.browseYourProperty' => 'Pregledaj Svoju Nekretninu',
+			'common.stepIndicator' => ({required InlineSpan step, required InlineSpan totalSteps}) => TextSpan(children: [ const TextSpan(text: 'Korak '), step, const TextSpan(text: ' od '), totalSteps, ]), 
+			'common.whatWouldYouLikeToPost' => 'Što biste željeli objaviti?',
+			'common.category' => 'Kategorija',
+			'common.invalidCategory' => 'Nevažeća Kategorija',
+			'common.unitNumber' => 'Broj Jedinice',
+			'common.sqft' => 'kv.ft.',
+			'common.propertySizeMustBeGreaterThan0' => 'Veličina nekretnine mora biti veća od nule',
+			'common.whatAreTheFacility' => 'Koji su sadržaji?',
+			'common.whatAreTheAmenity' => 'Koje su udobnosti?',
+			'common.parkingLot' => 'Parkiralište',
+			'common.houseType' => 'Tip Kuće',
+			'common.value' => 'Vrijednost',
+			'common.unitLotSize' => 'Veličina Jedinice / Čestice',
+			'common.landSize' => 'Veličina Zemljišta',
+			'common.acres' => 'jutro(a)',
+			'common.roomSize' => 'Veličina Sobe',
+			'common.askTenantPreference' => 'Koja je vaša preferencija najmoprimca?',
+			'common.couple' => 'Par',
+			'common.describeTheProperty' => ({required String propertyType}) => 'Opišite ${propertyType}',
+			'common.adTitle' => 'Naslov Oglasa',
+			'common.minimumRentalPeriod' => 'Minimalno Razdoblje Najma',
+			'common.whatsappNumber' => '${_root.common.whatsapp} Broj',
+			'common.hideOrDisplayEmail' => 'Sakrij ili prikaži adresu e-pošte',
+			'common.thankYouForPostingProperty' => ({required String appName}) => 'Hvala Vam što ste objavili na ${appName}!',
+			'common.propertyList' => 'Popis Nekretnina',
+			'common.newInviteRent' => 'Nova Pozivnica za Najam',
+			'common.rentAgreement' => 'Ugovor o Najmu',
+			'common.rentDetails' => 'Detalji Najma',
+			'common.landlordRentInvitationPendingNote' => ({required InlineSpanBuilder note}) => TextSpan(children: [ const TextSpan(text: 'Napomena: '), note('Molimo pričekajte da najmoprimac prihvati pozivnicu.'), ]), 
+			'common.rent' => 'Najam',
+			'common.editTenant' => 'Uredi Najmoprimca',
+			'common.addNewTenant' => 'Dodaj Novog Najmoprimca',
+			'common.shareInstallLink' => 'Podijeli Poveznicu za Instalaciju',
+			'common.tenantList' => 'Popis Najmoprimaca',
+			'common.editMaintenanceRequest' => 'Uredi Zahtjev za Održavanje',
+			'common.addNewMaintenance' => 'Dodaj Novo Održavanje',
+			'common.landlordId' => 'ID Najmodavca',
+			'common.tenantAgrementUnderReviewNote' => ({required InlineSpanBuilder note}) => TextSpan(children: [ const TextSpan(text: 'Napomena '), note('Vaš je sporazum na pregledu. Molimo pričekajte dok najmodavac ne odobri vaš najam.'), ]), 
+			'common.editReview' => 'Uredi Recenziju',
+			'common.writeAReview' => 'Napiši Recenziju',
+			'common.selectRating' => 'Odaberite Ocjenu',
+			'common.enterYourOpinion' => 'Unesite Svoje Mišljenje',
+			'common.askToEnterReviewMsg' => 'Molimo unesite poruku za recenziju',
+			'common.pressBackAgainToExit' => 'Ponovno pritisnite natrag za izlaz.',
+			'common.selectPaymentMethod' => 'Odaberite Metodu Plaćanja',
+			'common.filter' => 'Filter',
+			'common.perMonth' => '/1 Mjesec',
+			'common.searchHintWithAppName' => ({required String appName}) => 'Pretražite bilo što u ${appName}...',
+			'common.propertyInfo' => 'Informacije o Nekretnini',
+			'common.units' => 'Jedinice',
+			'common.depositPeriod' => 'Razdoblje Pologa',
+			'common.facilitiesList' => 'Popis Sadržaja',
+			'common.facility' => 'Sadržaj',
+			'common.amenity' => 'Udobnost',
+			'common.amenitiesList' => 'Popis Udobnosti',
+			'common.addNewFacility' => 'Dodaj Novi Sadržaj',
+			'common.editFacility' => 'Uredi Sadržaj',
+			'common.facilityName' => 'Naziv Sadržaja',
+			'common.amenityName' => 'Naziv Udobnosti',
+			'common.addNewAmenity' => 'Dodaj Novu Udobnost',
+			'common.editAmenity' => 'Uredi Udobnost',
+			'common.family' => 'Obitelj',
+			'common.lateFee' => 'Zatezna Naknada',
+			'common.lateFeeAfterDays' => '${_root.common.lateFee} Nakon (Dana)',
+			'common.propertyPricing' => ({required String propertyType}) => 'Cijene ${propertyType}',
+			'common.thankYouSoMuchYouHaveJustPublishedYourProperty' => 'Puno vam hvala što ste upravo objavili svoju nekretninu',
+			'common.titleAndDescription' => 'Naslov i Opis',
+			'common.rentPricing' => 'Cijena Najamnine',
+			'common.step' => 'Korak',
+			'common.of' => 'OD',
+			'common.pricing' => 'Cijene',
+			'common.sameRentForAllUnit' => 'Ista najamnina za sve jedinice',
+			'common.unit' => 'jedinica',
+			'common.pleaseSelectAnUnitFirst' => 'Molimo prvo odaberite jedinicu.',
+			'common.saleAmount' => 'Iznos Prodaje',
+			'common.selectCategory' => 'Odaberite Kategoriju',
+			'common.pleaseSelectACategory' => 'Molimo odaberite kategoriju',
+			'common.pleaseEnterAdTitle' => 'Molimo unesite naslov oglasa',
+			'common.addCoverPhoto' => 'Dodaj Naslovnu Fotografiju',
+			'common.findAProperty' => 'Pronađi nekretninu',
+			'common.categories' => 'Kategorije',
+			'common.recmmendedProperties' => 'Preporučene Nekretnine',
+			'common.recentSearch' => 'Nedavna Pretraga',
+			'common.pleaseEnterYourAccountNumber' => 'Molimo unesite svoj broj računa.',
+			'common.pleaseSelectALanguageToContinue' => 'Molimo odaberite jezik za nastavak.',
+			'common.subscribe' => 'Pretplati se',
+			'common.noFacilitiesFound' => 'Nisu pronađeni sadržaji!',
+			'common.invalidLaborDetailsPleaseTryAgain' => 'Nevažeći detalji radnika, molimo pokušajte ponovo',
+			'common.maintenanceWork' => 'Radovi na održavanju',
+			'common.selectLabor' => 'Odaberite Radnika',
+			'common.enterMaintenanceCost' => 'Unesite trošak održavanja',
+			'common.pleaseEnterMaintenanceCost' => 'Molimo unesite trošak održavanja',
+			'common.writeComment' => 'Napišite komentar',
+			'common.maintenancePending' => 'Održavanje na Čekanju',
+			'common.yourEarnings' => 'Vaša Zarada',
+			'common.totalPaid' => 'Ukupno Plaćeno',
+			'common.linkANewBankAccount' => 'Poveži novi bankovni račun',
+			'common.payoutRequest' => 'Zahtjev za Isplatu',
+			'exceptions.somethingWentWrong' => 'Nešto je pošlo po zlu, molimo pokušajte ponovo',
+			'exceptions.noNidPassport' => 'Nije dostavljena slika OIB/Putovnice.',
+			'exceptions.noRentPropertyFound' => 'Nije pronađena nekretnina za najam za ovog najmoprimca.',
+			'exceptions.noPropertyFoundWithKeyWord' => 'Nije pronađena nekretnina!\nMolimo pokušajte s drugim ključnim riječima',
+			'exceptions.noSubscriptionFoundRefreshPage' => 'Nije pronađen pretplatnički plan!\nMolimo osvježite stranicu i pokušajte ponovo.',
+			'exceptions.invalidApiDataRefreshPage' => ({required String dataType}) => 'Nevažeća ${dataType} informacija! Molimo osvježite stranicu i pokušajte ponovo.',
+			'exceptions.invalidDownloadUrl' => 'Nevažeći URL za preuzimanje!',
+			'exceptions.failedToSaveFile' => ({required String error}) => 'Nije uspjelo spremanje datoteke! ${error}',
+			'exceptions.errorOpeningFile' => ({required String error}) => 'Greška pri otvaranju datoteke! ${error}',
+			'exceptions.noVehicleInfoProvided' => 'Nisu dostavljene informacije o vozilu.',
+			'exceptions.yourApplicationRejected' => 'Vaša Prijava je odbijena',
+			'exceptions.noApplicationFoundHint.template' => ({required String subject}) => 'Nije pronađena prijava!\n${subject} će biti prikazana ovdje kada bude dostupna.',
+			'exceptions.noApplicationFoundHint.subjects.tenant' => 'Vaša prijava',
+			'exceptions.noApplicationFoundHint.subjects.landlord' => 'Prijava Najmoprimca',
+			'exceptions.noPropertyFoundHint.landlordHome' => 'Nije pronađena nekretnina!\nMolimo pokušajte dodati nekretninu da je vidite ovdje.',
+			'exceptions.noPropertyFoundHint.tenantRecommended' => 'Nisu pronađene Preporučene Nekretnine\nMolimo pokušajte ponovo kasnije.',
+			'exceptions.noPropertyFoundHint.tenantAllProperty' => 'Nekretnine nisu dostupne\nMolimo pokušajte ponovo kasnije.',
+			'exceptions.noImageProvided' => 'Nije Dostavljena Slika',
+			'exceptions.noStatusMaintenantFound.landlord' => ({required Object status}) => 'Nije pronađeno ${status} održavanje.',
+			'exceptions.noStatusMaintenantFound.tenant' => 'Nije pronađeno održavanje! Možete kreirati zahtjev za održavanje da ga vidite ovdje.',
+			'exceptions.noDepositFound' => 'Nije pronađen sigurnosni polog!\nMolimo možete vidjeti sigurnosne pologe kada budu dostupni',
+			'exceptions.noRentPaymentFound' => 'Nije pronađeno plaćanje najamnine!\nMolimo možete vidjeti plaćanja najamnine kada budu dostupna',
+			'exceptions.transactionSummaryApiException' => 'Nije uspjelo dohvaćanje sažetka transakcija.',
+			'exceptions.noWithdrawRequestFound' => 'Nije pronađen zahtjev!\nMolimo pokušajte kreirati zahtjev za isplatu da ga vidite ovdje.',
+			'exceptions.withdrawRequestNotApproved' => 'Ovaj zahtjev za isplatu nije odobren!.',
+			'exceptions.nonZeroError' => 'Molimo unesite važeći iznos veći od nule.',
+			'exceptions.minAmountError' => ({required String minValue}) => 'Iznos mora biti najmanje ${minValue}.',
+			'exceptions.maxAmountError' => ({required String maxValue}) => 'Iznos ne smije prelaziti ${maxValue}.',
+			'exceptions.selectPaymentMethodHint' => 'Molimo prvo odaberite način plaćanja.',
+			'exceptions.noStatusRefundReqFound.landlord' => ({required Object status}) => 'Nije pronađen ${status} zahtjev za povrat novca!\nOvdje možete vidjeti zahtjev za povrat novca kada bude dostupan.',
+			'exceptions.noStatusRefundReqFound.tenant' => 'Nije pronađen zahtjev za povrat novca!\nMožete kreirati zahtjev za povrat novca da ga vidite ovdje.',
+			'exceptions.refundRequestHint.inTenantList' => 'Najmoprimac će odobriti povrat novca kada dobije novac natrag',
+			'exceptions.refundRequestHint.tenantReqSuccess' => 'Pregledat ćemo zahtjev za povrat novca i odobriti ga unutar 24 sata.',
+			'exceptions.oneToTenRequiredField' => ({required String value}) => 'Molimo odaberite broj ${value}',
+			'exceptions.invalidDateRange' => 'Nevažeći raspon datuma.',
+			'exceptions.valueMustBeGreaterThanZero' => ({required String value}) => '${value} mora biti veće od nule.',
+			'exceptions.editProperty.rentalChange' => 'Nekretnina za najam se mijenja. Mora biti važeća (učinkovita) samo za plaćanje najma sljedećeg mjeseca.',
+			'exceptions.editProperty.deleteOnRent' => 'Vašu nekretninu već iznajmljuje najmoprimac. Ne može se izbrisati dok se najmoprimac prvo ne ukloni',
+			'exceptions.editProperty.alreayRented' => 'Ova nekretnina je već iznajmljena. Molimo pokušajte ponovo kasnije.\nIli možete kontaktirati najmodavca za više informacija.',
+			'exceptions.rentInvitation.landlordNoRentInvitation' => 'Nije pronađena pozivnica za najam!\nMolimo pokušajte kreirati pozivnicu za najam da je vidite ovdje.',
+			'exceptions.rentInvitation.tenantNoRentInvitation' => 'Nije pronađena pozivnica za najam!\nOvdje možete vidjeti pozivnicu za najam kada bude dostupna.',
+			'exceptions.notenantFoundList' => 'Nema najmoprimaca!\nMolimo pokušajte dodati najmoprimca da ga vidite ovdje.',
+			'exceptions.noFeaturesProvided' => 'Nisu dostavljene značajke.',
+			'exceptions.noNotificationFound' => 'Nema dostupnih obavijesti.\nOvdje možete vidjeti svoju obavijest kada bude dostupna.',
+			'exceptions.noFacilitiesFound' => 'Nisu pronađeni sadržaji.',
+			'exceptions.noAmenitiesFound' => 'Nisu pronađene udobnosti!',
+			'exceptions.noLaborFound' => 'Nije pronađen radnik\nMolimo pokušajte ponovo kasnije.',
+			'exceptions.areYouSureYouWantToRemoveThisUnit' => 'Jeste li sigurni da želite ukloniti ovu jedinicu?',
+			'prompt.logout.title' => _root.common.logout,
+			'prompt.logout.message' => 'Jeste li sigurni da se želite odjaviti?',
+			'prompt.application.rejectTitle' => 'Zašto odbijate ovu prijavu?',
+			'prompt.application.applicationSent.successfully' => 'Prijava uspješno poslana!',
+			'prompt.application.applicationSent.sucessDescription' => 'Ovu prijavu možete vidjeti na svom popisu prijava',
+			'prompt.labor.delete.title' => 'Izbrisati Radnika?',
+			'prompt.labor.delete.description' => 'Jeste li sigurni da želite izbrisati ovog radnika?',
+			'prompt.maintenanceRequest.rejectTitle' => 'Zašto je ovaj zahtjev odbijen?',
+			'prompt.maintenanceRequest.processTitle' => 'Jeste li sigurni da obrađujete ovaj Zahtjev za Održavanje?',
+			'prompt.maintenanceRequest.completeTitle' => 'Posao završen?',
+			'prompt.withdrawMethod.deleteTitle' => 'Izbrisati Metodu Isplate?',
+			'prompt.withdrawMethod.deleteDescription' => 'Jeste li sigurni da želite izbrisati ovu metodu isplate?',
+			'prompt.unsavedChanges.title' => 'Jeste li sigurni da se želite vratiti?',
+			'prompt.unsavedChanges.message' => 'Promijenjena polja neće biti spremljena!',
+			'prompt.property.delete.title' => 'Izbrisati Nekretninu?',
+			'prompt.property.delete.message' => 'Jeste li sigurni da želite izbrisati ovu nekretninu?',
+			'prompt.rentInvitation.landlordApprove.title' => 'Jeste li sigurni da želite odobriti ovaj najam?',
+			'prompt.rentInvitation.landlordApprove.description' => 'Provjerite jeste li pregledali ugovor koji je potpisao najmoprimac.',
+			'prompt.rentInvitation.tenantAccept.title' => 'Jeste li sigurni da želite prihvatiti ovu pozivnicu?',
+			'prompt.rentInvitation.tenantAccept.description' => 'Provjerite jeste li preuzeli PDF datoteku sporazuma!',
+			'prompt.sessionExpired.title' => 'Sesija istekla',
+			'prompt.sessionExpired.message' => 'Vaša sesija je istekla. Molimo prijavite se ponovo',
+			'prompt.sessionExpired.action' => 'Prijavi se',
+			'prompt.noInternet.title' => 'Nema Internetske Veze',
+			'prompt.noInternet.message' => 'Molimo provjerite svoju Wi-Fi ili mobilnu mrežnu vezu i pokušajte ponovo',
+			'prompt.noInternet.action' => 'Pokušaj Ponovo',
+			'prompt.permissionHandler.title' => 'Dopuštenje potrebno!',
+			'prompt.permissionHandler.message' => 'Morate dodijeliti dopuštenja u postavkama aplikacije. Želite li sada otvoriti postavke?',
+			'prompt.imagePicker.title' => 'Odaberite Opciju',
+			'prompt.imagePicker.gallery' => 'Galerija',
+			'prompt.imagePicker.camera' => 'Kamera',
+			'prompt.verificationDialog.title' => 'Potvrdite Svoju E-poštu',
+			'prompt.verificationDialog.message' => 'Poslali smo e-poštu s kodom za potvrdu',
+			'prompt.verificationDialog.messageWithEmail' => ({required String? email}) => '${_root.prompt.verificationDialog.message} na ${email}',
+			'prompt.notification.clearTitle' => 'Izbrisati obavijesti?',
+			'prompt.notification.clearMessage' => 'Jeste li sigurni da želite izbrisati sve obavijesti?',
+			'prompt.genericDeletePrompt.title' => ({required String item}) => 'Želite li izbrisati ovaj ${item}',
+			'prompt.subscriptionModal.title' => 'Pretplata Istekla!',
+			'prompt.subscriptionModal.message' => 'Molimo pretplatite se za nastavak.',
+			'form.fullName.label' => _root.common.fullName,
+			'form.fullName.hint' => 'Unesite ${_root.common.fullName}',
+			'form.fullName.errors.required' => 'Molimo unesite svoje ${_root.common.fullName}',
+			'form.email.label' => _root.common.email,
+			'form.email.hint' => 'Unesite svoju ${_root.common.email}',
+			'form.email.errors.required' => 'Molimo unesite svoju ${_root.common.email} adresu',
+			'form.email.errors.invalid' => '⦸ Nevažeća E-pošta, Molimo Pokušajte Ponovo',
+			'form.password.label' => _root.common.password,
+			'form.password.hint' => '* * * * * * * *',
+			'form.password.errors.required' => 'Molimo unesite svoju ${_root.common.password}',
+			'form.password.errors.minLength' => ({required Object count}) => 'Lozinka mora imati najmanje ${count} znakova!',
+			'form.confirmPassword.label' => 'Potvrdi ${_root.common.password}',
+			'form.confirmPassword.hint' => '* * * * * * * *',
+			'form.confirmPassword.errors.required' => 'Molimo unesite svoju ${_root.common.password}',
+			'form.confirmPassword.errors.notMatched' => 'Potvrda lozinke se ne podudara!',
+			'form.mobileNumber.label' => _root.common.mobileNumber,
+			'form.mobileNumber.hint' => '(+60) 555-0123',
+			'form.mobileNumber.errors.required' => 'Molimo unesite svoj ${_root.common.mobileNumber}',
+			'form.address1.label' => '${_root.common.address} 1',
+			'form.address1.hint' => 'Kućni broj i naziv ulice',
+			'form.address1.errors.required' => 'Molimo unesite svoju ${_root.form.address1.label}',
+			'form.address2.label' => '${_root.common.address} 2',
+			'form.address2.hint' => 'Stan, apartman, jedinica, itd.',
+			'form.address2.errors.required' => 'Molimo unesite svoju ${_root.form.address2.label}',
+			'form.postalCode.label' => _root.common.postalCode,
+			'form.postalCode.hint' => 'Unesite ${_root.common.postalCode}',
+			'form.postalCode.errors.required' => 'Molimo unesite svoj ${_root.common.postalCode}',
+			'form.city.label' => _root.common.city,
+			'form.city.hint' => 'Unesite naziv ${_root.common.city}.',
+			'form.city.errors.required' => 'Molimo unesite naziv svog ${_root.common.city}.',
+			'form.state.label' => _root.common.state,
+			'form.state.hint' => 'Unesite naziv ${_root.common.state}.',
+			'form.state.errors.required' => 'Molimo unesite naziv svoje ${_root.common.state}.',
+			'form.country.label' => _root.common.country,
+			'form.country.hint' => 'Odaberite ${_root.common.country}.',
+			'form.country.errors.required' => 'Molimo odaberite svoju ${_root.common.country}',
+			'form.otp.errors.required' => 'Molimo unesite OTP.',
+			'form.otp.errors.invalid' => 'Molimo unesite ispravan OTP.',
+			'form.title.label' => 'Naslov',
+			'form.title.hint' => 'Unesite naslov',
+			'form.title.errors.required' => 'Molimo unesite naslov',
+			'form.date.label' => ({required String label}) => '${label}',
+			'form.date.hint' => ({required String label}) => 'Odaberite ${_root.form.date.label(label: label)}',
+			'form.date.errors.required' => ({required String label}) => 'Molimo odaberite ${_root.form.date.label(label: label)}',
+			'form.reason.label' => 'Razlog',
+			'form.reason.hint' => 'Unesite razlog',
+			'form.reason.errors.required' => 'Molimo unesite razlog',
+			'form.withdrawMethod.label' => _root.common.withdrawMethod,
+			'form.withdrawMethod.hint' => 'Odaberite ${_root.common.withdrawMethod}',
+			'form.withdrawMethod.errors.required' => 'Molimo odaberite ${_root.common.withdrawMethod}',
+			'form.fileField.label' => ({required String label}) => '${label}',
+			'form.fileField.hint' => ({required String label}) => 'Učitaj ${label}',
+			'form.fileField.errors.required' => ({required String label}) => 'Molimo odaberite ${label}',
+			'form.note.label' => ({required String note}) => '${note}',
+			'form.note.hint' => ({required String note}) => 'Unesite ${_root.form.note.label(note: note)}',
+			'form.note.errors.required' => ({required String note}) => 'Molimo unesite ${_root.form.note.label(note: note)}',
+			'form.gender.label' => _root.common.gender,
+			'form.gender.hint' => 'Odaberite ${_root.common.gender}',
+			'form.gender.errors.required' => 'Molimo odaberite ${_root.common.gender}',
+			'form.anyField.label' => ({required String label}) => '${label}',
+			'form.anyField.hint' => ({required String label}) => 'Unesite ${_root.form.anyField.label(label: label)}',
+			'form.anyField.errors.required' => ({required String label}) => 'Molimo unesite ${_root.form.anyField.label(label: label)}',
+			'form.anyField.errors.invalid' => ({required String label}) => 'Molimo unesite važeći ${_root.form.anyField.label(label: label)}',
+			'form.anyDropdown.label' => ({required String label}) => '${label}',
+			'form.anyDropdown.hint' => ({required String label}) => 'Odaberite ${_root.form.anyDropdown.label(label: label)}',
+			'form.anyDropdown.errors.required' => ({required String label}) => 'Molimo odaberite ${_root.form.anyDropdown.label(label: label)}',
+			'form.anyDropdown.errors.invalid' => ({required String label}) => 'Molimo odaberite važeći ${_root.form.anyDropdown.label(label: label)}',
+			'action.next' => 'Dalje',
+			'action.getStarted' => 'Započnite',
+			'action.skip' => 'Preskoči',
+			'action.select' => 'Odaberi',
+			'action.save' => 'Spremi',
+			'action.signIn' => 'Prijavi se',
+			'action.signUp' => 'Registriraj se',
+			'action.kContinue' => 'Nastavi',
+			'action.clearAll' => 'Očisti Sve',
+			'action.cancelRenting' => _root.common.cancelRenting,
+			'action.send' => 'Pošalji',
+			'action.pay' => 'Plati',
+			'action.remove' => 'Ukloni',
+			'action.goBack' => 'Idi Natrag',
+			'action.buyNow' => 'Kupi Sada',
+			_ => null,
+		} ?? switch (path) {
+			'action.no' => 'Ne',
+			'action.open' => 'Otvori',
+			'action.addProperty' => 'Dodaj Nekretninu',
+			'action.process' => 'Obrađuj',
+			'action.approve' => 'Odobri',
+			'action.reject' => 'Odbij',
+			'action.viewRent' => 'Prikaži Najam',
+			'action.openNavigationMenu' => 'Otvori navigacijski izbornik',
+			'action.seeAll' => 'Vidi Sve',
+			'action.update' => 'Ažuriraj',
+			'action.printTransaction' => 'Ispiši Transakciju',
+			'action.payoutRequest' => 'Zahtjev za Isplatu',
+			'action.addNew' => '+ Dodaj Novo',
+			'action.sendRequest' => 'Pošalji Zahtjev',
+			'action.print' => 'Ispiši',
+			'action.requestForRefund' => 'Zahtjev za Povrat Novca',
+			'action.previous' => 'Prethodno',
+			'action.delete' => 'Izbriši',
+			'action.applyProperty' => 'Prijavi se za Nekretninu',
+			'action.viewApplication' => 'Prikaži Prijavu',
+			'action.inviteTenant' => 'Pozovi Najmoprimca',
+			'action.inviteRent' => 'Pozovi na Najam',
+			'action.cancel' => 'Otkaži',
+			'action.accept' => 'Prihvati',
+			'action.submit' => 'Predaj',
+			'action.yes' => 'Da',
+			'action.okay' => 'U redu',
+			'action.confirm' => 'Potvrdi',
+			'action.apply' => 'Primijeni',
+			'action.reset' => 'Poništi',
+			'action.retry' => 'Pokušaj Ponovo',
+			'action.viewAll' => 'Prikaži Sve',
+			'action.addMore' => 'Dodaj Još',
+			'action.done' => 'Gotovo',
+			'pages.language.appbarTitle' => '${_root.action.select} ${_root.common.language}',
+			'pages.onboard.onboardData.data1.title' => 'Pronađite Svoju Nekretninu',
+			'pages.onboard.onboardData.data1.description' => 'Pojednostavili smo pronalazak mjesta koje odgovara vašem životu — bilo da se radi o sobi, stanu ili kući.',
+			'pages.onboard.onboardData.data2.title' => 'Stan u Gradu',
+			'pages.onboard.onboardData.data2.description' => 'Štedimo vam vrijeme brzim spajanjem s savršenom nekretninom prije nego što nestane, tako da možete uživati u svom novom domu, ili besplatno oglasiti vlastitu.',
+			'pages.onboard.onboardData.data3.title' => 'Vaš Udoban Dom',
+			'pages.onboard.onboardData.data3.description' => 'Ako tražite mjesto za život, pogledajte naše kuće za najam. Imamo širok izbor kuća diljem zemlje koje možete odabrati.',
+			'pages.signIn.title' => 'Dobrodošli Natrag',
+			'pages.signIn.subtitle' => 'Prijavite se sada za početak nevjerojatnog putovanja.',
+			'pages.signIn.extra.rememberMe' => 'Zapamti Me',
+			'pages.signIn.extra.signUpNavigator' => ({required InlineSpanBuilder getStarted}) => TextSpan(children: [ const TextSpan(text: 'Nemate račun? '), getStarted(_root.action.getStarted), ]), 
+			'pages.signIn.extra.forgotPassword' => '${_root.common.forgotPassword}?',
+			'pages.forgotPassword.title' => 'Zaboravljena lozinka',
+			'pages.forgotPassword.subtitle' => 'Unesite svoju e-mail adresu za oporavak lozinke.',
+			'pages.otpVerification.title' => 'Potvrda',
+			'pages.otpVerification.subtitle' => ({required String email}) => '6-znamenkasti PIN poslan je na vašu e-mail adresu. ${email}',
+			'pages.otpVerification.extra.codeResend.codeSendIn' => ({required Object minutes, required Object seconds}) => 'Kod je poslan za ${minutes}:${seconds}',
+			'pages.otpVerification.extra.codeResend.resendCode' => ({required InlineSpanBuilder resendCode}) => TextSpan(children: [ const TextSpan(text: ' '), resendCode('Ponovno pošalji kod'), const TextSpan(text: ' '), ]), 
+			'pages.resetPassword.title' => 'Resetiraj lozinku',
+			'pages.resetPassword.subtitle' => 'Resetirajte svoju lozinku za oporavak i prijavu na svoj račun',
+			'pages.resetPassword.extra.dialog.title' => 'Uspješno promijenjeno!',
+			'pages.resetPassword.extra.dialog.subtitle' => 'Prijavite se s novom lozinkom.\n Preusmjeravamo vas na Prijavu...',
+			'pages.signUp.title' => 'Kreiraj Račun',
+			'pages.signUp.subtitle' => 'Registrirajte se sada za početak nevjerojatnog putovanja',
+			'pages.signUp.extra.signInNavigator' => ({required InlineSpanBuilder signIn}) => TextSpan(children: [ const TextSpan(text: 'Imate račun? '), signIn(_root.action.signIn), ]), 
+			'pages.welcome.title' => 'Tko ste vi?',
+			'pages.welcome.subtitle' => 'Molimo odaberite opciju ispod.',
+			'pages.welcome.extra.landlordTag' => 'Upravljajte vlastitim nekretninama',
+			'pages.welcome.extra.tenantTag' => 'Prijavite se na svoj račun za najam',
+			'pages.aboutUs.appbarTitle' => _root.common.aboutUs,
+			'pages.termsAndConditions.appbarTitle' => _root.common.termsAndConditions,
+			'pages.notificationList.appbarTitle' => 'Obavijesti',
+			'pages.contactUs.appbarTitle' => _root.common.contactUs,
+			'pages.contactUs.extra.messageHint' => 'Poruka...',
+			'pages.cancelRenting.appbarTitle' => _root.common.cancelRenting,
+			'pages.cancelRenting.title' => 'Zašto ${_root.common.cancelRenting}?',
+			'pages.cancelRenting.form.reason.hint' => 'Napiši razlog',
+			'pages.cancelRenting.form.reason.errors.required' => 'Molimo unesite razlog za otkazivanje najma',
+			'pages.invoiceDetails.appbarTitle' => _root.common.viewDetails,
+			'pages.offlinePayment.appbarTitle' => 'Izvanmrežno Plaćanje',
+			'pages.offlinePayment.form.paymentNote.label' => 'Napomena o Plaćanju (${_root.common.optional})',
+			'pages.offlinePayment.form.paymentNote.hint' => 'Unesite neki tekst...',
+			'pages.offlinePayment.extra.payAmount' => ({required InlineSpan amount}) => TextSpan(children: [ const TextSpan(text: 'Iznos Plaćanja: '), amount, ]), 
+			'pages.offlinePayment.extra.accountHolderName' => 'Ime Vlasnika Računa',
+			'pages.offlinePayment.extra.accountNumber' => 'Broj Računa',
+			'pages.offlinePayment.extra.swiftCode' => 'SWIFT Kod',
+			'pages.offlinePayment.extra.branch' => 'Poslovnica',
+			'pages.offlinePayment.extra.fileTypeHint' => ({required InlineSpanBuilder fileType, required InlineSpanBuilder fileSize}) => TextSpan(children: [ const TextSpan(text: 'Odaberite samo '), fileType('JPG, PNG,PDF'), const TextSpan(text: ' Ili '), fileType('DOC'), const TextSpan(text: ' format datoteke. Veličina datoteke '), fileSize('2000 KB'), ]), 
+			'pages.paymentStatus.success.actionButton' => 'Prikaži Račun',
+			'pages.paymentStatus.success.title' => _root.common.thankYou,
+			'pages.paymentStatus.success.description' => 'Pregledat ćemo plaćanje i odobriti ga unutar 24 sata.',
+			'pages.paymentStatus.fail.actionButton' => 'Pokušaj Ponovo',
+			'pages.paymentStatus.fail.title' => 'Ups! Plaćanje Nije Uspjelo',
+			'pages.paymentStatus.fail.description' => 'Vaša transakcija nije uspjela zbog tehničke pogreške.',
+			'pages.propertyDetails.extra.landlord' => ({required InlineSpan landlordName}) => TextSpan(children: [ TextSpan(text: '${_root.common.landlord}: '), landlordName, ]), 
+			'pages.propertyDetails.extra.ratingReviews' => ({required InlineSpan rating, required InlineSpanBuilder reviews}) => TextSpan(children: [ rating, const TextSpan(text: ' '), reviews(_root.common.reviews), ]), 
+			'pages.propertyDetails.extra.features' => ({required InlineSpanBuilder fa}) => TextSpan(children: [ const TextSpan(text: 'Značajke '), fa('(Sadržaji i Udobnosti)'), ]), 
+			'pages.propertyDetails.extra.selectRentalPeriod' => 'Odaberite Razdoblje Najma',
+			'pages.propertyDetails.extra.writeAReview' => '+ Napišite recenziju',
+			'pages.search.appbarTitle' => 'Pretraživanje',
+			'pages.search.extra.hint' => 'Pretražite parcele, stanove, sobe...',
+			'pages.search.extra.noRecentSearch' => 'Nemate nedavnih pretraživanja.',
+			'pages.subscriptionPlan.appbarTitle' => 'Odaberite Svoj Plan',
+			'pages.subscriptionPlan.extra.subscriptionPaymentSuccess' => 'Plaćanje pretplate uspješno.\nSada možete pristupiti pretplaćenim značajkama.',
+			'pages.landlordMaintenanceReport.totalMaintenanceCost' => ({required InlineSpan amount}) => TextSpan(children: [ const TextSpan(text: 'Ukupni Trošak Održavanja: '), amount, ]), 
+			'pages.landlordMaintenanceReport.maintenancePending' => '${_root.common.maintenance} ${_root.enums.maintenanceStatus.pending}',
+			'pages.landlordMaintenanceReport.maintenanceProcessing' => '${_root.common.maintenance} ${_root.enums.maintenanceStatus.processing}',
+			'pages.landlordMaintenanceReport.maintenanceCompleted' => '${_root.common.maintenance} ${_root.enums.maintenanceStatus.completed}',
+			'pages.landlordMaintenanceReport.maintenanceRejected' => '${_root.common.maintenance} ${_root.enums.maintenanceStatus.rejected}',
+			'enums.propertyStatus.allProperty' => 'Sve Nekretnine',
+			'enums.propertyStatus.pending' => 'Na čekanju',
+			'enums.propertyStatus.active' => 'Aktivno',
+			'enums.propertyStatus.inactive' => 'Neaktivno',
+			'enums.propertyStatus.rejected' => 'Odbijeno',
+			'enums.propertyType.rent' => 'Najam',
+			'enums.propertyType.sale' => 'Prodaja',
+			'enums.propertyCategory.apartment' => 'Stan',
+			'enums.propertyCategory.house' => 'Kuća',
+			'enums.propertyCategory.commercial' => 'Poslovno',
+			'enums.propertyCategory.land' => 'Zemljište',
+			'enums.propertyCategory.room' => 'Soba',
+			'enums.propertyCategory.unitOrFlat' => 'Jedinica / Stan',
+			'enums.propertyCategory.bungalow' => 'Bungalov',
+			'enums.propertyCategory.plot' => 'Parcela',
+			'enums.applicationStatus.all' => 'Sve',
+			'enums.applicationStatus.pending' => 'Na čekanju',
+			'enums.applicationStatus.processing' => 'U obradi',
+			'enums.applicationStatus.approved' => 'Odobreno',
+			'enums.applicationStatus.rejected' => 'Odbijeno',
+			'enums.myRentStatus.pending' => 'Na čekanju',
+			'enums.myRentStatus.processing' => 'U obradi',
+			'enums.myRentStatus.active' => 'Aktivno',
+			'enums.myRentStatus.expired' => 'Isteklo',
+			'enums.myRentStatus.cancelled' => 'Otkazano',
+			'enums.maintenanceStatus.pending' => 'Na čekanju',
+			'enums.maintenanceStatus.processing' => 'U obradi',
+			'enums.maintenanceStatus.rejected' => 'Odbijeno',
+			'enums.maintenanceStatus.completed' => 'Završeno',
+			'enums.tenantProfileType.privateIndividual' => 'Privatno (Pojedinac)',
+			'enums.tenantProfileType.company' => 'Tvrtka',
+			'enums.tenantType.newTenant' => 'Novi Najmoprimac',
+			'enums.tenantType.activeTenant' => 'Aktivan Najmoprimac',
+			'enums.tenantType.expiredTenant' => 'Istekao Najmoprimac',
+			'enums.paymentStatus.all' => 'Sve',
+			'enums.paymentStatus.pending' => 'Na čekanju',
+			'enums.paymentStatus.paid' => 'Plaćeno',
+			'enums.paymentStatus.unpaid' => 'Neplaćeno',
+			'enums.paymentStatus.rejected' => 'Odbijeno',
+			'enums.paymentStatus.refund' => 'Povrat novca',
+			'enums.paymentOptions.onlinePayment' => 'Online Plaćanje',
+			'enums.paymentOptions.offlinePayment' => 'Izvanmrežno Plaćanje',
+			'enums.paymentType.securityDeposit' => 'Sigurnosni Polog',
+			'enums.paymentType.rentPayment' => 'Plaćanje Najamnine',
+			'enums.paymentType.subscription' => 'Pretplata',
+			'enums.gender.male' => 'Muški',
+			'enums.gender.female' => 'Ženski',
+			'enums.gender.other' => 'Ostalo',
+			'enums.ecRelation.wife' => 'Supruga',
+			'enums.ecRelation.parent' => 'Roditelj',
+			'enums.ecRelation.friend' => 'Prijatelj',
+			'enums.ecRelation.brother' => 'Brat',
+			'enums.ecRelation.sister' => 'Sestra',
+			'enums.ecRelation.child' => 'Dijete',
+			'enums.vehicleType.car' => 'Automobil',
+			'enums.vehicleType.motorcycles' => 'Motocikli',
+			'enums.vehicleType.lorry' => 'Kamion',
+			'enums.sortBy.lowToHigh' => 'Nisko prema Visokom',
+			'enums.sortBy.highToLow' => 'Visoko prema Niskom',
+			'enums.residentialType.flat' => 'Stan (Flat)',
+			'enums.residentialType.apartment' => 'Apartman',
+			'enums.residentialType.condominium' => 'Etažni Vlasnički Stan',
+			'enums.residentialType.serviceResidence' => 'Servisirani Smještaj',
+			'enums.residentialType.studio' => 'Garsonijera',
+			'enums.residentialType.duplex' => 'Dvoetažni Stan',
+			'enums.residentialType.townhouseCondo' => 'Kuća u Nizu (Condo)',
+			'enums.residentialType.condo' => 'Etažni Stan / Servisirani Smještaj / Penthouse',
+			'enums.residentialType.house' => 'Kuće',
+			'enums.residentialType.shoplot' => 'Poslovni Prostor',
+			'enums.residentialType.sharing' => 'Dijeljenje kuće / stana',
+			'enums.residentialType.others' => 'Ostalo',
+			'enums.floorRange.high' => 'Visoko',
+			'enums.floorRange.medium' => 'Srednje',
+			'enums.floorRange.low' => 'Nisko',
+			'enums.furnishings.fullyFurnished' => 'Potpuno Namješteno',
+			'enums.furnishings.partiallyFurnished' => 'Djelomično Namješteno',
+			'enums.furnishings.notFurnished' => 'Nenamješteno',
+			'enums.commercialPropertyType.officeSpace' => 'Uredski prostor',
+			'enums.commercialPropertyType.retailSpace' => 'Maloprodajni prostor',
+			'enums.commercialPropertyType.shopLot' => 'Poslovni prostor (Shop lot)',
+			'enums.commercialPropertyType.warehouseFactory' => 'Skladište / Tvornica',
+			'enums.commercialPropertyType.hotelResort' => 'Hotel / Odmaralište',
+			'enums.commercialPropertyType.sofo' => 'SOFO (Mali ured, Fleksibilni ured)',
+			'enums.commercialPropertyType.soho' => 'SOHO (Mali ured, Kućni ured)',
+			'enums.commercialPropertyType.sovo' => 'SOVO (Mali ured, Uredski prostor)',
+			'enums.commercialPropertyType.others' => 'Ostalo',
+			'enums.landPropertyType.residential' => 'Stambeno',
+			'enums.landPropertyType.industrial' => 'Industrijsko',
+			'enums.landPropertyType.agricultural' => 'Poljoprivredno',
+			'enums.landPropertyType.commercial' => 'Poslovno',
+			'enums.landPropertyType.mixedDevelopment' => 'Mješoviti Razvoj',
+			'enums.landPropertyType.others' => 'Ostalo',
+			'enums.minimumRentalPeriod.sixMonths' => '6 Mjeseci',
+			'enums.minimumRentalPeriod.oneYear' => '1 Godina',
+			'enums.minimumRentalPeriod.oneAndHalfYears' => '1.5 Godina',
+			'enums.minimumRentalPeriod.twoYears' => '2 Godine',
+			'enums.minimumRentalPeriod.twoAndHalfYears' => '2.5 Godina',
+			'enums.dropdownDateFilter.daily' => 'Dnevno',
+			'enums.dropdownDateFilter.weekly' => 'Tjedno',
+			'enums.dropdownDateFilter.monthly' => 'Mjesečno',
+			'enums.dropdownDateFilter.yearly' => 'Godišnje',
+			'enums.dropdownDateFilter.custom' => 'Prilagođeno',
+			'enums.bungalowType.modern' => 'Moderno',
+			'enums.bungalowType.cottage' => 'Vikendica',
+			'enums.bungalowType.luxury' => 'Luksuzno',
+			'enums.bungalowType.ecoSmart' => 'Eko / Pametno',
+			'enums.bungalowType.beachSide' => 'Uz Plažu',
+			'enums.bungalowType.others' => 'Ostalo',
+			_ => null,
+		};
 	}
 }
-

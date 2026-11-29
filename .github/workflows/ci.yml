@@ -56,7 +56,7 @@ jobs:
           echo "OK: no signing material committed"
 
       - name: Install dependencies
-        run: flutter pub get
+        run: flutter pub get --enforce-lockfile
 
       - name: Setup FVM
         run: |

@@ -5,9 +5,9 @@ dependency_overrides:
   searchfield:
     git:
       url: https://github.com/iamtoricool/searchfield.git
-      ref: fix-issue-248
+      ref: 80038fd6d7e9c17a351263de68949cc761bb33e7
   # Fork con cambios no publicados.
   country_code_picker:
     git:
       url: https://github.com/mdshakilmia22/CountryCodePicker.git
-      ref: main
+      ref: 6855a733fe5be3df038ca1c0f5361be1d1003ad0

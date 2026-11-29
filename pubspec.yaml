@@ -12,57 +12,57 @@ dependencies:
   flutter_localizations: 
     sdk: flutter
     
-  auto_route: ^10.1.2
-  google_fonts: ^6.3.0
+  auto_route: ^10.3.0
+  google_fonts: ^6.3.3
   fdevs_fitkit: ^0.0.1+3
-  shared_preferences: ^2.5.3
+  shared_preferences: ^2.5.5
   flutter_secure_storage: ^9.2.4
   flutter_riverpod: ^2.6.1
   ionicons: ^0.2.2
   flutter_animate: ^4.5.2
-  flag: ^7.0.0
+  flag: ^7.1.0
   icons_plus: ^5.0.0
   pinput: ^5.0.1
   iconly: ^1.0.1
-  image_picker: ^1.2.0
+  image_picker: ^1.2.2
   dropdown_button2: ^2.3.9
   dotted_border: ^3.1.0
   country_code_picker: ^3.3.0
   # stylish_bottom_bar: ^1.1.0
   flutter_feather_icons: ^2.0.0+1
-  dio: ^5.7.0
+  dio: ^5.11.1
   pretty_dio_logger: ^1.4.0
   intl: ^0.20.2
-  file_picker: ^10.3.1
+  file_picker: ^10.3.10
   path: ^1.9.1
   flutter_slidable: ^4.0.0
-  fl_chart: ^1.0.0
+  fl_chart: ^1.3.2
   searchfield: ^1.3.3
   flutter_rating_bar: ^4.0.1
-  flutter_widget_from_html: ^0.17.1
+  flutter_widget_from_html: ^0.17.4
   flutter_chat_bubble: ^2.0.2
   photo_view: ^0.15.0
-  open_file: ^3.5.10
+  open_file: ^3.5.11
   collection: ^1.19.1
   proper_filesize: ^1.0.2
-  slang: ^4.8.1
-  slang_flutter: ^4.8.0
+  slang: ^4.19.2
+  slang_flutter: ^4.19.0
   recase: ^4.1.0
   url_launcher: ^6.3.2
   stylish_bottom_bar:
     git: 
       url: https://github.com/iamtoricool/stylish_bottom_bar
-      ref: master
-  lottie: ^3.3.1
-  skeletonizer: ^2.1.0+1
-  universal_image: ^1.0.11
+      ref: 6561f211a36a39579379190c31a4ff6fb83b3c68
+  lottie: ^3.3.3
+  skeletonizer: ^2.1.3
+  universal_image: ^1.0.12
   form_builder_validators: ^11.2.0
-  connectivity_plus: ^7.0.0
+  connectivity_plus: ^7.3.1
   infinite_scroll_pagination: ^4.1.0
-  equatable: ^2.0.7
+  equatable: ^2.1.0
   path_provider: ^2.1.5
-  permission_handler: ^12.0.0+1
-  device_info_plus: ^12.2.0
+  permission_handler: ^12.0.3
+  device_info_plus: ^12.4.0
   flutter_inappwebview: ^6.1.5
 
 dev_dependencies:
@@ -70,10 +70,10 @@ dev_dependencies:
     sdk: flutter
 
   flutter_lints: ^6.0.0
-  auto_route_generator: ^10.2.4
-  build_runner: ^2.7.0
+  auto_route_generator: ^10.3.1
+  build_runner: ^2.15.1
   flutter_launcher_icons: ^0.14.4
-  rename_app: ^1.6.5
+  rename_app: ^1.6.7
   change_app_package_name: ^1.5.0
   mocktail: ^1.0.5
 
@@ -83,14 +83,6 @@ flutter_launcher_icons:
   image_path: "assets/icons/app_icon.png"
   min_sdk_android: 21
 
-# Overrides documentados en docs/dependency-overrides.md
-# Nota: pubspec_overrides.yaml tiene precedencia sobre esta sección.
-dependency_overrides:
-  # Posiblemente inactivo mientras exista pubspec_overrides.yaml; a confirmar en P0-11.
-  intl: ^0.18.1
-  # Override redundante (igual a la dependencia); posiblemente inactivo.
-  collection: ^1.19.1
-  
 flutter:
   uses-material-design: true
 

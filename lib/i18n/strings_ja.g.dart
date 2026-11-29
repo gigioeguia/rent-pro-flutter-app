@@ -3,6 +3,7 @@
 ///
 // coverage:ignore-file
 // ignore_for_file: type=lint, unused_import
+// dart format off
 
 import 'package:flutter/widgets.dart';
 import 'package:intl/intl.dart';
@@ -10,25 +11,26 @@ import 'package:slang/generated.dart';
 import 'strings.g.dart';
 
 // Path: <root>
-class TranslationsJa implements Translations {
+class TranslationsJa with BaseTranslations<AppLocale, Translations> implements Translations {
 	/// You can call this constructor and build your own translation instance of this locale.
 	/// Constructing via the enum [AppLocale.build] is preferred.
 	TranslationsJa({Map<String, Node>? overrides, PluralResolver? cardinalResolver, PluralResolver? ordinalResolver, TranslationMetadata<AppLocale, Translations>? meta})
 		: assert(overrides == null, 'Set "translation_overrides: true" in order to enable this feature.'),
-		  $meta = meta ?? TranslationMetadata(
+		  _meta = meta ?? TranslationMetadata(
 		    locale: AppLocale.ja,
 		    overrides: overrides ?? {},
 		    cardinalResolver: cardinalResolver,
 		    ordinalResolver: ordinalResolver,
 		  ) {
-		$meta.setFlatMapFunction(_flatMapFunction);
+		_meta.setFlatMapFunction(_flatMapFunction);
 	}
 
 	/// Metadata for the translations of <ja>.
-	@override final TranslationMetadata<AppLocale, Translations> $meta;
+	final TranslationMetadata<AppLocale, Translations> _meta;
+	@override TranslationMetadata<AppLocale, Translations> get $meta => _meta;
 
 	/// Access flat map
-	@override dynamic operator[](String key) => $meta.getTranslation(key);
+	@override dynamic operator[](String key) => _meta.getTranslation(key);
 
 	late final TranslationsJa _root = this; // ignore: unused_field
 
@@ -36,18 +38,18 @@ class TranslationsJa implements Translations {
 	TranslationsJa $copyWith({TranslationMetadata<AppLocale, Translations>? meta}) => TranslationsJa(meta: meta ?? this.$meta);
 
 	// Translations
-	@override late final _TranslationsCommonJa common = _TranslationsCommonJa._(_root);
-	@override late final _TranslationsExceptionsJa exceptions = _TranslationsExceptionsJa._(_root);
-	@override late final _TranslationsPromptJa prompt = _TranslationsPromptJa._(_root);
-	@override late final _TranslationsFormJa form = _TranslationsFormJa._(_root);
-	@override late final _TranslationsActionJa action = _TranslationsActionJa._(_root);
-	@override late final _TranslationsPagesJa pages = _TranslationsPagesJa._(_root);
-	@override late final _TranslationsEnumsJa enums = _TranslationsEnumsJa._(_root);
+	@override late final _Translations$common$ja common = _Translations$common$ja._(_root);
+	@override late final _Translations$exceptions$ja exceptions = _Translations$exceptions$ja._(_root);
+	@override late final _Translations$prompt$ja prompt = _Translations$prompt$ja._(_root);
+	@override late final _Translations$form$ja form = _Translations$form$ja._(_root);
+	@override late final _Translations$action$ja action = _Translations$action$ja._(_root);
+	@override late final _Translations$pages$ja pages = _Translations$pages$ja._(_root);
+	@override late final _Translations$enums$ja enums = _Translations$enums$ja._(_root);
 }
 
 // Path: common
-class _TranslationsCommonJa implements TranslationsCommonEn {
-	_TranslationsCommonJa._(this._root);
+class _Translations$common$ja implements Translations$common$en {
+	_Translations$common$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
@@ -123,7 +125,7 @@ class _TranslationsCommonJa implements TranslationsCommonEn {
 	@override String get optional => '任意';
 	@override String get nomineeName => '${_root.common.nominee} ${_root.common.name}';
 	@override String get nomineeEmail => '${_root.common.nominee} ${_root.common.email}';
-	@override late final _TranslationsCommonNomineeMobileJa nomineeMobile = _TranslationsCommonNomineeMobileJa._(_root);
+	@override late final _Translations$common$nomineeMobile$ja nomineeMobile = _Translations$common$nomineeMobile$ja._(_root);
 	@override String get emergencyContact => '緊急連絡先';
 	@override String get relation => '関係';
 	@override String get relationWith => '${_root.common.relation} との関係';
@@ -135,9 +137,9 @@ class _TranslationsCommonJa implements TranslationsCommonEn {
 	@override String get officePhoneNo => 'オフィス電話番号';
 	@override String get officeMobileNo => 'オフィス ${_root.common.mobileNumber}';
 	@override String get vehicle => '車両';
-	@override late final _TranslationsCommonVehiclesInfoJa vehiclesInfo = _TranslationsCommonVehiclesInfoJa._(_root);
+	@override late final _Translations$common$vehiclesInfo$ja vehiclesInfo = _Translations$common$vehiclesInfo$ja._(_root);
 	@override String get vehiclesType => '${_root.common.vehicle} 種類';
-	@override late final _TranslationsCommonVehicleRegistrationNoJa vehicleRegistrationNo = _TranslationsCommonVehicleRegistrationNoJa._(_root);
+	@override late final _Translations$common$vehicleRegistrationNo$ja vehicleRegistrationNo = _Translations$common$vehicleRegistrationNo$ja._(_root);
 	@override String get vehicleBrand => '${_root.common.vehicle} ブランド';
 	@override String get rentProperty => '賃貸物件';
 	@override String get propertyDetails => '物件の詳細';
@@ -432,8 +434,8 @@ class _TranslationsCommonJa implements TranslationsCommonEn {
 }
 
 // Path: exceptions
-class _TranslationsExceptionsJa implements TranslationsExceptionsEn {
-	_TranslationsExceptionsJa._(this._root);
+class _Translations$exceptions$ja implements Translations$exceptions$en {
+	_Translations$exceptions$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
@@ -449,10 +451,10 @@ class _TranslationsExceptionsJa implements TranslationsExceptionsEn {
 	@override String errorOpeningFile({required String error}) => 'ファイルを開くエラーです！ ${error}';
 	@override String get noVehicleInfoProvided => '車両情報が提供されていません。';
 	@override String get yourApplicationRejected => 'あなたの申請は却下されました';
-	@override late final _TranslationsExceptionsNoApplicationFoundHintJa noApplicationFoundHint = _TranslationsExceptionsNoApplicationFoundHintJa._(_root);
-	@override late final _TranslationsExceptionsNoPropertyFoundHintJa noPropertyFoundHint = _TranslationsExceptionsNoPropertyFoundHintJa._(_root);
+	@override late final _Translations$exceptions$noApplicationFoundHint$ja noApplicationFoundHint = _Translations$exceptions$noApplicationFoundHint$ja._(_root);
+	@override late final _Translations$exceptions$noPropertyFoundHint$ja noPropertyFoundHint = _Translations$exceptions$noPropertyFoundHint$ja._(_root);
 	@override String get noImageProvided => '画像が提供されていません';
-	@override late final _TranslationsExceptionsNoStatusMaintenantFoundJa noStatusMaintenantFound = _TranslationsExceptionsNoStatusMaintenantFoundJa._(_root);
+	@override late final _Translations$exceptions$noStatusMaintenantFound$ja noStatusMaintenantFound = _Translations$exceptions$noStatusMaintenantFound$ja._(_root);
 	@override String get noDepositFound => '敷金が見つかりません！\n利用可能になったときに敷金を確認できます';
 	@override String get noRentPaymentFound => '賃料の支払いが見つかりません！\n利用可能になったときに賃料の支払いを確認できます';
 	@override String get transactionSummaryApiException => '取引概要の取得に失敗しました。';
@@ -462,13 +464,13 @@ class _TranslationsExceptionsJa implements TranslationsExceptionsEn {
 	@override String minAmountError({required String minValue}) => '金額は ${minValue} 以上である必要があります。';
 	@override String maxAmountError({required String maxValue}) => '金額は ${maxValue} を超えてはいけません。';
 	@override String get selectPaymentMethodHint => '最初に支払い方法を選択してください。';
-	@override late final _TranslationsExceptionsNoStatusRefundReqFoundJa noStatusRefundReqFound = _TranslationsExceptionsNoStatusRefundReqFoundJa._(_root);
-	@override late final _TranslationsExceptionsRefundRequestHintJa refundRequestHint = _TranslationsExceptionsRefundRequestHintJa._(_root);
+	@override late final _Translations$exceptions$noStatusRefundReqFound$ja noStatusRefundReqFound = _Translations$exceptions$noStatusRefundReqFound$ja._(_root);
+	@override late final _Translations$exceptions$refundRequestHint$ja refundRequestHint = _Translations$exceptions$refundRequestHint$ja._(_root);
 	@override String oneToTenRequiredField({required String value}) => '${value} の数を選択してください';
 	@override String get invalidDateRange => '無効な日付範囲。';
 	@override String valueMustBeGreaterThanZero({required String value}) => '${value} はゼロより大きくする必要があります。';
-	@override late final _TranslationsExceptionsEditPropertyJa editProperty = _TranslationsExceptionsEditPropertyJa._(_root);
-	@override late final _TranslationsExceptionsRentInvitationJa rentInvitation = _TranslationsExceptionsRentInvitationJa._(_root);
+	@override late final _Translations$exceptions$editProperty$ja editProperty = _Translations$exceptions$editProperty$ja._(_root);
+	@override late final _Translations$exceptions$rentInvitation$ja rentInvitation = _Translations$exceptions$rentInvitation$ja._(_root);
 	@override String get notenantFoundList => '賃借人がいません！\nここに表示するには賃借人を追加してみてください。';
 	@override String get noFeaturesProvided => '特徴が提供されていません。';
 	@override String get noNotificationFound => '通知はありません。\n利用可能になったときにここに通知を確認できます。';
@@ -479,63 +481,63 @@ class _TranslationsExceptionsJa implements TranslationsExceptionsEn {
 }
 
 // Path: prompt
-class _TranslationsPromptJa implements TranslationsPromptEn {
-	_TranslationsPromptJa._(this._root);
+class _Translations$prompt$ja implements Translations$prompt$en {
+	_Translations$prompt$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsPromptLogoutJa logout = _TranslationsPromptLogoutJa._(_root);
-	@override late final _TranslationsPromptApplicationJa application = _TranslationsPromptApplicationJa._(_root);
-	@override late final _TranslationsPromptLaborJa labor = _TranslationsPromptLaborJa._(_root);
-	@override late final _TranslationsPromptMaintenanceRequestJa maintenanceRequest = _TranslationsPromptMaintenanceRequestJa._(_root);
-	@override late final _TranslationsPromptWithdrawMethodJa withdrawMethod = _TranslationsPromptWithdrawMethodJa._(_root);
-	@override late final _TranslationsPromptUnsavedChangesJa unsavedChanges = _TranslationsPromptUnsavedChangesJa._(_root);
-	@override late final _TranslationsPromptPropertyJa property = _TranslationsPromptPropertyJa._(_root);
-	@override late final _TranslationsPromptRentInvitationJa rentInvitation = _TranslationsPromptRentInvitationJa._(_root);
-	@override late final _TranslationsPromptSessionExpiredJa sessionExpired = _TranslationsPromptSessionExpiredJa._(_root);
-	@override late final _TranslationsPromptNoInternetJa noInternet = _TranslationsPromptNoInternetJa._(_root);
-	@override late final _TranslationsPromptPermissionHandlerJa permissionHandler = _TranslationsPromptPermissionHandlerJa._(_root);
-	@override late final _TranslationsPromptImagePickerJa imagePicker = _TranslationsPromptImagePickerJa._(_root);
-	@override late final _TranslationsPromptVerificationDialogJa verificationDialog = _TranslationsPromptVerificationDialogJa._(_root);
-	@override late final _TranslationsPromptNotificationJa notification = _TranslationsPromptNotificationJa._(_root);
-	@override late final _TranslationsPromptGenericDeletePromptJa genericDeletePrompt = _TranslationsPromptGenericDeletePromptJa._(_root);
-	@override late final _TranslationsPromptSubscriptionModalJa subscriptionModal = _TranslationsPromptSubscriptionModalJa._(_root);
+	@override late final _Translations$prompt$logout$ja logout = _Translations$prompt$logout$ja._(_root);
+	@override late final _Translations$prompt$application$ja application = _Translations$prompt$application$ja._(_root);
+	@override late final _Translations$prompt$labor$ja labor = _Translations$prompt$labor$ja._(_root);
+	@override late final _Translations$prompt$maintenanceRequest$ja maintenanceRequest = _Translations$prompt$maintenanceRequest$ja._(_root);
+	@override late final _Translations$prompt$withdrawMethod$ja withdrawMethod = _Translations$prompt$withdrawMethod$ja._(_root);
+	@override late final _Translations$prompt$unsavedChanges$ja unsavedChanges = _Translations$prompt$unsavedChanges$ja._(_root);
+	@override late final _Translations$prompt$property$ja property = _Translations$prompt$property$ja._(_root);
+	@override late final _Translations$prompt$rentInvitation$ja rentInvitation = _Translations$prompt$rentInvitation$ja._(_root);
+	@override late final _Translations$prompt$sessionExpired$ja sessionExpired = _Translations$prompt$sessionExpired$ja._(_root);
+	@override late final _Translations$prompt$noInternet$ja noInternet = _Translations$prompt$noInternet$ja._(_root);
+	@override late final _Translations$prompt$permissionHandler$ja permissionHandler = _Translations$prompt$permissionHandler$ja._(_root);
+	@override late final _Translations$prompt$imagePicker$ja imagePicker = _Translations$prompt$imagePicker$ja._(_root);
+	@override late final _Translations$prompt$verificationDialog$ja verificationDialog = _Translations$prompt$verificationDialog$ja._(_root);
+	@override late final _Translations$prompt$notification$ja notification = _Translations$prompt$notification$ja._(_root);
+	@override late final _Translations$prompt$genericDeletePrompt$ja genericDeletePrompt = _Translations$prompt$genericDeletePrompt$ja._(_root);
+	@override late final _Translations$prompt$subscriptionModal$ja subscriptionModal = _Translations$prompt$subscriptionModal$ja._(_root);
 }
 
 // Path: form
-class _TranslationsFormJa implements TranslationsFormEn {
-	_TranslationsFormJa._(this._root);
+class _Translations$form$ja implements Translations$form$en {
+	_Translations$form$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsFormFullNameJa fullName = _TranslationsFormFullNameJa._(_root);
-	@override late final _TranslationsFormEmailJa email = _TranslationsFormEmailJa._(_root);
-	@override late final _TranslationsFormPasswordJa password = _TranslationsFormPasswordJa._(_root);
-	@override late final _TranslationsFormConfirmPasswordJa confirmPassword = _TranslationsFormConfirmPasswordJa._(_root);
-	@override late final _TranslationsFormMobileNumberJa mobileNumber = _TranslationsFormMobileNumberJa._(_root);
-	@override late final _TranslationsFormAddress1Ja address1 = _TranslationsFormAddress1Ja._(_root);
-	@override late final _TranslationsFormAddress2Ja address2 = _TranslationsFormAddress2Ja._(_root);
-	@override late final _TranslationsFormPostalCodeJa postalCode = _TranslationsFormPostalCodeJa._(_root);
-	@override late final _TranslationsFormCityJa city = _TranslationsFormCityJa._(_root);
-	@override late final _TranslationsFormStateJa state = _TranslationsFormStateJa._(_root);
-	@override late final _TranslationsFormCountryJa country = _TranslationsFormCountryJa._(_root);
-	@override late final _TranslationsFormOtpJa otp = _TranslationsFormOtpJa._(_root);
-	@override late final _TranslationsFormTitleJa title = _TranslationsFormTitleJa._(_root);
-	@override late final _TranslationsFormDateJa date = _TranslationsFormDateJa._(_root);
-	@override late final _TranslationsFormReasonJa reason = _TranslationsFormReasonJa._(_root);
-	@override late final _TranslationsFormWithdrawMethodJa withdrawMethod = _TranslationsFormWithdrawMethodJa._(_root);
-	@override late final _TranslationsFormFileFieldJa fileField = _TranslationsFormFileFieldJa._(_root);
-	@override late final _TranslationsFormNoteJa note = _TranslationsFormNoteJa._(_root);
-	@override late final _TranslationsFormGenderJa gender = _TranslationsFormGenderJa._(_root);
-	@override late final _TranslationsFormAnyFieldJa anyField = _TranslationsFormAnyFieldJa._(_root);
-	@override late final _TranslationsFormAnyDropdownJa anyDropdown = _TranslationsFormAnyDropdownJa._(_root);
+	@override late final _Translations$form$fullName$ja fullName = _Translations$form$fullName$ja._(_root);
+	@override late final _Translations$form$email$ja email = _Translations$form$email$ja._(_root);
+	@override late final _Translations$form$password$ja password = _Translations$form$password$ja._(_root);
+	@override late final _Translations$form$confirmPassword$ja confirmPassword = _Translations$form$confirmPassword$ja._(_root);
+	@override late final _Translations$form$mobileNumber$ja mobileNumber = _Translations$form$mobileNumber$ja._(_root);
+	@override late final _Translations$form$address1$ja address1 = _Translations$form$address1$ja._(_root);
+	@override late final _Translations$form$address2$ja address2 = _Translations$form$address2$ja._(_root);
+	@override late final _Translations$form$postalCode$ja postalCode = _Translations$form$postalCode$ja._(_root);
+	@override late final _Translations$form$city$ja city = _Translations$form$city$ja._(_root);
+	@override late final _Translations$form$state$ja state = _Translations$form$state$ja._(_root);
+	@override late final _Translations$form$country$ja country = _Translations$form$country$ja._(_root);
+	@override late final _Translations$form$otp$ja otp = _Translations$form$otp$ja._(_root);
+	@override late final _Translations$form$title$ja title = _Translations$form$title$ja._(_root);
+	@override late final _Translations$form$date$ja date = _Translations$form$date$ja._(_root);
+	@override late final _Translations$form$reason$ja reason = _Translations$form$reason$ja._(_root);
+	@override late final _Translations$form$withdrawMethod$ja withdrawMethod = _Translations$form$withdrawMethod$ja._(_root);
+	@override late final _Translations$form$fileField$ja fileField = _Translations$form$fileField$ja._(_root);
+	@override late final _Translations$form$note$ja note = _Translations$form$note$ja._(_root);
+	@override late final _Translations$form$gender$ja gender = _Translations$form$gender$ja._(_root);
+	@override late final _Translations$form$anyField$ja anyField = _Translations$form$anyField$ja._(_root);
+	@override late final _Translations$form$anyDropdown$ja anyDropdown = _Translations$form$anyDropdown$ja._(_root);
 }
 
 // Path: action
-class _TranslationsActionJa implements TranslationsActionEn {
-	_TranslationsActionJa._(this._root);
+class _Translations$action$ja implements Translations$action$en {
+	_Translations$action$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
@@ -592,69 +594,69 @@ class _TranslationsActionJa implements TranslationsActionEn {
 }
 
 // Path: pages
-class _TranslationsPagesJa implements TranslationsPagesEn {
-	_TranslationsPagesJa._(this._root);
+class _Translations$pages$ja implements Translations$pages$en {
+	_Translations$pages$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsPagesLanguageJa language = _TranslationsPagesLanguageJa._(_root);
-	@override late final _TranslationsPagesOnboardJa onboard = _TranslationsPagesOnboardJa._(_root);
-	@override late final _TranslationsPagesSignInJa signIn = _TranslationsPagesSignInJa._(_root);
-	@override late final _TranslationsPagesForgotPasswordJa forgotPassword = _TranslationsPagesForgotPasswordJa._(_root);
-	@override late final _TranslationsPagesOtpVerificationJa otpVerification = _TranslationsPagesOtpVerificationJa._(_root);
-	@override late final _TranslationsPagesResetPasswordJa resetPassword = _TranslationsPagesResetPasswordJa._(_root);
-	@override late final _TranslationsPagesSignUpJa signUp = _TranslationsPagesSignUpJa._(_root);
-	@override late final _TranslationsPagesWelcomeJa welcome = _TranslationsPagesWelcomeJa._(_root);
-	@override late final _TranslationsPagesAboutUsJa aboutUs = _TranslationsPagesAboutUsJa._(_root);
-	@override late final _TranslationsPagesTermsAndConditionsJa termsAndConditions = _TranslationsPagesTermsAndConditionsJa._(_root);
-	@override late final _TranslationsPagesNotificationListJa notificationList = _TranslationsPagesNotificationListJa._(_root);
-	@override late final _TranslationsPagesContactUsJa contactUs = _TranslationsPagesContactUsJa._(_root);
-	@override late final _TranslationsPagesCancelRentingJa cancelRenting = _TranslationsPagesCancelRentingJa._(_root);
-	@override late final _TranslationsPagesInvoiceDetailsJa invoiceDetails = _TranslationsPagesInvoiceDetailsJa._(_root);
-	@override late final _TranslationsPagesOfflinePaymentJa offlinePayment = _TranslationsPagesOfflinePaymentJa._(_root);
-	@override late final _TranslationsPagesPaymentStatusJa paymentStatus = _TranslationsPagesPaymentStatusJa._(_root);
-	@override late final _TranslationsPagesPropertyDetailsJa propertyDetails = _TranslationsPagesPropertyDetailsJa._(_root);
-	@override late final _TranslationsPagesSearchJa search = _TranslationsPagesSearchJa._(_root);
-	@override late final _TranslationsPagesSubscriptionPlanJa subscriptionPlan = _TranslationsPagesSubscriptionPlanJa._(_root);
-	@override late final _TranslationsPagesLandlordMaintenanceReportJa landlordMaintenanceReport = _TranslationsPagesLandlordMaintenanceReportJa._(_root);
+	@override late final _Translations$pages$language$ja language = _Translations$pages$language$ja._(_root);
+	@override late final _Translations$pages$onboard$ja onboard = _Translations$pages$onboard$ja._(_root);
+	@override late final _Translations$pages$signIn$ja signIn = _Translations$pages$signIn$ja._(_root);
+	@override late final _Translations$pages$forgotPassword$ja forgotPassword = _Translations$pages$forgotPassword$ja._(_root);
+	@override late final _Translations$pages$otpVerification$ja otpVerification = _Translations$pages$otpVerification$ja._(_root);
+	@override late final _Translations$pages$resetPassword$ja resetPassword = _Translations$pages$resetPassword$ja._(_root);
+	@override late final _Translations$pages$signUp$ja signUp = _Translations$pages$signUp$ja._(_root);
+	@override late final _Translations$pages$welcome$ja welcome = _Translations$pages$welcome$ja._(_root);
+	@override late final _Translations$pages$aboutUs$ja aboutUs = _Translations$pages$aboutUs$ja._(_root);
+	@override late final _Translations$pages$termsAndConditions$ja termsAndConditions = _Translations$pages$termsAndConditions$ja._(_root);
+	@override late final _Translations$pages$notificationList$ja notificationList = _Translations$pages$notificationList$ja._(_root);
+	@override late final _Translations$pages$contactUs$ja contactUs = _Translations$pages$contactUs$ja._(_root);
+	@override late final _Translations$pages$cancelRenting$ja cancelRenting = _Translations$pages$cancelRenting$ja._(_root);
+	@override late final _Translations$pages$invoiceDetails$ja invoiceDetails = _Translations$pages$invoiceDetails$ja._(_root);
+	@override late final _Translations$pages$offlinePayment$ja offlinePayment = _Translations$pages$offlinePayment$ja._(_root);
+	@override late final _Translations$pages$paymentStatus$ja paymentStatus = _Translations$pages$paymentStatus$ja._(_root);
+	@override late final _Translations$pages$propertyDetails$ja propertyDetails = _Translations$pages$propertyDetails$ja._(_root);
+	@override late final _Translations$pages$search$ja search = _Translations$pages$search$ja._(_root);
+	@override late final _Translations$pages$subscriptionPlan$ja subscriptionPlan = _Translations$pages$subscriptionPlan$ja._(_root);
+	@override late final _Translations$pages$landlordMaintenanceReport$ja landlordMaintenanceReport = _Translations$pages$landlordMaintenanceReport$ja._(_root);
 }
 
 // Path: enums
-class _TranslationsEnumsJa implements TranslationsEnumsEn {
-	_TranslationsEnumsJa._(this._root);
+class _Translations$enums$ja implements Translations$enums$en {
+	_Translations$enums$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsEnumsPropertyStatusJa propertyStatus = _TranslationsEnumsPropertyStatusJa._(_root);
-	@override late final _TranslationsEnumsPropertyTypeJa propertyType = _TranslationsEnumsPropertyTypeJa._(_root);
-	@override late final _TranslationsEnumsPropertyCategoryJa propertyCategory = _TranslationsEnumsPropertyCategoryJa._(_root);
-	@override late final _TranslationsEnumsApplicationStatusJa applicationStatus = _TranslationsEnumsApplicationStatusJa._(_root);
-	@override late final _TranslationsEnumsMyRentStatusJa myRentStatus = _TranslationsEnumsMyRentStatusJa._(_root);
-	@override late final _TranslationsEnumsMaintenanceStatusJa maintenanceStatus = _TranslationsEnumsMaintenanceStatusJa._(_root);
-	@override late final _TranslationsEnumsTenantProfileTypeJa tenantProfileType = _TranslationsEnumsTenantProfileTypeJa._(_root);
-	@override late final _TranslationsEnumsTenantTypeJa tenantType = _TranslationsEnumsTenantTypeJa._(_root);
-	@override late final _TranslationsEnumsPaymentStatusJa paymentStatus = _TranslationsEnumsPaymentStatusJa._(_root);
-	@override late final _TranslationsEnumsPaymentOptionsJa paymentOptions = _TranslationsEnumsPaymentOptionsJa._(_root);
-	@override late final _TranslationsEnumsPaymentTypeJa paymentType = _TranslationsEnumsPaymentTypeJa._(_root);
-	@override late final _TranslationsEnumsGenderJa gender = _TranslationsEnumsGenderJa._(_root);
-	@override late final _TranslationsEnumsEcRelationJa ecRelation = _TranslationsEnumsEcRelationJa._(_root);
-	@override late final _TranslationsEnumsVehicleTypeJa vehicleType = _TranslationsEnumsVehicleTypeJa._(_root);
-	@override late final _TranslationsEnumsSortByJa sortBy = _TranslationsEnumsSortByJa._(_root);
-	@override late final _TranslationsEnumsResidentialTypeJa residentialType = _TranslationsEnumsResidentialTypeJa._(_root);
-	@override late final _TranslationsEnumsFloorRangeJa floorRange = _TranslationsEnumsFloorRangeJa._(_root);
-	@override late final _TranslationsEnumsFurnishingsJa furnishings = _TranslationsEnumsFurnishingsJa._(_root);
-	@override late final _TranslationsEnumsCommercialPropertyTypeJa commercialPropertyType = _TranslationsEnumsCommercialPropertyTypeJa._(_root);
-	@override late final _TranslationsEnumsLandPropertyTypeJa landPropertyType = _TranslationsEnumsLandPropertyTypeJa._(_root);
-	@override late final _TranslationsEnumsMinimumRentalPeriodJa minimumRentalPeriod = _TranslationsEnumsMinimumRentalPeriodJa._(_root);
-	@override late final _TranslationsEnumsDropdownDateFilterJa dropdownDateFilter = _TranslationsEnumsDropdownDateFilterJa._(_root);
-	@override late final _TranslationsEnumsBungalowTypeJa bungalowType = _TranslationsEnumsBungalowTypeJa._(_root);
+	@override late final _Translations$enums$propertyStatus$ja propertyStatus = _Translations$enums$propertyStatus$ja._(_root);
+	@override late final _Translations$enums$propertyType$ja propertyType = _Translations$enums$propertyType$ja._(_root);
+	@override late final _Translations$enums$propertyCategory$ja propertyCategory = _Translations$enums$propertyCategory$ja._(_root);
+	@override late final _Translations$enums$applicationStatus$ja applicationStatus = _Translations$enums$applicationStatus$ja._(_root);
+	@override late final _Translations$enums$myRentStatus$ja myRentStatus = _Translations$enums$myRentStatus$ja._(_root);
+	@override late final _Translations$enums$maintenanceStatus$ja maintenanceStatus = _Translations$enums$maintenanceStatus$ja._(_root);
+	@override late final _Translations$enums$tenantProfileType$ja tenantProfileType = _Translations$enums$tenantProfileType$ja._(_root);
+	@override late final _Translations$enums$tenantType$ja tenantType = _Translations$enums$tenantType$ja._(_root);
+	@override late final _Translations$enums$paymentStatus$ja paymentStatus = _Translations$enums$paymentStatus$ja._(_root);
+	@override late final _Translations$enums$paymentOptions$ja paymentOptions = _Translations$enums$paymentOptions$ja._(_root);
+	@override late final _Translations$enums$paymentType$ja paymentType = _Translations$enums$paymentType$ja._(_root);
+	@override late final _Translations$enums$gender$ja gender = _Translations$enums$gender$ja._(_root);
+	@override late final _Translations$enums$ecRelation$ja ecRelation = _Translations$enums$ecRelation$ja._(_root);
+	@override late final _Translations$enums$vehicleType$ja vehicleType = _Translations$enums$vehicleType$ja._(_root);
+	@override late final _Translations$enums$sortBy$ja sortBy = _Translations$enums$sortBy$ja._(_root);
+	@override late final _Translations$enums$residentialType$ja residentialType = _Translations$enums$residentialType$ja._(_root);
+	@override late final _Translations$enums$floorRange$ja floorRange = _Translations$enums$floorRange$ja._(_root);
+	@override late final _Translations$enums$furnishings$ja furnishings = _Translations$enums$furnishings$ja._(_root);
+	@override late final _Translations$enums$commercialPropertyType$ja commercialPropertyType = _Translations$enums$commercialPropertyType$ja._(_root);
+	@override late final _Translations$enums$landPropertyType$ja landPropertyType = _Translations$enums$landPropertyType$ja._(_root);
+	@override late final _Translations$enums$minimumRentalPeriod$ja minimumRentalPeriod = _Translations$enums$minimumRentalPeriod$ja._(_root);
+	@override late final _Translations$enums$dropdownDateFilter$ja dropdownDateFilter = _Translations$enums$dropdownDateFilter$ja._(_root);
+	@override late final _Translations$enums$bungalowType$ja bungalowType = _Translations$enums$bungalowType$ja._(_root);
 }
 
 // Path: common.nomineeMobile
-class _TranslationsCommonNomineeMobileJa implements TranslationsCommonNomineeMobileEn {
-	_TranslationsCommonNomineeMobileJa._(this._root);
+class _Translations$common$nomineeMobile$ja implements Translations$common$nomineeMobile$en {
+	_Translations$common$nomineeMobile$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
@@ -664,8 +666,8 @@ class _TranslationsCommonNomineeMobileJa implements TranslationsCommonNomineeMob
 }
 
 // Path: common.vehiclesInfo
-class _TranslationsCommonVehiclesInfoJa implements TranslationsCommonVehiclesInfoEn {
-	_TranslationsCommonVehiclesInfoJa._(this._root);
+class _Translations$common$vehiclesInfo$ja implements Translations$common$vehiclesInfo$en {
+	_Translations$common$vehiclesInfo$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
@@ -675,8 +677,8 @@ class _TranslationsCommonVehiclesInfoJa implements TranslationsCommonVehiclesInf
 }
 
 // Path: common.vehicleRegistrationNo
-class _TranslationsCommonVehicleRegistrationNoJa implements TranslationsCommonVehicleRegistrationNoEn {
-	_TranslationsCommonVehicleRegistrationNoJa._(this._root);
+class _Translations$common$vehicleRegistrationNo$ja implements Translations$common$vehicleRegistrationNo$en {
+	_Translations$common$vehicleRegistrationNo$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
@@ -687,19 +689,19 @@ class _TranslationsCommonVehicleRegistrationNoJa implements TranslationsCommonVe
 }
 
 // Path: exceptions.noApplicationFoundHint
-class _TranslationsExceptionsNoApplicationFoundHintJa implements TranslationsExceptionsNoApplicationFoundHintEn {
-	_TranslationsExceptionsNoApplicationFoundHintJa._(this._root);
+class _Translations$exceptions$noApplicationFoundHint$ja implements Translations$exceptions$noApplicationFoundHint$en {
+	_Translations$exceptions$noApplicationFoundHint$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
 	// Translations
 	@override String template({required String subject}) => '申請が見つかりません！\n${subject} は、利用可能になったときにここに表示されます。';
-	@override late final _TranslationsExceptionsNoApplicationFoundHintSubjectsJa subjects = _TranslationsExceptionsNoApplicationFoundHintSubjectsJa._(_root);
+	@override late final _Translations$exceptions$noApplicationFoundHint$subjects$ja subjects = _Translations$exceptions$noApplicationFoundHint$subjects$ja._(_root);
 }
 
 // Path: exceptions.noPropertyFoundHint
-class _TranslationsExceptionsNoPropertyFoundHintJa implements TranslationsExceptionsNoPropertyFoundHintEn {
-	_TranslationsExceptionsNoPropertyFoundHintJa._(this._root);
+class _Translations$exceptions$noPropertyFoundHint$ja implements Translations$exceptions$noPropertyFoundHint$en {
+	_Translations$exceptions$noPropertyFoundHint$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
@@ -710,8 +712,8 @@ class _TranslationsExceptionsNoPropertyFoundHintJa implements TranslationsExcept
 }
 
 // Path: exceptions.noStatusMaintenantFound
-class _TranslationsExceptionsNoStatusMaintenantFoundJa implements TranslationsExceptionsNoStatusMaintenantFoundEn {
-	_TranslationsExceptionsNoStatusMaintenantFoundJa._(this._root);
+class _Translations$exceptions$noStatusMaintenantFound$ja implements Translations$exceptions$noStatusMaintenantFound$en {
+	_Translations$exceptions$noStatusMaintenantFound$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
@@ -721,8 +723,8 @@ class _TranslationsExceptionsNoStatusMaintenantFoundJa implements TranslationsEx
 }
 
 // Path: exceptions.noStatusRefundReqFound
-class _TranslationsExceptionsNoStatusRefundReqFoundJa implements TranslationsExceptionsNoStatusRefundReqFoundEn {
-	_TranslationsExceptionsNoStatusRefundReqFoundJa._(this._root);
+class _Translations$exceptions$noStatusRefundReqFound$ja implements Translations$exceptions$noStatusRefundReqFound$en {
+	_Translations$exceptions$noStatusRefundReqFound$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
@@ -732,8 +734,8 @@ class _TranslationsExceptionsNoStatusRefundReqFoundJa implements TranslationsExc
 }
 
 // Path: exceptions.refundRequestHint
-class _TranslationsExceptionsRefundRequestHintJa implements TranslationsExceptionsRefundRequestHintEn {
-	_TranslationsExceptionsRefundRequestHintJa._(this._root);
+class _Translations$exceptions$refundRequestHint$ja implements Translations$exceptions$refundRequestHint$en {
+	_Translations$exceptions$refundRequestHint$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
@@ -743,8 +745,8 @@ class _TranslationsExceptionsRefundRequestHintJa implements TranslationsExceptio
 }
 
 // Path: exceptions.editProperty
-class _TranslationsExceptionsEditPropertyJa implements TranslationsExceptionsEditPropertyEn {
-	_TranslationsExceptionsEditPropertyJa._(this._root);
+class _Translations$exceptions$editProperty$ja implements Translations$exceptions$editProperty$en {
+	_Translations$exceptions$editProperty$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
@@ -755,8 +757,8 @@ class _TranslationsExceptionsEditPropertyJa implements TranslationsExceptionsEdi
 }
 
 // Path: exceptions.rentInvitation
-class _TranslationsExceptionsRentInvitationJa implements TranslationsExceptionsRentInvitationEn {
-	_TranslationsExceptionsRentInvitationJa._(this._root);
+class _Translations$exceptions$rentInvitation$ja implements Translations$exceptions$rentInvitation$en {
+	_Translations$exceptions$rentInvitation$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
@@ -766,8 +768,8 @@ class _TranslationsExceptionsRentInvitationJa implements TranslationsExceptionsR
 }
 
 // Path: prompt.logout
-class _TranslationsPromptLogoutJa implements TranslationsPromptLogoutEn {
-	_TranslationsPromptLogoutJa._(this._root);
+class _Translations$prompt$logout$ja implements Translations$prompt$logout$en {
+	_Translations$prompt$logout$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
@@ -777,29 +779,29 @@ class _TranslationsPromptLogoutJa implements TranslationsPromptLogoutEn {
 }
 
 // Path: prompt.application
-class _TranslationsPromptApplicationJa implements TranslationsPromptApplicationEn {
-	_TranslationsPromptApplicationJa._(this._root);
+class _Translations$prompt$application$ja implements Translations$prompt$application$en {
+	_Translations$prompt$application$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
 	// Translations
 	@override String get rejectTitle => 'この申請を却下する理由は何ですか？';
-	@override late final _TranslationsPromptApplicationApplicationSentJa applicationSent = _TranslationsPromptApplicationApplicationSentJa._(_root);
+	@override late final _Translations$prompt$application$applicationSent$ja applicationSent = _Translations$prompt$application$applicationSent$ja._(_root);
 }
 
 // Path: prompt.labor
-class _TranslationsPromptLaborJa implements TranslationsPromptLaborEn {
-	_TranslationsPromptLaborJa._(this._root);
+class _Translations$prompt$labor$ja implements Translations$prompt$labor$en {
+	_Translations$prompt$labor$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsPromptLaborDeleteJa delete = _TranslationsPromptLaborDeleteJa._(_root);
+	@override late final _Translations$prompt$labor$delete$ja delete = _Translations$prompt$labor$delete$ja._(_root);
 }
 
 // Path: prompt.maintenanceRequest
-class _TranslationsPromptMaintenanceRequestJa implements TranslationsPromptMaintenanceRequestEn {
-	_TranslationsPromptMaintenanceRequestJa._(this._root);
+class _Translations$prompt$maintenanceRequest$ja implements Translations$prompt$maintenanceRequest$en {
+	_Translations$prompt$maintenanceRequest$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
@@ -810,8 +812,8 @@ class _TranslationsPromptMaintenanceRequestJa implements TranslationsPromptMaint
 }
 
 // Path: prompt.withdrawMethod
-class _TranslationsPromptWithdrawMethodJa implements TranslationsPromptWithdrawMethodEn {
-	_TranslationsPromptWithdrawMethodJa._(this._root);
+class _Translations$prompt$withdrawMethod$ja implements Translations$prompt$withdrawMethod$en {
+	_Translations$prompt$withdrawMethod$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
@@ -821,8 +823,8 @@ class _TranslationsPromptWithdrawMethodJa implements TranslationsPromptWithdrawM
 }
 
 // Path: prompt.unsavedChanges
-class _TranslationsPromptUnsavedChangesJa implements TranslationsPromptUnsavedChangesEn {
-	_TranslationsPromptUnsavedChangesJa._(this._root);
+class _Translations$prompt$unsavedChanges$ja implements Translations$prompt$unsavedChanges$en {
+	_Translations$prompt$unsavedChanges$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
@@ -832,29 +834,29 @@ class _TranslationsPromptUnsavedChangesJa implements TranslationsPromptUnsavedCh
 }
 
 // Path: prompt.property
-class _TranslationsPromptPropertyJa implements TranslationsPromptPropertyEn {
-	_TranslationsPromptPropertyJa._(this._root);
+class _Translations$prompt$property$ja implements Translations$prompt$property$en {
+	_Translations$prompt$property$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsPromptPropertyDeleteJa delete = _TranslationsPromptPropertyDeleteJa._(_root);
+	@override late final _Translations$prompt$property$delete$ja delete = _Translations$prompt$property$delete$ja._(_root);
 }
 
 // Path: prompt.rentInvitation
-class _TranslationsPromptRentInvitationJa implements TranslationsPromptRentInvitationEn {
-	_TranslationsPromptRentInvitationJa._(this._root);
+class _Translations$prompt$rentInvitation$ja implements Translations$prompt$rentInvitation$en {
+	_Translations$prompt$rentInvitation$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsPromptRentInvitationLandlordApproveJa landlordApprove = _TranslationsPromptRentInvitationLandlordApproveJa._(_root);
-	@override late final _TranslationsPromptRentInvitationTenantAcceptJa tenantAccept = _TranslationsPromptRentInvitationTenantAcceptJa._(_root);
+	@override late final _Translations$prompt$rentInvitation$landlordApprove$ja landlordApprove = _Translations$prompt$rentInvitation$landlordApprove$ja._(_root);
+	@override late final _Translations$prompt$rentInvitation$tenantAccept$ja tenantAccept = _Translations$prompt$rentInvitation$tenantAccept$ja._(_root);
 }
 
 // Path: prompt.sessionExpired
-class _TranslationsPromptSessionExpiredJa implements TranslationsPromptSessionExpiredEn {
-	_TranslationsPromptSessionExpiredJa._(this._root);
+class _Translations$prompt$sessionExpired$ja implements Translations$prompt$sessionExpired$en {
+	_Translations$prompt$sessionExpired$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
@@ -865,8 +867,8 @@ class _TranslationsPromptSessionExpiredJa implements TranslationsPromptSessionEx
 }
 
 // Path: prompt.noInternet
-class _TranslationsPromptNoInternetJa implements TranslationsPromptNoInternetEn {
-	_TranslationsPromptNoInternetJa._(this._root);
+class _Translations$prompt$noInternet$ja implements Translations$prompt$noInternet$en {
+	_Translations$prompt$noInternet$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
@@ -877,8 +879,8 @@ class _TranslationsPromptNoInternetJa implements TranslationsPromptNoInternetEn 
 }
 
 // Path: prompt.permissionHandler
-class _TranslationsPromptPermissionHandlerJa implements TranslationsPromptPermissionHandlerEn {
-	_TranslationsPromptPermissionHandlerJa._(this._root);
+class _Translations$prompt$permissionHandler$ja implements Translations$prompt$permissionHandler$en {
+	_Translations$prompt$permissionHandler$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
@@ -888,8 +890,8 @@ class _TranslationsPromptPermissionHandlerJa implements TranslationsPromptPermis
 }
 
 // Path: prompt.imagePicker
-class _TranslationsPromptImagePickerJa implements TranslationsPromptImagePickerEn {
-	_TranslationsPromptImagePickerJa._(this._root);
+class _Translations$prompt$imagePicker$ja implements Translations$prompt$imagePicker$en {
+	_Translations$prompt$imagePicker$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
@@ -900,8 +902,8 @@ class _TranslationsPromptImagePickerJa implements TranslationsPromptImagePickerE
 }
 
 // Path: prompt.verificationDialog
-class _TranslationsPromptVerificationDialogJa implements TranslationsPromptVerificationDialogEn {
-	_TranslationsPromptVerificationDialogJa._(this._root);
+class _Translations$prompt$verificationDialog$ja implements Translations$prompt$verificationDialog$en {
+	_Translations$prompt$verificationDialog$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
@@ -912,8 +914,8 @@ class _TranslationsPromptVerificationDialogJa implements TranslationsPromptVerif
 }
 
 // Path: prompt.notification
-class _TranslationsPromptNotificationJa implements TranslationsPromptNotificationEn {
-	_TranslationsPromptNotificationJa._(this._root);
+class _Translations$prompt$notification$ja implements Translations$prompt$notification$en {
+	_Translations$prompt$notification$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
@@ -923,8 +925,8 @@ class _TranslationsPromptNotificationJa implements TranslationsPromptNotificatio
 }
 
 // Path: prompt.genericDeletePrompt
-class _TranslationsPromptGenericDeletePromptJa implements TranslationsPromptGenericDeletePromptEn {
-	_TranslationsPromptGenericDeletePromptJa._(this._root);
+class _Translations$prompt$genericDeletePrompt$ja implements Translations$prompt$genericDeletePrompt$en {
+	_Translations$prompt$genericDeletePrompt$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
@@ -933,8 +935,8 @@ class _TranslationsPromptGenericDeletePromptJa implements TranslationsPromptGene
 }
 
 // Path: prompt.subscriptionModal
-class _TranslationsPromptSubscriptionModalJa implements TranslationsPromptSubscriptionModalEn {
-	_TranslationsPromptSubscriptionModalJa._(this._root);
+class _Translations$prompt$subscriptionModal$ja implements Translations$prompt$subscriptionModal$en {
+	_Translations$prompt$subscriptionModal$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
@@ -944,258 +946,258 @@ class _TranslationsPromptSubscriptionModalJa implements TranslationsPromptSubscr
 }
 
 // Path: form.fullName
-class _TranslationsFormFullNameJa implements TranslationsFormFullNameEn {
-	_TranslationsFormFullNameJa._(this._root);
+class _Translations$form$fullName$ja implements Translations$form$fullName$en {
+	_Translations$form$fullName$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => _root.common.fullName;
 	@override String get hint => '${_root.common.fullName} を入力';
-	@override late final _TranslationsFormFullNameErrorsJa errors = _TranslationsFormFullNameErrorsJa._(_root);
+	@override late final _Translations$form$fullName$errors$ja errors = _Translations$form$fullName$errors$ja._(_root);
 }
 
 // Path: form.email
-class _TranslationsFormEmailJa implements TranslationsFormEmailEn {
-	_TranslationsFormEmailJa._(this._root);
+class _Translations$form$email$ja implements Translations$form$email$en {
+	_Translations$form$email$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => _root.common.email;
 	@override String get hint => 'あなたの ${_root.common.email} を入力';
-	@override late final _TranslationsFormEmailErrorsJa errors = _TranslationsFormEmailErrorsJa._(_root);
+	@override late final _Translations$form$email$errors$ja errors = _Translations$form$email$errors$ja._(_root);
 }
 
 // Path: form.password
-class _TranslationsFormPasswordJa implements TranslationsFormPasswordEn {
-	_TranslationsFormPasswordJa._(this._root);
+class _Translations$form$password$ja implements Translations$form$password$en {
+	_Translations$form$password$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => _root.common.password;
 	@override String get hint => '* * * * * * * *';
-	@override late final _TranslationsFormPasswordErrorsJa errors = _TranslationsFormPasswordErrorsJa._(_root);
+	@override late final _Translations$form$password$errors$ja errors = _Translations$form$password$errors$ja._(_root);
 }
 
 // Path: form.confirmPassword
-class _TranslationsFormConfirmPasswordJa implements TranslationsFormConfirmPasswordEn {
-	_TranslationsFormConfirmPasswordJa._(this._root);
+class _Translations$form$confirmPassword$ja implements Translations$form$confirmPassword$en {
+	_Translations$form$confirmPassword$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => '確認 ${_root.common.password}';
 	@override String get hint => '* * * * * * * *';
-	@override late final _TranslationsFormConfirmPasswordErrorsJa errors = _TranslationsFormConfirmPasswordErrorsJa._(_root);
+	@override late final _Translations$form$confirmPassword$errors$ja errors = _Translations$form$confirmPassword$errors$ja._(_root);
 }
 
 // Path: form.mobileNumber
-class _TranslationsFormMobileNumberJa implements TranslationsFormMobileNumberEn {
-	_TranslationsFormMobileNumberJa._(this._root);
+class _Translations$form$mobileNumber$ja implements Translations$form$mobileNumber$en {
+	_Translations$form$mobileNumber$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => _root.common.mobileNumber;
 	@override String get hint => '(+60) 555-0123';
-	@override late final _TranslationsFormMobileNumberErrorsJa errors = _TranslationsFormMobileNumberErrorsJa._(_root);
+	@override late final _Translations$form$mobileNumber$errors$ja errors = _Translations$form$mobileNumber$errors$ja._(_root);
 }
 
 // Path: form.address1
-class _TranslationsFormAddress1Ja implements TranslationsFormAddress1En {
-	_TranslationsFormAddress1Ja._(this._root);
+class _Translations$form$address1$ja implements Translations$form$address1$en {
+	_Translations$form$address1$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => '${_root.common.address} 1';
 	@override String get hint => '番地と通り名';
-	@override late final _TranslationsFormAddress1ErrorsJa errors = _TranslationsFormAddress1ErrorsJa._(_root);
+	@override late final _Translations$form$address1$errors$ja errors = _Translations$form$address1$errors$ja._(_root);
 }
 
 // Path: form.address2
-class _TranslationsFormAddress2Ja implements TranslationsFormAddress2En {
-	_TranslationsFormAddress2Ja._(this._root);
+class _Translations$form$address2$ja implements Translations$form$address2$en {
+	_Translations$form$address2$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => '${_root.common.address} 2';
 	@override String get hint => 'アパート、スイート、ユニットなど';
-	@override late final _TranslationsFormAddress2ErrorsJa errors = _TranslationsFormAddress2ErrorsJa._(_root);
+	@override late final _Translations$form$address2$errors$ja errors = _Translations$form$address2$errors$ja._(_root);
 }
 
 // Path: form.postalCode
-class _TranslationsFormPostalCodeJa implements TranslationsFormPostalCodeEn {
-	_TranslationsFormPostalCodeJa._(this._root);
+class _Translations$form$postalCode$ja implements Translations$form$postalCode$en {
+	_Translations$form$postalCode$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => _root.common.postalCode;
 	@override String get hint => '${_root.common.postalCode} を入力';
-	@override late final _TranslationsFormPostalCodeErrorsJa errors = _TranslationsFormPostalCodeErrorsJa._(_root);
+	@override late final _Translations$form$postalCode$errors$ja errors = _Translations$form$postalCode$errors$ja._(_root);
 }
 
 // Path: form.city
-class _TranslationsFormCityJa implements TranslationsFormCityEn {
-	_TranslationsFormCityJa._(this._root);
+class _Translations$form$city$ja implements Translations$form$city$en {
+	_Translations$form$city$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => _root.common.city;
 	@override String get hint => '${_root.common.city} 名を入力。';
-	@override late final _TranslationsFormCityErrorsJa errors = _TranslationsFormCityErrorsJa._(_root);
+	@override late final _Translations$form$city$errors$ja errors = _Translations$form$city$errors$ja._(_root);
 }
 
 // Path: form.state
-class _TranslationsFormStateJa implements TranslationsFormStateEn {
-	_TranslationsFormStateJa._(this._root);
+class _Translations$form$state$ja implements Translations$form$state$en {
+	_Translations$form$state$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => _root.common.state;
 	@override String get hint => '${_root.common.state} 名を入力。';
-	@override late final _TranslationsFormStateErrorsJa errors = _TranslationsFormStateErrorsJa._(_root);
+	@override late final _Translations$form$state$errors$ja errors = _Translations$form$state$errors$ja._(_root);
 }
 
 // Path: form.country
-class _TranslationsFormCountryJa implements TranslationsFormCountryEn {
-	_TranslationsFormCountryJa._(this._root);
+class _Translations$form$country$ja implements Translations$form$country$en {
+	_Translations$form$country$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => _root.common.country;
 	@override String get hint => '${_root.common.country} を選択。';
-	@override late final _TranslationsFormCountryErrorsJa errors = _TranslationsFormCountryErrorsJa._(_root);
+	@override late final _Translations$form$country$errors$ja errors = _Translations$form$country$errors$ja._(_root);
 }
 
 // Path: form.otp
-class _TranslationsFormOtpJa implements TranslationsFormOtpEn {
-	_TranslationsFormOtpJa._(this._root);
+class _Translations$form$otp$ja implements Translations$form$otp$en {
+	_Translations$form$otp$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsFormOtpErrorsJa errors = _TranslationsFormOtpErrorsJa._(_root);
+	@override late final _Translations$form$otp$errors$ja errors = _Translations$form$otp$errors$ja._(_root);
 }
 
 // Path: form.title
-class _TranslationsFormTitleJa implements TranslationsFormTitleEn {
-	_TranslationsFormTitleJa._(this._root);
+class _Translations$form$title$ja implements Translations$form$title$en {
+	_Translations$form$title$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => 'タイトル';
 	@override String get hint => 'タイトルを入力';
-	@override late final _TranslationsFormTitleErrorsJa errors = _TranslationsFormTitleErrorsJa._(_root);
+	@override late final _Translations$form$title$errors$ja errors = _Translations$form$title$errors$ja._(_root);
 }
 
 // Path: form.date
-class _TranslationsFormDateJa implements TranslationsFormDateEn {
-	_TranslationsFormDateJa._(this._root);
+class _Translations$form$date$ja implements Translations$form$date$en {
+	_Translations$form$date$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
 	// Translations
 	@override String label({required String label}) => '${label}';
 	@override String hint({required String label}) => '${_root.form.date.label(label: label)} を選択';
-	@override late final _TranslationsFormDateErrorsJa errors = _TranslationsFormDateErrorsJa._(_root);
+	@override late final _Translations$form$date$errors$ja errors = _Translations$form$date$errors$ja._(_root);
 }
 
 // Path: form.reason
-class _TranslationsFormReasonJa implements TranslationsFormReasonEn {
-	_TranslationsFormReasonJa._(this._root);
+class _Translations$form$reason$ja implements Translations$form$reason$en {
+	_Translations$form$reason$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => '理由';
 	@override String get hint => '理由を入力';
-	@override late final _TranslationsFormReasonErrorsJa errors = _TranslationsFormReasonErrorsJa._(_root);
+	@override late final _Translations$form$reason$errors$ja errors = _Translations$form$reason$errors$ja._(_root);
 }
 
 // Path: form.withdrawMethod
-class _TranslationsFormWithdrawMethodJa implements TranslationsFormWithdrawMethodEn {
-	_TranslationsFormWithdrawMethodJa._(this._root);
+class _Translations$form$withdrawMethod$ja implements Translations$form$withdrawMethod$en {
+	_Translations$form$withdrawMethod$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => _root.common.withdrawMethod;
 	@override String get hint => '${_root.common.withdrawMethod} を選択';
-	@override late final _TranslationsFormWithdrawMethodErrorsJa errors = _TranslationsFormWithdrawMethodErrorsJa._(_root);
+	@override late final _Translations$form$withdrawMethod$errors$ja errors = _Translations$form$withdrawMethod$errors$ja._(_root);
 }
 
 // Path: form.fileField
-class _TranslationsFormFileFieldJa implements TranslationsFormFileFieldEn {
-	_TranslationsFormFileFieldJa._(this._root);
+class _Translations$form$fileField$ja implements Translations$form$fileField$en {
+	_Translations$form$fileField$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
 	// Translations
 	@override String label({required String label}) => '${label}';
 	@override String hint({required String label}) => '${label} をアップロード';
-	@override late final _TranslationsFormFileFieldErrorsJa errors = _TranslationsFormFileFieldErrorsJa._(_root);
+	@override late final _Translations$form$fileField$errors$ja errors = _Translations$form$fileField$errors$ja._(_root);
 }
 
 // Path: form.note
-class _TranslationsFormNoteJa implements TranslationsFormNoteEn {
-	_TranslationsFormNoteJa._(this._root);
+class _Translations$form$note$ja implements Translations$form$note$en {
+	_Translations$form$note$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
 	// Translations
 	@override String label({required String note}) => '${note}';
 	@override String hint({required String note}) => '${_root.form.note.label(note: note)} を入力';
-	@override late final _TranslationsFormNoteErrorsJa errors = _TranslationsFormNoteErrorsJa._(_root);
+	@override late final _Translations$form$note$errors$ja errors = _Translations$form$note$errors$ja._(_root);
 }
 
 // Path: form.gender
-class _TranslationsFormGenderJa implements TranslationsFormGenderEn {
-	_TranslationsFormGenderJa._(this._root);
+class _Translations$form$gender$ja implements Translations$form$gender$en {
+	_Translations$form$gender$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => _root.common.gender;
 	@override String get hint => '${_root.common.gender} を選択';
-	@override late final _TranslationsFormGenderErrorsJa errors = _TranslationsFormGenderErrorsJa._(_root);
+	@override late final _Translations$form$gender$errors$ja errors = _Translations$form$gender$errors$ja._(_root);
 }
 
 // Path: form.anyField
-class _TranslationsFormAnyFieldJa implements TranslationsFormAnyFieldEn {
-	_TranslationsFormAnyFieldJa._(this._root);
+class _Translations$form$anyField$ja implements Translations$form$anyField$en {
+	_Translations$form$anyField$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
 	// Translations
 	@override String label({required String label}) => '${label}';
 	@override String hint({required String label}) => '${_root.form.anyField.label(label: label)} を入力';
-	@override late final _TranslationsFormAnyFieldErrorsJa errors = _TranslationsFormAnyFieldErrorsJa._(_root);
+	@override late final _Translations$form$anyField$errors$ja errors = _Translations$form$anyField$errors$ja._(_root);
 }
 
 // Path: form.anyDropdown
-class _TranslationsFormAnyDropdownJa implements TranslationsFormAnyDropdownEn {
-	_TranslationsFormAnyDropdownJa._(this._root);
+class _Translations$form$anyDropdown$ja implements Translations$form$anyDropdown$en {
+	_Translations$form$anyDropdown$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
 	// Translations
 	@override String label({required String label}) => '${label}';
 	@override String hint({required String label}) => '${_root.form.anyDropdown.label(label: label)} を選択';
-	@override late final _TranslationsFormAnyDropdownErrorsJa errors = _TranslationsFormAnyDropdownErrorsJa._(_root);
+	@override late final _Translations$form$anyDropdown$errors$ja errors = _Translations$form$anyDropdown$errors$ja._(_root);
 }
 
 // Path: pages.language
-class _TranslationsPagesLanguageJa implements TranslationsPagesLanguageEn {
-	_TranslationsPagesLanguageJa._(this._root);
+class _Translations$pages$language$ja implements Translations$pages$language$en {
+	_Translations$pages$language$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
@@ -1204,30 +1206,30 @@ class _TranslationsPagesLanguageJa implements TranslationsPagesLanguageEn {
 }
 
 // Path: pages.onboard
-class _TranslationsPagesOnboardJa implements TranslationsPagesOnboardEn {
-	_TranslationsPagesOnboardJa._(this._root);
+class _Translations$pages$onboard$ja implements Translations$pages$onboard$en {
+	_Translations$pages$onboard$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsPagesOnboardOnboardDataJa onboardData = _TranslationsPagesOnboardOnboardDataJa._(_root);
+	@override late final _Translations$pages$onboard$onboardData$ja onboardData = _Translations$pages$onboard$onboardData$ja._(_root);
 }
 
 // Path: pages.signIn
-class _TranslationsPagesSignInJa implements TranslationsPagesSignInEn {
-	_TranslationsPagesSignInJa._(this._root);
+class _Translations$pages$signIn$ja implements Translations$pages$signIn$en {
+	_Translations$pages$signIn$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
 	// Translations
 	@override String get title => 'おかえりなさい';
 	@override String get subtitle => '今すぐサインインして、素晴らしい旅を始めましょう。';
-	@override late final _TranslationsPagesSignInExtraJa extra = _TranslationsPagesSignInExtraJa._(_root);
+	@override late final _Translations$pages$signIn$extra$ja extra = _Translations$pages$signIn$extra$ja._(_root);
 }
 
 // Path: pages.forgotPassword
-class _TranslationsPagesForgotPasswordJa implements TranslationsPagesForgotPasswordEn {
-	_TranslationsPagesForgotPasswordJa._(this._root);
+class _Translations$pages$forgotPassword$ja implements Translations$pages$forgotPassword$en {
+	_Translations$pages$forgotPassword$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
@@ -1237,56 +1239,56 @@ class _TranslationsPagesForgotPasswordJa implements TranslationsPagesForgotPassw
 }
 
 // Path: pages.otpVerification
-class _TranslationsPagesOtpVerificationJa implements TranslationsPagesOtpVerificationEn {
-	_TranslationsPagesOtpVerificationJa._(this._root);
+class _Translations$pages$otpVerification$ja implements Translations$pages$otpVerification$en {
+	_Translations$pages$otpVerification$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
 	// Translations
 	@override String get title => '認証';
 	@override String subtitle({required String email}) => '6桁のPINがあなたのメールアドレスに送信されました。 ${email}';
-	@override late final _TranslationsPagesOtpVerificationExtraJa extra = _TranslationsPagesOtpVerificationExtraJa._(_root);
+	@override late final _Translations$pages$otpVerification$extra$ja extra = _Translations$pages$otpVerification$extra$ja._(_root);
 }
 
 // Path: pages.resetPassword
-class _TranslationsPagesResetPasswordJa implements TranslationsPagesResetPasswordEn {
-	_TranslationsPagesResetPasswordJa._(this._root);
+class _Translations$pages$resetPassword$ja implements Translations$pages$resetPassword$en {
+	_Translations$pages$resetPassword$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
 	// Translations
 	@override String get title => 'パスワードをリセット';
 	@override String get subtitle => 'アカウントを復旧してログインするためにパスワードをリセットしてください';
-	@override late final _TranslationsPagesResetPasswordExtraJa extra = _TranslationsPagesResetPasswordExtraJa._(_root);
+	@override late final _Translations$pages$resetPassword$extra$ja extra = _Translations$pages$resetPassword$extra$ja._(_root);
 }
 
 // Path: pages.signUp
-class _TranslationsPagesSignUpJa implements TranslationsPagesSignUpEn {
-	_TranslationsPagesSignUpJa._(this._root);
+class _Translations$pages$signUp$ja implements Translations$pages$signUp$en {
+	_Translations$pages$signUp$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
 	// Translations
 	@override String get title => 'アカウントを作成';
 	@override String get subtitle => '今すぐサインアップして、素晴らしい旅を始めましょう';
-	@override late final _TranslationsPagesSignUpExtraJa extra = _TranslationsPagesSignUpExtraJa._(_root);
+	@override late final _Translations$pages$signUp$extra$ja extra = _Translations$pages$signUp$extra$ja._(_root);
 }
 
 // Path: pages.welcome
-class _TranslationsPagesWelcomeJa implements TranslationsPagesWelcomeEn {
-	_TranslationsPagesWelcomeJa._(this._root);
+class _Translations$pages$welcome$ja implements Translations$pages$welcome$en {
+	_Translations$pages$welcome$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
 	// Translations
 	@override String get title => 'あなたは誰ですか？';
 	@override String get subtitle => '以下のオプションを選択してください。';
-	@override late final _TranslationsPagesWelcomeExtraJa extra = _TranslationsPagesWelcomeExtraJa._(_root);
+	@override late final _Translations$pages$welcome$extra$ja extra = _Translations$pages$welcome$extra$ja._(_root);
 }
 
 // Path: pages.aboutUs
-class _TranslationsPagesAboutUsJa implements TranslationsPagesAboutUsEn {
-	_TranslationsPagesAboutUsJa._(this._root);
+class _Translations$pages$aboutUs$ja implements Translations$pages$aboutUs$en {
+	_Translations$pages$aboutUs$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
@@ -1295,8 +1297,8 @@ class _TranslationsPagesAboutUsJa implements TranslationsPagesAboutUsEn {
 }
 
 // Path: pages.termsAndConditions
-class _TranslationsPagesTermsAndConditionsJa implements TranslationsPagesTermsAndConditionsEn {
-	_TranslationsPagesTermsAndConditionsJa._(this._root);
+class _Translations$pages$termsAndConditions$ja implements Translations$pages$termsAndConditions$en {
+	_Translations$pages$termsAndConditions$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
@@ -1305,8 +1307,8 @@ class _TranslationsPagesTermsAndConditionsJa implements TranslationsPagesTermsAn
 }
 
 // Path: pages.notificationList
-class _TranslationsPagesNotificationListJa implements TranslationsPagesNotificationListEn {
-	_TranslationsPagesNotificationListJa._(this._root);
+class _Translations$pages$notificationList$ja implements Translations$pages$notificationList$en {
+	_Translations$pages$notificationList$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
@@ -1315,31 +1317,31 @@ class _TranslationsPagesNotificationListJa implements TranslationsPagesNotificat
 }
 
 // Path: pages.contactUs
-class _TranslationsPagesContactUsJa implements TranslationsPagesContactUsEn {
-	_TranslationsPagesContactUsJa._(this._root);
+class _Translations$pages$contactUs$ja implements Translations$pages$contactUs$en {
+	_Translations$pages$contactUs$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
 	// Translations
 	@override String get appbarTitle => _root.common.contactUs;
-	@override late final _TranslationsPagesContactUsExtraJa extra = _TranslationsPagesContactUsExtraJa._(_root);
+	@override late final _Translations$pages$contactUs$extra$ja extra = _Translations$pages$contactUs$extra$ja._(_root);
 }
 
 // Path: pages.cancelRenting
-class _TranslationsPagesCancelRentingJa implements TranslationsPagesCancelRentingEn {
-	_TranslationsPagesCancelRentingJa._(this._root);
+class _Translations$pages$cancelRenting$ja implements Translations$pages$cancelRenting$en {
+	_Translations$pages$cancelRenting$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
 	// Translations
 	@override String get appbarTitle => _root.common.cancelRenting;
 	@override String get title => 'なぜ ${_root.common.cancelRenting} しますか？';
-	@override late final _TranslationsPagesCancelRentingFormJa form = _TranslationsPagesCancelRentingFormJa._(_root);
+	@override late final _Translations$pages$cancelRenting$form$ja form = _Translations$pages$cancelRenting$form$ja._(_root);
 }
 
 // Path: pages.invoiceDetails
-class _TranslationsPagesInvoiceDetailsJa implements TranslationsPagesInvoiceDetailsEn {
-	_TranslationsPagesInvoiceDetailsJa._(this._root);
+class _Translations$pages$invoiceDetails$ja implements Translations$pages$invoiceDetails$en {
+	_Translations$pages$invoiceDetails$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
@@ -1348,63 +1350,63 @@ class _TranslationsPagesInvoiceDetailsJa implements TranslationsPagesInvoiceDeta
 }
 
 // Path: pages.offlinePayment
-class _TranslationsPagesOfflinePaymentJa implements TranslationsPagesOfflinePaymentEn {
-	_TranslationsPagesOfflinePaymentJa._(this._root);
+class _Translations$pages$offlinePayment$ja implements Translations$pages$offlinePayment$en {
+	_Translations$pages$offlinePayment$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
 	// Translations
 	@override String get appbarTitle => 'オフライン支払い';
-	@override late final _TranslationsPagesOfflinePaymentFormJa form = _TranslationsPagesOfflinePaymentFormJa._(_root);
-	@override late final _TranslationsPagesOfflinePaymentExtraJa extra = _TranslationsPagesOfflinePaymentExtraJa._(_root);
+	@override late final _Translations$pages$offlinePayment$form$ja form = _Translations$pages$offlinePayment$form$ja._(_root);
+	@override late final _Translations$pages$offlinePayment$extra$ja extra = _Translations$pages$offlinePayment$extra$ja._(_root);
 }
 
 // Path: pages.paymentStatus
-class _TranslationsPagesPaymentStatusJa implements TranslationsPagesPaymentStatusEn {
-	_TranslationsPagesPaymentStatusJa._(this._root);
+class _Translations$pages$paymentStatus$ja implements Translations$pages$paymentStatus$en {
+	_Translations$pages$paymentStatus$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsPagesPaymentStatusSuccessJa success = _TranslationsPagesPaymentStatusSuccessJa._(_root);
-	@override late final _TranslationsPagesPaymentStatusFailJa fail = _TranslationsPagesPaymentStatusFailJa._(_root);
+	@override late final _Translations$pages$paymentStatus$success$ja success = _Translations$pages$paymentStatus$success$ja._(_root);
+	@override late final _Translations$pages$paymentStatus$fail$ja fail = _Translations$pages$paymentStatus$fail$ja._(_root);
 }
 
 // Path: pages.propertyDetails
-class _TranslationsPagesPropertyDetailsJa implements TranslationsPagesPropertyDetailsEn {
-	_TranslationsPagesPropertyDetailsJa._(this._root);
+class _Translations$pages$propertyDetails$ja implements Translations$pages$propertyDetails$en {
+	_Translations$pages$propertyDetails$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsPagesPropertyDetailsExtraJa extra = _TranslationsPagesPropertyDetailsExtraJa._(_root);
+	@override late final _Translations$pages$propertyDetails$extra$ja extra = _Translations$pages$propertyDetails$extra$ja._(_root);
 }
 
 // Path: pages.search
-class _TranslationsPagesSearchJa implements TranslationsPagesSearchEn {
-	_TranslationsPagesSearchJa._(this._root);
+class _Translations$pages$search$ja implements Translations$pages$search$en {
+	_Translations$pages$search$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
 	// Translations
 	@override String get appbarTitle => '検索';
-	@override late final _TranslationsPagesSearchExtraJa extra = _TranslationsPagesSearchExtraJa._(_root);
+	@override late final _Translations$pages$search$extra$ja extra = _Translations$pages$search$extra$ja._(_root);
 }
 
 // Path: pages.subscriptionPlan
-class _TranslationsPagesSubscriptionPlanJa implements TranslationsPagesSubscriptionPlanEn {
-	_TranslationsPagesSubscriptionPlanJa._(this._root);
+class _Translations$pages$subscriptionPlan$ja implements Translations$pages$subscriptionPlan$en {
+	_Translations$pages$subscriptionPlan$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
 	// Translations
 	@override String get appbarTitle => 'プランを選択';
-	@override late final _TranslationsPagesSubscriptionPlanExtraJa extra = _TranslationsPagesSubscriptionPlanExtraJa._(_root);
+	@override late final _Translations$pages$subscriptionPlan$extra$ja extra = _Translations$pages$subscriptionPlan$extra$ja._(_root);
 }
 
 // Path: pages.landlordMaintenanceReport
-class _TranslationsPagesLandlordMaintenanceReportJa implements TranslationsPagesLandlordMaintenanceReportEn {
-	_TranslationsPagesLandlordMaintenanceReportJa._(this._root);
+class _Translations$pages$landlordMaintenanceReport$ja implements Translations$pages$landlordMaintenanceReport$en {
+	_Translations$pages$landlordMaintenanceReport$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
@@ -1420,8 +1422,8 @@ class _TranslationsPagesLandlordMaintenanceReportJa implements TranslationsPages
 }
 
 // Path: enums.propertyStatus
-class _TranslationsEnumsPropertyStatusJa implements TranslationsEnumsPropertyStatusEn {
-	_TranslationsEnumsPropertyStatusJa._(this._root);
+class _Translations$enums$propertyStatus$ja implements Translations$enums$propertyStatus$en {
+	_Translations$enums$propertyStatus$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
@@ -1434,8 +1436,8 @@ class _TranslationsEnumsPropertyStatusJa implements TranslationsEnumsPropertySta
 }
 
 // Path: enums.propertyType
-class _TranslationsEnumsPropertyTypeJa implements TranslationsEnumsPropertyTypeEn {
-	_TranslationsEnumsPropertyTypeJa._(this._root);
+class _Translations$enums$propertyType$ja implements Translations$enums$propertyType$en {
+	_Translations$enums$propertyType$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
@@ -1445,8 +1447,8 @@ class _TranslationsEnumsPropertyTypeJa implements TranslationsEnumsPropertyTypeE
 }
 
 // Path: enums.propertyCategory
-class _TranslationsEnumsPropertyCategoryJa implements TranslationsEnumsPropertyCategoryEn {
-	_TranslationsEnumsPropertyCategoryJa._(this._root);
+class _Translations$enums$propertyCategory$ja implements Translations$enums$propertyCategory$en {
+	_Translations$enums$propertyCategory$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
@@ -1462,8 +1464,8 @@ class _TranslationsEnumsPropertyCategoryJa implements TranslationsEnumsPropertyC
 }
 
 // Path: enums.applicationStatus
-class _TranslationsEnumsApplicationStatusJa implements TranslationsEnumsApplicationStatusEn {
-	_TranslationsEnumsApplicationStatusJa._(this._root);
+class _Translations$enums$applicationStatus$ja implements Translations$enums$applicationStatus$en {
+	_Translations$enums$applicationStatus$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
@@ -1476,8 +1478,8 @@ class _TranslationsEnumsApplicationStatusJa implements TranslationsEnumsApplicat
 }
 
 // Path: enums.myRentStatus
-class _TranslationsEnumsMyRentStatusJa implements TranslationsEnumsMyRentStatusEn {
-	_TranslationsEnumsMyRentStatusJa._(this._root);
+class _Translations$enums$myRentStatus$ja implements Translations$enums$myRentStatus$en {
+	_Translations$enums$myRentStatus$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
@@ -1490,8 +1492,8 @@ class _TranslationsEnumsMyRentStatusJa implements TranslationsEnumsMyRentStatusE
 }
 
 // Path: enums.maintenanceStatus
-class _TranslationsEnumsMaintenanceStatusJa implements TranslationsEnumsMaintenanceStatusEn {
-	_TranslationsEnumsMaintenanceStatusJa._(this._root);
+class _Translations$enums$maintenanceStatus$ja implements Translations$enums$maintenanceStatus$en {
+	_Translations$enums$maintenanceStatus$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
@@ -1503,8 +1505,8 @@ class _TranslationsEnumsMaintenanceStatusJa implements TranslationsEnumsMaintena
 }
 
 // Path: enums.tenantProfileType
-class _TranslationsEnumsTenantProfileTypeJa implements TranslationsEnumsTenantProfileTypeEn {
-	_TranslationsEnumsTenantProfileTypeJa._(this._root);
+class _Translations$enums$tenantProfileType$ja implements Translations$enums$tenantProfileType$en {
+	_Translations$enums$tenantProfileType$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
@@ -1514,8 +1516,8 @@ class _TranslationsEnumsTenantProfileTypeJa implements TranslationsEnumsTenantPr
 }
 
 // Path: enums.tenantType
-class _TranslationsEnumsTenantTypeJa implements TranslationsEnumsTenantTypeEn {
-	_TranslationsEnumsTenantTypeJa._(this._root);
+class _Translations$enums$tenantType$ja implements Translations$enums$tenantType$en {
+	_Translations$enums$tenantType$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
@@ -1526,8 +1528,8 @@ class _TranslationsEnumsTenantTypeJa implements TranslationsEnumsTenantTypeEn {
 }
 
 // Path: enums.paymentStatus
-class _TranslationsEnumsPaymentStatusJa implements TranslationsEnumsPaymentStatusEn {
-	_TranslationsEnumsPaymentStatusJa._(this._root);
+class _Translations$enums$paymentStatus$ja implements Translations$enums$paymentStatus$en {
+	_Translations$enums$paymentStatus$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
@@ -1541,8 +1543,8 @@ class _TranslationsEnumsPaymentStatusJa implements TranslationsEnumsPaymentStatu
 }
 
 // Path: enums.paymentOptions
-class _TranslationsEnumsPaymentOptionsJa implements TranslationsEnumsPaymentOptionsEn {
-	_TranslationsEnumsPaymentOptionsJa._(this._root);
+class _Translations$enums$paymentOptions$ja implements Translations$enums$paymentOptions$en {
+	_Translations$enums$paymentOptions$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
@@ -1552,8 +1554,8 @@ class _TranslationsEnumsPaymentOptionsJa implements TranslationsEnumsPaymentOpti
 }
 
 // Path: enums.paymentType
-class _TranslationsEnumsPaymentTypeJa implements TranslationsEnumsPaymentTypeEn {
-	_TranslationsEnumsPaymentTypeJa._(this._root);
+class _Translations$enums$paymentType$ja implements Translations$enums$paymentType$en {
+	_Translations$enums$paymentType$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
@@ -1564,8 +1566,8 @@ class _TranslationsEnumsPaymentTypeJa implements TranslationsEnumsPaymentTypeEn 
 }
 
 // Path: enums.gender
-class _TranslationsEnumsGenderJa implements TranslationsEnumsGenderEn {
-	_TranslationsEnumsGenderJa._(this._root);
+class _Translations$enums$gender$ja implements Translations$enums$gender$en {
+	_Translations$enums$gender$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
@@ -1576,8 +1578,8 @@ class _TranslationsEnumsGenderJa implements TranslationsEnumsGenderEn {
 }
 
 // Path: enums.ecRelation
-class _TranslationsEnumsEcRelationJa implements TranslationsEnumsEcRelationEn {
-	_TranslationsEnumsEcRelationJa._(this._root);
+class _Translations$enums$ecRelation$ja implements Translations$enums$ecRelation$en {
+	_Translations$enums$ecRelation$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
@@ -1591,8 +1593,8 @@ class _TranslationsEnumsEcRelationJa implements TranslationsEnumsEcRelationEn {
 }
 
 // Path: enums.vehicleType
-class _TranslationsEnumsVehicleTypeJa implements TranslationsEnumsVehicleTypeEn {
-	_TranslationsEnumsVehicleTypeJa._(this._root);
+class _Translations$enums$vehicleType$ja implements Translations$enums$vehicleType$en {
+	_Translations$enums$vehicleType$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
@@ -1603,8 +1605,8 @@ class _TranslationsEnumsVehicleTypeJa implements TranslationsEnumsVehicleTypeEn 
 }
 
 // Path: enums.sortBy
-class _TranslationsEnumsSortByJa implements TranslationsEnumsSortByEn {
-	_TranslationsEnumsSortByJa._(this._root);
+class _Translations$enums$sortBy$ja implements Translations$enums$sortBy$en {
+	_Translations$enums$sortBy$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
@@ -1614,8 +1616,8 @@ class _TranslationsEnumsSortByJa implements TranslationsEnumsSortByEn {
 }
 
 // Path: enums.residentialType
-class _TranslationsEnumsResidentialTypeJa implements TranslationsEnumsResidentialTypeEn {
-	_TranslationsEnumsResidentialTypeJa._(this._root);
+class _Translations$enums$residentialType$ja implements Translations$enums$residentialType$en {
+	_Translations$enums$residentialType$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
@@ -1635,8 +1637,8 @@ class _TranslationsEnumsResidentialTypeJa implements TranslationsEnumsResidentia
 }
 
 // Path: enums.floorRange
-class _TranslationsEnumsFloorRangeJa implements TranslationsEnumsFloorRangeEn {
-	_TranslationsEnumsFloorRangeJa._(this._root);
+class _Translations$enums$floorRange$ja implements Translations$enums$floorRange$en {
+	_Translations$enums$floorRange$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
@@ -1647,8 +1649,8 @@ class _TranslationsEnumsFloorRangeJa implements TranslationsEnumsFloorRangeEn {
 }
 
 // Path: enums.furnishings
-class _TranslationsEnumsFurnishingsJa implements TranslationsEnumsFurnishingsEn {
-	_TranslationsEnumsFurnishingsJa._(this._root);
+class _Translations$enums$furnishings$ja implements Translations$enums$furnishings$en {
+	_Translations$enums$furnishings$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
@@ -1659,8 +1661,8 @@ class _TranslationsEnumsFurnishingsJa implements TranslationsEnumsFurnishingsEn 
 }
 
 // Path: enums.commercialPropertyType
-class _TranslationsEnumsCommercialPropertyTypeJa implements TranslationsEnumsCommercialPropertyTypeEn {
-	_TranslationsEnumsCommercialPropertyTypeJa._(this._root);
+class _Translations$enums$commercialPropertyType$ja implements Translations$enums$commercialPropertyType$en {
+	_Translations$enums$commercialPropertyType$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
@@ -1677,8 +1679,8 @@ class _TranslationsEnumsCommercialPropertyTypeJa implements TranslationsEnumsCom
 }
 
 // Path: enums.landPropertyType
-class _TranslationsEnumsLandPropertyTypeJa implements TranslationsEnumsLandPropertyTypeEn {
-	_TranslationsEnumsLandPropertyTypeJa._(this._root);
+class _Translations$enums$landPropertyType$ja implements Translations$enums$landPropertyType$en {
+	_Translations$enums$landPropertyType$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
@@ -1692,8 +1694,8 @@ class _TranslationsEnumsLandPropertyTypeJa implements TranslationsEnumsLandPrope
 }
 
 // Path: enums.minimumRentalPeriod
-class _TranslationsEnumsMinimumRentalPeriodJa implements TranslationsEnumsMinimumRentalPeriodEn {
-	_TranslationsEnumsMinimumRentalPeriodJa._(this._root);
+class _Translations$enums$minimumRentalPeriod$ja implements Translations$enums$minimumRentalPeriod$en {
+	_Translations$enums$minimumRentalPeriod$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
@@ -1706,8 +1708,8 @@ class _TranslationsEnumsMinimumRentalPeriodJa implements TranslationsEnumsMinimu
 }
 
 // Path: enums.dropdownDateFilter
-class _TranslationsEnumsDropdownDateFilterJa implements TranslationsEnumsDropdownDateFilterEn {
-	_TranslationsEnumsDropdownDateFilterJa._(this._root);
+class _Translations$enums$dropdownDateFilter$ja implements Translations$enums$dropdownDateFilter$en {
+	_Translations$enums$dropdownDateFilter$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
@@ -1720,8 +1722,8 @@ class _TranslationsEnumsDropdownDateFilterJa implements TranslationsEnumsDropdow
 }
 
 // Path: enums.bungalowType
-class _TranslationsEnumsBungalowTypeJa implements TranslationsEnumsBungalowTypeEn {
-	_TranslationsEnumsBungalowTypeJa._(this._root);
+class _Translations$enums$bungalowType$ja implements Translations$enums$bungalowType$en {
+	_Translations$enums$bungalowType$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
@@ -1735,8 +1737,8 @@ class _TranslationsEnumsBungalowTypeJa implements TranslationsEnumsBungalowTypeE
 }
 
 // Path: exceptions.noApplicationFoundHint.subjects
-class _TranslationsExceptionsNoApplicationFoundHintSubjectsJa implements TranslationsExceptionsNoApplicationFoundHintSubjectsEn {
-	_TranslationsExceptionsNoApplicationFoundHintSubjectsJa._(this._root);
+class _Translations$exceptions$noApplicationFoundHint$subjects$ja implements Translations$exceptions$noApplicationFoundHint$subjects$en {
+	_Translations$exceptions$noApplicationFoundHint$subjects$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
@@ -1746,8 +1748,8 @@ class _TranslationsExceptionsNoApplicationFoundHintSubjectsJa implements Transla
 }
 
 // Path: prompt.application.applicationSent
-class _TranslationsPromptApplicationApplicationSentJa implements TranslationsPromptApplicationApplicationSentEn {
-	_TranslationsPromptApplicationApplicationSentJa._(this._root);
+class _Translations$prompt$application$applicationSent$ja implements Translations$prompt$application$applicationSent$en {
+	_Translations$prompt$application$applicationSent$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
@@ -1757,8 +1759,8 @@ class _TranslationsPromptApplicationApplicationSentJa implements TranslationsPro
 }
 
 // Path: prompt.labor.delete
-class _TranslationsPromptLaborDeleteJa implements TranslationsPromptLaborDeleteEn {
-	_TranslationsPromptLaborDeleteJa._(this._root);
+class _Translations$prompt$labor$delete$ja implements Translations$prompt$labor$delete$en {
+	_Translations$prompt$labor$delete$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
@@ -1768,8 +1770,8 @@ class _TranslationsPromptLaborDeleteJa implements TranslationsPromptLaborDeleteE
 }
 
 // Path: prompt.property.delete
-class _TranslationsPromptPropertyDeleteJa implements TranslationsPromptPropertyDeleteEn {
-	_TranslationsPromptPropertyDeleteJa._(this._root);
+class _Translations$prompt$property$delete$ja implements Translations$prompt$property$delete$en {
+	_Translations$prompt$property$delete$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
@@ -1779,8 +1781,8 @@ class _TranslationsPromptPropertyDeleteJa implements TranslationsPromptPropertyD
 }
 
 // Path: prompt.rentInvitation.landlordApprove
-class _TranslationsPromptRentInvitationLandlordApproveJa implements TranslationsPromptRentInvitationLandlordApproveEn {
-	_TranslationsPromptRentInvitationLandlordApproveJa._(this._root);
+class _Translations$prompt$rentInvitation$landlordApprove$ja implements Translations$prompt$rentInvitation$landlordApprove$en {
+	_Translations$prompt$rentInvitation$landlordApprove$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
@@ -1790,8 +1792,8 @@ class _TranslationsPromptRentInvitationLandlordApproveJa implements Translations
 }
 
 // Path: prompt.rentInvitation.tenantAccept
-class _TranslationsPromptRentInvitationTenantAcceptJa implements TranslationsPromptRentInvitationTenantAcceptEn {
-	_TranslationsPromptRentInvitationTenantAcceptJa._(this._root);
+class _Translations$prompt$rentInvitation$tenantAccept$ja implements Translations$prompt$rentInvitation$tenantAccept$en {
+	_Translations$prompt$rentInvitation$tenantAccept$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
@@ -1801,8 +1803,8 @@ class _TranslationsPromptRentInvitationTenantAcceptJa implements TranslationsPro
 }
 
 // Path: form.fullName.errors
-class _TranslationsFormFullNameErrorsJa implements TranslationsFormFullNameErrorsEn {
-	_TranslationsFormFullNameErrorsJa._(this._root);
+class _Translations$form$fullName$errors$ja implements Translations$form$fullName$errors$en {
+	_Translations$form$fullName$errors$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
@@ -1811,8 +1813,8 @@ class _TranslationsFormFullNameErrorsJa implements TranslationsFormFullNameError
 }
 
 // Path: form.email.errors
-class _TranslationsFormEmailErrorsJa implements TranslationsFormEmailErrorsEn {
-	_TranslationsFormEmailErrorsJa._(this._root);
+class _Translations$form$email$errors$ja implements Translations$form$email$errors$en {
+	_Translations$form$email$errors$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
@@ -1822,8 +1824,8 @@ class _TranslationsFormEmailErrorsJa implements TranslationsFormEmailErrorsEn {
 }
 
 // Path: form.password.errors
-class _TranslationsFormPasswordErrorsJa implements TranslationsFormPasswordErrorsEn {
-	_TranslationsFormPasswordErrorsJa._(this._root);
+class _Translations$form$password$errors$ja implements Translations$form$password$errors$en {
+	_Translations$form$password$errors$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
@@ -1833,8 +1835,8 @@ class _TranslationsFormPasswordErrorsJa implements TranslationsFormPasswordError
 }
 
 // Path: form.confirmPassword.errors
-class _TranslationsFormConfirmPasswordErrorsJa implements TranslationsFormConfirmPasswordErrorsEn {
-	_TranslationsFormConfirmPasswordErrorsJa._(this._root);
+class _Translations$form$confirmPassword$errors$ja implements Translations$form$confirmPassword$errors$en {
+	_Translations$form$confirmPassword$errors$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
@@ -1844,8 +1846,8 @@ class _TranslationsFormConfirmPasswordErrorsJa implements TranslationsFormConfir
 }
 
 // Path: form.mobileNumber.errors
-class _TranslationsFormMobileNumberErrorsJa implements TranslationsFormMobileNumberErrorsEn {
-	_TranslationsFormMobileNumberErrorsJa._(this._root);
+class _Translations$form$mobileNumber$errors$ja implements Translations$form$mobileNumber$errors$en {
+	_Translations$form$mobileNumber$errors$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
@@ -1854,8 +1856,8 @@ class _TranslationsFormMobileNumberErrorsJa implements TranslationsFormMobileNum
 }
 
 // Path: form.address1.errors
-class _TranslationsFormAddress1ErrorsJa implements TranslationsFormAddress1ErrorsEn {
-	_TranslationsFormAddress1ErrorsJa._(this._root);
+class _Translations$form$address1$errors$ja implements Translations$form$address1$errors$en {
+	_Translations$form$address1$errors$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
@@ -1864,8 +1866,8 @@ class _TranslationsFormAddress1ErrorsJa implements TranslationsFormAddress1Error
 }
 
 // Path: form.address2.errors
-class _TranslationsFormAddress2ErrorsJa implements TranslationsFormAddress2ErrorsEn {
-	_TranslationsFormAddress2ErrorsJa._(this._root);
+class _Translations$form$address2$errors$ja implements Translations$form$address2$errors$en {
+	_Translations$form$address2$errors$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
@@ -1874,8 +1876,8 @@ class _TranslationsFormAddress2ErrorsJa implements TranslationsFormAddress2Error
 }
 
 // Path: form.postalCode.errors
-class _TranslationsFormPostalCodeErrorsJa implements TranslationsFormPostalCodeErrorsEn {
-	_TranslationsFormPostalCodeErrorsJa._(this._root);
+class _Translations$form$postalCode$errors$ja implements Translations$form$postalCode$errors$en {
+	_Translations$form$postalCode$errors$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
@@ -1884,8 +1886,8 @@ class _TranslationsFormPostalCodeErrorsJa implements TranslationsFormPostalCodeE
 }
 
 // Path: form.city.errors
-class _TranslationsFormCityErrorsJa implements TranslationsFormCityErrorsEn {
-	_TranslationsFormCityErrorsJa._(this._root);
+class _Translations$form$city$errors$ja implements Translations$form$city$errors$en {
+	_Translations$form$city$errors$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
@@ -1894,8 +1896,8 @@ class _TranslationsFormCityErrorsJa implements TranslationsFormCityErrorsEn {
 }
 
 // Path: form.state.errors
-class _TranslationsFormStateErrorsJa implements TranslationsFormStateErrorsEn {
-	_TranslationsFormStateErrorsJa._(this._root);
+class _Translations$form$state$errors$ja implements Translations$form$state$errors$en {
+	_Translations$form$state$errors$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
@@ -1904,8 +1906,8 @@ class _TranslationsFormStateErrorsJa implements TranslationsFormStateErrorsEn {
 }
 
 // Path: form.country.errors
-class _TranslationsFormCountryErrorsJa implements TranslationsFormCountryErrorsEn {
-	_TranslationsFormCountryErrorsJa._(this._root);
+class _Translations$form$country$errors$ja implements Translations$form$country$errors$en {
+	_Translations$form$country$errors$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
@@ -1914,8 +1916,8 @@ class _TranslationsFormCountryErrorsJa implements TranslationsFormCountryErrorsE
 }
 
 // Path: form.otp.errors
-class _TranslationsFormOtpErrorsJa implements TranslationsFormOtpErrorsEn {
-	_TranslationsFormOtpErrorsJa._(this._root);
+class _Translations$form$otp$errors$ja implements Translations$form$otp$errors$en {
+	_Translations$form$otp$errors$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
@@ -1925,8 +1927,8 @@ class _TranslationsFormOtpErrorsJa implements TranslationsFormOtpErrorsEn {
 }
 
 // Path: form.title.errors
-class _TranslationsFormTitleErrorsJa implements TranslationsFormTitleErrorsEn {
-	_TranslationsFormTitleErrorsJa._(this._root);
+class _Translations$form$title$errors$ja implements Translations$form$title$errors$en {
+	_Translations$form$title$errors$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
@@ -1935,8 +1937,8 @@ class _TranslationsFormTitleErrorsJa implements TranslationsFormTitleErrorsEn {
 }
 
 // Path: form.date.errors
-class _TranslationsFormDateErrorsJa implements TranslationsFormDateErrorsEn {
-	_TranslationsFormDateErrorsJa._(this._root);
+class _Translations$form$date$errors$ja implements Translations$form$date$errors$en {
+	_Translations$form$date$errors$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
@@ -1945,8 +1947,8 @@ class _TranslationsFormDateErrorsJa implements TranslationsFormDateErrorsEn {
 }
 
 // Path: form.reason.errors
-class _TranslationsFormReasonErrorsJa implements TranslationsFormReasonErrorsEn {
-	_TranslationsFormReasonErrorsJa._(this._root);
+class _Translations$form$reason$errors$ja implements Translations$form$reason$errors$en {
+	_Translations$form$reason$errors$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
@@ -1955,8 +1957,8 @@ class _TranslationsFormReasonErrorsJa implements TranslationsFormReasonErrorsEn 
 }
 
 // Path: form.withdrawMethod.errors
-class _TranslationsFormWithdrawMethodErrorsJa implements TranslationsFormWithdrawMethodErrorsEn {
-	_TranslationsFormWithdrawMethodErrorsJa._(this._root);
+class _Translations$form$withdrawMethod$errors$ja implements Translations$form$withdrawMethod$errors$en {
+	_Translations$form$withdrawMethod$errors$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
@@ -1965,8 +1967,8 @@ class _TranslationsFormWithdrawMethodErrorsJa implements TranslationsFormWithdra
 }
 
 // Path: form.fileField.errors
-class _TranslationsFormFileFieldErrorsJa implements TranslationsFormFileFieldErrorsEn {
-	_TranslationsFormFileFieldErrorsJa._(this._root);
+class _Translations$form$fileField$errors$ja implements Translations$form$fileField$errors$en {
+	_Translations$form$fileField$errors$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
@@ -1975,8 +1977,8 @@ class _TranslationsFormFileFieldErrorsJa implements TranslationsFormFileFieldErr
 }
 
 // Path: form.note.errors
-class _TranslationsFormNoteErrorsJa implements TranslationsFormNoteErrorsEn {
-	_TranslationsFormNoteErrorsJa._(this._root);
+class _Translations$form$note$errors$ja implements Translations$form$note$errors$en {
+	_Translations$form$note$errors$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
@@ -1985,8 +1987,8 @@ class _TranslationsFormNoteErrorsJa implements TranslationsFormNoteErrorsEn {
 }
 
 // Path: form.gender.errors
-class _TranslationsFormGenderErrorsJa implements TranslationsFormGenderErrorsEn {
-	_TranslationsFormGenderErrorsJa._(this._root);
+class _Translations$form$gender$errors$ja implements Translations$form$gender$errors$en {
+	_Translations$form$gender$errors$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
@@ -1995,8 +1997,8 @@ class _TranslationsFormGenderErrorsJa implements TranslationsFormGenderErrorsEn 
 }
 
 // Path: form.anyField.errors
-class _TranslationsFormAnyFieldErrorsJa implements TranslationsFormAnyFieldErrorsEn {
-	_TranslationsFormAnyFieldErrorsJa._(this._root);
+class _Translations$form$anyField$errors$ja implements Translations$form$anyField$errors$en {
+	_Translations$form$anyField$errors$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
@@ -2006,8 +2008,8 @@ class _TranslationsFormAnyFieldErrorsJa implements TranslationsFormAnyFieldError
 }
 
 // Path: form.anyDropdown.errors
-class _TranslationsFormAnyDropdownErrorsJa implements TranslationsFormAnyDropdownErrorsEn {
-	_TranslationsFormAnyDropdownErrorsJa._(this._root);
+class _Translations$form$anyDropdown$errors$ja implements Translations$form$anyDropdown$errors$en {
+	_Translations$form$anyDropdown$errors$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
@@ -2017,20 +2019,20 @@ class _TranslationsFormAnyDropdownErrorsJa implements TranslationsFormAnyDropdow
 }
 
 // Path: pages.onboard.onboardData
-class _TranslationsPagesOnboardOnboardDataJa implements TranslationsPagesOnboardOnboardDataEn {
-	_TranslationsPagesOnboardOnboardDataJa._(this._root);
+class _Translations$pages$onboard$onboardData$ja implements Translations$pages$onboard$onboardData$en {
+	_Translations$pages$onboard$onboardData$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsPagesOnboardOnboardDataData1Ja data1 = _TranslationsPagesOnboardOnboardDataData1Ja._(_root);
-	@override late final _TranslationsPagesOnboardOnboardDataData2Ja data2 = _TranslationsPagesOnboardOnboardDataData2Ja._(_root);
-	@override late final _TranslationsPagesOnboardOnboardDataData3Ja data3 = _TranslationsPagesOnboardOnboardDataData3Ja._(_root);
+	@override late final _Translations$pages$onboard$onboardData$data1$ja data1 = _Translations$pages$onboard$onboardData$data1$ja._(_root);
+	@override late final _Translations$pages$onboard$onboardData$data2$ja data2 = _Translations$pages$onboard$onboardData$data2$ja._(_root);
+	@override late final _Translations$pages$onboard$onboardData$data3$ja data3 = _Translations$pages$onboard$onboardData$data3$ja._(_root);
 }
 
 // Path: pages.signIn.extra
-class _TranslationsPagesSignInExtraJa implements TranslationsPagesSignInExtraEn {
-	_TranslationsPagesSignInExtraJa._(this._root);
+class _Translations$pages$signIn$extra$ja implements Translations$pages$signIn$extra$en {
+	_Translations$pages$signIn$extra$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
@@ -2044,28 +2046,28 @@ class _TranslationsPagesSignInExtraJa implements TranslationsPagesSignInExtraEn 
 }
 
 // Path: pages.otpVerification.extra
-class _TranslationsPagesOtpVerificationExtraJa implements TranslationsPagesOtpVerificationExtraEn {
-	_TranslationsPagesOtpVerificationExtraJa._(this._root);
+class _Translations$pages$otpVerification$extra$ja implements Translations$pages$otpVerification$extra$en {
+	_Translations$pages$otpVerification$extra$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsPagesOtpVerificationExtraCodeResendJa codeResend = _TranslationsPagesOtpVerificationExtraCodeResendJa._(_root);
+	@override late final _Translations$pages$otpVerification$extra$codeResend$ja codeResend = _Translations$pages$otpVerification$extra$codeResend$ja._(_root);
 }
 
 // Path: pages.resetPassword.extra
-class _TranslationsPagesResetPasswordExtraJa implements TranslationsPagesResetPasswordExtraEn {
-	_TranslationsPagesResetPasswordExtraJa._(this._root);
+class _Translations$pages$resetPassword$extra$ja implements Translations$pages$resetPassword$extra$en {
+	_Translations$pages$resetPassword$extra$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsPagesResetPasswordExtraDialogJa dialog = _TranslationsPagesResetPasswordExtraDialogJa._(_root);
+	@override late final _Translations$pages$resetPassword$extra$dialog$ja dialog = _Translations$pages$resetPassword$extra$dialog$ja._(_root);
 }
 
 // Path: pages.signUp.extra
-class _TranslationsPagesSignUpExtraJa implements TranslationsPagesSignUpExtraEn {
-	_TranslationsPagesSignUpExtraJa._(this._root);
+class _Translations$pages$signUp$extra$ja implements Translations$pages$signUp$extra$en {
+	_Translations$pages$signUp$extra$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
@@ -2077,8 +2079,8 @@ class _TranslationsPagesSignUpExtraJa implements TranslationsPagesSignUpExtraEn 
 }
 
 // Path: pages.welcome.extra
-class _TranslationsPagesWelcomeExtraJa implements TranslationsPagesWelcomeExtraEn {
-	_TranslationsPagesWelcomeExtraJa._(this._root);
+class _Translations$pages$welcome$extra$ja implements Translations$pages$welcome$extra$en {
+	_Translations$pages$welcome$extra$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
@@ -2088,8 +2090,8 @@ class _TranslationsPagesWelcomeExtraJa implements TranslationsPagesWelcomeExtraE
 }
 
 // Path: pages.contactUs.extra
-class _TranslationsPagesContactUsExtraJa implements TranslationsPagesContactUsExtraEn {
-	_TranslationsPagesContactUsExtraJa._(this._root);
+class _Translations$pages$contactUs$extra$ja implements Translations$pages$contactUs$extra$en {
+	_Translations$pages$contactUs$extra$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
@@ -2098,28 +2100,28 @@ class _TranslationsPagesContactUsExtraJa implements TranslationsPagesContactUsEx
 }
 
 // Path: pages.cancelRenting.form
-class _TranslationsPagesCancelRentingFormJa implements TranslationsPagesCancelRentingFormEn {
-	_TranslationsPagesCancelRentingFormJa._(this._root);
+class _Translations$pages$cancelRenting$form$ja implements Translations$pages$cancelRenting$form$en {
+	_Translations$pages$cancelRenting$form$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsPagesCancelRentingFormReasonJa reason = _TranslationsPagesCancelRentingFormReasonJa._(_root);
+	@override late final _Translations$pages$cancelRenting$form$reason$ja reason = _Translations$pages$cancelRenting$form$reason$ja._(_root);
 }
 
 // Path: pages.offlinePayment.form
-class _TranslationsPagesOfflinePaymentFormJa implements TranslationsPagesOfflinePaymentFormEn {
-	_TranslationsPagesOfflinePaymentFormJa._(this._root);
+class _Translations$pages$offlinePayment$form$ja implements Translations$pages$offlinePayment$form$en {
+	_Translations$pages$offlinePayment$form$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsPagesOfflinePaymentFormPaymentNoteJa paymentNote = _TranslationsPagesOfflinePaymentFormPaymentNoteJa._(_root);
+	@override late final _Translations$pages$offlinePayment$form$paymentNote$ja paymentNote = _Translations$pages$offlinePayment$form$paymentNote$ja._(_root);
 }
 
 // Path: pages.offlinePayment.extra
-class _TranslationsPagesOfflinePaymentExtraJa implements TranslationsPagesOfflinePaymentExtraEn {
-	_TranslationsPagesOfflinePaymentExtraJa._(this._root);
+class _Translations$pages$offlinePayment$extra$ja implements Translations$pages$offlinePayment$extra$en {
+	_Translations$pages$offlinePayment$extra$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
@@ -2144,8 +2146,8 @@ class _TranslationsPagesOfflinePaymentExtraJa implements TranslationsPagesOfflin
 }
 
 // Path: pages.paymentStatus.success
-class _TranslationsPagesPaymentStatusSuccessJa implements TranslationsPagesPaymentStatusSuccessEn {
-	_TranslationsPagesPaymentStatusSuccessJa._(this._root);
+class _Translations$pages$paymentStatus$success$ja implements Translations$pages$paymentStatus$success$en {
+	_Translations$pages$paymentStatus$success$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
@@ -2156,8 +2158,8 @@ class _TranslationsPagesPaymentStatusSuccessJa implements TranslationsPagesPayme
 }
 
 // Path: pages.paymentStatus.fail
-class _TranslationsPagesPaymentStatusFailJa implements TranslationsPagesPaymentStatusFailEn {
-	_TranslationsPagesPaymentStatusFailJa._(this._root);
+class _Translations$pages$paymentStatus$fail$ja implements Translations$pages$paymentStatus$fail$en {
+	_Translations$pages$paymentStatus$fail$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
@@ -2168,8 +2170,8 @@ class _TranslationsPagesPaymentStatusFailJa implements TranslationsPagesPaymentS
 }
 
 // Path: pages.propertyDetails.extra
-class _TranslationsPagesPropertyDetailsExtraJa implements TranslationsPagesPropertyDetailsExtraEn {
-	_TranslationsPagesPropertyDetailsExtraJa._(this._root);
+class _Translations$pages$propertyDetails$extra$ja implements Translations$pages$propertyDetails$extra$en {
+	_Translations$pages$propertyDetails$extra$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
@@ -2192,8 +2194,8 @@ class _TranslationsPagesPropertyDetailsExtraJa implements TranslationsPagesPrope
 }
 
 // Path: pages.search.extra
-class _TranslationsPagesSearchExtraJa implements TranslationsPagesSearchExtraEn {
-	_TranslationsPagesSearchExtraJa._(this._root);
+class _Translations$pages$search$extra$ja implements Translations$pages$search$extra$en {
+	_Translations$pages$search$extra$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
@@ -2203,8 +2205,8 @@ class _TranslationsPagesSearchExtraJa implements TranslationsPagesSearchExtraEn 
 }
 
 // Path: pages.subscriptionPlan.extra
-class _TranslationsPagesSubscriptionPlanExtraJa implements TranslationsPagesSubscriptionPlanExtraEn {
-	_TranslationsPagesSubscriptionPlanExtraJa._(this._root);
+class _Translations$pages$subscriptionPlan$extra$ja implements Translations$pages$subscriptionPlan$extra$en {
+	_Translations$pages$subscriptionPlan$extra$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
@@ -2213,8 +2215,8 @@ class _TranslationsPagesSubscriptionPlanExtraJa implements TranslationsPagesSubs
 }
 
 // Path: pages.onboard.onboardData.data1
-class _TranslationsPagesOnboardOnboardDataData1Ja implements TranslationsPagesOnboardOnboardDataData1En {
-	_TranslationsPagesOnboardOnboardDataData1Ja._(this._root);
+class _Translations$pages$onboard$onboardData$data1$ja implements Translations$pages$onboard$onboardData$data1$en {
+	_Translations$pages$onboard$onboardData$data1$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
@@ -2224,8 +2226,8 @@ class _TranslationsPagesOnboardOnboardDataData1Ja implements TranslationsPagesOn
 }
 
 // Path: pages.onboard.onboardData.data2
-class _TranslationsPagesOnboardOnboardDataData2Ja implements TranslationsPagesOnboardOnboardDataData2En {
-	_TranslationsPagesOnboardOnboardDataData2Ja._(this._root);
+class _Translations$pages$onboard$onboardData$data2$ja implements Translations$pages$onboard$onboardData$data2$en {
+	_Translations$pages$onboard$onboardData$data2$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
@@ -2235,8 +2237,8 @@ class _TranslationsPagesOnboardOnboardDataData2Ja implements TranslationsPagesOn
 }
 
 // Path: pages.onboard.onboardData.data3
-class _TranslationsPagesOnboardOnboardDataData3Ja implements TranslationsPagesOnboardOnboardDataData3En {
-	_TranslationsPagesOnboardOnboardDataData3Ja._(this._root);
+class _Translations$pages$onboard$onboardData$data3$ja implements Translations$pages$onboard$onboardData$data3$en {
+	_Translations$pages$onboard$onboardData$data3$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
@@ -2246,8 +2248,8 @@ class _TranslationsPagesOnboardOnboardDataData3Ja implements TranslationsPagesOn
 }
 
 // Path: pages.otpVerification.extra.codeResend
-class _TranslationsPagesOtpVerificationExtraCodeResendJa implements TranslationsPagesOtpVerificationExtraCodeResendEn {
-	_TranslationsPagesOtpVerificationExtraCodeResendJa._(this._root);
+class _Translations$pages$otpVerification$extra$codeResend$ja implements Translations$pages$otpVerification$extra$codeResend$en {
+	_Translations$pages$otpVerification$extra$codeResend$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
@@ -2261,8 +2263,8 @@ class _TranslationsPagesOtpVerificationExtraCodeResendJa implements Translations
 }
 
 // Path: pages.resetPassword.extra.dialog
-class _TranslationsPagesResetPasswordExtraDialogJa implements TranslationsPagesResetPasswordExtraDialogEn {
-	_TranslationsPagesResetPasswordExtraDialogJa._(this._root);
+class _Translations$pages$resetPassword$extra$dialog$ja implements Translations$pages$resetPassword$extra$dialog$en {
+	_Translations$pages$resetPassword$extra$dialog$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
@@ -2272,19 +2274,19 @@ class _TranslationsPagesResetPasswordExtraDialogJa implements TranslationsPagesR
 }
 
 // Path: pages.cancelRenting.form.reason
-class _TranslationsPagesCancelRentingFormReasonJa implements TranslationsPagesCancelRentingFormReasonEn {
-	_TranslationsPagesCancelRentingFormReasonJa._(this._root);
+class _Translations$pages$cancelRenting$form$reason$ja implements Translations$pages$cancelRenting$form$reason$en {
+	_Translations$pages$cancelRenting$form$reason$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
 	// Translations
 	@override String get hint => '理由を記入';
-	@override late final _TranslationsPagesCancelRentingFormReasonErrorsJa errors = _TranslationsPagesCancelRentingFormReasonErrorsJa._(_root);
+	@override late final _Translations$pages$cancelRenting$form$reason$errors$ja errors = _Translations$pages$cancelRenting$form$reason$errors$ja._(_root);
 }
 
 // Path: pages.offlinePayment.form.paymentNote
-class _TranslationsPagesOfflinePaymentFormPaymentNoteJa implements TranslationsPagesOfflinePaymentFormPaymentNoteEn {
-	_TranslationsPagesOfflinePaymentFormPaymentNoteJa._(this._root);
+class _Translations$pages$offlinePayment$form$paymentNote$ja implements Translations$pages$offlinePayment$form$paymentNote$en {
+	_Translations$pages$offlinePayment$form$paymentNote$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
@@ -2294,8 +2296,8 @@ class _TranslationsPagesOfflinePaymentFormPaymentNoteJa implements TranslationsP
 }
 
 // Path: pages.cancelRenting.form.reason.errors
-class _TranslationsPagesCancelRentingFormReasonErrorsJa implements TranslationsPagesCancelRentingFormReasonErrorsEn {
-	_TranslationsPagesCancelRentingFormReasonErrorsJa._(this._root);
+class _Translations$pages$cancelRenting$form$reason$errors$ja implements Translations$pages$cancelRenting$form$reason$errors$en {
+	_Translations$pages$cancelRenting$form$reason$errors$ja._(this._root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
@@ -2303,808 +2305,740 @@ class _TranslationsPagesCancelRentingFormReasonErrorsJa implements TranslationsP
 	@override String get required => '賃貸キャンセル理由を入力してください';
 }
 
-/// Flat map(s) containing all translations.
+/// The flat map containing all translations for locale <ja>.
 /// Only for edge cases! For simple maps, use the map function of this library.
+///
+/// The Dart AOT compiler has issues with very large switch statements,
+/// so the map is split into smaller functions (512 entries each).
 extension on TranslationsJa {
 	dynamic _flatMapFunction(String path) {
-		switch (path) {
-			case 'common.profile': return 'プロフィール';
-			case 'common.language': return '言語';
-			case 'common.subscriptionPlan': return 'サブスクリプションプラン';
-			case 'common.contactUs': return 'お問い合わせ';
-			case 'common.termsAndConditions': return '利用規約と条件';
-			case 'common.aboutUs': return '会社概要';
-			case 'common.logout': return 'ログアウト';
-			case 'common.editProfile': return 'プロフィールを編集';
-			case 'common.fullName': return '氏名';
-			case 'common.email': return 'メールアドレス';
-			case 'common.mobileNumber': return '携帯電話番号';
-			case 'common.address': return '住所';
-			case 'common.postalCode': return '郵便番号';
-			case 'common.city': return '市区町村';
-			case 'common.country': return '国';
-			case 'common.state': return '都道府県';
-			case 'common.password': return 'パスワード';
-			case 'common.forgotPassword': return 'パスワードを忘れた場合';
-			case 'common.tenant': return '賃借人';
-			case 'common.landlord': return '賃貸人';
-			case 'common.cancelRenting': return '賃貸借契約をキャンセル';
-			case 'common.startDate': return '開始日';
-			case 'common.endDate': return '終了日';
-			case 'common.fromDate': return '開始日';
-			case 'common.toDate': return '終了日';
-			case 'common.online': return 'オンライン';
-			case 'common.bankList': return '銀行リスト';
-			case 'common.withdrawMethod': return '出金方法';
-			case 'common.uploadPaymentReceipt': return '支払い領収書をアップロード';
-			case 'common.offlinePaymentNote': return ({required InlineSpanBuilder note, required InlineSpanBuilder duraion}) => TextSpan(children: [
-				const TextSpan(text: '注記: '),
-				note('支払いは、管理者が手動で承認する必要があります'),
-				const TextSpan(text: ' '),
-				duraion('24〜48時間以内。'),
-			]);
-			case 'common.reviews': return 'レビュー';
-			case 'common.description': return '説明';
-			case 'common.about': return '概要';
-			case 'common.propertyTypes': return '物件の種類';
-			case 'common.features': return '特徴';
-			case 'common.floorPlans': return '間取り図';
-			case 'common.buildingDetails': return '建物詳細';
-			case 'common.buildingName': return '建物名';
-			case 'common.propertyAddress': return '物件の住所';
-			case 'common.completionYear': return '竣工年';
-			case 'common.lotNumber': return '区画番号';
-			case 'common.residentialType': return '居住タイプ';
-			case 'common.furnishings': return '備品';
-			case 'common.floorRange': return '階数';
-			case 'common.bedrooms': return '寝室';
-			case 'common.bathrooms': return '浴室';
-			case 'common.propertySize': return '物件の広さ';
-			case 'common.rentalPeriod': return '賃貸期間';
-			case 'common.securityDeposit': return '敷金';
-			case 'common.utilityBill': return '公共料金';
-			case 'common.facilities': return '設備';
-			case 'common.amenities': return 'アメニティ';
-			case 'common.expiringReason': return '期限切れの理由';
-			case 'common.tenantDetails': return '賃借人の詳細';
-			case 'common.typeOfTenant': return '賃借人のタイプ';
-			case 'common.tenantName': return '賃借人の氏名';
-			case 'common.nidPassport': return 'NID/パスポート';
-			case 'common.nidPassportId': return '${_root.common.nidPassport} ID';
-			case 'common.tenantId': return '賃借人ID';
-			case 'common.dateOfBirth': return '生年月日';
-			case 'common.gender': return '性別';
-			case 'common.nominee': return '被指名者';
-			case 'common.name': return '氏名';
-			case 'common.optional': return '任意';
-			case 'common.nomineeName': return '${_root.common.nominee} ${_root.common.name}';
-			case 'common.nomineeEmail': return '${_root.common.nominee} ${_root.common.email}';
-			case 'common.nomineeMobile.short': return '${_root.common.nominee} 携帯 番号.';
-			case 'common.nomineeMobile.full': return '${_root.common.nominee} ${_root.common.mobileNumber}';
-			case 'common.emergencyContact': return '緊急連絡先';
-			case 'common.relation': return '関係';
-			case 'common.relationWith': return '${_root.common.relation} との関係';
-			case 'common.relationWithYou': return '${_root.common.relationWith} あなた';
-			case 'common.company': return '会社';
-			case 'common.companyName': return '${_root.common.company} ${_root.common.name}';
-			case 'common.companySSMNo': return '${_root.common.company} SSM 番号.';
-			case 'common.workplace': return '勤務先';
-			case 'common.officePhoneNo': return 'オフィス電話番号';
-			case 'common.officeMobileNo': return 'オフィス ${_root.common.mobileNumber}';
-			case 'common.vehicle': return '車両';
-			case 'common.vehiclesInfo.plain': return '車両情報';
-			case 'common.vehiclesInfo.optional': return '車両情報 (${_root.common.optional})';
-			case 'common.vehiclesType': return '${_root.common.vehicle} 種類';
-			case 'common.vehicleRegistrationNo.normal': return '車両登録番号';
-			case 'common.vehicleRegistrationNo.short': return '登録番号';
-			case 'common.vehicleRegistrationNo.alt': return 'プレート番号';
-			case 'common.vehicleBrand': return '${_root.common.vehicle} ブランド';
-			case 'common.rentProperty': return '賃貸物件';
-			case 'common.propertyDetails': return '物件の詳細';
-			case 'common.propertyId': return '物件ID';
-			case 'common.propertyType': return '物件のタイプ';
-			case 'common.propertyName': return '物件名';
-			case 'common.paymentDetails': return '支払い詳細';
-			case 'common.monthlyRent': return '月額賃料';
-			case 'common.thisMonthPayment': return '今月の支払い';
-			case 'common.totalPaidRent': return '支払い済み賃料合計';
-			case 'common.dueRent': return '未払い賃料';
-			case 'common.rentStartDate': return '賃貸 ${_root.common.startDate}';
-			case 'common.rentEndDate': return '賃貸 ${_root.common.endDate}';
-			case 'common.status': return 'ステータス';
-			case 'common.rentAgreementPdf': return '賃貸借契約書 PDF';
-			case 'common.noFile': return 'ファイルなし';
-			case 'common.tenantImageOp': return '賃借人の画像 ${_root.common.optional}';
-			case 'common.addNewVechicle': return '新しい車両を追加';
-			case 'common.uploadNidPassport': return 'NID/パスポートをアップロード';
-			case 'common.nidPassportUploadNote': return '画像ファイルタイプのみ受け付けられます。ファイルの上限は2.5 MBです。';
-			case 'common.search': return '検索';
-			case 'common.sortBy': return '並び替え';
-			case 'common.subscription': return 'サブスクリプション';
-			case 'common.downloading': return 'ダウンロード中...';
-			case 'common.downloadSuccess': return 'ファイルを正常にダウンロードしました！';
-			case 'common.addPropertyBannerTitle': return 'あなたの物件を賃貸に出しませんか？';
-			case 'common.application': return '申請';
-			case 'common.tenantHasPaidDeposit': return '賃借人が敷金を支払いました。';
-			case 'common.askProcessingRentApplication': return 'この賃貸物件の申請を処理してもよろしいですか？';
-			case 'common.dateAndTime': return '日付と時刻';
-			case 'common.applicationDetails': return '申請詳細';
-			case 'common.depositStatus': return '敷金ステータス';
-			case 'common.uploadRentAgreement': return '賃貸借契約書をアップロード';
-			case 'common.uploadFilePDF': return 'ファイルをアップロード (PDF)';
-			case 'common.askSelectRentAgreement': return '契約書ファイルを選択してください。';
-			case 'common.landlordRentAgreementPDF': return '賃貸人 賃貸借契約書 PDF';
-			case 'common.tenantRentAgreementPDF': return '賃借人 賃貸借契約書 PDF';
-			case 'common.landlordApplicationApproveNote': return ({required InlineSpanBuilder note}) => TextSpan(children: [
-				const TextSpan(text: '注記: '),
-				note('賃借人が敷金を支払った後にのみ申請を承認してください。'),
-			]);
-			case 'common.reasonOfRejection': return '却下の理由';
-			case 'common.youveRejectedThisApplication': return 'この申請を却下しました';
-			case 'common.landlordDetails': return '賃貸人の詳細';
-			case 'common.landlordName': return '賃貸人の氏名';
-			case 'common.downloadRentAgreement': return '賃貸借契約書をダウンロード';
-			case 'common.acceptTermsConditions': return ({required InlineSpanBuilder toc}) => TextSpan(children: [
-				toc('利用規約と条件'),
-				const TextSpan(text: ' に同意する'),
-			]);
-			case 'common.tenantAgreementSignNote1': return ({required InlineSpanBuilder note}) => TextSpan(children: [
-				const TextSpan(text: '注記: '),
-				note('契約書をダウンロードして読み、署名済みの契約書をWhatsAppまたはメールで賃貸人に送付してください。'),
-			]);
-			case 'common.tenantAgreementSignNote2': return ({required InlineSpanBuilder note}) => TextSpan(children: [
-				const TextSpan(text: '注記: '),
-				note('賃借人が敷金、公共料金、および1ヶ月分の前払い賃料を支払ったときに、賃貸人は申請を承認します。'),
-			]);
-			case 'common.completeRentAgreementPdf': return ({required InlineSpanBuilder complete}) => TextSpan(children: [
-				const TextSpan(text: '賃貸借契約書 (PDF) '),
-				complete('完全な契約書'),
-			]);
-			case 'common.tenantApplicationDepositNote': return ({required InlineSpanBuilder note}) => TextSpan(children: [
-				const TextSpan(text: '注記: '),
-				note('賃貸人が申請を承認するのは、賃借人が敷金、公共料金、および1ヶ月分の前払い賃料を支払った場合です。'),
-			]);
-			case 'common.whatsapp': return 'Whatsapp';
-			case 'common.applicationList': return '申請リスト';
-			case 'common.viewDetails': return '詳細を表示';
-			case 'common.searchHint': return '${_root.common.search}...';
-			case 'common.home': return 'ホーム';
-			case 'common.dashboard': return 'ダッシュボード';
-			case 'common.tenants': return '賃借人';
-			case 'common.maintenance': return 'メンテナンス';
-			case 'common.maintenanceList': return 'メンテナンスリスト';
-			case 'common.maintenanceReport': return 'メンテナンスレポート';
-			case 'common.labor': return '作業員';
-			case 'common.applications': return '申請';
-			case 'common.rentInvitation': return '賃貸招待';
-			case 'common.payment': return '支払い';
-			case 'common.rentPayment': return '賃料の支払い';
-			case 'common.depositUtilityPayment': return '敷金と公共料金の支払い';
-			case 'common.refundRequest': return '返金リクエスト';
-			case 'common.withdrawRequest': return '出金リクエスト';
-			case 'common.myProperty': return '自分の物件';
-			case 'common.myRent': return '自分の賃貸物件';
-			case 'common.wishlist': return 'お気に入り';
-			case 'common.properties': return '物件';
-			case 'common.allProperties': return 'すべての物件';
-			case 'common.totalPropery': return '合計物件数';
-			case 'common.occupied': return '占有中';
-			case 'common.vacant': return '空室';
-			case 'common.accounting': return '会計';
-			case 'common.totalIncome': return '総収入';
-			case 'common.totalExpense': return '総費用';
-			case 'common.currentBalance': return '現在の残高';
-			case 'common.totalWithdrawal': return '合計 (出金)';
-			case 'common.totalProperties': return '合計物件数';
-			case 'common.totalTenant': return '合計賃借人数';
-			case 'common.totalRentPaid': return '支払い済み賃料合計';
-			case 'common.totalRentDue': return '未払い賃料合計';
-			case 'common.totalApplication': return '合計申請数';
-			case 'common.pendingApplication': return '保留中の申請';
-			case 'common.processingApplication': return '処理中の申請';
-			case 'common.approveApplication': return '承認済み申請';
-			case 'common.rejectApplication': return '却下済み申請';
-			case 'common.maintenanceCost': return 'メンテナンス費用';
-			case 'common.transactionSummary': return '取引概要';
-			case 'common.maintenanceRequest': return 'メンテナンスリクエスト';
-			case 'common.notifications': return '通知';
-			case 'common.myProperties': return '自分の物件';
-			case 'common.recommendationProperties': return 'おすすめ物件';
-			case 'common.laborList': return '作業員リスト';
-			case 'common.addLabor': return '作業員を追加';
-			case 'common.laborDetails': return '作業員の詳細';
-			case 'common.laborSalary': return '作業員の給与';
-			case 'common.editLabor': return '作業員を編集';
-			case 'common.addNewLabor': return '新しい作業員を追加';
-			case 'common.enterAmount': return '金額を入力';
-			case 'common.maintenanceDetails': return 'メンテナンスの詳細';
-			case 'common.laborName': return '作業員の氏名';
-			case 'common.comment': return 'コメント';
-			case 'common.image': return '画像';
-			case 'common.complete': return '完了';
-			case 'common.details': return '詳細';
-			case 'common.title': return 'タイトル';
-			case 'common.date': return '日付';
-			case 'common.reason': return '理由';
-			case 'common.edit': return '編集';
-			case 'common.property': return '物件';
-			case 'common.completeYourProfile': return 'プロフィールを完成させる';
-			case 'common.profileImage': return 'プロフィール画像';
-			case 'common.imagePickHint': return '最大サイズ120x120ピクセルのJPEGおよびPNG画像のみ。';
-			case 'common.invoiceId': return '請求書ID';
-			case 'common.depositAmount': return '敷金';
-			case 'common.landlordPhone': return '賃貸人の電話番号';
-			case 'common.rentalAdvance': return '賃料 (前払い)';
-			case 'common.totalAmount': return '合計金額';
-			case 'common.rentAmount': return '賃料';
-			case 'common.adminCharge': return '管理手数料';
-			case 'common.editAccount': return 'アカウントを編集';
-			case 'common.addNewAccount': return '新しいアカウントを追加';
-			case 'common.transactionId': return '取引ID';
-			case 'common.transactionType': return '取引タイプ';
-			case 'common.requestDate': return 'リクエスト日';
-			case 'common.amount': return '金額';
-			case 'common.fee': return '手数料';
-			case 'common.paymentStatus': return '支払いステータス';
-			case 'common.generatedTime': return '生成時間';
-			case 'common.systemGeneratedReportHint': return ({required InlineSpan appName}) => TextSpan(children: [
-				const TextSpan(text: 'これは '),
-				appName,
-				const TextSpan(text: ' のシステム生成レポートです'),
-			]);
-			case 'common.withdrawHistory': return '出金履歴';
-			case 'common.history': return '履歴';
-			case 'common.withdrawAmount': return '出金金額';
-			case 'common.availableBalance': return '利用可能な残高';
-			case 'common.withdrawCharge': return '出金手数料';
-			case 'common.paymentMethod': return '支払い方法';
-			case 'common.requestSendSuccess': return 'リクエストが正常に送信されました！';
-			case 'common.paymentReceiptSubmitSuccess': return '支払い領収書が正常に提出されました。';
-			case 'common.refundReason': return '返金理由';
-			case 'common.note': return '注記';
-			case 'common.refundReceiveSuccess': return '返金が正常に受け取られました。';
-			case 'common.downloadPaymentReceipt': return '支払い領収書をダウンロード';
-			case 'common.invoice': return '請求書';
-			case 'common.selectPropertyToSeeInvoice': return '請求書番号を表示する物件を選択してください...';
-			case 'common.bankAccName': return '銀行口座名';
-			case 'common.bankName': return '銀行名';
-			case 'common.bankAccNum': return '銀行口座番号';
-			case 'common.thankYou': return 'ありがとうございます！';
-			case 'common.basicInfo': return '基本情報';
-			case 'common.descriptionPricing': return '説明と価格';
-			case 'common.contact': return '連絡先';
-			case 'common.photos': return '写真';
-			case 'common.successfullySubmitted': return '正常に提出されました！';
-			case 'common.editProperty': return '物件を編集';
-			case 'common.addNewProperty': return '新しい物件を追加';
-			case 'common.propertyManageRequestSuccess': return 'あなたの広告は審査のために提出されました。';
-			case 'common.postAnotherProperty': return '別の物件を投稿';
-			case 'common.browseYourProperty': return 'あなたの物件を閲覧';
-			case 'common.stepIndicator': return ({required InlineSpan step, required InlineSpan totalSteps}) => TextSpan(children: [
-				const TextSpan(text: 'ステップ '),
-				step,
-				const TextSpan(text: '/'),
-				totalSteps,
-			]);
-			case 'common.whatWouldYouLikeToPost': return '何を投稿しますか？';
-			case 'common.category': return 'カテゴリ';
-			case 'common.invalidCategory': return '無効なカテゴリ';
-			case 'common.unitNumber': return 'ユニット番号';
-			case 'common.sqft': return '平方フィート.';
-			case 'common.propertySizeMustBeGreaterThan0': return '物件の広さはゼロより大きくする必要があります';
-			case 'common.whatAreTheFacility': return '設備は何ですか？';
-			case 'common.whatAreTheAmenity': return 'アメニティは何ですか？';
-			case 'common.parkingLot': return '駐車場';
-			case 'common.houseType': return '住宅タイプ';
-			case 'common.value': return '値';
-			case 'common.unitLotSize': return 'ユニット/区画の広さ';
-			case 'common.landSize': return '土地の広さ';
-			case 'common.acres': return 'エーカー';
-			case 'common.roomSize': return '部屋の広さ';
-			case 'common.askTenantPreference': return '賃借人の好みは何ですか？';
-			case 'common.couple': return 'カップル';
-			case 'common.describeTheProperty': return ({required String propertyType}) => '${propertyType} を説明';
-			case 'common.adTitle': return '広告タイトル';
-			case 'common.minimumRentalPeriod': return '最低賃貸期間';
-			case 'common.whatsappNumber': return '${_root.common.whatsapp} 番号';
-			case 'common.hideOrDisplayEmail': return 'メールアドレスを非表示または表示';
-			case 'common.thankYouForPostingProperty': return ({required String appName}) => '${appName} にご投稿いただきありがとうございます！';
-			case 'common.propertyList': return '物件リスト';
-			case 'common.newInviteRent': return '新しい賃貸招待';
-			case 'common.rentAgreement': return '賃貸借契約書';
-			case 'common.rentDetails': return '賃貸詳細';
-			case 'common.landlordRentInvitationPendingNote': return ({required InlineSpanBuilder note}) => TextSpan(children: [
-				const TextSpan(text: '注記: '),
-				note('賃借人が招待を承諾するまでお待ちください。'),
-			]);
-			case 'common.rent': return '賃料';
-			case 'common.editTenant': return '賃借人を編集';
-			case 'common.addNewTenant': return '新しい賃借人を追加';
-			case 'common.shareInstallLink': return 'インストールリンクを共有';
-			case 'common.tenantList': return '賃借人リスト';
-			case 'common.editMaintenanceRequest': return 'メンテナンスリクエストを編集';
-			case 'common.addNewMaintenance': return '新しいメンテナンスを追加';
-			case 'common.landlordId': return '賃貸人ID';
-			case 'common.tenantAgrementUnderReviewNote': return ({required InlineSpanBuilder note}) => TextSpan(children: [
-				const TextSpan(text: '注記 '),
-				note('あなたの契約書は審査中です。賃貸人が賃貸借契約を承認するまでお待ちください。'),
-			]);
-			case 'common.editReview': return 'レビューを編集';
-			case 'common.writeAReview': return 'レビューを書く';
-			case 'common.selectRating': return '評価を選択';
-			case 'common.enterYourOpinion': return 'ご意見を入力';
-			case 'common.askToEnterReviewMsg': return 'レビューメッセージを入力してください';
-			case 'common.pressBackAgainToExit': return '終了するには、もう一度戻るを押してください。';
-			case 'common.selectPaymentMethod': return '支払い方法を選択';
-			case 'common.filter': return 'フィルター';
-			case 'common.perMonth': return '/1ヶ月';
-			case 'common.searchHintWithAppName': return ({required String appName}) => '${appName} で何かを検索...';
-			case 'common.propertyInfo': return '物件情報';
-			case 'common.units': return 'ユニット';
-			case 'common.depositPeriod': return '敷金期間';
-			case 'common.facilitiesList': return '設備リスト';
-			case 'common.facility': return '設備';
-			case 'common.amenity': return 'アメニティ';
-			case 'common.amenitiesList': return 'アメニティリスト';
-			case 'common.addNewFacility': return '新しい設備を追加';
-			case 'common.editFacility': return '設備を編集';
-			case 'common.facilityName': return '設備名';
-			case 'common.amenityName': return 'アメニティ名';
-			case 'common.addNewAmenity': return '新しいアメニティを追加';
-			case 'common.editAmenity': return 'アメニティを編集';
-			case 'common.family': return '家族';
-			case 'common.lateFee': return '延滞料金';
-			case 'common.lateFeeAfterDays': return '${_root.common.lateFee} 後 (日)';
-			case 'common.propertyPricing': return ({required String propertyType}) => '${propertyType} の価格';
-			case 'common.thankYouSoMuchYouHaveJustPublishedYourProperty': return '誠にありがとうございます。あなたの物件を公開しました';
-			case 'common.titleAndDescription': return 'タイトルと説明';
-			case 'common.rentPricing': return '賃貸価格';
-			case 'common.step': return 'ステップ';
-			case 'common.of': return 'の';
-			case 'common.pricing': return '価格設定';
-			case 'common.sameRentForAllUnit': return 'すべてのユニットで同じ賃料';
-			case 'common.unit': return 'ユニット';
-			case 'common.pleaseSelectAnUnitFirst': return '最初にユニットを選択してください。';
-			case 'common.saleAmount': return '売却金額';
-			case 'common.selectCategory': return 'カテゴリを選択';
-			case 'common.pleaseSelectACategory': return 'カテゴリを選択してください';
-			case 'common.pleaseEnterAdTitle': return '広告タイトルを入力してください';
-			case 'common.addCoverPhoto': return 'カバー写真を追加';
-			case 'common.findAProperty': return '物件を探す';
-			case 'common.categories': return 'カテゴリ';
-			case 'common.recmmendedProperties': return 'おすすめ物件';
-			case 'common.recentSearch': return '最近の検索';
-			case 'common.pleaseEnterYourAccountNumber': return '口座番号を入力してください。';
-			case 'common.pleaseSelectALanguageToContinue': return '続行するために言語を選択してください。';
-			case 'common.subscribe': return '購読';
-			case 'common.noFacilitiesFound': return '設備が見つかりません！';
-			case 'common.invalidLaborDetailsPleaseTryAgain': return '無効な作業員の詳細です。もう一度お試しください';
-			case 'common.maintenanceWork': return 'メンテナンス作業';
-			case 'common.selectLabor': return '作業員を選択';
-			case 'common.enterMaintenanceCost': return 'メンテナンス費用を入力';
-			case 'common.pleaseEnterMaintenanceCost': return 'メンテナンス費用を入力してください';
-			case 'common.writeComment': return 'コメントを書く';
-			case 'common.maintenancePending': return 'メンテナンス保留中';
-			case 'common.yourEarnings': return 'あなたの収益';
-			case 'common.totalPaid': return '支払い済み合計';
-			case 'common.linkANewBankAccount': return '新しい銀行口座をリンク';
-			case 'common.payoutRequest': return '支払いリクエスト';
-			case 'exceptions.somethingWentWrong': return '問題が発生しました。もう一度お試しください';
-			case 'exceptions.noNidPassport': return 'NID/パスポート画像が提供されていません。';
-			case 'exceptions.noRentPropertyFound': return 'この賃借人の賃貸物件が見つかりません。';
-			case 'exceptions.noPropertyFoundWithKeyWord': return '物件が見つかりません！\n別のキーワードでお試しください';
-			case 'exceptions.noSubscriptionFoundRefreshPage': return 'サブスクリプションプランが見つかりません！\nページを更新してもう一度お試しください。';
-			case 'exceptions.invalidApiDataRefreshPage': return ({required String dataType}) => '無効な ${dataType} 情報です！ページを更新してもう一度お試しください。';
-			case 'exceptions.invalidDownloadUrl': return '無効なダウンロードURLです！';
-			case 'exceptions.failedToSaveFile': return ({required String error}) => 'ファイルの保存に失敗しました！ ${error}';
-			case 'exceptions.errorOpeningFile': return ({required String error}) => 'ファイルを開くエラーです！ ${error}';
-			case 'exceptions.noVehicleInfoProvided': return '車両情報が提供されていません。';
-			case 'exceptions.yourApplicationRejected': return 'あなたの申請は却下されました';
-			case 'exceptions.noApplicationFoundHint.template': return ({required String subject}) => '申請が見つかりません！\n${subject} は、利用可能になったときにここに表示されます。';
-			case 'exceptions.noApplicationFoundHint.subjects.tenant': return 'あなたの申請';
-			case 'exceptions.noApplicationFoundHint.subjects.landlord': return '賃借人の申請';
-			case 'exceptions.noPropertyFoundHint.landlordHome': return '物件が見つかりません！\nここに表示するには物件を追加してみてください。';
-			case 'exceptions.noPropertyFoundHint.tenantRecommended': return 'おすすめ物件が見つかりません\n後でもう一度お試しください。';
-			case 'exceptions.noPropertyFoundHint.tenantAllProperty': return '物件は利用できません\n後でもう一度お試しください。';
-			case 'exceptions.noImageProvided': return '画像が提供されていません';
-			case 'exceptions.noStatusMaintenantFound.landlord': return ({required Object status}) => '${status} のメンテナンスは見つかりません。';
-			case 'exceptions.noStatusMaintenantFound.tenant': return 'メンテナンスが見つかりません！ここに表示するにはメンテナンスリクエストを作成できます。';
-			case 'exceptions.noDepositFound': return '敷金が見つかりません！\n利用可能になったときに敷金を確認できます';
-			case 'exceptions.noRentPaymentFound': return '賃料の支払いが見つかりません！\n利用可能になったときに賃料の支払いを確認できます';
-			case 'exceptions.transactionSummaryApiException': return '取引概要の取得に失敗しました。';
-			case 'exceptions.noWithdrawRequestFound': return 'リクエストが見つかりません！\nここに表示するには出金リクエストを作成してみてください。';
-			case 'exceptions.withdrawRequestNotApproved': return 'この出金リクエストは承認されていません！';
-			case 'exceptions.nonZeroError': return 'ゼロより大きい有効な金額を入力してください。';
-			case 'exceptions.minAmountError': return ({required String minValue}) => '金額は ${minValue} 以上である必要があります。';
-			case 'exceptions.maxAmountError': return ({required String maxValue}) => '金額は ${maxValue} を超えてはいけません。';
-			case 'exceptions.selectPaymentMethodHint': return '最初に支払い方法を選択してください。';
-			case 'exceptions.noStatusRefundReqFound.landlord': return ({required Object status}) => '${status} の返金リクエストは見つかりません！\n利用可能になったときにここに返金リクエストを確認できます。';
-			case 'exceptions.noStatusRefundReqFound.tenant': return '返金リクエストが見つかりません！ここに表示するには返金リクエストを作成できます。';
-			case 'exceptions.refundRequestHint.inTenantList': return '賃借人がお金を取り戻したときに返金を承認します';
-			case 'exceptions.refundRequestHint.tenantReqSuccess': return '返金リクエストを審査し、24時間以内に承認します。';
-			case 'exceptions.oneToTenRequiredField': return ({required String value}) => '${value} の数を選択してください';
-			case 'exceptions.invalidDateRange': return '無効な日付範囲。';
-			case 'exceptions.valueMustBeGreaterThanZero': return ({required String value}) => '${value} はゼロより大きくする必要があります。';
-			case 'exceptions.editProperty.rentalChange': return '賃貸物件が変更されています。次月の賃料支払いにのみ有効 (効果的) である必要があります。';
-			case 'exceptions.editProperty.deleteOnRent': return 'あなたの物件はすでに賃借人に賃貸されています。最初に賃借人を削除するまで削除できません';
-			case 'exceptions.editProperty.alreayRented': return 'この物件はすでに賃貸されています。後でもう一度お試しください。\nまたは、詳細について賃貸人に連絡することができます。';
-			case 'exceptions.rentInvitation.landlordNoRentInvitation': return '賃貸招待が見つかりません！\nここに表示するには賃貸招待を作成してみてください。';
-			case 'exceptions.rentInvitation.tenantNoRentInvitation': return '賃貸招待が見つかりません！\n利用可能になったときにここに賃貸招待を確認できます。';
-			case 'exceptions.notenantFoundList': return '賃借人がいません！\nここに表示するには賃借人を追加してみてください。';
-			case 'exceptions.noFeaturesProvided': return '特徴が提供されていません。';
-			case 'exceptions.noNotificationFound': return '通知はありません。\n利用可能になったときにここに通知を確認できます。';
-			case 'exceptions.noFacilitiesFound': return '設備が見つかりません。';
-			case 'exceptions.noAmenitiesFound': return 'アメニティが見つかりません！';
-			case 'exceptions.noLaborFound': return '作業員が見つかりません\n後でもう一度お試しください。';
-			case 'exceptions.areYouSureYouWantToRemoveThisUnit': return 'このユニットを削除してもよろしいですか？';
-			case 'prompt.logout.title': return _root.common.logout;
-			case 'prompt.logout.message': return 'ログアウトしてもよろしいですか？';
-			case 'prompt.application.rejectTitle': return 'この申請を却下する理由は何ですか？';
-			case 'prompt.application.applicationSent.successfully': return '申請が正常に送信されました！';
-			case 'prompt.application.applicationSent.sucessDescription': return 'この申請はあなたの申請リストで確認できます';
-			case 'prompt.labor.delete.title': return '作業員を削除しますか？';
-			case 'prompt.labor.delete.description': return 'この作業員を削除してもよろしいですか？';
-			case 'prompt.maintenanceRequest.rejectTitle': return 'このリクエストが却下される理由は何ですか？';
-			case 'prompt.maintenanceRequest.processTitle': return 'このメンテナンスリクエストを処理してもよろしいですか？';
-			case 'prompt.maintenanceRequest.completeTitle': return '作業は完了しましたか？';
-			case 'prompt.withdrawMethod.deleteTitle': return '出金方法を削除しますか？';
-			case 'prompt.withdrawMethod.deleteDescription': return 'この出金方法を削除してもよろしいですか？';
-			case 'prompt.unsavedChanges.title': return '戻ってもよろしいですか？';
-			case 'prompt.unsavedChanges.message': return '変更されたフィールドは保存されません！';
-			case 'prompt.property.delete.title': return '物件を削除しますか？';
-			case 'prompt.property.delete.message': return 'この物件を削除してもよろしいですか？';
-			case 'prompt.rentInvitation.landlordApprove.title': return 'この賃貸借契約を承認してもよろしいですか？';
-			case 'prompt.rentInvitation.landlordApprove.description': return '賃借人が署名した契約書を確認したことを確認してください。';
-			case 'prompt.rentInvitation.tenantAccept.title': return 'この招待を承諾してもよろしいですか？';
-			case 'prompt.rentInvitation.tenantAccept.description': return '契約書PDFファイルをダウンロードしたことを確認してください！';
-			case 'prompt.sessionExpired.title': return 'セッションの有効期限が切れました';
-			case 'prompt.sessionExpired.message': return 'セッションの有効期限が切れました。再度サインインしてください';
-			case 'prompt.sessionExpired.action': return 'サインイン';
-			case 'prompt.noInternet.title': return 'インターネット接続なし';
-			case 'prompt.noInternet.message': return 'Wi-Fiまたはモバイルネットワーク接続を確認して、もう一度お試しください';
-			case 'prompt.noInternet.action': return '再試行';
-			case 'prompt.permissionHandler.title': return '権限が必要です！';
-			case 'prompt.permissionHandler.message': return 'アプリの設定で権限を付与する必要があります。今すぐ設定を開きますか？';
-			case 'prompt.imagePicker.title': return 'オプションを選択';
-			case 'prompt.imagePicker.gallery': return 'ギャラリー';
-			case 'prompt.imagePicker.camera': return 'カメラ';
-			case 'prompt.verificationDialog.title': return 'メールアドレスを確認';
-			case 'prompt.verificationDialog.message': return '確認コードのメールを送信しました';
-			case 'prompt.verificationDialog.messageWithEmail': return ({required String? email}) => '${_root.prompt.verificationDialog.message} を ${email} に';
-			case 'prompt.notification.clearTitle': return '通知をクリアしますか？';
-			case 'prompt.notification.clearMessage': return 'すべての通知をクリアしてもよろしいですか？';
-			case 'prompt.genericDeletePrompt.title': return ({required String item}) => 'この ${item} を削除しますか';
-			case 'prompt.subscriptionModal.title': return 'サブスクリプションの有効期限が切れました！';
-			case 'prompt.subscriptionModal.message': return '続行するには購読してください。';
-			case 'form.fullName.label': return _root.common.fullName;
-			case 'form.fullName.hint': return '${_root.common.fullName} を入力';
-			case 'form.fullName.errors.required': return 'あなたの ${_root.common.fullName} を入力してください';
-			case 'form.email.label': return _root.common.email;
-			case 'form.email.hint': return 'あなたの ${_root.common.email} を入力';
-			case 'form.email.errors.required': return 'あなたの ${_root.common.email} アドレスを入力してください';
-			case 'form.email.errors.invalid': return '⦸ 無効なメールアドレスです。もう一度お試しください';
-			case 'form.password.label': return _root.common.password;
-			case 'form.password.hint': return '* * * * * * * *';
-			case 'form.password.errors.required': return 'あなたの ${_root.common.password} を入力してください';
-			case 'form.password.errors.minLength': return ({required Object count}) => 'パスワードは ${count} 文字以上である必要があります！';
-			case 'form.confirmPassword.label': return '確認 ${_root.common.password}';
-			case 'form.confirmPassword.hint': return '* * * * * * * *';
-			case 'form.confirmPassword.errors.required': return 'あなたの ${_root.common.password} を入力してください';
-			case 'form.confirmPassword.errors.notMatched': return '確認パスワードが一致しません！';
-			case 'form.mobileNumber.label': return _root.common.mobileNumber;
-			case 'form.mobileNumber.hint': return '(+60) 555-0123';
-			case 'form.mobileNumber.errors.required': return 'あなたの ${_root.common.mobileNumber} を入力してください';
-			case 'form.address1.label': return '${_root.common.address} 1';
-			case 'form.address1.hint': return '番地と通り名';
-			case 'form.address1.errors.required': return 'あなたの ${_root.form.address1.label} を入力してください';
-			case 'form.address2.label': return '${_root.common.address} 2';
-			case 'form.address2.hint': return 'アパート、スイート、ユニットなど';
-			case 'form.address2.errors.required': return 'あなたの ${_root.form.address2.label} を入力してください';
-			case 'form.postalCode.label': return _root.common.postalCode;
-			case 'form.postalCode.hint': return '${_root.common.postalCode} を入力';
-			case 'form.postalCode.errors.required': return 'あなたの ${_root.common.postalCode} を入力してください';
-			case 'form.city.label': return _root.common.city;
-			case 'form.city.hint': return '${_root.common.city} 名を入力。';
-			case 'form.city.errors.required': return 'あなたの ${_root.common.city} 名を入力してください。';
-			case 'form.state.label': return _root.common.state;
-			case 'form.state.hint': return '${_root.common.state} 名を入力。';
-			case 'form.state.errors.required': return 'あなたの ${_root.common.state} 名を入力してください。';
-			case 'form.country.label': return _root.common.country;
-			case 'form.country.hint': return '${_root.common.country} を選択。';
-			case 'form.country.errors.required': return 'あなたの ${_root.common.country} を選択してください';
-			case 'form.otp.errors.required': return 'OTPを入力してください。';
-			case 'form.otp.errors.invalid': return '正しいOTPを入力してください。';
-			case 'form.title.label': return 'タイトル';
-			case 'form.title.hint': return 'タイトルを入力';
-			case 'form.title.errors.required': return 'タイトルを入力してください';
-			case 'form.date.label': return ({required String label}) => '${label}';
-			case 'form.date.hint': return ({required String label}) => '${_root.form.date.label(label: label)} を選択';
-			case 'form.date.errors.required': return ({required String label}) => '${_root.form.date.label(label: label)} を選択してください';
-			case 'form.reason.label': return '理由';
-			case 'form.reason.hint': return '理由を入力';
-			case 'form.reason.errors.required': return '理由を入力してください';
-			case 'form.withdrawMethod.label': return _root.common.withdrawMethod;
-			case 'form.withdrawMethod.hint': return '${_root.common.withdrawMethod} を選択';
-			case 'form.withdrawMethod.errors.required': return '${_root.common.withdrawMethod} を選択してください';
-			case 'form.fileField.label': return ({required String label}) => '${label}';
-			case 'form.fileField.hint': return ({required String label}) => '${label} をアップロード';
-			case 'form.fileField.errors.required': return ({required String label}) => '${label} を選択してください';
-			case 'form.note.label': return ({required String note}) => '${note}';
-			case 'form.note.hint': return ({required String note}) => '${_root.form.note.label(note: note)} を入力';
-			case 'form.note.errors.required': return ({required String note}) => '${_root.form.note.label(note: note)} を入力してください';
-			case 'form.gender.label': return _root.common.gender;
-			case 'form.gender.hint': return '${_root.common.gender} を選択';
-			case 'form.gender.errors.required': return '${_root.common.gender} を選択してください';
-			case 'form.anyField.label': return ({required String label}) => '${label}';
-			case 'form.anyField.hint': return ({required String label}) => '${_root.form.anyField.label(label: label)} を入力';
-			case 'form.anyField.errors.required': return ({required String label}) => '${_root.form.anyField.label(label: label)} を入力してください';
-			case 'form.anyField.errors.invalid': return ({required String label}) => '有効な ${_root.form.anyField.label(label: label)} を入力してください';
-			case 'form.anyDropdown.label': return ({required String label}) => '${label}';
-			case 'form.anyDropdown.hint': return ({required String label}) => '${_root.form.anyDropdown.label(label: label)} を選択';
-			case 'form.anyDropdown.errors.required': return ({required String label}) => '${_root.form.anyDropdown.label(label: label)} を選択してください';
-			case 'form.anyDropdown.errors.invalid': return ({required String label}) => '有効な ${_root.form.anyDropdown.label(label: label)} を選択してください';
-			case 'action.next': return '次へ';
-			case 'action.getStarted': return '始める';
-			case 'action.skip': return 'スキップ';
-			case 'action.select': return '選択';
-			case 'action.save': return '保存';
-			case 'action.signIn': return 'サインイン';
-			case 'action.signUp': return 'サインアップ';
-			case 'action.kContinue': return '続行';
-			case 'action.clearAll': return 'すべてクリア';
-			case 'action.cancelRenting': return _root.common.cancelRenting;
-			case 'action.send': return '送信';
-			case 'action.pay': return '支払う';
-			case 'action.remove': return '削除';
-			case 'action.goBack': return '戻る';
-			case 'action.buyNow': return '今すぐ購入';
-			case 'action.no': return 'いいえ';
-			case 'action.open': return '開く';
-			case 'action.addProperty': return '物件を追加';
-			case 'action.process': return '処理';
-			case 'action.approve': return '承認';
-			case 'action.reject': return '却下';
-			case 'action.viewRent': return '賃貸を表示';
-			case 'action.openNavigationMenu': return 'ナビゲーションメニューを開く';
-			case 'action.seeAll': return 'すべて見る';
-			case 'action.update': return '更新';
-			case 'action.printTransaction': return '取引を印刷';
-			case 'action.payoutRequest': return '支払いリクエスト';
-			case 'action.addNew': return '+ 新規追加';
-			case 'action.sendRequest': return 'リクエストを送信';
-			case 'action.print': return '印刷';
-			case 'action.requestForRefund': return '返金をリクエスト';
-			case 'action.previous': return '前へ';
-			case 'action.delete': return '削除';
-			case 'action.applyProperty': return '物件を申請';
-			case 'action.viewApplication': return '申請を表示';
-			case 'action.inviteTenant': return '賃借人を招待';
-			case 'action.inviteRent': return '賃貸を招待';
-			case 'action.cancel': return 'キャンセル';
-			case 'action.accept': return '承諾';
-			case 'action.submit': return '提出';
-			case 'action.yes': return 'はい';
-			case 'action.okay': return 'OK';
-			case 'action.confirm': return '確認';
-			case 'action.apply': return '適用';
-			case 'action.reset': return 'リセット';
-			case 'action.retry': return '再試行';
-			case 'action.viewAll': return 'すべて表示';
-			case 'action.addMore': return 'さらに追加';
-			case 'action.done': return '完了';
-			case 'pages.language.appbarTitle': return '${_root.action.select} ${_root.common.language}';
-			case 'pages.onboard.onboardData.data1.title': return 'あなたの物件を見つける';
-			case 'pages.onboard.onboardData.data1.description': return 'お部屋、アパート、一戸建てなど、あなたの生活に合った場所を簡単に見つけられるようにしました。';
-			case 'pages.onboard.onboardData.data2.title': return '街中のアパート';
-			case 'pages.onboard.onboardData.data2.description': return '完璧な物件がなくなる前にすぐに見つけ、時間を節約することで、新しい家を楽しんだり、無料で自分の物件を掲載したりできます。';
-			case 'pages.onboard.onboardData.data3.title': return 'あなたの快適な家';
-			case 'pages.onboard.onboardData.data3.description': return '住む場所を探しているなら、弊社の賃貸住宅をご覧ください。全国各地から選べる幅広い一戸建てをご用意しています。';
-			case 'pages.signIn.title': return 'おかえりなさい';
-			case 'pages.signIn.subtitle': return '今すぐサインインして、素晴らしい旅を始めましょう。';
-			case 'pages.signIn.extra.rememberMe': return 'ログイン情報を記憶';
-			case 'pages.signIn.extra.signUpNavigator': return ({required InlineSpanBuilder getStarted}) => TextSpan(children: [
-				const TextSpan(text: 'アカウントをお持ちではありませんか？ '),
-				getStarted(_root.action.getStarted),
-			]);
-			case 'pages.signIn.extra.forgotPassword': return '${_root.common.forgotPassword}?';
-			case 'pages.forgotPassword.title': return 'パスワードを忘れた場合';
-			case 'pages.forgotPassword.subtitle': return 'パスワードを回復するためにメールアドレスを入力してください。';
-			case 'pages.otpVerification.title': return '認証';
-			case 'pages.otpVerification.subtitle': return ({required String email}) => '6桁のPINがあなたのメールアドレスに送信されました。 ${email}';
-			case 'pages.otpVerification.extra.codeResend.codeSendIn': return ({required Object minutes, required Object seconds}) => 'コード送信まで ${minutes}:${seconds}';
-			case 'pages.otpVerification.extra.codeResend.resendCode': return ({required InlineSpanBuilder resendCode}) => TextSpan(children: [
-				const TextSpan(text: ' '),
-				resendCode('コードを再送信'),
-				const TextSpan(text: ' '),
-			]);
-			case 'pages.resetPassword.title': return 'パスワードをリセット';
-			case 'pages.resetPassword.subtitle': return 'アカウントを復旧してログインするためにパスワードをリセットしてください';
-			case 'pages.resetPassword.extra.dialog.title': return '変更が完了しました！';
-			case 'pages.resetPassword.extra.dialog.subtitle': return '新しいパスワードでサインインしてください。\n サインインにリダイレクトしています...';
-			case 'pages.signUp.title': return 'アカウントを作成';
-			case 'pages.signUp.subtitle': return '今すぐサインアップして、素晴らしい旅を始めましょう';
-			case 'pages.signUp.extra.signInNavigator': return ({required InlineSpanBuilder signIn}) => TextSpan(children: [
-				const TextSpan(text: 'アカウントをお持ちですか？ '),
-				signIn(_root.action.signIn),
-			]);
-			case 'pages.welcome.title': return 'あなたは誰ですか？';
-			case 'pages.welcome.subtitle': return '以下のオプションを選択してください。';
-			case 'pages.welcome.extra.landlordTag': return '自分の物件を管理する';
-			case 'pages.welcome.extra.tenantTag': return '賃貸アカウントにログインする';
-			case 'pages.aboutUs.appbarTitle': return _root.common.aboutUs;
-			case 'pages.termsAndConditions.appbarTitle': return _root.common.termsAndConditions;
-			case 'pages.notificationList.appbarTitle': return '通知';
-			case 'pages.contactUs.appbarTitle': return _root.common.contactUs;
-			case 'pages.contactUs.extra.messageHint': return 'メッセージ...';
-			case 'pages.cancelRenting.appbarTitle': return _root.common.cancelRenting;
-			case 'pages.cancelRenting.title': return 'なぜ ${_root.common.cancelRenting} しますか？';
-			case 'pages.cancelRenting.form.reason.hint': return '理由を記入';
-			case 'pages.cancelRenting.form.reason.errors.required': return '賃貸キャンセル理由を入力してください';
-			case 'pages.invoiceDetails.appbarTitle': return _root.common.viewDetails;
-			case 'pages.offlinePayment.appbarTitle': return 'オフライン支払い';
-			case 'pages.offlinePayment.form.paymentNote.label': return '支払いメモ (${_root.common.optional})';
-			case 'pages.offlinePayment.form.paymentNote.hint': return 'テキストを入力...';
-			case 'pages.offlinePayment.extra.payAmount': return ({required InlineSpan amount}) => TextSpan(children: [
-				const TextSpan(text: '支払い金額: '),
-				amount,
-			]);
-			case 'pages.offlinePayment.extra.accountHolderName': return '口座名義';
-			case 'pages.offlinePayment.extra.accountNumber': return '口座番号';
-			case 'pages.offlinePayment.extra.swiftCode': return 'SWIFTコード';
-			case 'pages.offlinePayment.extra.branch': return '支店';
-			case 'pages.offlinePayment.extra.fileTypeHint': return ({required InlineSpanBuilder fileType, required InlineSpanBuilder fileSize}) => TextSpan(children: [
-				const TextSpan(text: 'ファイル形式は '),
-				fileType('JPG, PNG,PDF'),
-				const TextSpan(text: ' または '),
-				fileType('DOC'),
-				const TextSpan(text: ' のみを選択してください。ファイルサイズは '),
-				fileSize('2000 KB'),
-				const TextSpan(text: ' まで'),
-			]);
-			case 'pages.paymentStatus.success.actionButton': return '請求書を見る';
-			case 'pages.paymentStatus.success.title': return _root.common.thankYou;
-			case 'pages.paymentStatus.success.description': return 'お支払いを審査し、24時間以内に承認します。';
-			case 'pages.paymentStatus.fail.actionButton': return '再試行';
-			case 'pages.paymentStatus.fail.title': return 'おっと！支払いに失敗しました';
-			case 'pages.paymentStatus.fail.description': return '技術的なエラーにより、取引が失敗しました。';
-			case 'pages.propertyDetails.extra.landlord': return ({required InlineSpan landlordName}) => TextSpan(children: [
-				TextSpan(text: '${_root.common.landlord}: '),
-				landlordName,
-			]);
-			case 'pages.propertyDetails.extra.ratingReviews': return ({required InlineSpan rating, required InlineSpanBuilder reviews}) => TextSpan(children: [
-				rating,
-				const TextSpan(text: ' '),
-				reviews(_root.common.reviews),
-			]);
-			case 'pages.propertyDetails.extra.features': return ({required InlineSpanBuilder fa}) => TextSpan(children: [
-				const TextSpan(text: '特徴 '),
-				fa('(設備とアメニティ)'),
-			]);
-			case 'pages.propertyDetails.extra.selectRentalPeriod': return '賃貸期間を選択';
-			case 'pages.propertyDetails.extra.writeAReview': return '+ レビューを書く';
-			case 'pages.search.appbarTitle': return '検索';
-			case 'pages.search.extra.hint': return '区画、マンション、部屋を検索...';
-			case 'pages.search.extra.noRecentSearch': return '最近の検索履歴はありません。';
-			case 'pages.subscriptionPlan.appbarTitle': return 'プランを選択';
-			case 'pages.subscriptionPlan.extra.subscriptionPaymentSuccess': return 'サブスクリプションの支払いが完了しました。\n購読した機能にアクセスできるようになりました。';
-			case 'pages.landlordMaintenanceReport.totalMaintenanceCost': return ({required InlineSpan amount}) => TextSpan(children: [
-				const TextSpan(text: '総メンテナンス費用: '),
-				amount,
-			]);
-			case 'pages.landlordMaintenanceReport.maintenancePending': return '${_root.common.maintenance} ${_root.enums.maintenanceStatus.pending}';
-			case 'pages.landlordMaintenanceReport.maintenanceProcessing': return '${_root.common.maintenance} ${_root.enums.maintenanceStatus.processing}';
-			case 'pages.landlordMaintenanceReport.maintenanceCompleted': return '${_root.common.maintenance} ${_root.enums.maintenanceStatus.completed}';
-			case 'pages.landlordMaintenanceReport.maintenanceRejected': return '${_root.common.maintenance} ${_root.enums.maintenanceStatus.rejected}';
-			case 'enums.propertyStatus.allProperty': return 'すべての物件';
-			case 'enums.propertyStatus.pending': return '保留中';
-			case 'enums.propertyStatus.active': return 'アクティブ';
-			case 'enums.propertyStatus.inactive': return '非アクティブ';
-			case 'enums.propertyStatus.rejected': return '却下済み';
-			case 'enums.propertyType.rent': return '賃貸';
-			case 'enums.propertyType.sale': return '売買';
-			case 'enums.propertyCategory.apartment': return 'アパート';
-			case 'enums.propertyCategory.house': return '一戸建て';
-			case 'enums.propertyCategory.commercial': return '商業用';
-			case 'enums.propertyCategory.land': return '土地';
-			case 'enums.propertyCategory.room': return '部屋';
-			case 'enums.propertyCategory.unitOrFlat': return 'ユニット / フラット';
-			case 'enums.propertyCategory.bungalow': return 'バンガロー';
-			case 'enums.propertyCategory.plot': return '区画';
-			case 'enums.applicationStatus.all': return 'すべて';
-			case 'enums.applicationStatus.pending': return '保留中';
-			case 'enums.applicationStatus.processing': return '処理中';
-			case 'enums.applicationStatus.approved': return '承認済み';
-			case 'enums.applicationStatus.rejected': return '却下済み';
-			case 'enums.myRentStatus.pending': return '保留中';
-			case 'enums.myRentStatus.processing': return '処理中';
-			case 'enums.myRentStatus.active': return 'アクティブ';
-			case 'enums.myRentStatus.expired': return '期限切れ';
-			case 'enums.myRentStatus.cancelled': return 'キャンセル済み';
-			case 'enums.maintenanceStatus.pending': return '保留中';
-			case 'enums.maintenanceStatus.processing': return '処理中';
-			case 'enums.maintenanceStatus.rejected': return '却下済み';
-			case 'enums.maintenanceStatus.completed': return '完了';
-			case 'enums.tenantProfileType.privateIndividual': return '個人 (個人)';
-			case 'enums.tenantProfileType.company': return '会社';
-			case 'enums.tenantType.newTenant': return '新規賃借人';
-			case 'enums.tenantType.activeTenant': return '現賃借人';
-			case 'enums.tenantType.expiredTenant': return '期限切れの賃借人';
-			case 'enums.paymentStatus.all': return 'すべて';
-			case 'enums.paymentStatus.pending': return '保留中';
-			case 'enums.paymentStatus.paid': return '支払い済み';
-			case 'enums.paymentStatus.unpaid': return '未払い';
-			case 'enums.paymentStatus.rejected': return '却下済み';
-			case 'enums.paymentStatus.refund': return '返金';
-			case 'enums.paymentOptions.onlinePayment': return 'オンライン支払い';
-			case 'enums.paymentOptions.offlinePayment': return 'オフライン支払い';
-			case 'enums.paymentType.securityDeposit': return '敷金';
-			case 'enums.paymentType.rentPayment': return '賃料の支払い';
-			case 'enums.paymentType.subscription': return 'サブスクリプション';
-			case 'enums.gender.male': return '男性';
-			case 'enums.gender.female': return '女性';
-			case 'enums.gender.other': return 'その他';
-			case 'enums.ecRelation.wife': return '妻';
-			case 'enums.ecRelation.parent': return '親';
-			case 'enums.ecRelation.friend': return '友人';
-			case 'enums.ecRelation.brother': return '兄弟';
-			case 'enums.ecRelation.sister': return '姉妹';
-			case 'enums.ecRelation.child': return '子供';
-			case 'enums.vehicleType.car': return '車';
-			case 'enums.vehicleType.motorcycles': return 'バイク';
-			case 'enums.vehicleType.lorry': return 'トラック';
-			case 'enums.sortBy.lowToHigh': return '低から高';
-			case 'enums.sortBy.highToLow': return '高から低';
-			case 'enums.residentialType.flat': return 'フラット';
-			case 'enums.residentialType.apartment': return 'アパート';
-			case 'enums.residentialType.condominium': return 'コンドミニアム';
-			case 'enums.residentialType.serviceResidence': return 'サービスレジデンス';
-			case 'enums.residentialType.studio': return 'スタジオ';
-			case 'enums.residentialType.duplex': return 'デュプレックス';
-			case 'enums.residentialType.townhouseCondo': return 'タウンハウスコンド';
-			case 'enums.residentialType.condo': return 'コンド / サービスレジデンス / ペントハウス';
-			case 'enums.residentialType.house': return '一戸建て';
-			case 'enums.residentialType.shoplot': return '店舗区画';
-			case 'enums.residentialType.sharing': return '一戸建て / フラットの共有';
-			case 'enums.residentialType.others': return 'その他';
-			case 'enums.floorRange.high': return '高層';
-			case 'enums.floorRange.medium': return '中層';
-			case 'enums.floorRange.low': return '低層';
-			case 'enums.furnishings.fullyFurnished': return '家具完備';
-			case 'enums.furnishings.partiallyFurnished': return '一部家具付き';
-			case 'enums.furnishings.notFurnished': return '家具なし';
-			case 'enums.commercialPropertyType.officeSpace': return 'オフィススペース';
-			case 'enums.commercialPropertyType.retailSpace': return '小売スペース';
-			case 'enums.commercialPropertyType.shopLot': return '店舗区画';
-			case 'enums.commercialPropertyType.warehouseFactory': return '倉庫 / 工場';
-			case 'enums.commercialPropertyType.hotelResort': return 'ホテル / リゾート';
-			case 'enums.commercialPropertyType.sofo': return 'SOHO (スモールオフィス / ホームオフィス)';
-			case 'enums.commercialPropertyType.soho': return 'SOHO (スモールオフィス / ホームオフィス)';
-			case 'enums.commercialPropertyType.sovo': return 'SOVO (スモールオフィス / バーチャルオフィス)';
-			case 'enums.commercialPropertyType.others': return 'その他';
-			case 'enums.landPropertyType.residential': return '居住用';
-			case 'enums.landPropertyType.industrial': return '工業用';
-			case 'enums.landPropertyType.agricultural': return '農業用';
-			case 'enums.landPropertyType.commercial': return '商業用';
-			case 'enums.landPropertyType.mixedDevelopment': return '複合開発';
-			case 'enums.landPropertyType.others': return 'その他';
-			case 'enums.minimumRentalPeriod.sixMonths': return '6ヶ月';
-			case 'enums.minimumRentalPeriod.oneYear': return '1年';
-			case 'enums.minimumRentalPeriod.oneAndHalfYears': return '1.5年';
-			case 'enums.minimumRentalPeriod.twoYears': return '2年';
-			case 'enums.minimumRentalPeriod.twoAndHalfYears': return '2.5年';
-			case 'enums.dropdownDateFilter.daily': return '日次';
-			case 'enums.dropdownDateFilter.weekly': return '週次';
-			case 'enums.dropdownDateFilter.monthly': return '月次';
-			case 'enums.dropdownDateFilter.yearly': return '年次';
-			case 'enums.dropdownDateFilter.custom': return 'カスタム';
-			case 'enums.bungalowType.modern': return 'モダン';
-			case 'enums.bungalowType.cottage': return 'コテージ';
-			case 'enums.bungalowType.luxury': return 'ラグジュアリー';
-			case 'enums.bungalowType.ecoSmart': return 'エコ / スマート';
-			case 'enums.bungalowType.beachSide': return 'ビーチサイド';
-			case 'enums.bungalowType.others': return 'その他';
-			default: return null;
-		}
+		return switch (path) {
+			'common.profile' => 'プロフィール',
+			'common.language' => '言語',
+			'common.subscriptionPlan' => 'サブスクリプションプラン',
+			'common.contactUs' => 'お問い合わせ',
+			'common.termsAndConditions' => '利用規約と条件',
+			'common.aboutUs' => '会社概要',
+			'common.logout' => 'ログアウト',
+			'common.editProfile' => 'プロフィールを編集',
+			'common.fullName' => '氏名',
+			'common.email' => 'メールアドレス',
+			'common.mobileNumber' => '携帯電話番号',
+			'common.address' => '住所',
+			'common.postalCode' => '郵便番号',
+			'common.city' => '市区町村',
+			'common.country' => '国',
+			'common.state' => '都道府県',
+			'common.password' => 'パスワード',
+			'common.forgotPassword' => 'パスワードを忘れた場合',
+			'common.tenant' => '賃借人',
+			'common.landlord' => '賃貸人',
+			'common.cancelRenting' => '賃貸借契約をキャンセル',
+			'common.startDate' => '開始日',
+			'common.endDate' => '終了日',
+			'common.fromDate' => '開始日',
+			'common.toDate' => '終了日',
+			'common.online' => 'オンライン',
+			'common.bankList' => '銀行リスト',
+			'common.withdrawMethod' => '出金方法',
+			'common.uploadPaymentReceipt' => '支払い領収書をアップロード',
+			'common.offlinePaymentNote' => ({required InlineSpanBuilder note, required InlineSpanBuilder duraion}) => TextSpan(children: [ const TextSpan(text: '注記: '), note('支払いは、管理者が手動で承認する必要があります'), const TextSpan(text: ' '), duraion('24〜48時間以内。'), ]), 
+			'common.reviews' => 'レビュー',
+			'common.description' => '説明',
+			'common.about' => '概要',
+			'common.propertyTypes' => '物件の種類',
+			'common.features' => '特徴',
+			'common.floorPlans' => '間取り図',
+			'common.buildingDetails' => '建物詳細',
+			'common.buildingName' => '建物名',
+			'common.propertyAddress' => '物件の住所',
+			'common.completionYear' => '竣工年',
+			'common.lotNumber' => '区画番号',
+			'common.residentialType' => '居住タイプ',
+			'common.furnishings' => '備品',
+			'common.floorRange' => '階数',
+			'common.bedrooms' => '寝室',
+			'common.bathrooms' => '浴室',
+			'common.propertySize' => '物件の広さ',
+			'common.rentalPeriod' => '賃貸期間',
+			'common.securityDeposit' => '敷金',
+			'common.utilityBill' => '公共料金',
+			'common.facilities' => '設備',
+			'common.amenities' => 'アメニティ',
+			'common.expiringReason' => '期限切れの理由',
+			'common.tenantDetails' => '賃借人の詳細',
+			'common.typeOfTenant' => '賃借人のタイプ',
+			'common.tenantName' => '賃借人の氏名',
+			'common.nidPassport' => 'NID/パスポート',
+			'common.nidPassportId' => '${_root.common.nidPassport} ID',
+			'common.tenantId' => '賃借人ID',
+			'common.dateOfBirth' => '生年月日',
+			'common.gender' => '性別',
+			'common.nominee' => '被指名者',
+			'common.name' => '氏名',
+			'common.optional' => '任意',
+			'common.nomineeName' => '${_root.common.nominee} ${_root.common.name}',
+			'common.nomineeEmail' => '${_root.common.nominee} ${_root.common.email}',
+			'common.nomineeMobile.short' => '${_root.common.nominee} 携帯 番号.',
+			'common.nomineeMobile.full' => '${_root.common.nominee} ${_root.common.mobileNumber}',
+			'common.emergencyContact' => '緊急連絡先',
+			'common.relation' => '関係',
+			'common.relationWith' => '${_root.common.relation} との関係',
+			'common.relationWithYou' => '${_root.common.relationWith} あなた',
+			'common.company' => '会社',
+			'common.companyName' => '${_root.common.company} ${_root.common.name}',
+			'common.companySSMNo' => '${_root.common.company} SSM 番号.',
+			'common.workplace' => '勤務先',
+			'common.officePhoneNo' => 'オフィス電話番号',
+			'common.officeMobileNo' => 'オフィス ${_root.common.mobileNumber}',
+			'common.vehicle' => '車両',
+			'common.vehiclesInfo.plain' => '車両情報',
+			'common.vehiclesInfo.optional' => '車両情報 (${_root.common.optional})',
+			'common.vehiclesType' => '${_root.common.vehicle} 種類',
+			'common.vehicleRegistrationNo.normal' => '車両登録番号',
+			'common.vehicleRegistrationNo.short' => '登録番号',
+			'common.vehicleRegistrationNo.alt' => 'プレート番号',
+			'common.vehicleBrand' => '${_root.common.vehicle} ブランド',
+			'common.rentProperty' => '賃貸物件',
+			'common.propertyDetails' => '物件の詳細',
+			'common.propertyId' => '物件ID',
+			'common.propertyType' => '物件のタイプ',
+			'common.propertyName' => '物件名',
+			'common.paymentDetails' => '支払い詳細',
+			'common.monthlyRent' => '月額賃料',
+			'common.thisMonthPayment' => '今月の支払い',
+			'common.totalPaidRent' => '支払い済み賃料合計',
+			'common.dueRent' => '未払い賃料',
+			'common.rentStartDate' => '賃貸 ${_root.common.startDate}',
+			'common.rentEndDate' => '賃貸 ${_root.common.endDate}',
+			'common.status' => 'ステータス',
+			'common.rentAgreementPdf' => '賃貸借契約書 PDF',
+			'common.noFile' => 'ファイルなし',
+			'common.tenantImageOp' => '賃借人の画像 ${_root.common.optional}',
+			'common.addNewVechicle' => '新しい車両を追加',
+			'common.uploadNidPassport' => 'NID/パスポートをアップロード',
+			'common.nidPassportUploadNote' => '画像ファイルタイプのみ受け付けられます。ファイルの上限は2.5 MBです。',
+			'common.search' => '検索',
+			'common.sortBy' => '並び替え',
+			'common.subscription' => 'サブスクリプション',
+			'common.downloading' => 'ダウンロード中...',
+			'common.downloadSuccess' => 'ファイルを正常にダウンロードしました！',
+			'common.addPropertyBannerTitle' => 'あなたの物件を賃貸に出しませんか？',
+			'common.application' => '申請',
+			'common.tenantHasPaidDeposit' => '賃借人が敷金を支払いました。',
+			'common.askProcessingRentApplication' => 'この賃貸物件の申請を処理してもよろしいですか？',
+			'common.dateAndTime' => '日付と時刻',
+			'common.applicationDetails' => '申請詳細',
+			'common.depositStatus' => '敷金ステータス',
+			'common.uploadRentAgreement' => '賃貸借契約書をアップロード',
+			'common.uploadFilePDF' => 'ファイルをアップロード (PDF)',
+			'common.askSelectRentAgreement' => '契約書ファイルを選択してください。',
+			'common.landlordRentAgreementPDF' => '賃貸人 賃貸借契約書 PDF',
+			'common.tenantRentAgreementPDF' => '賃借人 賃貸借契約書 PDF',
+			'common.landlordApplicationApproveNote' => ({required InlineSpanBuilder note}) => TextSpan(children: [ const TextSpan(text: '注記: '), note('賃借人が敷金を支払った後にのみ申請を承認してください。'), ]), 
+			'common.reasonOfRejection' => '却下の理由',
+			'common.youveRejectedThisApplication' => 'この申請を却下しました',
+			'common.landlordDetails' => '賃貸人の詳細',
+			'common.landlordName' => '賃貸人の氏名',
+			'common.downloadRentAgreement' => '賃貸借契約書をダウンロード',
+			'common.acceptTermsConditions' => ({required InlineSpanBuilder toc}) => TextSpan(children: [ toc('利用規約と条件'), const TextSpan(text: ' に同意する'), ]), 
+			'common.tenantAgreementSignNote1' => ({required InlineSpanBuilder note}) => TextSpan(children: [ const TextSpan(text: '注記: '), note('契約書をダウンロードして読み、署名済みの契約書をWhatsAppまたはメールで賃貸人に送付してください。'), ]), 
+			'common.tenantAgreementSignNote2' => ({required InlineSpanBuilder note}) => TextSpan(children: [ const TextSpan(text: '注記: '), note('賃借人が敷金、公共料金、および1ヶ月分の前払い賃料を支払ったときに、賃貸人は申請を承認します。'), ]), 
+			'common.completeRentAgreementPdf' => ({required InlineSpanBuilder complete}) => TextSpan(children: [ const TextSpan(text: '賃貸借契約書 (PDF) '), complete('完全な契約書'), ]), 
+			'common.tenantApplicationDepositNote' => ({required InlineSpanBuilder note}) => TextSpan(children: [ const TextSpan(text: '注記: '), note('賃貸人が申請を承認するのは、賃借人が敷金、公共料金、および1ヶ月分の前払い賃料を支払った場合です。'), ]), 
+			'common.whatsapp' => 'Whatsapp',
+			'common.applicationList' => '申請リスト',
+			'common.viewDetails' => '詳細を表示',
+			'common.searchHint' => '${_root.common.search}...',
+			'common.home' => 'ホーム',
+			'common.dashboard' => 'ダッシュボード',
+			'common.tenants' => '賃借人',
+			'common.maintenance' => 'メンテナンス',
+			'common.maintenanceList' => 'メンテナンスリスト',
+			'common.maintenanceReport' => 'メンテナンスレポート',
+			'common.labor' => '作業員',
+			'common.applications' => '申請',
+			'common.rentInvitation' => '賃貸招待',
+			'common.payment' => '支払い',
+			'common.rentPayment' => '賃料の支払い',
+			'common.depositUtilityPayment' => '敷金と公共料金の支払い',
+			'common.refundRequest' => '返金リクエスト',
+			'common.withdrawRequest' => '出金リクエスト',
+			'common.myProperty' => '自分の物件',
+			'common.myRent' => '自分の賃貸物件',
+			'common.wishlist' => 'お気に入り',
+			'common.properties' => '物件',
+			'common.allProperties' => 'すべての物件',
+			'common.totalPropery' => '合計物件数',
+			'common.occupied' => '占有中',
+			'common.vacant' => '空室',
+			'common.accounting' => '会計',
+			'common.totalIncome' => '総収入',
+			'common.totalExpense' => '総費用',
+			'common.currentBalance' => '現在の残高',
+			'common.totalWithdrawal' => '合計 (出金)',
+			'common.totalProperties' => '合計物件数',
+			'common.totalTenant' => '合計賃借人数',
+			'common.totalRentPaid' => '支払い済み賃料合計',
+			'common.totalRentDue' => '未払い賃料合計',
+			'common.totalApplication' => '合計申請数',
+			'common.pendingApplication' => '保留中の申請',
+			'common.processingApplication' => '処理中の申請',
+			'common.approveApplication' => '承認済み申請',
+			'common.rejectApplication' => '却下済み申請',
+			'common.maintenanceCost' => 'メンテナンス費用',
+			'common.transactionSummary' => '取引概要',
+			'common.maintenanceRequest' => 'メンテナンスリクエスト',
+			'common.notifications' => '通知',
+			'common.myProperties' => '自分の物件',
+			'common.recommendationProperties' => 'おすすめ物件',
+			'common.laborList' => '作業員リスト',
+			'common.addLabor' => '作業員を追加',
+			'common.laborDetails' => '作業員の詳細',
+			'common.laborSalary' => '作業員の給与',
+			'common.editLabor' => '作業員を編集',
+			'common.addNewLabor' => '新しい作業員を追加',
+			'common.enterAmount' => '金額を入力',
+			'common.maintenanceDetails' => 'メンテナンスの詳細',
+			'common.laborName' => '作業員の氏名',
+			'common.comment' => 'コメント',
+			'common.image' => '画像',
+			'common.complete' => '完了',
+			'common.details' => '詳細',
+			'common.title' => 'タイトル',
+			'common.date' => '日付',
+			'common.reason' => '理由',
+			'common.edit' => '編集',
+			'common.property' => '物件',
+			'common.completeYourProfile' => 'プロフィールを完成させる',
+			'common.profileImage' => 'プロフィール画像',
+			'common.imagePickHint' => '最大サイズ120x120ピクセルのJPEGおよびPNG画像のみ。',
+			'common.invoiceId' => '請求書ID',
+			'common.depositAmount' => '敷金',
+			'common.landlordPhone' => '賃貸人の電話番号',
+			'common.rentalAdvance' => '賃料 (前払い)',
+			'common.totalAmount' => '合計金額',
+			'common.rentAmount' => '賃料',
+			'common.adminCharge' => '管理手数料',
+			'common.editAccount' => 'アカウントを編集',
+			'common.addNewAccount' => '新しいアカウントを追加',
+			'common.transactionId' => '取引ID',
+			'common.transactionType' => '取引タイプ',
+			'common.requestDate' => 'リクエスト日',
+			'common.amount' => '金額',
+			'common.fee' => '手数料',
+			'common.paymentStatus' => '支払いステータス',
+			'common.generatedTime' => '生成時間',
+			'common.systemGeneratedReportHint' => ({required InlineSpan appName}) => TextSpan(children: [ const TextSpan(text: 'これは '), appName, const TextSpan(text: ' のシステム生成レポートです'), ]), 
+			'common.withdrawHistory' => '出金履歴',
+			'common.history' => '履歴',
+			'common.withdrawAmount' => '出金金額',
+			'common.availableBalance' => '利用可能な残高',
+			'common.withdrawCharge' => '出金手数料',
+			'common.paymentMethod' => '支払い方法',
+			'common.requestSendSuccess' => 'リクエストが正常に送信されました！',
+			'common.paymentReceiptSubmitSuccess' => '支払い領収書が正常に提出されました。',
+			'common.refundReason' => '返金理由',
+			'common.note' => '注記',
+			'common.refundReceiveSuccess' => '返金が正常に受け取られました。',
+			'common.downloadPaymentReceipt' => '支払い領収書をダウンロード',
+			'common.invoice' => '請求書',
+			'common.selectPropertyToSeeInvoice' => '請求書番号を表示する物件を選択してください...',
+			'common.bankAccName' => '銀行口座名',
+			'common.bankName' => '銀行名',
+			'common.bankAccNum' => '銀行口座番号',
+			'common.thankYou' => 'ありがとうございます！',
+			'common.basicInfo' => '基本情報',
+			'common.descriptionPricing' => '説明と価格',
+			'common.contact' => '連絡先',
+			'common.photos' => '写真',
+			'common.successfullySubmitted' => '正常に提出されました！',
+			'common.editProperty' => '物件を編集',
+			'common.addNewProperty' => '新しい物件を追加',
+			'common.propertyManageRequestSuccess' => 'あなたの広告は審査のために提出されました。',
+			'common.postAnotherProperty' => '別の物件を投稿',
+			'common.browseYourProperty' => 'あなたの物件を閲覧',
+			'common.stepIndicator' => ({required InlineSpan step, required InlineSpan totalSteps}) => TextSpan(children: [ const TextSpan(text: 'ステップ '), step, const TextSpan(text: '/'), totalSteps, ]), 
+			'common.whatWouldYouLikeToPost' => '何を投稿しますか？',
+			'common.category' => 'カテゴリ',
+			'common.invalidCategory' => '無効なカテゴリ',
+			'common.unitNumber' => 'ユニット番号',
+			'common.sqft' => '平方フィート.',
+			'common.propertySizeMustBeGreaterThan0' => '物件の広さはゼロより大きくする必要があります',
+			'common.whatAreTheFacility' => '設備は何ですか？',
+			'common.whatAreTheAmenity' => 'アメニティは何ですか？',
+			'common.parkingLot' => '駐車場',
+			'common.houseType' => '住宅タイプ',
+			'common.value' => '値',
+			'common.unitLotSize' => 'ユニット/区画の広さ',
+			'common.landSize' => '土地の広さ',
+			'common.acres' => 'エーカー',
+			'common.roomSize' => '部屋の広さ',
+			'common.askTenantPreference' => '賃借人の好みは何ですか？',
+			'common.couple' => 'カップル',
+			'common.describeTheProperty' => ({required String propertyType}) => '${propertyType} を説明',
+			'common.adTitle' => '広告タイトル',
+			'common.minimumRentalPeriod' => '最低賃貸期間',
+			'common.whatsappNumber' => '${_root.common.whatsapp} 番号',
+			'common.hideOrDisplayEmail' => 'メールアドレスを非表示または表示',
+			'common.thankYouForPostingProperty' => ({required String appName}) => '${appName} にご投稿いただきありがとうございます！',
+			'common.propertyList' => '物件リスト',
+			'common.newInviteRent' => '新しい賃貸招待',
+			'common.rentAgreement' => '賃貸借契約書',
+			'common.rentDetails' => '賃貸詳細',
+			'common.landlordRentInvitationPendingNote' => ({required InlineSpanBuilder note}) => TextSpan(children: [ const TextSpan(text: '注記: '), note('賃借人が招待を承諾するまでお待ちください。'), ]), 
+			'common.rent' => '賃料',
+			'common.editTenant' => '賃借人を編集',
+			'common.addNewTenant' => '新しい賃借人を追加',
+			'common.shareInstallLink' => 'インストールリンクを共有',
+			'common.tenantList' => '賃借人リスト',
+			'common.editMaintenanceRequest' => 'メンテナンスリクエストを編集',
+			'common.addNewMaintenance' => '新しいメンテナンスを追加',
+			'common.landlordId' => '賃貸人ID',
+			'common.tenantAgrementUnderReviewNote' => ({required InlineSpanBuilder note}) => TextSpan(children: [ const TextSpan(text: '注記 '), note('あなたの契約書は審査中です。賃貸人が賃貸借契約を承認するまでお待ちください。'), ]), 
+			'common.editReview' => 'レビューを編集',
+			'common.writeAReview' => 'レビューを書く',
+			'common.selectRating' => '評価を選択',
+			'common.enterYourOpinion' => 'ご意見を入力',
+			'common.askToEnterReviewMsg' => 'レビューメッセージを入力してください',
+			'common.pressBackAgainToExit' => '終了するには、もう一度戻るを押してください。',
+			'common.selectPaymentMethod' => '支払い方法を選択',
+			'common.filter' => 'フィルター',
+			'common.perMonth' => '/1ヶ月',
+			'common.searchHintWithAppName' => ({required String appName}) => '${appName} で何かを検索...',
+			'common.propertyInfo' => '物件情報',
+			'common.units' => 'ユニット',
+			'common.depositPeriod' => '敷金期間',
+			'common.facilitiesList' => '設備リスト',
+			'common.facility' => '設備',
+			'common.amenity' => 'アメニティ',
+			'common.amenitiesList' => 'アメニティリスト',
+			'common.addNewFacility' => '新しい設備を追加',
+			'common.editFacility' => '設備を編集',
+			'common.facilityName' => '設備名',
+			'common.amenityName' => 'アメニティ名',
+			'common.addNewAmenity' => '新しいアメニティを追加',
+			'common.editAmenity' => 'アメニティを編集',
+			'common.family' => '家族',
+			'common.lateFee' => '延滞料金',
+			'common.lateFeeAfterDays' => '${_root.common.lateFee} 後 (日)',
+			'common.propertyPricing' => ({required String propertyType}) => '${propertyType} の価格',
+			'common.thankYouSoMuchYouHaveJustPublishedYourProperty' => '誠にありがとうございます。あなたの物件を公開しました',
+			'common.titleAndDescription' => 'タイトルと説明',
+			'common.rentPricing' => '賃貸価格',
+			'common.step' => 'ステップ',
+			'common.of' => 'の',
+			'common.pricing' => '価格設定',
+			'common.sameRentForAllUnit' => 'すべてのユニットで同じ賃料',
+			'common.unit' => 'ユニット',
+			'common.pleaseSelectAnUnitFirst' => '最初にユニットを選択してください。',
+			'common.saleAmount' => '売却金額',
+			'common.selectCategory' => 'カテゴリを選択',
+			'common.pleaseSelectACategory' => 'カテゴリを選択してください',
+			'common.pleaseEnterAdTitle' => '広告タイトルを入力してください',
+			'common.addCoverPhoto' => 'カバー写真を追加',
+			'common.findAProperty' => '物件を探す',
+			'common.categories' => 'カテゴリ',
+			'common.recmmendedProperties' => 'おすすめ物件',
+			'common.recentSearch' => '最近の検索',
+			'common.pleaseEnterYourAccountNumber' => '口座番号を入力してください。',
+			'common.pleaseSelectALanguageToContinue' => '続行するために言語を選択してください。',
+			'common.subscribe' => '購読',
+			'common.noFacilitiesFound' => '設備が見つかりません！',
+			'common.invalidLaborDetailsPleaseTryAgain' => '無効な作業員の詳細です。もう一度お試しください',
+			'common.maintenanceWork' => 'メンテナンス作業',
+			'common.selectLabor' => '作業員を選択',
+			'common.enterMaintenanceCost' => 'メンテナンス費用を入力',
+			'common.pleaseEnterMaintenanceCost' => 'メンテナンス費用を入力してください',
+			'common.writeComment' => 'コメントを書く',
+			'common.maintenancePending' => 'メンテナンス保留中',
+			'common.yourEarnings' => 'あなたの収益',
+			'common.totalPaid' => '支払い済み合計',
+			'common.linkANewBankAccount' => '新しい銀行口座をリンク',
+			'common.payoutRequest' => '支払いリクエスト',
+			'exceptions.somethingWentWrong' => '問題が発生しました。もう一度お試しください',
+			'exceptions.noNidPassport' => 'NID/パスポート画像が提供されていません。',
+			'exceptions.noRentPropertyFound' => 'この賃借人の賃貸物件が見つかりません。',
+			'exceptions.noPropertyFoundWithKeyWord' => '物件が見つかりません！\n別のキーワードでお試しください',
+			'exceptions.noSubscriptionFoundRefreshPage' => 'サブスクリプションプランが見つかりません！\nページを更新してもう一度お試しください。',
+			'exceptions.invalidApiDataRefreshPage' => ({required String dataType}) => '無効な ${dataType} 情報です！ページを更新してもう一度お試しください。',
+			'exceptions.invalidDownloadUrl' => '無効なダウンロードURLです！',
+			'exceptions.failedToSaveFile' => ({required String error}) => 'ファイルの保存に失敗しました！ ${error}',
+			'exceptions.errorOpeningFile' => ({required String error}) => 'ファイルを開くエラーです！ ${error}',
+			'exceptions.noVehicleInfoProvided' => '車両情報が提供されていません。',
+			'exceptions.yourApplicationRejected' => 'あなたの申請は却下されました',
+			'exceptions.noApplicationFoundHint.template' => ({required String subject}) => '申請が見つかりません！\n${subject} は、利用可能になったときにここに表示されます。',
+			'exceptions.noApplicationFoundHint.subjects.tenant' => 'あなたの申請',
+			'exceptions.noApplicationFoundHint.subjects.landlord' => '賃借人の申請',
+			'exceptions.noPropertyFoundHint.landlordHome' => '物件が見つかりません！\nここに表示するには物件を追加してみてください。',
+			'exceptions.noPropertyFoundHint.tenantRecommended' => 'おすすめ物件が見つかりません\n後でもう一度お試しください。',
+			'exceptions.noPropertyFoundHint.tenantAllProperty' => '物件は利用できません\n後でもう一度お試しください。',
+			'exceptions.noImageProvided' => '画像が提供されていません',
+			'exceptions.noStatusMaintenantFound.landlord' => ({required Object status}) => '${status} のメンテナンスは見つかりません。',
+			'exceptions.noStatusMaintenantFound.tenant' => 'メンテナンスが見つかりません！ここに表示するにはメンテナンスリクエストを作成できます。',
+			'exceptions.noDepositFound' => '敷金が見つかりません！\n利用可能になったときに敷金を確認できます',
+			'exceptions.noRentPaymentFound' => '賃料の支払いが見つかりません！\n利用可能になったときに賃料の支払いを確認できます',
+			'exceptions.transactionSummaryApiException' => '取引概要の取得に失敗しました。',
+			'exceptions.noWithdrawRequestFound' => 'リクエストが見つかりません！\nここに表示するには出金リクエストを作成してみてください。',
+			'exceptions.withdrawRequestNotApproved' => 'この出金リクエストは承認されていません！',
+			'exceptions.nonZeroError' => 'ゼロより大きい有効な金額を入力してください。',
+			'exceptions.minAmountError' => ({required String minValue}) => '金額は ${minValue} 以上である必要があります。',
+			'exceptions.maxAmountError' => ({required String maxValue}) => '金額は ${maxValue} を超えてはいけません。',
+			'exceptions.selectPaymentMethodHint' => '最初に支払い方法を選択してください。',
+			'exceptions.noStatusRefundReqFound.landlord' => ({required Object status}) => '${status} の返金リクエストは見つかりません！\n利用可能になったときにここに返金リクエストを確認できます。',
+			'exceptions.noStatusRefundReqFound.tenant' => '返金リクエストが見つかりません！ここに表示するには返金リクエストを作成できます。',
+			'exceptions.refundRequestHint.inTenantList' => '賃借人がお金を取り戻したときに返金を承認します',
+			'exceptions.refundRequestHint.tenantReqSuccess' => '返金リクエストを審査し、24時間以内に承認します。',
+			'exceptions.oneToTenRequiredField' => ({required String value}) => '${value} の数を選択してください',
+			'exceptions.invalidDateRange' => '無効な日付範囲。',
+			'exceptions.valueMustBeGreaterThanZero' => ({required String value}) => '${value} はゼロより大きくする必要があります。',
+			'exceptions.editProperty.rentalChange' => '賃貸物件が変更されています。次月の賃料支払いにのみ有効 (効果的) である必要があります。',
+			'exceptions.editProperty.deleteOnRent' => 'あなたの物件はすでに賃借人に賃貸されています。最初に賃借人を削除するまで削除できません',
+			'exceptions.editProperty.alreayRented' => 'この物件はすでに賃貸されています。後でもう一度お試しください。\nまたは、詳細について賃貸人に連絡することができます。',
+			'exceptions.rentInvitation.landlordNoRentInvitation' => '賃貸招待が見つかりません！\nここに表示するには賃貸招待を作成してみてください。',
+			'exceptions.rentInvitation.tenantNoRentInvitation' => '賃貸招待が見つかりません！\n利用可能になったときにここに賃貸招待を確認できます。',
+			'exceptions.notenantFoundList' => '賃借人がいません！\nここに表示するには賃借人を追加してみてください。',
+			'exceptions.noFeaturesProvided' => '特徴が提供されていません。',
+			'exceptions.noNotificationFound' => '通知はありません。\n利用可能になったときにここに通知を確認できます。',
+			'exceptions.noFacilitiesFound' => '設備が見つかりません。',
+			'exceptions.noAmenitiesFound' => 'アメニティが見つかりません！',
+			'exceptions.noLaborFound' => '作業員が見つかりません\n後でもう一度お試しください。',
+			'exceptions.areYouSureYouWantToRemoveThisUnit' => 'このユニットを削除してもよろしいですか？',
+			'prompt.logout.title' => _root.common.logout,
+			'prompt.logout.message' => 'ログアウトしてもよろしいですか？',
+			'prompt.application.rejectTitle' => 'この申請を却下する理由は何ですか？',
+			'prompt.application.applicationSent.successfully' => '申請が正常に送信されました！',
+			'prompt.application.applicationSent.sucessDescription' => 'この申請はあなたの申請リストで確認できます',
+			'prompt.labor.delete.title' => '作業員を削除しますか？',
+			'prompt.labor.delete.description' => 'この作業員を削除してもよろしいですか？',
+			'prompt.maintenanceRequest.rejectTitle' => 'このリクエストが却下される理由は何ですか？',
+			'prompt.maintenanceRequest.processTitle' => 'このメンテナンスリクエストを処理してもよろしいですか？',
+			'prompt.maintenanceRequest.completeTitle' => '作業は完了しましたか？',
+			'prompt.withdrawMethod.deleteTitle' => '出金方法を削除しますか？',
+			'prompt.withdrawMethod.deleteDescription' => 'この出金方法を削除してもよろしいですか？',
+			'prompt.unsavedChanges.title' => '戻ってもよろしいですか？',
+			'prompt.unsavedChanges.message' => '変更されたフィールドは保存されません！',
+			'prompt.property.delete.title' => '物件を削除しますか？',
+			'prompt.property.delete.message' => 'この物件を削除してもよろしいですか？',
+			'prompt.rentInvitation.landlordApprove.title' => 'この賃貸借契約を承認してもよろしいですか？',
+			'prompt.rentInvitation.landlordApprove.description' => '賃借人が署名した契約書を確認したことを確認してください。',
+			'prompt.rentInvitation.tenantAccept.title' => 'この招待を承諾してもよろしいですか？',
+			'prompt.rentInvitation.tenantAccept.description' => '契約書PDFファイルをダウンロードしたことを確認してください！',
+			'prompt.sessionExpired.title' => 'セッションの有効期限が切れました',
+			'prompt.sessionExpired.message' => 'セッションの有効期限が切れました。再度サインインしてください',
+			'prompt.sessionExpired.action' => 'サインイン',
+			'prompt.noInternet.title' => 'インターネット接続なし',
+			'prompt.noInternet.message' => 'Wi-Fiまたはモバイルネットワーク接続を確認して、もう一度お試しください',
+			'prompt.noInternet.action' => '再試行',
+			'prompt.permissionHandler.title' => '権限が必要です！',
+			'prompt.permissionHandler.message' => 'アプリの設定で権限を付与する必要があります。今すぐ設定を開きますか？',
+			'prompt.imagePicker.title' => 'オプションを選択',
+			'prompt.imagePicker.gallery' => 'ギャラリー',
+			'prompt.imagePicker.camera' => 'カメラ',
+			'prompt.verificationDialog.title' => 'メールアドレスを確認',
+			'prompt.verificationDialog.message' => '確認コードのメールを送信しました',
+			'prompt.verificationDialog.messageWithEmail' => ({required String? email}) => '${_root.prompt.verificationDialog.message} を ${email} に',
+			'prompt.notification.clearTitle' => '通知をクリアしますか？',
+			'prompt.notification.clearMessage' => 'すべての通知をクリアしてもよろしいですか？',
+			'prompt.genericDeletePrompt.title' => ({required String item}) => 'この ${item} を削除しますか',
+			'prompt.subscriptionModal.title' => 'サブスクリプションの有効期限が切れました！',
+			'prompt.subscriptionModal.message' => '続行するには購読してください。',
+			'form.fullName.label' => _root.common.fullName,
+			'form.fullName.hint' => '${_root.common.fullName} を入力',
+			'form.fullName.errors.required' => 'あなたの ${_root.common.fullName} を入力してください',
+			'form.email.label' => _root.common.email,
+			'form.email.hint' => 'あなたの ${_root.common.email} を入力',
+			'form.email.errors.required' => 'あなたの ${_root.common.email} アドレスを入力してください',
+			'form.email.errors.invalid' => '⦸ 無効なメールアドレスです。もう一度お試しください',
+			'form.password.label' => _root.common.password,
+			'form.password.hint' => '* * * * * * * *',
+			'form.password.errors.required' => 'あなたの ${_root.common.password} を入力してください',
+			'form.password.errors.minLength' => ({required Object count}) => 'パスワードは ${count} 文字以上である必要があります！',
+			'form.confirmPassword.label' => '確認 ${_root.common.password}',
+			'form.confirmPassword.hint' => '* * * * * * * *',
+			'form.confirmPassword.errors.required' => 'あなたの ${_root.common.password} を入力してください',
+			'form.confirmPassword.errors.notMatched' => '確認パスワードが一致しません！',
+			'form.mobileNumber.label' => _root.common.mobileNumber,
+			'form.mobileNumber.hint' => '(+60) 555-0123',
+			'form.mobileNumber.errors.required' => 'あなたの ${_root.common.mobileNumber} を入力してください',
+			'form.address1.label' => '${_root.common.address} 1',
+			'form.address1.hint' => '番地と通り名',
+			'form.address1.errors.required' => 'あなたの ${_root.form.address1.label} を入力してください',
+			'form.address2.label' => '${_root.common.address} 2',
+			'form.address2.hint' => 'アパート、スイート、ユニットなど',
+			'form.address2.errors.required' => 'あなたの ${_root.form.address2.label} を入力してください',
+			'form.postalCode.label' => _root.common.postalCode,
+			'form.postalCode.hint' => '${_root.common.postalCode} を入力',
+			'form.postalCode.errors.required' => 'あなたの ${_root.common.postalCode} を入力してください',
+			'form.city.label' => _root.common.city,
+			'form.city.hint' => '${_root.common.city} 名を入力。',
+			'form.city.errors.required' => 'あなたの ${_root.common.city} 名を入力してください。',
+			'form.state.label' => _root.common.state,
+			'form.state.hint' => '${_root.common.state} 名を入力。',
+			'form.state.errors.required' => 'あなたの ${_root.common.state} 名を入力してください。',
+			'form.country.label' => _root.common.country,
+			'form.country.hint' => '${_root.common.country} を選択。',
+			'form.country.errors.required' => 'あなたの ${_root.common.country} を選択してください',
+			'form.otp.errors.required' => 'OTPを入力してください。',
+			'form.otp.errors.invalid' => '正しいOTPを入力してください。',
+			'form.title.label' => 'タイトル',
+			'form.title.hint' => 'タイトルを入力',
+			'form.title.errors.required' => 'タイトルを入力してください',
+			'form.date.label' => ({required String label}) => '${label}',
+			'form.date.hint' => ({required String label}) => '${_root.form.date.label(label: label)} を選択',
+			'form.date.errors.required' => ({required String label}) => '${_root.form.date.label(label: label)} を選択してください',
+			'form.reason.label' => '理由',
+			'form.reason.hint' => '理由を入力',
+			'form.reason.errors.required' => '理由を入力してください',
+			'form.withdrawMethod.label' => _root.common.withdrawMethod,
+			'form.withdrawMethod.hint' => '${_root.common.withdrawMethod} を選択',
+			'form.withdrawMethod.errors.required' => '${_root.common.withdrawMethod} を選択してください',
+			'form.fileField.label' => ({required String label}) => '${label}',
+			'form.fileField.hint' => ({required String label}) => '${label} をアップロード',
+			'form.fileField.errors.required' => ({required String label}) => '${label} を選択してください',
+			'form.note.label' => ({required String note}) => '${note}',
+			'form.note.hint' => ({required String note}) => '${_root.form.note.label(note: note)} を入力',
+			'form.note.errors.required' => ({required String note}) => '${_root.form.note.label(note: note)} を入力してください',
+			'form.gender.label' => _root.common.gender,
+			'form.gender.hint' => '${_root.common.gender} を選択',
+			'form.gender.errors.required' => '${_root.common.gender} を選択してください',
+			'form.anyField.label' => ({required String label}) => '${label}',
+			'form.anyField.hint' => ({required String label}) => '${_root.form.anyField.label(label: label)} を入力',
+			'form.anyField.errors.required' => ({required String label}) => '${_root.form.anyField.label(label: label)} を入力してください',
+			'form.anyField.errors.invalid' => ({required String label}) => '有効な ${_root.form.anyField.label(label: label)} を入力してください',
+			'form.anyDropdown.label' => ({required String label}) => '${label}',
+			'form.anyDropdown.hint' => ({required String label}) => '${_root.form.anyDropdown.label(label: label)} を選択',
+			'form.anyDropdown.errors.required' => ({required String label}) => '${_root.form.anyDropdown.label(label: label)} を選択してください',
+			'form.anyDropdown.errors.invalid' => ({required String label}) => '有効な ${_root.form.anyDropdown.label(label: label)} を選択してください',
+			'action.next' => '次へ',
+			'action.getStarted' => '始める',
+			'action.skip' => 'スキップ',
+			'action.select' => '選択',
+			'action.save' => '保存',
+			'action.signIn' => 'サインイン',
+			'action.signUp' => 'サインアップ',
+			'action.kContinue' => '続行',
+			'action.clearAll' => 'すべてクリア',
+			'action.cancelRenting' => _root.common.cancelRenting,
+			'action.send' => '送信',
+			'action.pay' => '支払う',
+			'action.remove' => '削除',
+			'action.goBack' => '戻る',
+			'action.buyNow' => '今すぐ購入',
+			_ => null,
+		} ?? switch (path) {
+			'action.no' => 'いいえ',
+			'action.open' => '開く',
+			'action.addProperty' => '物件を追加',
+			'action.process' => '処理',
+			'action.approve' => '承認',
+			'action.reject' => '却下',
+			'action.viewRent' => '賃貸を表示',
+			'action.openNavigationMenu' => 'ナビゲーションメニューを開く',
+			'action.seeAll' => 'すべて見る',
+			'action.update' => '更新',
+			'action.printTransaction' => '取引を印刷',
+			'action.payoutRequest' => '支払いリクエスト',
+			'action.addNew' => '+ 新規追加',
+			'action.sendRequest' => 'リクエストを送信',
+			'action.print' => '印刷',
+			'action.requestForRefund' => '返金をリクエスト',
+			'action.previous' => '前へ',
+			'action.delete' => '削除',
+			'action.applyProperty' => '物件を申請',
+			'action.viewApplication' => '申請を表示',
+			'action.inviteTenant' => '賃借人を招待',
+			'action.inviteRent' => '賃貸を招待',
+			'action.cancel' => 'キャンセル',
+			'action.accept' => '承諾',
+			'action.submit' => '提出',
+			'action.yes' => 'はい',
+			'action.okay' => 'OK',
+			'action.confirm' => '確認',
+			'action.apply' => '適用',
+			'action.reset' => 'リセット',
+			'action.retry' => '再試行',
+			'action.viewAll' => 'すべて表示',
+			'action.addMore' => 'さらに追加',
+			'action.done' => '完了',
+			'pages.language.appbarTitle' => '${_root.action.select} ${_root.common.language}',
+			'pages.onboard.onboardData.data1.title' => 'あなたの物件を見つける',
+			'pages.onboard.onboardData.data1.description' => 'お部屋、アパート、一戸建てなど、あなたの生活に合った場所を簡単に見つけられるようにしました。',
+			'pages.onboard.onboardData.data2.title' => '街中のアパート',
+			'pages.onboard.onboardData.data2.description' => '完璧な物件がなくなる前にすぐに見つけ、時間を節約することで、新しい家を楽しんだり、無料で自分の物件を掲載したりできます。',
+			'pages.onboard.onboardData.data3.title' => 'あなたの快適な家',
+			'pages.onboard.onboardData.data3.description' => '住む場所を探しているなら、弊社の賃貸住宅をご覧ください。全国各地から選べる幅広い一戸建てをご用意しています。',
+			'pages.signIn.title' => 'おかえりなさい',
+			'pages.signIn.subtitle' => '今すぐサインインして、素晴らしい旅を始めましょう。',
+			'pages.signIn.extra.rememberMe' => 'ログイン情報を記憶',
+			'pages.signIn.extra.signUpNavigator' => ({required InlineSpanBuilder getStarted}) => TextSpan(children: [ const TextSpan(text: 'アカウントをお持ちではありませんか？ '), getStarted(_root.action.getStarted), ]), 
+			'pages.signIn.extra.forgotPassword' => '${_root.common.forgotPassword}?',
+			'pages.forgotPassword.title' => 'パスワードを忘れた場合',
+			'pages.forgotPassword.subtitle' => 'パスワードを回復するためにメールアドレスを入力してください。',
+			'pages.otpVerification.title' => '認証',
+			'pages.otpVerification.subtitle' => ({required String email}) => '6桁のPINがあなたのメールアドレスに送信されました。 ${email}',
+			'pages.otpVerification.extra.codeResend.codeSendIn' => ({required Object minutes, required Object seconds}) => 'コード送信まで ${minutes}:${seconds}',
+			'pages.otpVerification.extra.codeResend.resendCode' => ({required InlineSpanBuilder resendCode}) => TextSpan(children: [ const TextSpan(text: ' '), resendCode('コードを再送信'), const TextSpan(text: ' '), ]), 
+			'pages.resetPassword.title' => 'パスワードをリセット',
+			'pages.resetPassword.subtitle' => 'アカウントを復旧してログインするためにパスワードをリセットしてください',
+			'pages.resetPassword.extra.dialog.title' => '変更が完了しました！',
+			'pages.resetPassword.extra.dialog.subtitle' => '新しいパスワードでサインインしてください。\n サインインにリダイレクトしています...',
+			'pages.signUp.title' => 'アカウントを作成',
+			'pages.signUp.subtitle' => '今すぐサインアップして、素晴らしい旅を始めましょう',
+			'pages.signUp.extra.signInNavigator' => ({required InlineSpanBuilder signIn}) => TextSpan(children: [ const TextSpan(text: 'アカウントをお持ちですか？ '), signIn(_root.action.signIn), ]), 
+			'pages.welcome.title' => 'あなたは誰ですか？',
+			'pages.welcome.subtitle' => '以下のオプションを選択してください。',
+			'pages.welcome.extra.landlordTag' => '自分の物件を管理する',
+			'pages.welcome.extra.tenantTag' => '賃貸アカウントにログインする',
+			'pages.aboutUs.appbarTitle' => _root.common.aboutUs,
+			'pages.termsAndConditions.appbarTitle' => _root.common.termsAndConditions,
+			'pages.notificationList.appbarTitle' => '通知',
+			'pages.contactUs.appbarTitle' => _root.common.contactUs,
+			'pages.contactUs.extra.messageHint' => 'メッセージ...',
+			'pages.cancelRenting.appbarTitle' => _root.common.cancelRenting,
+			'pages.cancelRenting.title' => 'なぜ ${_root.common.cancelRenting} しますか？',
+			'pages.cancelRenting.form.reason.hint' => '理由を記入',
+			'pages.cancelRenting.form.reason.errors.required' => '賃貸キャンセル理由を入力してください',
+			'pages.invoiceDetails.appbarTitle' => _root.common.viewDetails,
+			'pages.offlinePayment.appbarTitle' => 'オフライン支払い',
+			'pages.offlinePayment.form.paymentNote.label' => '支払いメモ (${_root.common.optional})',
+			'pages.offlinePayment.form.paymentNote.hint' => 'テキストを入力...',
+			'pages.offlinePayment.extra.payAmount' => ({required InlineSpan amount}) => TextSpan(children: [ const TextSpan(text: '支払い金額: '), amount, ]), 
+			'pages.offlinePayment.extra.accountHolderName' => '口座名義',
+			'pages.offlinePayment.extra.accountNumber' => '口座番号',
+			'pages.offlinePayment.extra.swiftCode' => 'SWIFTコード',
+			'pages.offlinePayment.extra.branch' => '支店',
+			'pages.offlinePayment.extra.fileTypeHint' => ({required InlineSpanBuilder fileType, required InlineSpanBuilder fileSize}) => TextSpan(children: [ const TextSpan(text: 'ファイル形式は '), fileType('JPG, PNG,PDF'), const TextSpan(text: ' または '), fileType('DOC'), const TextSpan(text: ' のみを選択してください。ファイルサイズは '), fileSize('2000 KB'), const TextSpan(text: ' まで'), ]), 
+			'pages.paymentStatus.success.actionButton' => '請求書を見る',
+			'pages.paymentStatus.success.title' => _root.common.thankYou,
+			'pages.paymentStatus.success.description' => 'お支払いを審査し、24時間以内に承認します。',
+			'pages.paymentStatus.fail.actionButton' => '再試行',
+			'pages.paymentStatus.fail.title' => 'おっと！支払いに失敗しました',
+			'pages.paymentStatus.fail.description' => '技術的なエラーにより、取引が失敗しました。',
+			'pages.propertyDetails.extra.landlord' => ({required InlineSpan landlordName}) => TextSpan(children: [ TextSpan(text: '${_root.common.landlord}: '), landlordName, ]), 
+			'pages.propertyDetails.extra.ratingReviews' => ({required InlineSpan rating, required InlineSpanBuilder reviews}) => TextSpan(children: [ rating, const TextSpan(text: ' '), reviews(_root.common.reviews), ]), 
+			'pages.propertyDetails.extra.features' => ({required InlineSpanBuilder fa}) => TextSpan(children: [ const TextSpan(text: '特徴 '), fa('(設備とアメニティ)'), ]), 
+			'pages.propertyDetails.extra.selectRentalPeriod' => '賃貸期間を選択',
+			'pages.propertyDetails.extra.writeAReview' => '+ レビューを書く',
+			'pages.search.appbarTitle' => '検索',
+			'pages.search.extra.hint' => '区画、マンション、部屋を検索...',
+			'pages.search.extra.noRecentSearch' => '最近の検索履歴はありません。',
+			'pages.subscriptionPlan.appbarTitle' => 'プランを選択',
+			'pages.subscriptionPlan.extra.subscriptionPaymentSuccess' => 'サブスクリプションの支払いが完了しました。\n購読した機能にアクセスできるようになりました。',
+			'pages.landlordMaintenanceReport.totalMaintenanceCost' => ({required InlineSpan amount}) => TextSpan(children: [ const TextSpan(text: '総メンテナンス費用: '), amount, ]), 
+			'pages.landlordMaintenanceReport.maintenancePending' => '${_root.common.maintenance} ${_root.enums.maintenanceStatus.pending}',
+			'pages.landlordMaintenanceReport.maintenanceProcessing' => '${_root.common.maintenance} ${_root.enums.maintenanceStatus.processing}',
+			'pages.landlordMaintenanceReport.maintenanceCompleted' => '${_root.common.maintenance} ${_root.enums.maintenanceStatus.completed}',
+			'pages.landlordMaintenanceReport.maintenanceRejected' => '${_root.common.maintenance} ${_root.enums.maintenanceStatus.rejected}',
+			'enums.propertyStatus.allProperty' => 'すべての物件',
+			'enums.propertyStatus.pending' => '保留中',
+			'enums.propertyStatus.active' => 'アクティブ',
+			'enums.propertyStatus.inactive' => '非アクティブ',
+			'enums.propertyStatus.rejected' => '却下済み',
+			'enums.propertyType.rent' => '賃貸',
+			'enums.propertyType.sale' => '売買',
+			'enums.propertyCategory.apartment' => 'アパート',
+			'enums.propertyCategory.house' => '一戸建て',
+			'enums.propertyCategory.commercial' => '商業用',
+			'enums.propertyCategory.land' => '土地',
+			'enums.propertyCategory.room' => '部屋',
+			'enums.propertyCategory.unitOrFlat' => 'ユニット / フラット',
+			'enums.propertyCategory.bungalow' => 'バンガロー',
+			'enums.propertyCategory.plot' => '区画',
+			'enums.applicationStatus.all' => 'すべて',
+			'enums.applicationStatus.pending' => '保留中',
+			'enums.applicationStatus.processing' => '処理中',
+			'enums.applicationStatus.approved' => '承認済み',
+			'enums.applicationStatus.rejected' => '却下済み',
+			'enums.myRentStatus.pending' => '保留中',
+			'enums.myRentStatus.processing' => '処理中',
+			'enums.myRentStatus.active' => 'アクティブ',
+			'enums.myRentStatus.expired' => '期限切れ',
+			'enums.myRentStatus.cancelled' => 'キャンセル済み',
+			'enums.maintenanceStatus.pending' => '保留中',
+			'enums.maintenanceStatus.processing' => '処理中',
+			'enums.maintenanceStatus.rejected' => '却下済み',
+			'enums.maintenanceStatus.completed' => '完了',
+			'enums.tenantProfileType.privateIndividual' => '個人 (個人)',
+			'enums.tenantProfileType.company' => '会社',
+			'enums.tenantType.newTenant' => '新規賃借人',
+			'enums.tenantType.activeTenant' => '現賃借人',
+			'enums.tenantType.expiredTenant' => '期限切れの賃借人',
+			'enums.paymentStatus.all' => 'すべて',
+			'enums.paymentStatus.pending' => '保留中',
+			'enums.paymentStatus.paid' => '支払い済み',
+			'enums.paymentStatus.unpaid' => '未払い',
+			'enums.paymentStatus.rejected' => '却下済み',
+			'enums.paymentStatus.refund' => '返金',
+			'enums.paymentOptions.onlinePayment' => 'オンライン支払い',
+			'enums.paymentOptions.offlinePayment' => 'オフライン支払い',
+			'enums.paymentType.securityDeposit' => '敷金',
+			'enums.paymentType.rentPayment' => '賃料の支払い',
+			'enums.paymentType.subscription' => 'サブスクリプション',
+			'enums.gender.male' => '男性',
+			'enums.gender.female' => '女性',
+			'enums.gender.other' => 'その他',
+			'enums.ecRelation.wife' => '妻',
+			'enums.ecRelation.parent' => '親',
+			'enums.ecRelation.friend' => '友人',
+			'enums.ecRelation.brother' => '兄弟',
+			'enums.ecRelation.sister' => '姉妹',
+			'enums.ecRelation.child' => '子供',
+			'enums.vehicleType.car' => '車',
+			'enums.vehicleType.motorcycles' => 'バイク',
+			'enums.vehicleType.lorry' => 'トラック',
+			'enums.sortBy.lowToHigh' => '低から高',
+			'enums.sortBy.highToLow' => '高から低',
+			'enums.residentialType.flat' => 'フラット',
+			'enums.residentialType.apartment' => 'アパート',
+			'enums.residentialType.condominium' => 'コンドミニアム',
+			'enums.residentialType.serviceResidence' => 'サービスレジデンス',
+			'enums.residentialType.studio' => 'スタジオ',
+			'enums.residentialType.duplex' => 'デュプレックス',
+			'enums.residentialType.townhouseCondo' => 'タウンハウスコンド',
+			'enums.residentialType.condo' => 'コンド / サービスレジデンス / ペントハウス',
+			'enums.residentialType.house' => '一戸建て',
+			'enums.residentialType.shoplot' => '店舗区画',
+			'enums.residentialType.sharing' => '一戸建て / フラットの共有',
+			'enums.residentialType.others' => 'その他',
+			'enums.floorRange.high' => '高層',
+			'enums.floorRange.medium' => '中層',
+			'enums.floorRange.low' => '低層',
+			'enums.furnishings.fullyFurnished' => '家具完備',
+			'enums.furnishings.partiallyFurnished' => '一部家具付き',
+			'enums.furnishings.notFurnished' => '家具なし',
+			'enums.commercialPropertyType.officeSpace' => 'オフィススペース',
+			'enums.commercialPropertyType.retailSpace' => '小売スペース',
+			'enums.commercialPropertyType.shopLot' => '店舗区画',
+			'enums.commercialPropertyType.warehouseFactory' => '倉庫 / 工場',
+			'enums.commercialPropertyType.hotelResort' => 'ホテル / リゾート',
+			'enums.commercialPropertyType.sofo' => 'SOHO (スモールオフィス / ホームオフィス)',
+			'enums.commercialPropertyType.soho' => 'SOHO (スモールオフィス / ホームオフィス)',
+			'enums.commercialPropertyType.sovo' => 'SOVO (スモールオフィス / バーチャルオフィス)',
+			'enums.commercialPropertyType.others' => 'その他',
+			'enums.landPropertyType.residential' => '居住用',
+			'enums.landPropertyType.industrial' => '工業用',
+			'enums.landPropertyType.agricultural' => '農業用',
+			'enums.landPropertyType.commercial' => '商業用',
+			'enums.landPropertyType.mixedDevelopment' => '複合開発',
+			'enums.landPropertyType.others' => 'その他',
+			'enums.minimumRentalPeriod.sixMonths' => '6ヶ月',
+			'enums.minimumRentalPeriod.oneYear' => '1年',
+			'enums.minimumRentalPeriod.oneAndHalfYears' => '1.5年',
+			'enums.minimumRentalPeriod.twoYears' => '2年',
+			'enums.minimumRentalPeriod.twoAndHalfYears' => '2.5年',
+			'enums.dropdownDateFilter.daily' => '日次',
+			'enums.dropdownDateFilter.weekly' => '週次',
+			'enums.dropdownDateFilter.monthly' => '月次',
+			'enums.dropdownDateFilter.yearly' => '年次',
+			'enums.dropdownDateFilter.custom' => 'カスタム',
+			'enums.bungalowType.modern' => 'モダン',
+			'enums.bungalowType.cottage' => 'コテージ',
+			'enums.bungalowType.luxury' => 'ラグジュアリー',
+			'enums.bungalowType.ecoSmart' => 'エコ / スマート',
+			'enums.bungalowType.beachSide' => 'ビーチサイド',
+			'enums.bungalowType.others' => 'その他',
+			_ => null,
+		};
 	}
 }
-

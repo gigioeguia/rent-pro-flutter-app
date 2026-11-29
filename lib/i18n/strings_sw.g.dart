@@ -3,6 +3,7 @@
 ///
 // coverage:ignore-file
 // ignore_for_file: type=lint, unused_import
+// dart format off
 
 import 'package:flutter/widgets.dart';
 import 'package:intl/intl.dart';
@@ -10,25 +11,26 @@ import 'package:slang/generated.dart';
 import 'strings.g.dart';
 
 // Path: <root>
-class TranslationsSw implements Translations {
+class TranslationsSw with BaseTranslations<AppLocale, Translations> implements Translations {
 	/// You can call this constructor and build your own translation instance of this locale.
 	/// Constructing via the enum [AppLocale.build] is preferred.
 	TranslationsSw({Map<String, Node>? overrides, PluralResolver? cardinalResolver, PluralResolver? ordinalResolver, TranslationMetadata<AppLocale, Translations>? meta})
 		: assert(overrides == null, 'Set "translation_overrides: true" in order to enable this feature.'),
-		  $meta = meta ?? TranslationMetadata(
+		  _meta = meta ?? TranslationMetadata(
 		    locale: AppLocale.sw,
 		    overrides: overrides ?? {},
 		    cardinalResolver: cardinalResolver,
 		    ordinalResolver: ordinalResolver,
 		  ) {
-		$meta.setFlatMapFunction(_flatMapFunction);
+		_meta.setFlatMapFunction(_flatMapFunction);
 	}
 
 	/// Metadata for the translations of <sw>.
-	@override final TranslationMetadata<AppLocale, Translations> $meta;
+	final TranslationMetadata<AppLocale, Translations> _meta;
+	@override TranslationMetadata<AppLocale, Translations> get $meta => _meta;
 
 	/// Access flat map
-	@override dynamic operator[](String key) => $meta.getTranslation(key);
+	@override dynamic operator[](String key) => _meta.getTranslation(key);
 
 	late final TranslationsSw _root = this; // ignore: unused_field
 
@@ -36,18 +38,18 @@ class TranslationsSw implements Translations {
 	TranslationsSw $copyWith({TranslationMetadata<AppLocale, Translations>? meta}) => TranslationsSw(meta: meta ?? this.$meta);
 
 	// Translations
-	@override late final _TranslationsCommonSw common = _TranslationsCommonSw._(_root);
-	@override late final _TranslationsExceptionsSw exceptions = _TranslationsExceptionsSw._(_root);
-	@override late final _TranslationsPromptSw prompt = _TranslationsPromptSw._(_root);
-	@override late final _TranslationsFormSw form = _TranslationsFormSw._(_root);
-	@override late final _TranslationsActionSw action = _TranslationsActionSw._(_root);
-	@override late final _TranslationsPagesSw pages = _TranslationsPagesSw._(_root);
-	@override late final _TranslationsEnumsSw enums = _TranslationsEnumsSw._(_root);
+	@override late final _Translations$common$sw common = _Translations$common$sw._(_root);
+	@override late final _Translations$exceptions$sw exceptions = _Translations$exceptions$sw._(_root);
+	@override late final _Translations$prompt$sw prompt = _Translations$prompt$sw._(_root);
+	@override late final _Translations$form$sw form = _Translations$form$sw._(_root);
+	@override late final _Translations$action$sw action = _Translations$action$sw._(_root);
+	@override late final _Translations$pages$sw pages = _Translations$pages$sw._(_root);
+	@override late final _Translations$enums$sw enums = _Translations$enums$sw._(_root);
 }
 
 // Path: common
-class _TranslationsCommonSw implements TranslationsCommonEn {
-	_TranslationsCommonSw._(this._root);
+class _Translations$common$sw implements Translations$common$en {
+	_Translations$common$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
@@ -123,7 +125,7 @@ class _TranslationsCommonSw implements TranslationsCommonEn {
 	@override String get optional => 'Si lazima';
 	@override String get nomineeName => '${_root.common.nominee} ${_root.common.name}';
 	@override String get nomineeEmail => '${_root.common.nominee} ${_root.common.email}';
-	@override late final _TranslationsCommonNomineeMobileSw nomineeMobile = _TranslationsCommonNomineeMobileSw._(_root);
+	@override late final _Translations$common$nomineeMobile$sw nomineeMobile = _Translations$common$nomineeMobile$sw._(_root);
 	@override String get emergencyContact => 'Mawasiliano ya Dharura';
 	@override String get relation => 'Uhusiano';
 	@override String get relationWith => '${_root.common.relation} Na';
@@ -135,9 +137,9 @@ class _TranslationsCommonSw implements TranslationsCommonEn {
 	@override String get officePhoneNo => 'Namba ya Simu ya Ofisi';
 	@override String get officeMobileNo => 'Ofisi ${_root.common.mobileNumber}';
 	@override String get vehicle => 'Gari';
-	@override late final _TranslationsCommonVehiclesInfoSw vehiclesInfo = _TranslationsCommonVehiclesInfoSw._(_root);
+	@override late final _Translations$common$vehiclesInfo$sw vehiclesInfo = _Translations$common$vehiclesInfo$sw._(_root);
 	@override String get vehiclesType => '${_root.common.vehicle} Aina';
-	@override late final _TranslationsCommonVehicleRegistrationNoSw vehicleRegistrationNo = _TranslationsCommonVehicleRegistrationNoSw._(_root);
+	@override late final _Translations$common$vehicleRegistrationNo$sw vehicleRegistrationNo = _Translations$common$vehicleRegistrationNo$sw._(_root);
 	@override String get vehicleBrand => '${_root.common.vehicle} Chapa';
 	@override String get rentProperty => 'Kodisha Mali';
 	@override String get propertyDetails => 'Maelezo ya Mali';
@@ -431,8 +433,8 @@ class _TranslationsCommonSw implements TranslationsCommonEn {
 }
 
 // Path: exceptions
-class _TranslationsExceptionsSw implements TranslationsExceptionsEn {
-	_TranslationsExceptionsSw._(this._root);
+class _Translations$exceptions$sw implements Translations$exceptions$en {
+	_Translations$exceptions$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
@@ -448,10 +450,10 @@ class _TranslationsExceptionsSw implements TranslationsExceptionsEn {
 	@override String errorOpeningFile({required String error}) => 'Kuna kosa katika kufungua faili! ${error}';
 	@override String get noVehicleInfoProvided => 'Hakuna taarifa za gari zilizotolewa.';
 	@override String get yourApplicationRejected => 'Ombi Lako limekataliwa';
-	@override late final _TranslationsExceptionsNoApplicationFoundHintSw noApplicationFoundHint = _TranslationsExceptionsNoApplicationFoundHintSw._(_root);
-	@override late final _TranslationsExceptionsNoPropertyFoundHintSw noPropertyFoundHint = _TranslationsExceptionsNoPropertyFoundHintSw._(_root);
+	@override late final _Translations$exceptions$noApplicationFoundHint$sw noApplicationFoundHint = _Translations$exceptions$noApplicationFoundHint$sw._(_root);
+	@override late final _Translations$exceptions$noPropertyFoundHint$sw noPropertyFoundHint = _Translations$exceptions$noPropertyFoundHint$sw._(_root);
 	@override String get noImageProvided => 'Hakuna Picha Iliyotolewa';
-	@override late final _TranslationsExceptionsNoStatusMaintenantFoundSw noStatusMaintenantFound = _TranslationsExceptionsNoStatusMaintenantFoundSw._(_root);
+	@override late final _Translations$exceptions$noStatusMaintenantFound$sw noStatusMaintenantFound = _Translations$exceptions$noStatusMaintenantFound$sw._(_root);
 	@override String get noDepositFound => 'Hakuna amana ya usalama iliyopatikana!\nUnaweza kuona amana za usalama zitakapopatikana';
 	@override String get noRentPaymentFound => 'Hakuna malipo ya kodi yaliyopatikana!\nUnaweza kuona malipo ya kodi yanapopatikana';
 	@override String get transactionSummaryApiException => 'Imeshindwa kupata muhtasari wa muamala.';
@@ -461,13 +463,13 @@ class _TranslationsExceptionsSw implements TranslationsExceptionsEn {
 	@override String minAmountError({required String minValue}) => 'Kiasi lazima kiwe angalau ${minValue}.';
 	@override String maxAmountError({required String maxValue}) => 'Kiasi lazima kisizidi ${maxValue}.';
 	@override String get selectPaymentMethodHint => 'Tafadhali chagua njia ya malipo kwanza.';
-	@override late final _TranslationsExceptionsNoStatusRefundReqFoundSw noStatusRefundReqFound = _TranslationsExceptionsNoStatusRefundReqFoundSw._(_root);
-	@override late final _TranslationsExceptionsRefundRequestHintSw refundRequestHint = _TranslationsExceptionsRefundRequestHintSw._(_root);
+	@override late final _Translations$exceptions$noStatusRefundReqFound$sw noStatusRefundReqFound = _Translations$exceptions$noStatusRefundReqFound$sw._(_root);
+	@override late final _Translations$exceptions$refundRequestHint$sw refundRequestHint = _Translations$exceptions$refundRequestHint$sw._(_root);
 	@override String oneToTenRequiredField({required String value}) => 'Tafadhali chagua idadi ya ${value}';
 	@override String get invalidDateRange => 'Kiwango cha tarehe si sahihi.';
 	@override String valueMustBeGreaterThanZero({required String value}) => '${value} lazima iwe kubwa kuliko sifuri.';
-	@override late final _TranslationsExceptionsEditPropertySw editProperty = _TranslationsExceptionsEditPropertySw._(_root);
-	@override late final _TranslationsExceptionsRentInvitationSw rentInvitation = _TranslationsExceptionsRentInvitationSw._(_root);
+	@override late final _Translations$exceptions$editProperty$sw editProperty = _Translations$exceptions$editProperty$sw._(_root);
+	@override late final _Translations$exceptions$rentInvitation$sw rentInvitation = _Translations$exceptions$rentInvitation$sw._(_root);
 	@override String get notenantFoundList => 'Hakuna wapangaji!\nTafadhali jaribu kuongeza mpangaji ili kuona hapa.';
 	@override String get noFeaturesProvided => 'Hakuna vipengele vilivyotolewa.';
 	@override String get noNotificationFound => 'Hakuna arifa inayopatikana.\nUnaweza kuona arifa yako hapa itakapopatikana.';
@@ -478,63 +480,63 @@ class _TranslationsExceptionsSw implements TranslationsExceptionsEn {
 }
 
 // Path: prompt
-class _TranslationsPromptSw implements TranslationsPromptEn {
-	_TranslationsPromptSw._(this._root);
+class _Translations$prompt$sw implements Translations$prompt$en {
+	_Translations$prompt$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsPromptLogoutSw logout = _TranslationsPromptLogoutSw._(_root);
-	@override late final _TranslationsPromptApplicationSw application = _TranslationsPromptApplicationSw._(_root);
-	@override late final _TranslationsPromptLaborSw labor = _TranslationsPromptLaborSw._(_root);
-	@override late final _TranslationsPromptMaintenanceRequestSw maintenanceRequest = _TranslationsPromptMaintenanceRequestSw._(_root);
-	@override late final _TranslationsPromptWithdrawMethodSw withdrawMethod = _TranslationsPromptWithdrawMethodSw._(_root);
-	@override late final _TranslationsPromptUnsavedChangesSw unsavedChanges = _TranslationsPromptUnsavedChangesSw._(_root);
-	@override late final _TranslationsPromptPropertySw property = _TranslationsPromptPropertySw._(_root);
-	@override late final _TranslationsPromptRentInvitationSw rentInvitation = _TranslationsPromptRentInvitationSw._(_root);
-	@override late final _TranslationsPromptSessionExpiredSw sessionExpired = _TranslationsPromptSessionExpiredSw._(_root);
-	@override late final _TranslationsPromptNoInternetSw noInternet = _TranslationsPromptNoInternetSw._(_root);
-	@override late final _TranslationsPromptPermissionHandlerSw permissionHandler = _TranslationsPromptPermissionHandlerSw._(_root);
-	@override late final _TranslationsPromptImagePickerSw imagePicker = _TranslationsPromptImagePickerSw._(_root);
-	@override late final _TranslationsPromptVerificationDialogSw verificationDialog = _TranslationsPromptVerificationDialogSw._(_root);
-	@override late final _TranslationsPromptNotificationSw notification = _TranslationsPromptNotificationSw._(_root);
-	@override late final _TranslationsPromptGenericDeletePromptSw genericDeletePrompt = _TranslationsPromptGenericDeletePromptSw._(_root);
-	@override late final _TranslationsPromptSubscriptionModalSw subscriptionModal = _TranslationsPromptSubscriptionModalSw._(_root);
+	@override late final _Translations$prompt$logout$sw logout = _Translations$prompt$logout$sw._(_root);
+	@override late final _Translations$prompt$application$sw application = _Translations$prompt$application$sw._(_root);
+	@override late final _Translations$prompt$labor$sw labor = _Translations$prompt$labor$sw._(_root);
+	@override late final _Translations$prompt$maintenanceRequest$sw maintenanceRequest = _Translations$prompt$maintenanceRequest$sw._(_root);
+	@override late final _Translations$prompt$withdrawMethod$sw withdrawMethod = _Translations$prompt$withdrawMethod$sw._(_root);
+	@override late final _Translations$prompt$unsavedChanges$sw unsavedChanges = _Translations$prompt$unsavedChanges$sw._(_root);
+	@override late final _Translations$prompt$property$sw property = _Translations$prompt$property$sw._(_root);
+	@override late final _Translations$prompt$rentInvitation$sw rentInvitation = _Translations$prompt$rentInvitation$sw._(_root);
+	@override late final _Translations$prompt$sessionExpired$sw sessionExpired = _Translations$prompt$sessionExpired$sw._(_root);
+	@override late final _Translations$prompt$noInternet$sw noInternet = _Translations$prompt$noInternet$sw._(_root);
+	@override late final _Translations$prompt$permissionHandler$sw permissionHandler = _Translations$prompt$permissionHandler$sw._(_root);
+	@override late final _Translations$prompt$imagePicker$sw imagePicker = _Translations$prompt$imagePicker$sw._(_root);
+	@override late final _Translations$prompt$verificationDialog$sw verificationDialog = _Translations$prompt$verificationDialog$sw._(_root);
+	@override late final _Translations$prompt$notification$sw notification = _Translations$prompt$notification$sw._(_root);
+	@override late final _Translations$prompt$genericDeletePrompt$sw genericDeletePrompt = _Translations$prompt$genericDeletePrompt$sw._(_root);
+	@override late final _Translations$prompt$subscriptionModal$sw subscriptionModal = _Translations$prompt$subscriptionModal$sw._(_root);
 }
 
 // Path: form
-class _TranslationsFormSw implements TranslationsFormEn {
-	_TranslationsFormSw._(this._root);
+class _Translations$form$sw implements Translations$form$en {
+	_Translations$form$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsFormFullNameSw fullName = _TranslationsFormFullNameSw._(_root);
-	@override late final _TranslationsFormEmailSw email = _TranslationsFormEmailSw._(_root);
-	@override late final _TranslationsFormPasswordSw password = _TranslationsFormPasswordSw._(_root);
-	@override late final _TranslationsFormConfirmPasswordSw confirmPassword = _TranslationsFormConfirmPasswordSw._(_root);
-	@override late final _TranslationsFormMobileNumberSw mobileNumber = _TranslationsFormMobileNumberSw._(_root);
-	@override late final _TranslationsFormAddress1Sw address1 = _TranslationsFormAddress1Sw._(_root);
-	@override late final _TranslationsFormAddress2Sw address2 = _TranslationsFormAddress2Sw._(_root);
-	@override late final _TranslationsFormPostalCodeSw postalCode = _TranslationsFormPostalCodeSw._(_root);
-	@override late final _TranslationsFormCitySw city = _TranslationsFormCitySw._(_root);
-	@override late final _TranslationsFormStateSw state = _TranslationsFormStateSw._(_root);
-	@override late final _TranslationsFormCountrySw country = _TranslationsFormCountrySw._(_root);
-	@override late final _TranslationsFormOtpSw otp = _TranslationsFormOtpSw._(_root);
-	@override late final _TranslationsFormTitleSw title = _TranslationsFormTitleSw._(_root);
-	@override late final _TranslationsFormDateSw date = _TranslationsFormDateSw._(_root);
-	@override late final _TranslationsFormReasonSw reason = _TranslationsFormReasonSw._(_root);
-	@override late final _TranslationsFormWithdrawMethodSw withdrawMethod = _TranslationsFormWithdrawMethodSw._(_root);
-	@override late final _TranslationsFormFileFieldSw fileField = _TranslationsFormFileFieldSw._(_root);
-	@override late final _TranslationsFormNoteSw note = _TranslationsFormNoteSw._(_root);
-	@override late final _TranslationsFormGenderSw gender = _TranslationsFormGenderSw._(_root);
-	@override late final _TranslationsFormAnyFieldSw anyField = _TranslationsFormAnyFieldSw._(_root);
-	@override late final _TranslationsFormAnyDropdownSw anyDropdown = _TranslationsFormAnyDropdownSw._(_root);
+	@override late final _Translations$form$fullName$sw fullName = _Translations$form$fullName$sw._(_root);
+	@override late final _Translations$form$email$sw email = _Translations$form$email$sw._(_root);
+	@override late final _Translations$form$password$sw password = _Translations$form$password$sw._(_root);
+	@override late final _Translations$form$confirmPassword$sw confirmPassword = _Translations$form$confirmPassword$sw._(_root);
+	@override late final _Translations$form$mobileNumber$sw mobileNumber = _Translations$form$mobileNumber$sw._(_root);
+	@override late final _Translations$form$address1$sw address1 = _Translations$form$address1$sw._(_root);
+	@override late final _Translations$form$address2$sw address2 = _Translations$form$address2$sw._(_root);
+	@override late final _Translations$form$postalCode$sw postalCode = _Translations$form$postalCode$sw._(_root);
+	@override late final _Translations$form$city$sw city = _Translations$form$city$sw._(_root);
+	@override late final _Translations$form$state$sw state = _Translations$form$state$sw._(_root);
+	@override late final _Translations$form$country$sw country = _Translations$form$country$sw._(_root);
+	@override late final _Translations$form$otp$sw otp = _Translations$form$otp$sw._(_root);
+	@override late final _Translations$form$title$sw title = _Translations$form$title$sw._(_root);
+	@override late final _Translations$form$date$sw date = _Translations$form$date$sw._(_root);
+	@override late final _Translations$form$reason$sw reason = _Translations$form$reason$sw._(_root);
+	@override late final _Translations$form$withdrawMethod$sw withdrawMethod = _Translations$form$withdrawMethod$sw._(_root);
+	@override late final _Translations$form$fileField$sw fileField = _Translations$form$fileField$sw._(_root);
+	@override late final _Translations$form$note$sw note = _Translations$form$note$sw._(_root);
+	@override late final _Translations$form$gender$sw gender = _Translations$form$gender$sw._(_root);
+	@override late final _Translations$form$anyField$sw anyField = _Translations$form$anyField$sw._(_root);
+	@override late final _Translations$form$anyDropdown$sw anyDropdown = _Translations$form$anyDropdown$sw._(_root);
 }
 
 // Path: action
-class _TranslationsActionSw implements TranslationsActionEn {
-	_TranslationsActionSw._(this._root);
+class _Translations$action$sw implements Translations$action$en {
+	_Translations$action$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
@@ -591,69 +593,69 @@ class _TranslationsActionSw implements TranslationsActionEn {
 }
 
 // Path: pages
-class _TranslationsPagesSw implements TranslationsPagesEn {
-	_TranslationsPagesSw._(this._root);
+class _Translations$pages$sw implements Translations$pages$en {
+	_Translations$pages$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsPagesLanguageSw language = _TranslationsPagesLanguageSw._(_root);
-	@override late final _TranslationsPagesOnboardSw onboard = _TranslationsPagesOnboardSw._(_root);
-	@override late final _TranslationsPagesSignInSw signIn = _TranslationsPagesSignInSw._(_root);
-	@override late final _TranslationsPagesForgotPasswordSw forgotPassword = _TranslationsPagesForgotPasswordSw._(_root);
-	@override late final _TranslationsPagesOtpVerificationSw otpVerification = _TranslationsPagesOtpVerificationSw._(_root);
-	@override late final _TranslationsPagesResetPasswordSw resetPassword = _TranslationsPagesResetPasswordSw._(_root);
-	@override late final _TranslationsPagesSignUpSw signUp = _TranslationsPagesSignUpSw._(_root);
-	@override late final _TranslationsPagesWelcomeSw welcome = _TranslationsPagesWelcomeSw._(_root);
-	@override late final _TranslationsPagesAboutUsSw aboutUs = _TranslationsPagesAboutUsSw._(_root);
-	@override late final _TranslationsPagesTermsAndConditionsSw termsAndConditions = _TranslationsPagesTermsAndConditionsSw._(_root);
-	@override late final _TranslationsPagesNotificationListSw notificationList = _TranslationsPagesNotificationListSw._(_root);
-	@override late final _TranslationsPagesContactUsSw contactUs = _TranslationsPagesContactUsSw._(_root);
-	@override late final _TranslationsPagesCancelRentingSw cancelRenting = _TranslationsPagesCancelRentingSw._(_root);
-	@override late final _TranslationsPagesInvoiceDetailsSw invoiceDetails = _TranslationsPagesInvoiceDetailsSw._(_root);
-	@override late final _TranslationsPagesOfflinePaymentSw offlinePayment = _TranslationsPagesOfflinePaymentSw._(_root);
-	@override late final _TranslationsPagesPaymentStatusSw paymentStatus = _TranslationsPagesPaymentStatusSw._(_root);
-	@override late final _TranslationsPagesPropertyDetailsSw propertyDetails = _TranslationsPagesPropertyDetailsSw._(_root);
-	@override late final _TranslationsPagesSearchSw search = _TranslationsPagesSearchSw._(_root);
-	@override late final _TranslationsPagesSubscriptionPlanSw subscriptionPlan = _TranslationsPagesSubscriptionPlanSw._(_root);
-	@override late final _TranslationsPagesLandlordMaintenanceReportSw landlordMaintenanceReport = _TranslationsPagesLandlordMaintenanceReportSw._(_root);
+	@override late final _Translations$pages$language$sw language = _Translations$pages$language$sw._(_root);
+	@override late final _Translations$pages$onboard$sw onboard = _Translations$pages$onboard$sw._(_root);
+	@override late final _Translations$pages$signIn$sw signIn = _Translations$pages$signIn$sw._(_root);
+	@override late final _Translations$pages$forgotPassword$sw forgotPassword = _Translations$pages$forgotPassword$sw._(_root);
+	@override late final _Translations$pages$otpVerification$sw otpVerification = _Translations$pages$otpVerification$sw._(_root);
+	@override late final _Translations$pages$resetPassword$sw resetPassword = _Translations$pages$resetPassword$sw._(_root);
+	@override late final _Translations$pages$signUp$sw signUp = _Translations$pages$signUp$sw._(_root);
+	@override late final _Translations$pages$welcome$sw welcome = _Translations$pages$welcome$sw._(_root);
+	@override late final _Translations$pages$aboutUs$sw aboutUs = _Translations$pages$aboutUs$sw._(_root);
+	@override late final _Translations$pages$termsAndConditions$sw termsAndConditions = _Translations$pages$termsAndConditions$sw._(_root);
+	@override late final _Translations$pages$notificationList$sw notificationList = _Translations$pages$notificationList$sw._(_root);
+	@override late final _Translations$pages$contactUs$sw contactUs = _Translations$pages$contactUs$sw._(_root);
+	@override late final _Translations$pages$cancelRenting$sw cancelRenting = _Translations$pages$cancelRenting$sw._(_root);
+	@override late final _Translations$pages$invoiceDetails$sw invoiceDetails = _Translations$pages$invoiceDetails$sw._(_root);
+	@override late final _Translations$pages$offlinePayment$sw offlinePayment = _Translations$pages$offlinePayment$sw._(_root);
+	@override late final _Translations$pages$paymentStatus$sw paymentStatus = _Translations$pages$paymentStatus$sw._(_root);
+	@override late final _Translations$pages$propertyDetails$sw propertyDetails = _Translations$pages$propertyDetails$sw._(_root);
+	@override late final _Translations$pages$search$sw search = _Translations$pages$search$sw._(_root);
+	@override late final _Translations$pages$subscriptionPlan$sw subscriptionPlan = _Translations$pages$subscriptionPlan$sw._(_root);
+	@override late final _Translations$pages$landlordMaintenanceReport$sw landlordMaintenanceReport = _Translations$pages$landlordMaintenanceReport$sw._(_root);
 }
 
 // Path: enums
-class _TranslationsEnumsSw implements TranslationsEnumsEn {
-	_TranslationsEnumsSw._(this._root);
+class _Translations$enums$sw implements Translations$enums$en {
+	_Translations$enums$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsEnumsPropertyStatusSw propertyStatus = _TranslationsEnumsPropertyStatusSw._(_root);
-	@override late final _TranslationsEnumsPropertyTypeSw propertyType = _TranslationsEnumsPropertyTypeSw._(_root);
-	@override late final _TranslationsEnumsPropertyCategorySw propertyCategory = _TranslationsEnumsPropertyCategorySw._(_root);
-	@override late final _TranslationsEnumsApplicationStatusSw applicationStatus = _TranslationsEnumsApplicationStatusSw._(_root);
-	@override late final _TranslationsEnumsMyRentStatusSw myRentStatus = _TranslationsEnumsMyRentStatusSw._(_root);
-	@override late final _TranslationsEnumsMaintenanceStatusSw maintenanceStatus = _TranslationsEnumsMaintenanceStatusSw._(_root);
-	@override late final _TranslationsEnumsTenantProfileTypeSw tenantProfileType = _TranslationsEnumsTenantProfileTypeSw._(_root);
-	@override late final _TranslationsEnumsTenantTypeSw tenantType = _TranslationsEnumsTenantTypeSw._(_root);
-	@override late final _TranslationsEnumsPaymentStatusSw paymentStatus = _TranslationsEnumsPaymentStatusSw._(_root);
-	@override late final _TranslationsEnumsPaymentOptionsSw paymentOptions = _TranslationsEnumsPaymentOptionsSw._(_root);
-	@override late final _TranslationsEnumsPaymentTypeSw paymentType = _TranslationsEnumsPaymentTypeSw._(_root);
-	@override late final _TranslationsEnumsGenderSw gender = _TranslationsEnumsGenderSw._(_root);
-	@override late final _TranslationsEnumsEcRelationSw ecRelation = _TranslationsEnumsEcRelationSw._(_root);
-	@override late final _TranslationsEnumsVehicleTypeSw vehicleType = _TranslationsEnumsVehicleTypeSw._(_root);
-	@override late final _TranslationsEnumsSortBySw sortBy = _TranslationsEnumsSortBySw._(_root);
-	@override late final _TranslationsEnumsResidentialTypeSw residentialType = _TranslationsEnumsResidentialTypeSw._(_root);
-	@override late final _TranslationsEnumsFloorRangeSw floorRange = _TranslationsEnumsFloorRangeSw._(_root);
-	@override late final _TranslationsEnumsFurnishingsSw furnishings = _TranslationsEnumsFurnishingsSw._(_root);
-	@override late final _TranslationsEnumsCommercialPropertyTypeSw commercialPropertyType = _TranslationsEnumsCommercialPropertyTypeSw._(_root);
-	@override late final _TranslationsEnumsLandPropertyTypeSw landPropertyType = _TranslationsEnumsLandPropertyTypeSw._(_root);
-	@override late final _TranslationsEnumsMinimumRentalPeriodSw minimumRentalPeriod = _TranslationsEnumsMinimumRentalPeriodSw._(_root);
-	@override late final _TranslationsEnumsDropdownDateFilterSw dropdownDateFilter = _TranslationsEnumsDropdownDateFilterSw._(_root);
-	@override late final _TranslationsEnumsBungalowTypeSw bungalowType = _TranslationsEnumsBungalowTypeSw._(_root);
+	@override late final _Translations$enums$propertyStatus$sw propertyStatus = _Translations$enums$propertyStatus$sw._(_root);
+	@override late final _Translations$enums$propertyType$sw propertyType = _Translations$enums$propertyType$sw._(_root);
+	@override late final _Translations$enums$propertyCategory$sw propertyCategory = _Translations$enums$propertyCategory$sw._(_root);
+	@override late final _Translations$enums$applicationStatus$sw applicationStatus = _Translations$enums$applicationStatus$sw._(_root);
+	@override late final _Translations$enums$myRentStatus$sw myRentStatus = _Translations$enums$myRentStatus$sw._(_root);
+	@override late final _Translations$enums$maintenanceStatus$sw maintenanceStatus = _Translations$enums$maintenanceStatus$sw._(_root);
+	@override late final _Translations$enums$tenantProfileType$sw tenantProfileType = _Translations$enums$tenantProfileType$sw._(_root);
+	@override late final _Translations$enums$tenantType$sw tenantType = _Translations$enums$tenantType$sw._(_root);
+	@override late final _Translations$enums$paymentStatus$sw paymentStatus = _Translations$enums$paymentStatus$sw._(_root);
+	@override late final _Translations$enums$paymentOptions$sw paymentOptions = _Translations$enums$paymentOptions$sw._(_root);
+	@override late final _Translations$enums$paymentType$sw paymentType = _Translations$enums$paymentType$sw._(_root);
+	@override late final _Translations$enums$gender$sw gender = _Translations$enums$gender$sw._(_root);
+	@override late final _Translations$enums$ecRelation$sw ecRelation = _Translations$enums$ecRelation$sw._(_root);
+	@override late final _Translations$enums$vehicleType$sw vehicleType = _Translations$enums$vehicleType$sw._(_root);
+	@override late final _Translations$enums$sortBy$sw sortBy = _Translations$enums$sortBy$sw._(_root);
+	@override late final _Translations$enums$residentialType$sw residentialType = _Translations$enums$residentialType$sw._(_root);
+	@override late final _Translations$enums$floorRange$sw floorRange = _Translations$enums$floorRange$sw._(_root);
+	@override late final _Translations$enums$furnishings$sw furnishings = _Translations$enums$furnishings$sw._(_root);
+	@override late final _Translations$enums$commercialPropertyType$sw commercialPropertyType = _Translations$enums$commercialPropertyType$sw._(_root);
+	@override late final _Translations$enums$landPropertyType$sw landPropertyType = _Translations$enums$landPropertyType$sw._(_root);
+	@override late final _Translations$enums$minimumRentalPeriod$sw minimumRentalPeriod = _Translations$enums$minimumRentalPeriod$sw._(_root);
+	@override late final _Translations$enums$dropdownDateFilter$sw dropdownDateFilter = _Translations$enums$dropdownDateFilter$sw._(_root);
+	@override late final _Translations$enums$bungalowType$sw bungalowType = _Translations$enums$bungalowType$sw._(_root);
 }
 
 // Path: common.nomineeMobile
-class _TranslationsCommonNomineeMobileSw implements TranslationsCommonNomineeMobileEn {
-	_TranslationsCommonNomineeMobileSw._(this._root);
+class _Translations$common$nomineeMobile$sw implements Translations$common$nomineeMobile$en {
+	_Translations$common$nomineeMobile$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
@@ -663,8 +665,8 @@ class _TranslationsCommonNomineeMobileSw implements TranslationsCommonNomineeMob
 }
 
 // Path: common.vehiclesInfo
-class _TranslationsCommonVehiclesInfoSw implements TranslationsCommonVehiclesInfoEn {
-	_TranslationsCommonVehiclesInfoSw._(this._root);
+class _Translations$common$vehiclesInfo$sw implements Translations$common$vehiclesInfo$en {
+	_Translations$common$vehiclesInfo$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
@@ -674,8 +676,8 @@ class _TranslationsCommonVehiclesInfoSw implements TranslationsCommonVehiclesInf
 }
 
 // Path: common.vehicleRegistrationNo
-class _TranslationsCommonVehicleRegistrationNoSw implements TranslationsCommonVehicleRegistrationNoEn {
-	_TranslationsCommonVehicleRegistrationNoSw._(this._root);
+class _Translations$common$vehicleRegistrationNo$sw implements Translations$common$vehicleRegistrationNo$en {
+	_Translations$common$vehicleRegistrationNo$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
@@ -686,19 +688,19 @@ class _TranslationsCommonVehicleRegistrationNoSw implements TranslationsCommonVe
 }
 
 // Path: exceptions.noApplicationFoundHint
-class _TranslationsExceptionsNoApplicationFoundHintSw implements TranslationsExceptionsNoApplicationFoundHintEn {
-	_TranslationsExceptionsNoApplicationFoundHintSw._(this._root);
+class _Translations$exceptions$noApplicationFoundHint$sw implements Translations$exceptions$noApplicationFoundHint$en {
+	_Translations$exceptions$noApplicationFoundHint$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
 	// Translations
 	@override String template({required String subject}) => 'Hakuna ombi lililopatikana!\n${subject} itaonyeshwa hapa itakapopatikana.';
-	@override late final _TranslationsExceptionsNoApplicationFoundHintSubjectsSw subjects = _TranslationsExceptionsNoApplicationFoundHintSubjectsSw._(_root);
+	@override late final _Translations$exceptions$noApplicationFoundHint$subjects$sw subjects = _Translations$exceptions$noApplicationFoundHint$subjects$sw._(_root);
 }
 
 // Path: exceptions.noPropertyFoundHint
-class _TranslationsExceptionsNoPropertyFoundHintSw implements TranslationsExceptionsNoPropertyFoundHintEn {
-	_TranslationsExceptionsNoPropertyFoundHintSw._(this._root);
+class _Translations$exceptions$noPropertyFoundHint$sw implements Translations$exceptions$noPropertyFoundHint$en {
+	_Translations$exceptions$noPropertyFoundHint$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
@@ -709,8 +711,8 @@ class _TranslationsExceptionsNoPropertyFoundHintSw implements TranslationsExcept
 }
 
 // Path: exceptions.noStatusMaintenantFound
-class _TranslationsExceptionsNoStatusMaintenantFoundSw implements TranslationsExceptionsNoStatusMaintenantFoundEn {
-	_TranslationsExceptionsNoStatusMaintenantFoundSw._(this._root);
+class _Translations$exceptions$noStatusMaintenantFound$sw implements Translations$exceptions$noStatusMaintenantFound$en {
+	_Translations$exceptions$noStatusMaintenantFound$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
@@ -720,8 +722,8 @@ class _TranslationsExceptionsNoStatusMaintenantFoundSw implements TranslationsEx
 }
 
 // Path: exceptions.noStatusRefundReqFound
-class _TranslationsExceptionsNoStatusRefundReqFoundSw implements TranslationsExceptionsNoStatusRefundReqFoundEn {
-	_TranslationsExceptionsNoStatusRefundReqFoundSw._(this._root);
+class _Translations$exceptions$noStatusRefundReqFound$sw implements Translations$exceptions$noStatusRefundReqFound$en {
+	_Translations$exceptions$noStatusRefundReqFound$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
@@ -731,8 +733,8 @@ class _TranslationsExceptionsNoStatusRefundReqFoundSw implements TranslationsExc
 }
 
 // Path: exceptions.refundRequestHint
-class _TranslationsExceptionsRefundRequestHintSw implements TranslationsExceptionsRefundRequestHintEn {
-	_TranslationsExceptionsRefundRequestHintSw._(this._root);
+class _Translations$exceptions$refundRequestHint$sw implements Translations$exceptions$refundRequestHint$en {
+	_Translations$exceptions$refundRequestHint$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
@@ -742,8 +744,8 @@ class _TranslationsExceptionsRefundRequestHintSw implements TranslationsExceptio
 }
 
 // Path: exceptions.editProperty
-class _TranslationsExceptionsEditPropertySw implements TranslationsExceptionsEditPropertyEn {
-	_TranslationsExceptionsEditPropertySw._(this._root);
+class _Translations$exceptions$editProperty$sw implements Translations$exceptions$editProperty$en {
+	_Translations$exceptions$editProperty$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
@@ -754,8 +756,8 @@ class _TranslationsExceptionsEditPropertySw implements TranslationsExceptionsEdi
 }
 
 // Path: exceptions.rentInvitation
-class _TranslationsExceptionsRentInvitationSw implements TranslationsExceptionsRentInvitationEn {
-	_TranslationsExceptionsRentInvitationSw._(this._root);
+class _Translations$exceptions$rentInvitation$sw implements Translations$exceptions$rentInvitation$en {
+	_Translations$exceptions$rentInvitation$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
@@ -765,8 +767,8 @@ class _TranslationsExceptionsRentInvitationSw implements TranslationsExceptionsR
 }
 
 // Path: prompt.logout
-class _TranslationsPromptLogoutSw implements TranslationsPromptLogoutEn {
-	_TranslationsPromptLogoutSw._(this._root);
+class _Translations$prompt$logout$sw implements Translations$prompt$logout$en {
+	_Translations$prompt$logout$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
@@ -776,29 +778,29 @@ class _TranslationsPromptLogoutSw implements TranslationsPromptLogoutEn {
 }
 
 // Path: prompt.application
-class _TranslationsPromptApplicationSw implements TranslationsPromptApplicationEn {
-	_TranslationsPromptApplicationSw._(this._root);
+class _Translations$prompt$application$sw implements Translations$prompt$application$en {
+	_Translations$prompt$application$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
 	// Translations
 	@override String get rejectTitle => 'Kwa nini unakataa ombi hili?';
-	@override late final _TranslationsPromptApplicationApplicationSentSw applicationSent = _TranslationsPromptApplicationApplicationSentSw._(_root);
+	@override late final _Translations$prompt$application$applicationSent$sw applicationSent = _Translations$prompt$application$applicationSent$sw._(_root);
 }
 
 // Path: prompt.labor
-class _TranslationsPromptLaborSw implements TranslationsPromptLaborEn {
-	_TranslationsPromptLaborSw._(this._root);
+class _Translations$prompt$labor$sw implements Translations$prompt$labor$en {
+	_Translations$prompt$labor$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsPromptLaborDeleteSw delete = _TranslationsPromptLaborDeleteSw._(_root);
+	@override late final _Translations$prompt$labor$delete$sw delete = _Translations$prompt$labor$delete$sw._(_root);
 }
 
 // Path: prompt.maintenanceRequest
-class _TranslationsPromptMaintenanceRequestSw implements TranslationsPromptMaintenanceRequestEn {
-	_TranslationsPromptMaintenanceRequestSw._(this._root);
+class _Translations$prompt$maintenanceRequest$sw implements Translations$prompt$maintenanceRequest$en {
+	_Translations$prompt$maintenanceRequest$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
@@ -809,8 +811,8 @@ class _TranslationsPromptMaintenanceRequestSw implements TranslationsPromptMaint
 }
 
 // Path: prompt.withdrawMethod
-class _TranslationsPromptWithdrawMethodSw implements TranslationsPromptWithdrawMethodEn {
-	_TranslationsPromptWithdrawMethodSw._(this._root);
+class _Translations$prompt$withdrawMethod$sw implements Translations$prompt$withdrawMethod$en {
+	_Translations$prompt$withdrawMethod$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
@@ -820,8 +822,8 @@ class _TranslationsPromptWithdrawMethodSw implements TranslationsPromptWithdrawM
 }
 
 // Path: prompt.unsavedChanges
-class _TranslationsPromptUnsavedChangesSw implements TranslationsPromptUnsavedChangesEn {
-	_TranslationsPromptUnsavedChangesSw._(this._root);
+class _Translations$prompt$unsavedChanges$sw implements Translations$prompt$unsavedChanges$en {
+	_Translations$prompt$unsavedChanges$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
@@ -831,29 +833,29 @@ class _TranslationsPromptUnsavedChangesSw implements TranslationsPromptUnsavedCh
 }
 
 // Path: prompt.property
-class _TranslationsPromptPropertySw implements TranslationsPromptPropertyEn {
-	_TranslationsPromptPropertySw._(this._root);
+class _Translations$prompt$property$sw implements Translations$prompt$property$en {
+	_Translations$prompt$property$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsPromptPropertyDeleteSw delete = _TranslationsPromptPropertyDeleteSw._(_root);
+	@override late final _Translations$prompt$property$delete$sw delete = _Translations$prompt$property$delete$sw._(_root);
 }
 
 // Path: prompt.rentInvitation
-class _TranslationsPromptRentInvitationSw implements TranslationsPromptRentInvitationEn {
-	_TranslationsPromptRentInvitationSw._(this._root);
+class _Translations$prompt$rentInvitation$sw implements Translations$prompt$rentInvitation$en {
+	_Translations$prompt$rentInvitation$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsPromptRentInvitationLandlordApproveSw landlordApprove = _TranslationsPromptRentInvitationLandlordApproveSw._(_root);
-	@override late final _TranslationsPromptRentInvitationTenantAcceptSw tenantAccept = _TranslationsPromptRentInvitationTenantAcceptSw._(_root);
+	@override late final _Translations$prompt$rentInvitation$landlordApprove$sw landlordApprove = _Translations$prompt$rentInvitation$landlordApprove$sw._(_root);
+	@override late final _Translations$prompt$rentInvitation$tenantAccept$sw tenantAccept = _Translations$prompt$rentInvitation$tenantAccept$sw._(_root);
 }
 
 // Path: prompt.sessionExpired
-class _TranslationsPromptSessionExpiredSw implements TranslationsPromptSessionExpiredEn {
-	_TranslationsPromptSessionExpiredSw._(this._root);
+class _Translations$prompt$sessionExpired$sw implements Translations$prompt$sessionExpired$en {
+	_Translations$prompt$sessionExpired$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
@@ -864,8 +866,8 @@ class _TranslationsPromptSessionExpiredSw implements TranslationsPromptSessionEx
 }
 
 // Path: prompt.noInternet
-class _TranslationsPromptNoInternetSw implements TranslationsPromptNoInternetEn {
-	_TranslationsPromptNoInternetSw._(this._root);
+class _Translations$prompt$noInternet$sw implements Translations$prompt$noInternet$en {
+	_Translations$prompt$noInternet$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
@@ -876,8 +878,8 @@ class _TranslationsPromptNoInternetSw implements TranslationsPromptNoInternetEn 
 }
 
 // Path: prompt.permissionHandler
-class _TranslationsPromptPermissionHandlerSw implements TranslationsPromptPermissionHandlerEn {
-	_TranslationsPromptPermissionHandlerSw._(this._root);
+class _Translations$prompt$permissionHandler$sw implements Translations$prompt$permissionHandler$en {
+	_Translations$prompt$permissionHandler$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
@@ -887,8 +889,8 @@ class _TranslationsPromptPermissionHandlerSw implements TranslationsPromptPermis
 }
 
 // Path: prompt.imagePicker
-class _TranslationsPromptImagePickerSw implements TranslationsPromptImagePickerEn {
-	_TranslationsPromptImagePickerSw._(this._root);
+class _Translations$prompt$imagePicker$sw implements Translations$prompt$imagePicker$en {
+	_Translations$prompt$imagePicker$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
@@ -899,8 +901,8 @@ class _TranslationsPromptImagePickerSw implements TranslationsPromptImagePickerE
 }
 
 // Path: prompt.verificationDialog
-class _TranslationsPromptVerificationDialogSw implements TranslationsPromptVerificationDialogEn {
-	_TranslationsPromptVerificationDialogSw._(this._root);
+class _Translations$prompt$verificationDialog$sw implements Translations$prompt$verificationDialog$en {
+	_Translations$prompt$verificationDialog$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
@@ -911,8 +913,8 @@ class _TranslationsPromptVerificationDialogSw implements TranslationsPromptVerif
 }
 
 // Path: prompt.notification
-class _TranslationsPromptNotificationSw implements TranslationsPromptNotificationEn {
-	_TranslationsPromptNotificationSw._(this._root);
+class _Translations$prompt$notification$sw implements Translations$prompt$notification$en {
+	_Translations$prompt$notification$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
@@ -922,8 +924,8 @@ class _TranslationsPromptNotificationSw implements TranslationsPromptNotificatio
 }
 
 // Path: prompt.genericDeletePrompt
-class _TranslationsPromptGenericDeletePromptSw implements TranslationsPromptGenericDeletePromptEn {
-	_TranslationsPromptGenericDeletePromptSw._(this._root);
+class _Translations$prompt$genericDeletePrompt$sw implements Translations$prompt$genericDeletePrompt$en {
+	_Translations$prompt$genericDeletePrompt$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
@@ -932,8 +934,8 @@ class _TranslationsPromptGenericDeletePromptSw implements TranslationsPromptGene
 }
 
 // Path: prompt.subscriptionModal
-class _TranslationsPromptSubscriptionModalSw implements TranslationsPromptSubscriptionModalEn {
-	_TranslationsPromptSubscriptionModalSw._(this._root);
+class _Translations$prompt$subscriptionModal$sw implements Translations$prompt$subscriptionModal$en {
+	_Translations$prompt$subscriptionModal$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
@@ -943,258 +945,258 @@ class _TranslationsPromptSubscriptionModalSw implements TranslationsPromptSubscr
 }
 
 // Path: form.fullName
-class _TranslationsFormFullNameSw implements TranslationsFormFullNameEn {
-	_TranslationsFormFullNameSw._(this._root);
+class _Translations$form$fullName$sw implements Translations$form$fullName$en {
+	_Translations$form$fullName$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => _root.common.fullName;
 	@override String get hint => 'Weka ${_root.common.fullName}';
-	@override late final _TranslationsFormFullNameErrorsSw errors = _TranslationsFormFullNameErrorsSw._(_root);
+	@override late final _Translations$form$fullName$errors$sw errors = _Translations$form$fullName$errors$sw._(_root);
 }
 
 // Path: form.email
-class _TranslationsFormEmailSw implements TranslationsFormEmailEn {
-	_TranslationsFormEmailSw._(this._root);
+class _Translations$form$email$sw implements Translations$form$email$en {
+	_Translations$form$email$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => _root.common.email;
 	@override String get hint => 'Weka ${_root.common.email} yako';
-	@override late final _TranslationsFormEmailErrorsSw errors = _TranslationsFormEmailErrorsSw._(_root);
+	@override late final _Translations$form$email$errors$sw errors = _Translations$form$email$errors$sw._(_root);
 }
 
 // Path: form.password
-class _TranslationsFormPasswordSw implements TranslationsFormPasswordEn {
-	_TranslationsFormPasswordSw._(this._root);
+class _Translations$form$password$sw implements Translations$form$password$en {
+	_Translations$form$password$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => _root.common.password;
 	@override String get hint => '* * * * * * * *';
-	@override late final _TranslationsFormPasswordErrorsSw errors = _TranslationsFormPasswordErrorsSw._(_root);
+	@override late final _Translations$form$password$errors$sw errors = _Translations$form$password$errors$sw._(_root);
 }
 
 // Path: form.confirmPassword
-class _TranslationsFormConfirmPasswordSw implements TranslationsFormConfirmPasswordEn {
-	_TranslationsFormConfirmPasswordSw._(this._root);
+class _Translations$form$confirmPassword$sw implements Translations$form$confirmPassword$en {
+	_Translations$form$confirmPassword$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => 'Thibitisha ${_root.common.password}';
 	@override String get hint => '* * * * * * * *';
-	@override late final _TranslationsFormConfirmPasswordErrorsSw errors = _TranslationsFormConfirmPasswordErrorsSw._(_root);
+	@override late final _Translations$form$confirmPassword$errors$sw errors = _Translations$form$confirmPassword$errors$sw._(_root);
 }
 
 // Path: form.mobileNumber
-class _TranslationsFormMobileNumberSw implements TranslationsFormMobileNumberEn {
-	_TranslationsFormMobileNumberSw._(this._root);
+class _Translations$form$mobileNumber$sw implements Translations$form$mobileNumber$en {
+	_Translations$form$mobileNumber$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => _root.common.mobileNumber;
 	@override String get hint => '(+60) 555-0123';
-	@override late final _TranslationsFormMobileNumberErrorsSw errors = _TranslationsFormMobileNumberErrorsSw._(_root);
+	@override late final _Translations$form$mobileNumber$errors$sw errors = _Translations$form$mobileNumber$errors$sw._(_root);
 }
 
 // Path: form.address1
-class _TranslationsFormAddress1Sw implements TranslationsFormAddress1En {
-	_TranslationsFormAddress1Sw._(this._root);
+class _Translations$form$address1$sw implements Translations$form$address1$en {
+	_Translations$form$address1$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => '${_root.common.address} 1';
 	@override String get hint => 'Namba ya nyumba na jina la barabara';
-	@override late final _TranslationsFormAddress1ErrorsSw errors = _TranslationsFormAddress1ErrorsSw._(_root);
+	@override late final _Translations$form$address1$errors$sw errors = _Translations$form$address1$errors$sw._(_root);
 }
 
 // Path: form.address2
-class _TranslationsFormAddress2Sw implements TranslationsFormAddress2En {
-	_TranslationsFormAddress2Sw._(this._root);
+class _Translations$form$address2$sw implements Translations$form$address2$en {
+	_Translations$form$address2$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => '${_root.common.address} 2';
 	@override String get hint => 'Ghorofa, seti, kitengo, n.k.';
-	@override late final _TranslationsFormAddress2ErrorsSw errors = _TranslationsFormAddress2ErrorsSw._(_root);
+	@override late final _Translations$form$address2$errors$sw errors = _Translations$form$address2$errors$sw._(_root);
 }
 
 // Path: form.postalCode
-class _TranslationsFormPostalCodeSw implements TranslationsFormPostalCodeEn {
-	_TranslationsFormPostalCodeSw._(this._root);
+class _Translations$form$postalCode$sw implements Translations$form$postalCode$en {
+	_Translations$form$postalCode$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => _root.common.postalCode;
 	@override String get hint => 'Weka ${_root.common.postalCode}';
-	@override late final _TranslationsFormPostalCodeErrorsSw errors = _TranslationsFormPostalCodeErrorsSw._(_root);
+	@override late final _Translations$form$postalCode$errors$sw errors = _Translations$form$postalCode$errors$sw._(_root);
 }
 
 // Path: form.city
-class _TranslationsFormCitySw implements TranslationsFormCityEn {
-	_TranslationsFormCitySw._(this._root);
+class _Translations$form$city$sw implements Translations$form$city$en {
+	_Translations$form$city$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => _root.common.city;
 	@override String get hint => 'Weka jina la ${_root.common.city}.';
-	@override late final _TranslationsFormCityErrorsSw errors = _TranslationsFormCityErrorsSw._(_root);
+	@override late final _Translations$form$city$errors$sw errors = _Translations$form$city$errors$sw._(_root);
 }
 
 // Path: form.state
-class _TranslationsFormStateSw implements TranslationsFormStateEn {
-	_TranslationsFormStateSw._(this._root);
+class _Translations$form$state$sw implements Translations$form$state$en {
+	_Translations$form$state$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => _root.common.state;
 	@override String get hint => 'Weka jina la ${_root.common.state}.';
-	@override late final _TranslationsFormStateErrorsSw errors = _TranslationsFormStateErrorsSw._(_root);
+	@override late final _Translations$form$state$errors$sw errors = _Translations$form$state$errors$sw._(_root);
 }
 
 // Path: form.country
-class _TranslationsFormCountrySw implements TranslationsFormCountryEn {
-	_TranslationsFormCountrySw._(this._root);
+class _Translations$form$country$sw implements Translations$form$country$en {
+	_Translations$form$country$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => _root.common.country;
 	@override String get hint => 'Chagua ${_root.common.country}.';
-	@override late final _TranslationsFormCountryErrorsSw errors = _TranslationsFormCountryErrorsSw._(_root);
+	@override late final _Translations$form$country$errors$sw errors = _Translations$form$country$errors$sw._(_root);
 }
 
 // Path: form.otp
-class _TranslationsFormOtpSw implements TranslationsFormOtpEn {
-	_TranslationsFormOtpSw._(this._root);
+class _Translations$form$otp$sw implements Translations$form$otp$en {
+	_Translations$form$otp$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsFormOtpErrorsSw errors = _TranslationsFormOtpErrorsSw._(_root);
+	@override late final _Translations$form$otp$errors$sw errors = _Translations$form$otp$errors$sw._(_root);
 }
 
 // Path: form.title
-class _TranslationsFormTitleSw implements TranslationsFormTitleEn {
-	_TranslationsFormTitleSw._(this._root);
+class _Translations$form$title$sw implements Translations$form$title$en {
+	_Translations$form$title$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => 'Kichwa';
 	@override String get hint => 'Weka kichwa';
-	@override late final _TranslationsFormTitleErrorsSw errors = _TranslationsFormTitleErrorsSw._(_root);
+	@override late final _Translations$form$title$errors$sw errors = _Translations$form$title$errors$sw._(_root);
 }
 
 // Path: form.date
-class _TranslationsFormDateSw implements TranslationsFormDateEn {
-	_TranslationsFormDateSw._(this._root);
+class _Translations$form$date$sw implements Translations$form$date$en {
+	_Translations$form$date$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
 	// Translations
 	@override String label({required String label}) => '${label}';
 	@override String hint({required String label}) => 'Chagua ${_root.form.date.label(label: label)}';
-	@override late final _TranslationsFormDateErrorsSw errors = _TranslationsFormDateErrorsSw._(_root);
+	@override late final _Translations$form$date$errors$sw errors = _Translations$form$date$errors$sw._(_root);
 }
 
 // Path: form.reason
-class _TranslationsFormReasonSw implements TranslationsFormReasonEn {
-	_TranslationsFormReasonSw._(this._root);
+class _Translations$form$reason$sw implements Translations$form$reason$en {
+	_Translations$form$reason$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => 'Sababu';
 	@override String get hint => 'Weka sababu';
-	@override late final _TranslationsFormReasonErrorsSw errors = _TranslationsFormReasonErrorsSw._(_root);
+	@override late final _Translations$form$reason$errors$sw errors = _Translations$form$reason$errors$sw._(_root);
 }
 
 // Path: form.withdrawMethod
-class _TranslationsFormWithdrawMethodSw implements TranslationsFormWithdrawMethodEn {
-	_TranslationsFormWithdrawMethodSw._(this._root);
+class _Translations$form$withdrawMethod$sw implements Translations$form$withdrawMethod$en {
+	_Translations$form$withdrawMethod$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => _root.common.withdrawMethod;
 	@override String get hint => 'Chagua ${_root.common.withdrawMethod}';
-	@override late final _TranslationsFormWithdrawMethodErrorsSw errors = _TranslationsFormWithdrawMethodErrorsSw._(_root);
+	@override late final _Translations$form$withdrawMethod$errors$sw errors = _Translations$form$withdrawMethod$errors$sw._(_root);
 }
 
 // Path: form.fileField
-class _TranslationsFormFileFieldSw implements TranslationsFormFileFieldEn {
-	_TranslationsFormFileFieldSw._(this._root);
+class _Translations$form$fileField$sw implements Translations$form$fileField$en {
+	_Translations$form$fileField$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
 	// Translations
 	@override String label({required String label}) => '${label}';
 	@override String hint({required String label}) => 'Pakia ${label}';
-	@override late final _TranslationsFormFileFieldErrorsSw errors = _TranslationsFormFileFieldErrorsSw._(_root);
+	@override late final _Translations$form$fileField$errors$sw errors = _Translations$form$fileField$errors$sw._(_root);
 }
 
 // Path: form.note
-class _TranslationsFormNoteSw implements TranslationsFormNoteEn {
-	_TranslationsFormNoteSw._(this._root);
+class _Translations$form$note$sw implements Translations$form$note$en {
+	_Translations$form$note$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
 	// Translations
 	@override String label({required String note}) => '${note}';
 	@override String hint({required String note}) => 'Weka ${_root.form.note.label(note: note)}';
-	@override late final _TranslationsFormNoteErrorsSw errors = _TranslationsFormNoteErrorsSw._(_root);
+	@override late final _Translations$form$note$errors$sw errors = _Translations$form$note$errors$sw._(_root);
 }
 
 // Path: form.gender
-class _TranslationsFormGenderSw implements TranslationsFormGenderEn {
-	_TranslationsFormGenderSw._(this._root);
+class _Translations$form$gender$sw implements Translations$form$gender$en {
+	_Translations$form$gender$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => _root.common.gender;
 	@override String get hint => 'Chagua ${_root.common.gender}';
-	@override late final _TranslationsFormGenderErrorsSw errors = _TranslationsFormGenderErrorsSw._(_root);
+	@override late final _Translations$form$gender$errors$sw errors = _Translations$form$gender$errors$sw._(_root);
 }
 
 // Path: form.anyField
-class _TranslationsFormAnyFieldSw implements TranslationsFormAnyFieldEn {
-	_TranslationsFormAnyFieldSw._(this._root);
+class _Translations$form$anyField$sw implements Translations$form$anyField$en {
+	_Translations$form$anyField$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
 	// Translations
 	@override String label({required String label}) => '${label}';
 	@override String hint({required String label}) => 'Weka ${_root.form.anyField.label(label: label)}';
-	@override late final _TranslationsFormAnyFieldErrorsSw errors = _TranslationsFormAnyFieldErrorsSw._(_root);
+	@override late final _Translations$form$anyField$errors$sw errors = _Translations$form$anyField$errors$sw._(_root);
 }
 
 // Path: form.anyDropdown
-class _TranslationsFormAnyDropdownSw implements TranslationsFormAnyDropdownEn {
-	_TranslationsFormAnyDropdownSw._(this._root);
+class _Translations$form$anyDropdown$sw implements Translations$form$anyDropdown$en {
+	_Translations$form$anyDropdown$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
 	// Translations
 	@override String label({required String label}) => '${label}';
 	@override String hint({required String label}) => 'Chagua ${_root.form.anyDropdown.label(label: label)}';
-	@override late final _TranslationsFormAnyDropdownErrorsSw errors = _TranslationsFormAnyDropdownErrorsSw._(_root);
+	@override late final _Translations$form$anyDropdown$errors$sw errors = _Translations$form$anyDropdown$errors$sw._(_root);
 }
 
 // Path: pages.language
-class _TranslationsPagesLanguageSw implements TranslationsPagesLanguageEn {
-	_TranslationsPagesLanguageSw._(this._root);
+class _Translations$pages$language$sw implements Translations$pages$language$en {
+	_Translations$pages$language$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
@@ -1203,30 +1205,30 @@ class _TranslationsPagesLanguageSw implements TranslationsPagesLanguageEn {
 }
 
 // Path: pages.onboard
-class _TranslationsPagesOnboardSw implements TranslationsPagesOnboardEn {
-	_TranslationsPagesOnboardSw._(this._root);
+class _Translations$pages$onboard$sw implements Translations$pages$onboard$en {
+	_Translations$pages$onboard$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsPagesOnboardOnboardDataSw onboardData = _TranslationsPagesOnboardOnboardDataSw._(_root);
+	@override late final _Translations$pages$onboard$onboardData$sw onboardData = _Translations$pages$onboard$onboardData$sw._(_root);
 }
 
 // Path: pages.signIn
-class _TranslationsPagesSignInSw implements TranslationsPagesSignInEn {
-	_TranslationsPagesSignInSw._(this._root);
+class _Translations$pages$signIn$sw implements Translations$pages$signIn$en {
+	_Translations$pages$signIn$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
 	// Translations
 	@override String get title => 'Karibu Tena';
 	@override String get subtitle => 'Ingia sasa ili uanze safari ya kushangaza.';
-	@override late final _TranslationsPagesSignInExtraSw extra = _TranslationsPagesSignInExtraSw._(_root);
+	@override late final _Translations$pages$signIn$extra$sw extra = _Translations$pages$signIn$extra$sw._(_root);
 }
 
 // Path: pages.forgotPassword
-class _TranslationsPagesForgotPasswordSw implements TranslationsPagesForgotPasswordEn {
-	_TranslationsPagesForgotPasswordSw._(this._root);
+class _Translations$pages$forgotPassword$sw implements Translations$pages$forgotPassword$en {
+	_Translations$pages$forgotPassword$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
@@ -1236,56 +1238,56 @@ class _TranslationsPagesForgotPasswordSw implements TranslationsPagesForgotPassw
 }
 
 // Path: pages.otpVerification
-class _TranslationsPagesOtpVerificationSw implements TranslationsPagesOtpVerificationEn {
-	_TranslationsPagesOtpVerificationSw._(this._root);
+class _Translations$pages$otpVerification$sw implements Translations$pages$otpVerification$en {
+	_Translations$pages$otpVerification$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
 	// Translations
 	@override String get title => 'Uthibitisho';
 	@override String subtitle({required String email}) => 'Pini ya tarakimu 6 imetumwa kwa anwani yako ya barua pepe. ${email}';
-	@override late final _TranslationsPagesOtpVerificationExtraSw extra = _TranslationsPagesOtpVerificationExtraSw._(_root);
+	@override late final _Translations$pages$otpVerification$extra$sw extra = _Translations$pages$otpVerification$extra$sw._(_root);
 }
 
 // Path: pages.resetPassword
-class _TranslationsPagesResetPasswordSw implements TranslationsPagesResetPasswordEn {
-	_TranslationsPagesResetPasswordSw._(this._root);
+class _Translations$pages$resetPassword$sw implements Translations$pages$resetPassword$en {
+	_Translations$pages$resetPassword$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
 	// Translations
 	@override String get title => 'Weka upya nenosiri';
 	@override String get subtitle => 'Weka upya nenosiri lako ili kurejesha na kuingia katika akaunti yako';
-	@override late final _TranslationsPagesResetPasswordExtraSw extra = _TranslationsPagesResetPasswordExtraSw._(_root);
+	@override late final _Translations$pages$resetPassword$extra$sw extra = _Translations$pages$resetPassword$extra$sw._(_root);
 }
 
 // Path: pages.signUp
-class _TranslationsPagesSignUpSw implements TranslationsPagesSignUpEn {
-	_TranslationsPagesSignUpSw._(this._root);
+class _Translations$pages$signUp$sw implements Translations$pages$signUp$en {
+	_Translations$pages$signUp$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
 	// Translations
 	@override String get title => 'Fungua Akaunti';
 	@override String get subtitle => 'Jisajili sasa ili uanze safari ya kushangaza';
-	@override late final _TranslationsPagesSignUpExtraSw extra = _TranslationsPagesSignUpExtraSw._(_root);
+	@override late final _Translations$pages$signUp$extra$sw extra = _Translations$pages$signUp$extra$sw._(_root);
 }
 
 // Path: pages.welcome
-class _TranslationsPagesWelcomeSw implements TranslationsPagesWelcomeEn {
-	_TranslationsPagesWelcomeSw._(this._root);
+class _Translations$pages$welcome$sw implements Translations$pages$welcome$en {
+	_Translations$pages$welcome$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
 	// Translations
 	@override String get title => 'Wewe ni nani?';
 	@override String get subtitle => 'Tafadhali chagua chaguo hapa chini.';
-	@override late final _TranslationsPagesWelcomeExtraSw extra = _TranslationsPagesWelcomeExtraSw._(_root);
+	@override late final _Translations$pages$welcome$extra$sw extra = _Translations$pages$welcome$extra$sw._(_root);
 }
 
 // Path: pages.aboutUs
-class _TranslationsPagesAboutUsSw implements TranslationsPagesAboutUsEn {
-	_TranslationsPagesAboutUsSw._(this._root);
+class _Translations$pages$aboutUs$sw implements Translations$pages$aboutUs$en {
+	_Translations$pages$aboutUs$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
@@ -1294,8 +1296,8 @@ class _TranslationsPagesAboutUsSw implements TranslationsPagesAboutUsEn {
 }
 
 // Path: pages.termsAndConditions
-class _TranslationsPagesTermsAndConditionsSw implements TranslationsPagesTermsAndConditionsEn {
-	_TranslationsPagesTermsAndConditionsSw._(this._root);
+class _Translations$pages$termsAndConditions$sw implements Translations$pages$termsAndConditions$en {
+	_Translations$pages$termsAndConditions$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
@@ -1304,8 +1306,8 @@ class _TranslationsPagesTermsAndConditionsSw implements TranslationsPagesTermsAn
 }
 
 // Path: pages.notificationList
-class _TranslationsPagesNotificationListSw implements TranslationsPagesNotificationListEn {
-	_TranslationsPagesNotificationListSw._(this._root);
+class _Translations$pages$notificationList$sw implements Translations$pages$notificationList$en {
+	_Translations$pages$notificationList$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
@@ -1314,31 +1316,31 @@ class _TranslationsPagesNotificationListSw implements TranslationsPagesNotificat
 }
 
 // Path: pages.contactUs
-class _TranslationsPagesContactUsSw implements TranslationsPagesContactUsEn {
-	_TranslationsPagesContactUsSw._(this._root);
+class _Translations$pages$contactUs$sw implements Translations$pages$contactUs$en {
+	_Translations$pages$contactUs$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
 	// Translations
 	@override String get appbarTitle => _root.common.contactUs;
-	@override late final _TranslationsPagesContactUsExtraSw extra = _TranslationsPagesContactUsExtraSw._(_root);
+	@override late final _Translations$pages$contactUs$extra$sw extra = _Translations$pages$contactUs$extra$sw._(_root);
 }
 
 // Path: pages.cancelRenting
-class _TranslationsPagesCancelRentingSw implements TranslationsPagesCancelRentingEn {
-	_TranslationsPagesCancelRentingSw._(this._root);
+class _Translations$pages$cancelRenting$sw implements Translations$pages$cancelRenting$en {
+	_Translations$pages$cancelRenting$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
 	// Translations
 	@override String get appbarTitle => _root.common.cancelRenting;
 	@override String get title => 'Kwa nini una ${_root.common.cancelRenting}?';
-	@override late final _TranslationsPagesCancelRentingFormSw form = _TranslationsPagesCancelRentingFormSw._(_root);
+	@override late final _Translations$pages$cancelRenting$form$sw form = _Translations$pages$cancelRenting$form$sw._(_root);
 }
 
 // Path: pages.invoiceDetails
-class _TranslationsPagesInvoiceDetailsSw implements TranslationsPagesInvoiceDetailsEn {
-	_TranslationsPagesInvoiceDetailsSw._(this._root);
+class _Translations$pages$invoiceDetails$sw implements Translations$pages$invoiceDetails$en {
+	_Translations$pages$invoiceDetails$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
@@ -1347,63 +1349,63 @@ class _TranslationsPagesInvoiceDetailsSw implements TranslationsPagesInvoiceDeta
 }
 
 // Path: pages.offlinePayment
-class _TranslationsPagesOfflinePaymentSw implements TranslationsPagesOfflinePaymentEn {
-	_TranslationsPagesOfflinePaymentSw._(this._root);
+class _Translations$pages$offlinePayment$sw implements Translations$pages$offlinePayment$en {
+	_Translations$pages$offlinePayment$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
 	// Translations
 	@override String get appbarTitle => 'Malipo ya Nje ya Mtandao';
-	@override late final _TranslationsPagesOfflinePaymentFormSw form = _TranslationsPagesOfflinePaymentFormSw._(_root);
-	@override late final _TranslationsPagesOfflinePaymentExtraSw extra = _TranslationsPagesOfflinePaymentExtraSw._(_root);
+	@override late final _Translations$pages$offlinePayment$form$sw form = _Translations$pages$offlinePayment$form$sw._(_root);
+	@override late final _Translations$pages$offlinePayment$extra$sw extra = _Translations$pages$offlinePayment$extra$sw._(_root);
 }
 
 // Path: pages.paymentStatus
-class _TranslationsPagesPaymentStatusSw implements TranslationsPagesPaymentStatusEn {
-	_TranslationsPagesPaymentStatusSw._(this._root);
+class _Translations$pages$paymentStatus$sw implements Translations$pages$paymentStatus$en {
+	_Translations$pages$paymentStatus$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsPagesPaymentStatusSuccessSw success = _TranslationsPagesPaymentStatusSuccessSw._(_root);
-	@override late final _TranslationsPagesPaymentStatusFailSw fail = _TranslationsPagesPaymentStatusFailSw._(_root);
+	@override late final _Translations$pages$paymentStatus$success$sw success = _Translations$pages$paymentStatus$success$sw._(_root);
+	@override late final _Translations$pages$paymentStatus$fail$sw fail = _Translations$pages$paymentStatus$fail$sw._(_root);
 }
 
 // Path: pages.propertyDetails
-class _TranslationsPagesPropertyDetailsSw implements TranslationsPagesPropertyDetailsEn {
-	_TranslationsPagesPropertyDetailsSw._(this._root);
+class _Translations$pages$propertyDetails$sw implements Translations$pages$propertyDetails$en {
+	_Translations$pages$propertyDetails$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsPagesPropertyDetailsExtraSw extra = _TranslationsPagesPropertyDetailsExtraSw._(_root);
+	@override late final _Translations$pages$propertyDetails$extra$sw extra = _Translations$pages$propertyDetails$extra$sw._(_root);
 }
 
 // Path: pages.search
-class _TranslationsPagesSearchSw implements TranslationsPagesSearchEn {
-	_TranslationsPagesSearchSw._(this._root);
+class _Translations$pages$search$sw implements Translations$pages$search$en {
+	_Translations$pages$search$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
 	// Translations
 	@override String get appbarTitle => 'Tafuta';
-	@override late final _TranslationsPagesSearchExtraSw extra = _TranslationsPagesSearchExtraSw._(_root);
+	@override late final _Translations$pages$search$extra$sw extra = _Translations$pages$search$extra$sw._(_root);
 }
 
 // Path: pages.subscriptionPlan
-class _TranslationsPagesSubscriptionPlanSw implements TranslationsPagesSubscriptionPlanEn {
-	_TranslationsPagesSubscriptionPlanSw._(this._root);
+class _Translations$pages$subscriptionPlan$sw implements Translations$pages$subscriptionPlan$en {
+	_Translations$pages$subscriptionPlan$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
 	// Translations
 	@override String get appbarTitle => 'Chagua Mpango Wako';
-	@override late final _TranslationsPagesSubscriptionPlanExtraSw extra = _TranslationsPagesSubscriptionPlanExtraSw._(_root);
+	@override late final _Translations$pages$subscriptionPlan$extra$sw extra = _Translations$pages$subscriptionPlan$extra$sw._(_root);
 }
 
 // Path: pages.landlordMaintenanceReport
-class _TranslationsPagesLandlordMaintenanceReportSw implements TranslationsPagesLandlordMaintenanceReportEn {
-	_TranslationsPagesLandlordMaintenanceReportSw._(this._root);
+class _Translations$pages$landlordMaintenanceReport$sw implements Translations$pages$landlordMaintenanceReport$en {
+	_Translations$pages$landlordMaintenanceReport$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
@@ -1419,8 +1421,8 @@ class _TranslationsPagesLandlordMaintenanceReportSw implements TranslationsPages
 }
 
 // Path: enums.propertyStatus
-class _TranslationsEnumsPropertyStatusSw implements TranslationsEnumsPropertyStatusEn {
-	_TranslationsEnumsPropertyStatusSw._(this._root);
+class _Translations$enums$propertyStatus$sw implements Translations$enums$propertyStatus$en {
+	_Translations$enums$propertyStatus$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
@@ -1433,8 +1435,8 @@ class _TranslationsEnumsPropertyStatusSw implements TranslationsEnumsPropertySta
 }
 
 // Path: enums.propertyType
-class _TranslationsEnumsPropertyTypeSw implements TranslationsEnumsPropertyTypeEn {
-	_TranslationsEnumsPropertyTypeSw._(this._root);
+class _Translations$enums$propertyType$sw implements Translations$enums$propertyType$en {
+	_Translations$enums$propertyType$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
@@ -1444,8 +1446,8 @@ class _TranslationsEnumsPropertyTypeSw implements TranslationsEnumsPropertyTypeE
 }
 
 // Path: enums.propertyCategory
-class _TranslationsEnumsPropertyCategorySw implements TranslationsEnumsPropertyCategoryEn {
-	_TranslationsEnumsPropertyCategorySw._(this._root);
+class _Translations$enums$propertyCategory$sw implements Translations$enums$propertyCategory$en {
+	_Translations$enums$propertyCategory$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
@@ -1461,8 +1463,8 @@ class _TranslationsEnumsPropertyCategorySw implements TranslationsEnumsPropertyC
 }
 
 // Path: enums.applicationStatus
-class _TranslationsEnumsApplicationStatusSw implements TranslationsEnumsApplicationStatusEn {
-	_TranslationsEnumsApplicationStatusSw._(this._root);
+class _Translations$enums$applicationStatus$sw implements Translations$enums$applicationStatus$en {
+	_Translations$enums$applicationStatus$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
@@ -1475,8 +1477,8 @@ class _TranslationsEnumsApplicationStatusSw implements TranslationsEnumsApplicat
 }
 
 // Path: enums.myRentStatus
-class _TranslationsEnumsMyRentStatusSw implements TranslationsEnumsMyRentStatusEn {
-	_TranslationsEnumsMyRentStatusSw._(this._root);
+class _Translations$enums$myRentStatus$sw implements Translations$enums$myRentStatus$en {
+	_Translations$enums$myRentStatus$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
@@ -1489,8 +1491,8 @@ class _TranslationsEnumsMyRentStatusSw implements TranslationsEnumsMyRentStatusE
 }
 
 // Path: enums.maintenanceStatus
-class _TranslationsEnumsMaintenanceStatusSw implements TranslationsEnumsMaintenanceStatusEn {
-	_TranslationsEnumsMaintenanceStatusSw._(this._root);
+class _Translations$enums$maintenanceStatus$sw implements Translations$enums$maintenanceStatus$en {
+	_Translations$enums$maintenanceStatus$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
@@ -1502,8 +1504,8 @@ class _TranslationsEnumsMaintenanceStatusSw implements TranslationsEnumsMaintena
 }
 
 // Path: enums.tenantProfileType
-class _TranslationsEnumsTenantProfileTypeSw implements TranslationsEnumsTenantProfileTypeEn {
-	_TranslationsEnumsTenantProfileTypeSw._(this._root);
+class _Translations$enums$tenantProfileType$sw implements Translations$enums$tenantProfileType$en {
+	_Translations$enums$tenantProfileType$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
@@ -1513,8 +1515,8 @@ class _TranslationsEnumsTenantProfileTypeSw implements TranslationsEnumsTenantPr
 }
 
 // Path: enums.tenantType
-class _TranslationsEnumsTenantTypeSw implements TranslationsEnumsTenantTypeEn {
-	_TranslationsEnumsTenantTypeSw._(this._root);
+class _Translations$enums$tenantType$sw implements Translations$enums$tenantType$en {
+	_Translations$enums$tenantType$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
@@ -1525,8 +1527,8 @@ class _TranslationsEnumsTenantTypeSw implements TranslationsEnumsTenantTypeEn {
 }
 
 // Path: enums.paymentStatus
-class _TranslationsEnumsPaymentStatusSw implements TranslationsEnumsPaymentStatusEn {
-	_TranslationsEnumsPaymentStatusSw._(this._root);
+class _Translations$enums$paymentStatus$sw implements Translations$enums$paymentStatus$en {
+	_Translations$enums$paymentStatus$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
@@ -1540,8 +1542,8 @@ class _TranslationsEnumsPaymentStatusSw implements TranslationsEnumsPaymentStatu
 }
 
 // Path: enums.paymentOptions
-class _TranslationsEnumsPaymentOptionsSw implements TranslationsEnumsPaymentOptionsEn {
-	_TranslationsEnumsPaymentOptionsSw._(this._root);
+class _Translations$enums$paymentOptions$sw implements Translations$enums$paymentOptions$en {
+	_Translations$enums$paymentOptions$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
@@ -1551,8 +1553,8 @@ class _TranslationsEnumsPaymentOptionsSw implements TranslationsEnumsPaymentOpti
 }
 
 // Path: enums.paymentType
-class _TranslationsEnumsPaymentTypeSw implements TranslationsEnumsPaymentTypeEn {
-	_TranslationsEnumsPaymentTypeSw._(this._root);
+class _Translations$enums$paymentType$sw implements Translations$enums$paymentType$en {
+	_Translations$enums$paymentType$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
@@ -1563,8 +1565,8 @@ class _TranslationsEnumsPaymentTypeSw implements TranslationsEnumsPaymentTypeEn 
 }
 
 // Path: enums.gender
-class _TranslationsEnumsGenderSw implements TranslationsEnumsGenderEn {
-	_TranslationsEnumsGenderSw._(this._root);
+class _Translations$enums$gender$sw implements Translations$enums$gender$en {
+	_Translations$enums$gender$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
@@ -1575,8 +1577,8 @@ class _TranslationsEnumsGenderSw implements TranslationsEnumsGenderEn {
 }
 
 // Path: enums.ecRelation
-class _TranslationsEnumsEcRelationSw implements TranslationsEnumsEcRelationEn {
-	_TranslationsEnumsEcRelationSw._(this._root);
+class _Translations$enums$ecRelation$sw implements Translations$enums$ecRelation$en {
+	_Translations$enums$ecRelation$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
@@ -1590,8 +1592,8 @@ class _TranslationsEnumsEcRelationSw implements TranslationsEnumsEcRelationEn {
 }
 
 // Path: enums.vehicleType
-class _TranslationsEnumsVehicleTypeSw implements TranslationsEnumsVehicleTypeEn {
-	_TranslationsEnumsVehicleTypeSw._(this._root);
+class _Translations$enums$vehicleType$sw implements Translations$enums$vehicleType$en {
+	_Translations$enums$vehicleType$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
@@ -1602,8 +1604,8 @@ class _TranslationsEnumsVehicleTypeSw implements TranslationsEnumsVehicleTypeEn 
 }
 
 // Path: enums.sortBy
-class _TranslationsEnumsSortBySw implements TranslationsEnumsSortByEn {
-	_TranslationsEnumsSortBySw._(this._root);
+class _Translations$enums$sortBy$sw implements Translations$enums$sortBy$en {
+	_Translations$enums$sortBy$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
@@ -1613,8 +1615,8 @@ class _TranslationsEnumsSortBySw implements TranslationsEnumsSortByEn {
 }
 
 // Path: enums.residentialType
-class _TranslationsEnumsResidentialTypeSw implements TranslationsEnumsResidentialTypeEn {
-	_TranslationsEnumsResidentialTypeSw._(this._root);
+class _Translations$enums$residentialType$sw implements Translations$enums$residentialType$en {
+	_Translations$enums$residentialType$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
@@ -1634,8 +1636,8 @@ class _TranslationsEnumsResidentialTypeSw implements TranslationsEnumsResidentia
 }
 
 // Path: enums.floorRange
-class _TranslationsEnumsFloorRangeSw implements TranslationsEnumsFloorRangeEn {
-	_TranslationsEnumsFloorRangeSw._(this._root);
+class _Translations$enums$floorRange$sw implements Translations$enums$floorRange$en {
+	_Translations$enums$floorRange$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
@@ -1646,8 +1648,8 @@ class _TranslationsEnumsFloorRangeSw implements TranslationsEnumsFloorRangeEn {
 }
 
 // Path: enums.furnishings
-class _TranslationsEnumsFurnishingsSw implements TranslationsEnumsFurnishingsEn {
-	_TranslationsEnumsFurnishingsSw._(this._root);
+class _Translations$enums$furnishings$sw implements Translations$enums$furnishings$en {
+	_Translations$enums$furnishings$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
@@ -1658,8 +1660,8 @@ class _TranslationsEnumsFurnishingsSw implements TranslationsEnumsFurnishingsEn 
 }
 
 // Path: enums.commercialPropertyType
-class _TranslationsEnumsCommercialPropertyTypeSw implements TranslationsEnumsCommercialPropertyTypeEn {
-	_TranslationsEnumsCommercialPropertyTypeSw._(this._root);
+class _Translations$enums$commercialPropertyType$sw implements Translations$enums$commercialPropertyType$en {
+	_Translations$enums$commercialPropertyType$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
@@ -1676,8 +1678,8 @@ class _TranslationsEnumsCommercialPropertyTypeSw implements TranslationsEnumsCom
 }
 
 // Path: enums.landPropertyType
-class _TranslationsEnumsLandPropertyTypeSw implements TranslationsEnumsLandPropertyTypeEn {
-	_TranslationsEnumsLandPropertyTypeSw._(this._root);
+class _Translations$enums$landPropertyType$sw implements Translations$enums$landPropertyType$en {
+	_Translations$enums$landPropertyType$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
@@ -1691,8 +1693,8 @@ class _TranslationsEnumsLandPropertyTypeSw implements TranslationsEnumsLandPrope
 }
 
 // Path: enums.minimumRentalPeriod
-class _TranslationsEnumsMinimumRentalPeriodSw implements TranslationsEnumsMinimumRentalPeriodEn {
-	_TranslationsEnumsMinimumRentalPeriodSw._(this._root);
+class _Translations$enums$minimumRentalPeriod$sw implements Translations$enums$minimumRentalPeriod$en {
+	_Translations$enums$minimumRentalPeriod$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
@@ -1705,8 +1707,8 @@ class _TranslationsEnumsMinimumRentalPeriodSw implements TranslationsEnumsMinimu
 }
 
 // Path: enums.dropdownDateFilter
-class _TranslationsEnumsDropdownDateFilterSw implements TranslationsEnumsDropdownDateFilterEn {
-	_TranslationsEnumsDropdownDateFilterSw._(this._root);
+class _Translations$enums$dropdownDateFilter$sw implements Translations$enums$dropdownDateFilter$en {
+	_Translations$enums$dropdownDateFilter$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
@@ -1719,8 +1721,8 @@ class _TranslationsEnumsDropdownDateFilterSw implements TranslationsEnumsDropdow
 }
 
 // Path: enums.bungalowType
-class _TranslationsEnumsBungalowTypeSw implements TranslationsEnumsBungalowTypeEn {
-	_TranslationsEnumsBungalowTypeSw._(this._root);
+class _Translations$enums$bungalowType$sw implements Translations$enums$bungalowType$en {
+	_Translations$enums$bungalowType$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
@@ -1734,8 +1736,8 @@ class _TranslationsEnumsBungalowTypeSw implements TranslationsEnumsBungalowTypeE
 }
 
 // Path: exceptions.noApplicationFoundHint.subjects
-class _TranslationsExceptionsNoApplicationFoundHintSubjectsSw implements TranslationsExceptionsNoApplicationFoundHintSubjectsEn {
-	_TranslationsExceptionsNoApplicationFoundHintSubjectsSw._(this._root);
+class _Translations$exceptions$noApplicationFoundHint$subjects$sw implements Translations$exceptions$noApplicationFoundHint$subjects$en {
+	_Translations$exceptions$noApplicationFoundHint$subjects$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
@@ -1745,8 +1747,8 @@ class _TranslationsExceptionsNoApplicationFoundHintSubjectsSw implements Transla
 }
 
 // Path: prompt.application.applicationSent
-class _TranslationsPromptApplicationApplicationSentSw implements TranslationsPromptApplicationApplicationSentEn {
-	_TranslationsPromptApplicationApplicationSentSw._(this._root);
+class _Translations$prompt$application$applicationSent$sw implements Translations$prompt$application$applicationSent$en {
+	_Translations$prompt$application$applicationSent$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
@@ -1756,8 +1758,8 @@ class _TranslationsPromptApplicationApplicationSentSw implements TranslationsPro
 }
 
 // Path: prompt.labor.delete
-class _TranslationsPromptLaborDeleteSw implements TranslationsPromptLaborDeleteEn {
-	_TranslationsPromptLaborDeleteSw._(this._root);
+class _Translations$prompt$labor$delete$sw implements Translations$prompt$labor$delete$en {
+	_Translations$prompt$labor$delete$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
@@ -1767,8 +1769,8 @@ class _TranslationsPromptLaborDeleteSw implements TranslationsPromptLaborDeleteE
 }
 
 // Path: prompt.property.delete
-class _TranslationsPromptPropertyDeleteSw implements TranslationsPromptPropertyDeleteEn {
-	_TranslationsPromptPropertyDeleteSw._(this._root);
+class _Translations$prompt$property$delete$sw implements Translations$prompt$property$delete$en {
+	_Translations$prompt$property$delete$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
@@ -1778,8 +1780,8 @@ class _TranslationsPromptPropertyDeleteSw implements TranslationsPromptPropertyD
 }
 
 // Path: prompt.rentInvitation.landlordApprove
-class _TranslationsPromptRentInvitationLandlordApproveSw implements TranslationsPromptRentInvitationLandlordApproveEn {
-	_TranslationsPromptRentInvitationLandlordApproveSw._(this._root);
+class _Translations$prompt$rentInvitation$landlordApprove$sw implements Translations$prompt$rentInvitation$landlordApprove$en {
+	_Translations$prompt$rentInvitation$landlordApprove$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
@@ -1789,8 +1791,8 @@ class _TranslationsPromptRentInvitationLandlordApproveSw implements Translations
 }
 
 // Path: prompt.rentInvitation.tenantAccept
-class _TranslationsPromptRentInvitationTenantAcceptSw implements TranslationsPromptRentInvitationTenantAcceptEn {
-	_TranslationsPromptRentInvitationTenantAcceptSw._(this._root);
+class _Translations$prompt$rentInvitation$tenantAccept$sw implements Translations$prompt$rentInvitation$tenantAccept$en {
+	_Translations$prompt$rentInvitation$tenantAccept$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
@@ -1800,8 +1802,8 @@ class _TranslationsPromptRentInvitationTenantAcceptSw implements TranslationsPro
 }
 
 // Path: form.fullName.errors
-class _TranslationsFormFullNameErrorsSw implements TranslationsFormFullNameErrorsEn {
-	_TranslationsFormFullNameErrorsSw._(this._root);
+class _Translations$form$fullName$errors$sw implements Translations$form$fullName$errors$en {
+	_Translations$form$fullName$errors$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
@@ -1810,8 +1812,8 @@ class _TranslationsFormFullNameErrorsSw implements TranslationsFormFullNameError
 }
 
 // Path: form.email.errors
-class _TranslationsFormEmailErrorsSw implements TranslationsFormEmailErrorsEn {
-	_TranslationsFormEmailErrorsSw._(this._root);
+class _Translations$form$email$errors$sw implements Translations$form$email$errors$en {
+	_Translations$form$email$errors$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
@@ -1821,8 +1823,8 @@ class _TranslationsFormEmailErrorsSw implements TranslationsFormEmailErrorsEn {
 }
 
 // Path: form.password.errors
-class _TranslationsFormPasswordErrorsSw implements TranslationsFormPasswordErrorsEn {
-	_TranslationsFormPasswordErrorsSw._(this._root);
+class _Translations$form$password$errors$sw implements Translations$form$password$errors$en {
+	_Translations$form$password$errors$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
@@ -1832,8 +1834,8 @@ class _TranslationsFormPasswordErrorsSw implements TranslationsFormPasswordError
 }
 
 // Path: form.confirmPassword.errors
-class _TranslationsFormConfirmPasswordErrorsSw implements TranslationsFormConfirmPasswordErrorsEn {
-	_TranslationsFormConfirmPasswordErrorsSw._(this._root);
+class _Translations$form$confirmPassword$errors$sw implements Translations$form$confirmPassword$errors$en {
+	_Translations$form$confirmPassword$errors$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
@@ -1843,8 +1845,8 @@ class _TranslationsFormConfirmPasswordErrorsSw implements TranslationsFormConfir
 }
 
 // Path: form.mobileNumber.errors
-class _TranslationsFormMobileNumberErrorsSw implements TranslationsFormMobileNumberErrorsEn {
-	_TranslationsFormMobileNumberErrorsSw._(this._root);
+class _Translations$form$mobileNumber$errors$sw implements Translations$form$mobileNumber$errors$en {
+	_Translations$form$mobileNumber$errors$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
@@ -1853,8 +1855,8 @@ class _TranslationsFormMobileNumberErrorsSw implements TranslationsFormMobileNum
 }
 
 // Path: form.address1.errors
-class _TranslationsFormAddress1ErrorsSw implements TranslationsFormAddress1ErrorsEn {
-	_TranslationsFormAddress1ErrorsSw._(this._root);
+class _Translations$form$address1$errors$sw implements Translations$form$address1$errors$en {
+	_Translations$form$address1$errors$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
@@ -1863,8 +1865,8 @@ class _TranslationsFormAddress1ErrorsSw implements TranslationsFormAddress1Error
 }
 
 // Path: form.address2.errors
-class _TranslationsFormAddress2ErrorsSw implements TranslationsFormAddress2ErrorsEn {
-	_TranslationsFormAddress2ErrorsSw._(this._root);
+class _Translations$form$address2$errors$sw implements Translations$form$address2$errors$en {
+	_Translations$form$address2$errors$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
@@ -1873,8 +1875,8 @@ class _TranslationsFormAddress2ErrorsSw implements TranslationsFormAddress2Error
 }
 
 // Path: form.postalCode.errors
-class _TranslationsFormPostalCodeErrorsSw implements TranslationsFormPostalCodeErrorsEn {
-	_TranslationsFormPostalCodeErrorsSw._(this._root);
+class _Translations$form$postalCode$errors$sw implements Translations$form$postalCode$errors$en {
+	_Translations$form$postalCode$errors$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
@@ -1883,8 +1885,8 @@ class _TranslationsFormPostalCodeErrorsSw implements TranslationsFormPostalCodeE
 }
 
 // Path: form.city.errors
-class _TranslationsFormCityErrorsSw implements TranslationsFormCityErrorsEn {
-	_TranslationsFormCityErrorsSw._(this._root);
+class _Translations$form$city$errors$sw implements Translations$form$city$errors$en {
+	_Translations$form$city$errors$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
@@ -1893,8 +1895,8 @@ class _TranslationsFormCityErrorsSw implements TranslationsFormCityErrorsEn {
 }
 
 // Path: form.state.errors
-class _TranslationsFormStateErrorsSw implements TranslationsFormStateErrorsEn {
-	_TranslationsFormStateErrorsSw._(this._root);
+class _Translations$form$state$errors$sw implements Translations$form$state$errors$en {
+	_Translations$form$state$errors$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
@@ -1903,8 +1905,8 @@ class _TranslationsFormStateErrorsSw implements TranslationsFormStateErrorsEn {
 }
 
 // Path: form.country.errors
-class _TranslationsFormCountryErrorsSw implements TranslationsFormCountryErrorsEn {
-	_TranslationsFormCountryErrorsSw._(this._root);
+class _Translations$form$country$errors$sw implements Translations$form$country$errors$en {
+	_Translations$form$country$errors$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
@@ -1913,8 +1915,8 @@ class _TranslationsFormCountryErrorsSw implements TranslationsFormCountryErrorsE
 }
 
 // Path: form.otp.errors
-class _TranslationsFormOtpErrorsSw implements TranslationsFormOtpErrorsEn {
-	_TranslationsFormOtpErrorsSw._(this._root);
+class _Translations$form$otp$errors$sw implements Translations$form$otp$errors$en {
+	_Translations$form$otp$errors$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
@@ -1924,8 +1926,8 @@ class _TranslationsFormOtpErrorsSw implements TranslationsFormOtpErrorsEn {
 }
 
 // Path: form.title.errors
-class _TranslationsFormTitleErrorsSw implements TranslationsFormTitleErrorsEn {
-	_TranslationsFormTitleErrorsSw._(this._root);
+class _Translations$form$title$errors$sw implements Translations$form$title$errors$en {
+	_Translations$form$title$errors$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
@@ -1934,8 +1936,8 @@ class _TranslationsFormTitleErrorsSw implements TranslationsFormTitleErrorsEn {
 }
 
 // Path: form.date.errors
-class _TranslationsFormDateErrorsSw implements TranslationsFormDateErrorsEn {
-	_TranslationsFormDateErrorsSw._(this._root);
+class _Translations$form$date$errors$sw implements Translations$form$date$errors$en {
+	_Translations$form$date$errors$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
@@ -1944,8 +1946,8 @@ class _TranslationsFormDateErrorsSw implements TranslationsFormDateErrorsEn {
 }
 
 // Path: form.reason.errors
-class _TranslationsFormReasonErrorsSw implements TranslationsFormReasonErrorsEn {
-	_TranslationsFormReasonErrorsSw._(this._root);
+class _Translations$form$reason$errors$sw implements Translations$form$reason$errors$en {
+	_Translations$form$reason$errors$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
@@ -1954,8 +1956,8 @@ class _TranslationsFormReasonErrorsSw implements TranslationsFormReasonErrorsEn 
 }
 
 // Path: form.withdrawMethod.errors
-class _TranslationsFormWithdrawMethodErrorsSw implements TranslationsFormWithdrawMethodErrorsEn {
-	_TranslationsFormWithdrawMethodErrorsSw._(this._root);
+class _Translations$form$withdrawMethod$errors$sw implements Translations$form$withdrawMethod$errors$en {
+	_Translations$form$withdrawMethod$errors$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
@@ -1964,8 +1966,8 @@ class _TranslationsFormWithdrawMethodErrorsSw implements TranslationsFormWithdra
 }
 
 // Path: form.fileField.errors
-class _TranslationsFormFileFieldErrorsSw implements TranslationsFormFileFieldErrorsEn {
-	_TranslationsFormFileFieldErrorsSw._(this._root);
+class _Translations$form$fileField$errors$sw implements Translations$form$fileField$errors$en {
+	_Translations$form$fileField$errors$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
@@ -1974,8 +1976,8 @@ class _TranslationsFormFileFieldErrorsSw implements TranslationsFormFileFieldErr
 }
 
 // Path: form.note.errors
-class _TranslationsFormNoteErrorsSw implements TranslationsFormNoteErrorsEn {
-	_TranslationsFormNoteErrorsSw._(this._root);
+class _Translations$form$note$errors$sw implements Translations$form$note$errors$en {
+	_Translations$form$note$errors$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
@@ -1984,8 +1986,8 @@ class _TranslationsFormNoteErrorsSw implements TranslationsFormNoteErrorsEn {
 }
 
 // Path: form.gender.errors
-class _TranslationsFormGenderErrorsSw implements TranslationsFormGenderErrorsEn {
-	_TranslationsFormGenderErrorsSw._(this._root);
+class _Translations$form$gender$errors$sw implements Translations$form$gender$errors$en {
+	_Translations$form$gender$errors$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
@@ -1994,8 +1996,8 @@ class _TranslationsFormGenderErrorsSw implements TranslationsFormGenderErrorsEn 
 }
 
 // Path: form.anyField.errors
-class _TranslationsFormAnyFieldErrorsSw implements TranslationsFormAnyFieldErrorsEn {
-	_TranslationsFormAnyFieldErrorsSw._(this._root);
+class _Translations$form$anyField$errors$sw implements Translations$form$anyField$errors$en {
+	_Translations$form$anyField$errors$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
@@ -2005,8 +2007,8 @@ class _TranslationsFormAnyFieldErrorsSw implements TranslationsFormAnyFieldError
 }
 
 // Path: form.anyDropdown.errors
-class _TranslationsFormAnyDropdownErrorsSw implements TranslationsFormAnyDropdownErrorsEn {
-	_TranslationsFormAnyDropdownErrorsSw._(this._root);
+class _Translations$form$anyDropdown$errors$sw implements Translations$form$anyDropdown$errors$en {
+	_Translations$form$anyDropdown$errors$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
@@ -2016,20 +2018,20 @@ class _TranslationsFormAnyDropdownErrorsSw implements TranslationsFormAnyDropdow
 }
 
 // Path: pages.onboard.onboardData
-class _TranslationsPagesOnboardOnboardDataSw implements TranslationsPagesOnboardOnboardDataEn {
-	_TranslationsPagesOnboardOnboardDataSw._(this._root);
+class _Translations$pages$onboard$onboardData$sw implements Translations$pages$onboard$onboardData$en {
+	_Translations$pages$onboard$onboardData$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsPagesOnboardOnboardDataData1Sw data1 = _TranslationsPagesOnboardOnboardDataData1Sw._(_root);
-	@override late final _TranslationsPagesOnboardOnboardDataData2Sw data2 = _TranslationsPagesOnboardOnboardDataData2Sw._(_root);
-	@override late final _TranslationsPagesOnboardOnboardDataData3Sw data3 = _TranslationsPagesOnboardOnboardDataData3Sw._(_root);
+	@override late final _Translations$pages$onboard$onboardData$data1$sw data1 = _Translations$pages$onboard$onboardData$data1$sw._(_root);
+	@override late final _Translations$pages$onboard$onboardData$data2$sw data2 = _Translations$pages$onboard$onboardData$data2$sw._(_root);
+	@override late final _Translations$pages$onboard$onboardData$data3$sw data3 = _Translations$pages$onboard$onboardData$data3$sw._(_root);
 }
 
 // Path: pages.signIn.extra
-class _TranslationsPagesSignInExtraSw implements TranslationsPagesSignInExtraEn {
-	_TranslationsPagesSignInExtraSw._(this._root);
+class _Translations$pages$signIn$extra$sw implements Translations$pages$signIn$extra$en {
+	_Translations$pages$signIn$extra$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
@@ -2043,28 +2045,28 @@ class _TranslationsPagesSignInExtraSw implements TranslationsPagesSignInExtraEn 
 }
 
 // Path: pages.otpVerification.extra
-class _TranslationsPagesOtpVerificationExtraSw implements TranslationsPagesOtpVerificationExtraEn {
-	_TranslationsPagesOtpVerificationExtraSw._(this._root);
+class _Translations$pages$otpVerification$extra$sw implements Translations$pages$otpVerification$extra$en {
+	_Translations$pages$otpVerification$extra$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsPagesOtpVerificationExtraCodeResendSw codeResend = _TranslationsPagesOtpVerificationExtraCodeResendSw._(_root);
+	@override late final _Translations$pages$otpVerification$extra$codeResend$sw codeResend = _Translations$pages$otpVerification$extra$codeResend$sw._(_root);
 }
 
 // Path: pages.resetPassword.extra
-class _TranslationsPagesResetPasswordExtraSw implements TranslationsPagesResetPasswordExtraEn {
-	_TranslationsPagesResetPasswordExtraSw._(this._root);
+class _Translations$pages$resetPassword$extra$sw implements Translations$pages$resetPassword$extra$en {
+	_Translations$pages$resetPassword$extra$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsPagesResetPasswordExtraDialogSw dialog = _TranslationsPagesResetPasswordExtraDialogSw._(_root);
+	@override late final _Translations$pages$resetPassword$extra$dialog$sw dialog = _Translations$pages$resetPassword$extra$dialog$sw._(_root);
 }
 
 // Path: pages.signUp.extra
-class _TranslationsPagesSignUpExtraSw implements TranslationsPagesSignUpExtraEn {
-	_TranslationsPagesSignUpExtraSw._(this._root);
+class _Translations$pages$signUp$extra$sw implements Translations$pages$signUp$extra$en {
+	_Translations$pages$signUp$extra$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
@@ -2076,8 +2078,8 @@ class _TranslationsPagesSignUpExtraSw implements TranslationsPagesSignUpExtraEn 
 }
 
 // Path: pages.welcome.extra
-class _TranslationsPagesWelcomeExtraSw implements TranslationsPagesWelcomeExtraEn {
-	_TranslationsPagesWelcomeExtraSw._(this._root);
+class _Translations$pages$welcome$extra$sw implements Translations$pages$welcome$extra$en {
+	_Translations$pages$welcome$extra$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
@@ -2087,8 +2089,8 @@ class _TranslationsPagesWelcomeExtraSw implements TranslationsPagesWelcomeExtraE
 }
 
 // Path: pages.contactUs.extra
-class _TranslationsPagesContactUsExtraSw implements TranslationsPagesContactUsExtraEn {
-	_TranslationsPagesContactUsExtraSw._(this._root);
+class _Translations$pages$contactUs$extra$sw implements Translations$pages$contactUs$extra$en {
+	_Translations$pages$contactUs$extra$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
@@ -2097,28 +2099,28 @@ class _TranslationsPagesContactUsExtraSw implements TranslationsPagesContactUsEx
 }
 
 // Path: pages.cancelRenting.form
-class _TranslationsPagesCancelRentingFormSw implements TranslationsPagesCancelRentingFormEn {
-	_TranslationsPagesCancelRentingFormSw._(this._root);
+class _Translations$pages$cancelRenting$form$sw implements Translations$pages$cancelRenting$form$en {
+	_Translations$pages$cancelRenting$form$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsPagesCancelRentingFormReasonSw reason = _TranslationsPagesCancelRentingFormReasonSw._(_root);
+	@override late final _Translations$pages$cancelRenting$form$reason$sw reason = _Translations$pages$cancelRenting$form$reason$sw._(_root);
 }
 
 // Path: pages.offlinePayment.form
-class _TranslationsPagesOfflinePaymentFormSw implements TranslationsPagesOfflinePaymentFormEn {
-	_TranslationsPagesOfflinePaymentFormSw._(this._root);
+class _Translations$pages$offlinePayment$form$sw implements Translations$pages$offlinePayment$form$en {
+	_Translations$pages$offlinePayment$form$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsPagesOfflinePaymentFormPaymentNoteSw paymentNote = _TranslationsPagesOfflinePaymentFormPaymentNoteSw._(_root);
+	@override late final _Translations$pages$offlinePayment$form$paymentNote$sw paymentNote = _Translations$pages$offlinePayment$form$paymentNote$sw._(_root);
 }
 
 // Path: pages.offlinePayment.extra
-class _TranslationsPagesOfflinePaymentExtraSw implements TranslationsPagesOfflinePaymentExtraEn {
-	_TranslationsPagesOfflinePaymentExtraSw._(this._root);
+class _Translations$pages$offlinePayment$extra$sw implements Translations$pages$offlinePayment$extra$en {
+	_Translations$pages$offlinePayment$extra$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
@@ -2142,8 +2144,8 @@ class _TranslationsPagesOfflinePaymentExtraSw implements TranslationsPagesOfflin
 }
 
 // Path: pages.paymentStatus.success
-class _TranslationsPagesPaymentStatusSuccessSw implements TranslationsPagesPaymentStatusSuccessEn {
-	_TranslationsPagesPaymentStatusSuccessSw._(this._root);
+class _Translations$pages$paymentStatus$success$sw implements Translations$pages$paymentStatus$success$en {
+	_Translations$pages$paymentStatus$success$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
@@ -2154,8 +2156,8 @@ class _TranslationsPagesPaymentStatusSuccessSw implements TranslationsPagesPayme
 }
 
 // Path: pages.paymentStatus.fail
-class _TranslationsPagesPaymentStatusFailSw implements TranslationsPagesPaymentStatusFailEn {
-	_TranslationsPagesPaymentStatusFailSw._(this._root);
+class _Translations$pages$paymentStatus$fail$sw implements Translations$pages$paymentStatus$fail$en {
+	_Translations$pages$paymentStatus$fail$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
@@ -2166,8 +2168,8 @@ class _TranslationsPagesPaymentStatusFailSw implements TranslationsPagesPaymentS
 }
 
 // Path: pages.propertyDetails.extra
-class _TranslationsPagesPropertyDetailsExtraSw implements TranslationsPagesPropertyDetailsExtraEn {
-	_TranslationsPagesPropertyDetailsExtraSw._(this._root);
+class _Translations$pages$propertyDetails$extra$sw implements Translations$pages$propertyDetails$extra$en {
+	_Translations$pages$propertyDetails$extra$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
@@ -2190,8 +2192,8 @@ class _TranslationsPagesPropertyDetailsExtraSw implements TranslationsPagesPrope
 }
 
 // Path: pages.search.extra
-class _TranslationsPagesSearchExtraSw implements TranslationsPagesSearchExtraEn {
-	_TranslationsPagesSearchExtraSw._(this._root);
+class _Translations$pages$search$extra$sw implements Translations$pages$search$extra$en {
+	_Translations$pages$search$extra$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
@@ -2201,8 +2203,8 @@ class _TranslationsPagesSearchExtraSw implements TranslationsPagesSearchExtraEn 
 }
 
 // Path: pages.subscriptionPlan.extra
-class _TranslationsPagesSubscriptionPlanExtraSw implements TranslationsPagesSubscriptionPlanExtraEn {
-	_TranslationsPagesSubscriptionPlanExtraSw._(this._root);
+class _Translations$pages$subscriptionPlan$extra$sw implements Translations$pages$subscriptionPlan$extra$en {
+	_Translations$pages$subscriptionPlan$extra$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
@@ -2211,8 +2213,8 @@ class _TranslationsPagesSubscriptionPlanExtraSw implements TranslationsPagesSubs
 }
 
 // Path: pages.onboard.onboardData.data1
-class _TranslationsPagesOnboardOnboardDataData1Sw implements TranslationsPagesOnboardOnboardDataData1En {
-	_TranslationsPagesOnboardOnboardDataData1Sw._(this._root);
+class _Translations$pages$onboard$onboardData$data1$sw implements Translations$pages$onboard$onboardData$data1$en {
+	_Translations$pages$onboard$onboardData$data1$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
@@ -2222,8 +2224,8 @@ class _TranslationsPagesOnboardOnboardDataData1Sw implements TranslationsPagesOn
 }
 
 // Path: pages.onboard.onboardData.data2
-class _TranslationsPagesOnboardOnboardDataData2Sw implements TranslationsPagesOnboardOnboardDataData2En {
-	_TranslationsPagesOnboardOnboardDataData2Sw._(this._root);
+class _Translations$pages$onboard$onboardData$data2$sw implements Translations$pages$onboard$onboardData$data2$en {
+	_Translations$pages$onboard$onboardData$data2$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
@@ -2233,8 +2235,8 @@ class _TranslationsPagesOnboardOnboardDataData2Sw implements TranslationsPagesOn
 }
 
 // Path: pages.onboard.onboardData.data3
-class _TranslationsPagesOnboardOnboardDataData3Sw implements TranslationsPagesOnboardOnboardDataData3En {
-	_TranslationsPagesOnboardOnboardDataData3Sw._(this._root);
+class _Translations$pages$onboard$onboardData$data3$sw implements Translations$pages$onboard$onboardData$data3$en {
+	_Translations$pages$onboard$onboardData$data3$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
@@ -2244,8 +2246,8 @@ class _TranslationsPagesOnboardOnboardDataData3Sw implements TranslationsPagesOn
 }
 
 // Path: pages.otpVerification.extra.codeResend
-class _TranslationsPagesOtpVerificationExtraCodeResendSw implements TranslationsPagesOtpVerificationExtraCodeResendEn {
-	_TranslationsPagesOtpVerificationExtraCodeResendSw._(this._root);
+class _Translations$pages$otpVerification$extra$codeResend$sw implements Translations$pages$otpVerification$extra$codeResend$en {
+	_Translations$pages$otpVerification$extra$codeResend$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
@@ -2259,8 +2261,8 @@ class _TranslationsPagesOtpVerificationExtraCodeResendSw implements Translations
 }
 
 // Path: pages.resetPassword.extra.dialog
-class _TranslationsPagesResetPasswordExtraDialogSw implements TranslationsPagesResetPasswordExtraDialogEn {
-	_TranslationsPagesResetPasswordExtraDialogSw._(this._root);
+class _Translations$pages$resetPassword$extra$dialog$sw implements Translations$pages$resetPassword$extra$dialog$en {
+	_Translations$pages$resetPassword$extra$dialog$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
@@ -2270,19 +2272,19 @@ class _TranslationsPagesResetPasswordExtraDialogSw implements TranslationsPagesR
 }
 
 // Path: pages.cancelRenting.form.reason
-class _TranslationsPagesCancelRentingFormReasonSw implements TranslationsPagesCancelRentingFormReasonEn {
-	_TranslationsPagesCancelRentingFormReasonSw._(this._root);
+class _Translations$pages$cancelRenting$form$reason$sw implements Translations$pages$cancelRenting$form$reason$en {
+	_Translations$pages$cancelRenting$form$reason$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
 	// Translations
 	@override String get hint => 'Andika sababu';
-	@override late final _TranslationsPagesCancelRentingFormReasonErrorsSw errors = _TranslationsPagesCancelRentingFormReasonErrorsSw._(_root);
+	@override late final _Translations$pages$cancelRenting$form$reason$errors$sw errors = _Translations$pages$cancelRenting$form$reason$errors$sw._(_root);
 }
 
 // Path: pages.offlinePayment.form.paymentNote
-class _TranslationsPagesOfflinePaymentFormPaymentNoteSw implements TranslationsPagesOfflinePaymentFormPaymentNoteEn {
-	_TranslationsPagesOfflinePaymentFormPaymentNoteSw._(this._root);
+class _Translations$pages$offlinePayment$form$paymentNote$sw implements Translations$pages$offlinePayment$form$paymentNote$en {
+	_Translations$pages$offlinePayment$form$paymentNote$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
@@ -2292,8 +2294,8 @@ class _TranslationsPagesOfflinePaymentFormPaymentNoteSw implements TranslationsP
 }
 
 // Path: pages.cancelRenting.form.reason.errors
-class _TranslationsPagesCancelRentingFormReasonErrorsSw implements TranslationsPagesCancelRentingFormReasonErrorsEn {
-	_TranslationsPagesCancelRentingFormReasonErrorsSw._(this._root);
+class _Translations$pages$cancelRenting$form$reason$errors$sw implements Translations$pages$cancelRenting$form$reason$errors$en {
+	_Translations$pages$cancelRenting$form$reason$errors$sw._(this._root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
@@ -2301,806 +2303,740 @@ class _TranslationsPagesCancelRentingFormReasonErrorsSw implements TranslationsP
 	@override String get required => 'Tafadhali weka sababu ya kughairi kodi';
 }
 
-/// Flat map(s) containing all translations.
+/// The flat map containing all translations for locale <sw>.
 /// Only for edge cases! For simple maps, use the map function of this library.
+///
+/// The Dart AOT compiler has issues with very large switch statements,
+/// so the map is split into smaller functions (512 entries each).
 extension on TranslationsSw {
 	dynamic _flatMapFunction(String path) {
-		switch (path) {
-			case 'common.profile': return 'Profaili';
-			case 'common.language': return 'Lugha';
-			case 'common.subscriptionPlan': return 'Mpango wa Usajili';
-			case 'common.contactUs': return 'Wasiliana Nasi';
-			case 'common.termsAndConditions': return 'Masharti & Vigezo';
-			case 'common.aboutUs': return 'Kuhusu Sisi';
-			case 'common.logout': return 'Toka';
-			case 'common.editProfile': return 'Hariri Profaili';
-			case 'common.fullName': return 'Jina Kamili';
-			case 'common.email': return 'Barua Pepe';
-			case 'common.mobileNumber': return 'Namba ya Simu';
-			case 'common.address': return 'Anwani';
-			case 'common.postalCode': return 'Msimbo wa Posta';
-			case 'common.city': return 'Jiji';
-			case 'common.country': return 'Nchi';
-			case 'common.state': return 'Jimbo/Mkoa';
-			case 'common.password': return 'Nenosiri';
-			case 'common.forgotPassword': return 'Umesahau nenosiri';
-			case 'common.tenant': return 'Mpangaji';
-			case 'common.landlord': return 'Mwenye Nyumba';
-			case 'common.cancelRenting': return 'Batilisha Ukodishaji';
-			case 'common.startDate': return 'Tarehe ya Kuanza';
-			case 'common.endDate': return 'Tarehe ya Kuisha';
-			case 'common.fromDate': return 'Kutoka Tarehe';
-			case 'common.toDate': return 'Hadi Tarehe';
-			case 'common.online': return 'Mtandaoni';
-			case 'common.bankList': return 'Orodha ya Benki';
-			case 'common.withdrawMethod': return 'Njia ya Kutoa Pesa';
-			case 'common.uploadPaymentReceipt': return 'Pakia Stakabadhi ya Malipo';
-			case 'common.offlinePaymentNote': return ({required InlineSpanBuilder note, required InlineSpanBuilder duraion}) => TextSpan(children: [
-				const TextSpan(text: 'Kumbuka: '),
-				note('Malipo yanahitaji idhini ya kibinafsi na msimamizi ndani ya'),
-				const TextSpan(text: ' '),
-				duraion('masaa 24~48.'),
-			]);
-			case 'common.reviews': return 'Tathmini';
-			case 'common.description': return 'Maelezo';
-			case 'common.about': return 'Kuhusu';
-			case 'common.propertyTypes': return 'Aina za Mali';
-			case 'common.features': return 'Vipengele';
-			case 'common.floorPlans': return 'Ramani za Ghorofa';
-			case 'common.buildingDetails': return 'Maelezo ya Jengo';
-			case 'common.buildingName': return 'Jina la Jengo';
-			case 'common.propertyAddress': return 'Anwani ya Mali';
-			case 'common.completionYear': return 'Mwaka wa Kukamilika';
-			case 'common.lotNumber': return 'Namba ya Kiwanja';
-			case 'common.residentialType': return 'Aina ya Makazi';
-			case 'common.furnishings': return 'Samani';
-			case 'common.floorRange': return 'Kiwango cha Ghorofa';
-			case 'common.bedrooms': return 'Vyumba vya Kulala';
-			case 'common.bathrooms': return 'Bafu';
-			case 'common.propertySize': return 'Ukubwa wa Mali';
-			case 'common.rentalPeriod': return 'Kipindi cha Kodi';
-			case 'common.securityDeposit': return 'Amana ya Usalama';
-			case 'common.utilityBill': return 'Bili ya Huduma';
-			case 'common.facilities': return 'Vifaa';
-			case 'common.amenities': return 'Huduma';
-			case 'common.expiringReason': return 'Sababu ya Kuisha Muda';
-			case 'common.tenantDetails': return 'Maelezo ya Mpangaji';
-			case 'common.typeOfTenant': return 'Aina ya Mpangaji';
-			case 'common.tenantName': return 'Jina la Mpangaji';
-			case 'common.nidPassport': return 'NID/Pasipoti';
-			case 'common.nidPassportId': return '${_root.common.nidPassport} ID';
-			case 'common.tenantId': return 'Kitambulisho cha Mpangaji';
-			case 'common.dateOfBirth': return 'Tarehe ya Kuzaliwa';
-			case 'common.gender': return 'Jinsia';
-			case 'common.nominee': return 'Mteule';
-			case 'common.name': return 'Jina';
-			case 'common.optional': return 'Si lazima';
-			case 'common.nomineeName': return '${_root.common.nominee} ${_root.common.name}';
-			case 'common.nomineeEmail': return '${_root.common.nominee} ${_root.common.email}';
-			case 'common.nomineeMobile.short': return '${_root.common.nominee} Namba ya Simu ya Mkononi (Mo. No.)';
-			case 'common.nomineeMobile.full': return '${_root.common.nominee} ${_root.common.mobileNumber}';
-			case 'common.emergencyContact': return 'Mawasiliano ya Dharura';
-			case 'common.relation': return 'Uhusiano';
-			case 'common.relationWith': return '${_root.common.relation} Na';
-			case 'common.relationWithYou': return '${_root.common.relationWith} Wewe';
-			case 'common.company': return 'Kampuni';
-			case 'common.companyName': return '${_root.common.company} ${_root.common.name}';
-			case 'common.companySSMNo': return '${_root.common.company} Namba ya SSM';
-			case 'common.workplace': return 'Mahali pa Kazi';
-			case 'common.officePhoneNo': return 'Namba ya Simu ya Ofisi';
-			case 'common.officeMobileNo': return 'Ofisi ${_root.common.mobileNumber}';
-			case 'common.vehicle': return 'Gari';
-			case 'common.vehiclesInfo.plain': return 'Maelezo ya Magari';
-			case 'common.vehiclesInfo.optional': return 'Maelezo ya Magari (${_root.common.optional})';
-			case 'common.vehiclesType': return '${_root.common.vehicle} Aina';
-			case 'common.vehicleRegistrationNo.normal': return 'Namba ya Usajili wa Gari';
-			case 'common.vehicleRegistrationNo.short': return 'Namba ya Usajili';
-			case 'common.vehicleRegistrationNo.alt': return 'Namba ya Bamba';
-			case 'common.vehicleBrand': return '${_root.common.vehicle} Chapa';
-			case 'common.rentProperty': return 'Kodisha Mali';
-			case 'common.propertyDetails': return 'Maelezo ya Mali';
-			case 'common.propertyId': return 'Kitambulisho cha Mali';
-			case 'common.propertyType': return 'Aina ya Mali';
-			case 'common.propertyName': return 'Jina la Mali';
-			case 'common.paymentDetails': return 'Maelezo ya Malipo';
-			case 'common.monthlyRent': return 'Kodi ya Mwezi';
-			case 'common.thisMonthPayment': return 'Malipo ya Mwezi Huu';
-			case 'common.totalPaidRent': return 'Jumla ya Kodi Iliyolipwa';
-			case 'common.dueRent': return 'Kodi Inayodaiwa';
-			case 'common.rentStartDate': return 'Kodi ${_root.common.startDate}';
-			case 'common.rentEndDate': return 'Kodi ${_root.common.endDate}';
-			case 'common.status': return 'Hali';
-			case 'common.rentAgreementPdf': return 'Mkataba wa Kodi (PDF)';
-			case 'common.noFile': return 'Hakuna Faili';
-			case 'common.tenantImageOp': return 'Picha ya Mpangaji ${_root.common.optional}';
-			case 'common.addNewVechicle': return 'Ongeza Magari Mapya';
-			case 'common.uploadNidPassport': return 'Pakia NID/Pasipoti';
-			case 'common.nidPassportUploadNote': return 'Aina ya faili ya picha pekee ndiyo itakubalika. Kiwango cha faili hadi MB 2.5.';
-			case 'common.search': return 'Tafuta';
-			case 'common.sortBy': return 'Panga Kwa';
-			case 'common.subscription': return 'Usajili';
-			case 'common.downloading': return 'Inapakua...';
-			case 'common.downloadSuccess': return 'Faili imepakuliwa kwa ufanisi!';
-			case 'common.addPropertyBannerTitle': return 'Unatafuta Kukodisha Mali Yako?';
-			case 'common.application': return 'Maombi';
-			case 'common.tenantHasPaidDeposit': return 'Mpangaji amelipa amana.';
-			case 'common.askProcessingRentApplication': return 'Una uhakika wa kushughulikia ombi hili la kukodisha mali?';
-			case 'common.dateAndTime': return 'Tarehe na Saa';
-			case 'common.applicationDetails': return 'Maelezo ya Maombi';
-			case 'common.depositStatus': return 'Hali ya Amana';
-			case 'common.uploadRentAgreement': return 'Pakia Mkataba wa Kodi';
-			case 'common.uploadFilePDF': return 'Pakia Faili (PDF)';
-			case 'common.askSelectRentAgreement': return 'Tafadhali chagua faili ya hati ya mkataba.';
-			case 'common.landlordRentAgreementPDF': return 'Mkataba wa Kodi wa Mwenye Nyumba (PDF)';
-			case 'common.tenantRentAgreementPDF': return 'Mkataba wa Kodi wa Mpangaji (PDF)';
-			case 'common.landlordApplicationApproveNote': return ({required InlineSpanBuilder note}) => TextSpan(children: [
-				const TextSpan(text: 'Kumbuka: '),
-				note('Idhinisha ombi tu baada ya mpangaji kufanya malipo ya amana.'),
-			]);
-			case 'common.reasonOfRejection': return 'Sababu ya Kukataliwa';
-			case 'common.youveRejectedThisApplication': return 'Umekataa ombi hili';
-			case 'common.landlordDetails': return 'Maelezo ya Mwenye Nyumba';
-			case 'common.landlordName': return 'Jina la Mwenye Nyumba';
-			case 'common.downloadRentAgreement': return 'Pakua Mkataba wa Kodi';
-			case 'common.acceptTermsConditions': return ({required InlineSpanBuilder toc}) => TextSpan(children: [
-				const TextSpan(text: 'Kubali '),
-				toc('Masharti & Vigezo'),
-			]);
-			case 'common.tenantAgreementSignNote1': return ({required InlineSpanBuilder note}) => TextSpan(children: [
-				const TextSpan(text: 'Kumbuka: '),
-				note('Tafadhali pakua na usome mkataba. Tafadhali tuma mkataba uliosainiwa kwa mwenye nyumba kupitia WhatsApp au barua pepe.'),
-			]);
-			case 'common.tenantAgreementSignNote2': return ({required InlineSpanBuilder note}) => TextSpan(children: [
-				const TextSpan(text: 'Kumbuka: '),
-				note('Mwenye nyumba anaidhinisha ombi, wakati mpangaji anapolipwa usalama, bili ya huduma, na malipo ya kodi ya mwezi mmoja mapema.'),
-			]);
-			case 'common.completeRentAgreementPdf': return ({required InlineSpanBuilder complete}) => TextSpan(children: [
-				const TextSpan(text: 'Mkataba wa Kodi (PDF) '),
-				complete('Mkataba Kamili'),
-			]);
-			case 'common.tenantApplicationDepositNote': return ({required InlineSpanBuilder note}) => TextSpan(children: [
-				const TextSpan(text: 'Kumbuka : '),
-				note('Mwenye nyumba anaidhinisha ombi, wakati mpangaji anapolipwa usalama, bili ya huduma, na malipo ya kodi ya mwezi mmoja mapema.'),
-			]);
-			case 'common.whatsapp': return 'Whatsapp';
-			case 'common.applicationList': return 'Orodha ya Maombi';
-			case 'common.viewDetails': return 'Angalia Maelezo';
-			case 'common.searchHint': return '${_root.common.search}...';
-			case 'common.home': return 'Nyumbani';
-			case 'common.dashboard': return 'Dashibodi';
-			case 'common.tenants': return 'Wapangaji';
-			case 'common.maintenance': return 'Matengenezo';
-			case 'common.maintenanceList': return 'Orodha ya Matengenezo';
-			case 'common.maintenanceReport': return 'Ripoti ya Matengenezo';
-			case 'common.labor': return 'Kazi';
-			case 'common.applications': return 'Maombi';
-			case 'common.rentInvitation': return 'Mwaliko wa Kodi';
-			case 'common.payment': return 'Malipo';
-			case 'common.rentPayment': return 'Malipo ya Kodi';
-			case 'common.depositUtilityPayment': return 'Amana & Malipo ya Huduma';
-			case 'common.refundRequest': return 'Ombi la Marejesho';
-			case 'common.withdrawRequest': return 'Ombi la Kutoa Pesa';
-			case 'common.myProperty': return 'Mali Yangu';
-			case 'common.myRent': return 'Kodi Yangu';
-			case 'common.wishlist': return 'Orodha ya Matamanio';
-			case 'common.properties': return 'Mali';
-			case 'common.allProperties': return 'Mali Zote';
-			case 'common.totalPropery': return 'Jumla ya Mali';
-			case 'common.occupied': return 'Imekaliwa';
-			case 'common.vacant': return 'Wazi';
-			case 'common.accounting': return 'Uhasibu';
-			case 'common.totalIncome': return 'Jumla ya Mapato';
-			case 'common.totalExpense': return 'Jumla ya Gharama';
-			case 'common.currentBalance': return 'Salio la Sasa';
-			case 'common.totalWithdrawal': return 'Jumla (Kutoa Pesa)';
-			case 'common.totalProperties': return 'Jumla ya Mali';
-			case 'common.totalTenant': return 'Jumla ya Mpangaji';
-			case 'common.totalRentPaid': return 'Jumla ya Kodi Iliyolipwa';
-			case 'common.totalRentDue': return 'Jumla ya Kodi Inayodaiwa';
-			case 'common.totalApplication': return 'Jumla ya Maombi';
-			case 'common.pendingApplication': return 'Maombi Yanayosubiri';
-			case 'common.processingApplication': return 'Maombi Yanayoshughulikiwa';
-			case 'common.approveApplication': return 'Idhinisha Maombi';
-			case 'common.rejectApplication': return 'Kataa Maombi';
-			case 'common.maintenanceCost': return 'Gharama ya Matengenezo';
-			case 'common.transactionSummary': return 'Muhtasari wa Muamala';
-			case 'common.maintenanceRequest': return 'Ombi la Matengenezo';
-			case 'common.notifications': return 'Arifa';
-			case 'common.myProperties': return 'Mali Zangu';
-			case 'common.recommendationProperties': return 'Mali Zinazopendekezwa';
-			case 'common.laborList': return 'Orodha ya Kazi';
-			case 'common.addLabor': return 'Ongeza Kazi';
-			case 'common.laborDetails': return 'Maelezo ya Kazi';
-			case 'common.laborSalary': return 'Mshahara wa Kazi';
-			case 'common.editLabor': return 'Hariri Kazi';
-			case 'common.addNewLabor': return 'Ongeza Kazi Mpya';
-			case 'common.enterAmount': return 'Weka Kiasi';
-			case 'common.maintenanceDetails': return 'Maelezo ya Matengenezo';
-			case 'common.laborName': return 'Jina la Kazi';
-			case 'common.comment': return 'Maoni';
-			case 'common.image': return 'Picha';
-			case 'common.complete': return 'Kamilisha';
-			case 'common.details': return 'Maelezo';
-			case 'common.title': return 'Kichwa';
-			case 'common.date': return 'Tarehe';
-			case 'common.reason': return 'Sababu';
-			case 'common.edit': return 'Hariri';
-			case 'common.property': return 'Mali';
-			case 'common.completeYourProfile': return 'Kamilisha Profaili Yako';
-			case 'common.profileImage': return 'Picha ya Profaili';
-			case 'common.imagePickHint': return 'Picha ya JPEG & PNG pekee yenye ukubwa wa juu wa pikseli 120x120.';
-			case 'common.invoiceId': return 'Kitambulisho cha Ankara';
-			case 'common.depositAmount': return 'Kiasi cha Amana';
-			case 'common.landlordPhone': return 'Simu ya Mwenye Nyumba';
-			case 'common.rentalAdvance': return 'Kodi (Mapema)';
-			case 'common.totalAmount': return 'Jumla ya Kiasi';
-			case 'common.rentAmount': return 'Kiasi cha Kodi';
-			case 'common.adminCharge': return 'Malipo ya Utawala';
-			case 'common.editAccount': return 'Hariri Akaunti';
-			case 'common.addNewAccount': return 'Ongeza Akaunti Mpya';
-			case 'common.transactionId': return 'Kitambulisho cha Muamala';
-			case 'common.transactionType': return 'Aina ya Muamala';
-			case 'common.requestDate': return 'Tarehe ya Ombi';
-			case 'common.amount': return 'Kiasi';
-			case 'common.fee': return 'Ada';
-			case 'common.paymentStatus': return 'Hali ya Malipo';
-			case 'common.generatedTime': return 'Wakati Uliotolewa';
-			case 'common.systemGeneratedReportHint': return ({required InlineSpan appName}) => TextSpan(children: [
-				const TextSpan(text: 'Hii ni ripoti iliyotolewa na mfumo wa '),
-				appName,
-			]);
-			case 'common.withdrawHistory': return 'Historia ya Kutoa Pesa';
-			case 'common.history': return 'Historia';
-			case 'common.withdrawAmount': return 'Kiasi cha Kutoa Pesa';
-			case 'common.availableBalance': return 'Salio Lililopo';
-			case 'common.withdrawCharge': return 'Malipo ya Kutoa Pesa';
-			case 'common.paymentMethod': return 'Njia ya Malipo';
-			case 'common.requestSendSuccess': return 'Ombi limetumwa kwa ufanisi!';
-			case 'common.paymentReceiptSubmitSuccess': return 'Stakabadhi ya malipo imewasilishwa kwa ufanisi.';
-			case 'common.refundReason': return 'Sababu ya Marejesho';
-			case 'common.note': return 'Kumbuka';
-			case 'common.refundReceiveSuccess': return 'Marejesho yamepokelewa kwa ufanisi.';
-			case 'common.downloadPaymentReceipt': return 'Pakua Stakabadhi ya Malipo';
-			case 'common.invoice': return 'Ankara';
-			case 'common.selectPropertyToSeeInvoice': return 'Chagua mali ili kuona namba ya ankara...';
-			case 'common.bankAccName': return 'Jina la Akaunti ya Benki';
-			case 'common.bankName': return 'Jina la Benki';
-			case 'common.bankAccNum': return 'Namba ya Akaunti ya Benki';
-			case 'common.thankYou': return 'Asante!';
-			case 'common.basicInfo': return 'Taarifa za Msingi';
-			case 'common.descriptionPricing': return 'Maelezo & Bei';
-			case 'common.contact': return 'Mawasiliano';
-			case 'common.photos': return 'Picha';
-			case 'common.successfullySubmitted': return 'Imewasilishwa kwa ufanisi!';
-			case 'common.editProperty': return 'Hariri Mali';
-			case 'common.addNewProperty': return 'Ongeza Mali Mpya';
-			case 'common.propertyManageRequestSuccess': return 'Tangazo lako limewasilishwa kwa ajili ya ukaguzi.';
-			case 'common.postAnotherProperty': return 'Tuma Mali Nyingine';
-			case 'common.browseYourProperty': return 'Vinjari Mali Yako';
-			case 'common.stepIndicator': return ({required InlineSpan step, required InlineSpan totalSteps}) => TextSpan(children: [
-				const TextSpan(text: 'Hatua '),
-				step,
-				const TextSpan(text: ' kati ya '),
-				totalSteps,
-			]);
-			case 'common.whatWouldYouLikeToPost': return 'Ungependa Kutuma Nini?';
-			case 'common.category': return 'Kategoria';
-			case 'common.invalidCategory': return 'Kategoria Batili';
-			case 'common.unitNumber': return 'Namba ya Sehemu';
-			case 'common.sqft': return 'sq.ft.';
-			case 'common.propertySizeMustBeGreaterThan0': return 'Ukubwa wa mali unapaswa kuwa mkubwa kuliko sifuri';
-			case 'common.whatAreTheFacility': return 'Ni vifaa gani vipo?';
-			case 'common.whatAreTheAmenity': return 'Ni huduma gani zipo?';
-			case 'common.parkingLot': return 'Eneo la Kuegesha Magari';
-			case 'common.houseType': return 'Aina ya Nyumba';
-			case 'common.value': return 'Thamani';
-			case 'common.unitLotSize': return 'Ukubwa wa Sehemu / Kiwanja';
-			case 'common.landSize': return 'Ukubwa wa Ardhi';
-			case 'common.acres': return 'ekari';
-			case 'common.roomSize': return 'Ukubwa wa Chumba';
-			case 'common.askTenantPreference': return 'Upendeleo wako wa mpangaji ni upi?';
-			case 'common.couple': return 'Wanandoa';
-			case 'common.describeTheProperty': return ({required String propertyType}) => 'Elezea ${propertyType}';
-			case 'common.adTitle': return 'Kichwa cha Tangazo';
-			case 'common.minimumRentalPeriod': return 'Kipindi cha Chini cha Kodi';
-			case 'common.whatsappNumber': return '${_root.common.whatsapp} Namba';
-			case 'common.hideOrDisplayEmail': return 'Ficha au onyesha anwani ya barua pepe';
-			case 'common.thankYouForPostingProperty': return ({required String appName}) => 'Asante kwa kutuma kwenye ${appName}!';
-			case 'common.propertyList': return 'Orodha ya Mali';
-			case 'common.newInviteRent': return 'Mwaliko Mpya wa Kodi';
-			case 'common.rentAgreement': return 'Mkataba wa Kodi';
-			case 'common.rentDetails': return 'Maelezo ya Kodi';
-			case 'common.landlordRentInvitationPendingNote': return ({required InlineSpanBuilder note}) => TextSpan(children: [
-				const TextSpan(text: 'Kumbuka: '),
-				note('Tafadhali subiri mpangaji akubali mwaliko.'),
-			]);
-			case 'common.rent': return 'Kodi';
-			case 'common.editTenant': return 'Hariri Mpangaji';
-			case 'common.addNewTenant': return 'Ongeza Mpangaji Mpya';
-			case 'common.shareInstallLink': return 'Shiriki Kiungo cha Kusakinisha';
-			case 'common.tenantList': return 'Orodha ya Wapangaji';
-			case 'common.editMaintenanceRequest': return 'Hariri Ombi la Matengenezo';
-			case 'common.addNewMaintenance': return 'Ongeza Matengenezo Mapya';
-			case 'common.landlordId': return 'Kitambulisho cha Mwenye Nyumba';
-			case 'common.tenantAgrementUnderReviewNote': return ({required InlineSpanBuilder note}) => TextSpan(children: [
-				const TextSpan(text: 'Kumbuka '),
-				note('Mkataba wako unakaguliwa. Tafadhali subiri hadi mwenye nyumba aruhusu kodi yako.'),
-			]);
-			case 'common.editReview': return 'Hariri Tathmini';
-			case 'common.writeAReview': return 'Andika tathmini';
-			case 'common.selectRating': return 'Chagua Ukadiriaji';
-			case 'common.enterYourOpinion': return 'Weka Maoni Yako';
-			case 'common.askToEnterReviewMsg': return 'Tafadhali weka ujumbe wa tathmini';
-			case 'common.pressBackAgainToExit': return 'Bonyeza tena kurudi nyuma ili kutoka.';
-			case 'common.selectPaymentMethod': return 'Chagua Njia ya Malipo';
-			case 'common.filter': return 'Chuja';
-			case 'common.perMonth': return '/Mwezi 1';
-			case 'common.searchHintWithAppName': return ({required String appName}) => 'Tafuta chochote katika ${appName}...';
-			case 'common.propertyInfo': return 'Taarifa za Mali';
-			case 'common.units': return 'Sehemu';
-			case 'common.depositPeriod': return 'Kipindi cha Amana';
-			case 'common.facilitiesList': return 'Orodha ya Vifaa';
-			case 'common.facility': return 'Kifaa';
-			case 'common.amenity': return 'Huduma';
-			case 'common.amenitiesList': return 'Orodha ya Huduma';
-			case 'common.addNewFacility': return 'Ongeza Kifaa Kipya';
-			case 'common.editFacility': return 'Hariri Kifaa';
-			case 'common.facilityName': return 'Jina la Kifaa';
-			case 'common.amenityName': return 'Jina la Huduma';
-			case 'common.addNewAmenity': return 'Ongeza Huduma Mpya';
-			case 'common.editAmenity': return 'Hariri Huduma';
-			case 'common.family': return 'Familia';
-			case 'common.lateFee': return 'Ada ya Kuchelewa';
-			case 'common.lateFeeAfterDays': return '${_root.common.lateFee} Baada ya (Siku)';
-			case 'common.propertyPricing': return ({required String propertyType}) => 'Bei ya ${propertyType}';
-			case 'common.thankYouSoMuchYouHaveJustPublishedYourProperty': return 'Asante sana umemaliza kuchapisha mali yako';
-			case 'common.titleAndDescription': return 'Kichwa na Maelezo';
-			case 'common.rentPricing': return 'Bei ya Kodi';
-			case 'common.step': return 'Hatua';
-			case 'common.of': return 'KATI YA';
-			case 'common.pricing': return 'Bei';
-			case 'common.sameRentForAllUnit': return 'Kodi sawa kwa sehemu zote';
-			case 'common.unit': return 'sehemu';
-			case 'common.pleaseSelectAnUnitFirst': return 'Tafadhali chagua sehemu kwanza.';
-			case 'common.saleAmount': return 'Kiasi cha Uuzaji';
-			case 'common.selectCategory': return 'Chagua Kategoria';
-			case 'common.pleaseSelectACategory': return 'Tafadhali chagua kategoria';
-			case 'common.pleaseEnterAdTitle': return 'Tafadhali weka kichwa cha tangazo';
-			case 'common.addCoverPhoto': return 'Ongeza Picha ya Jalada';
-			case 'common.findAProperty': return 'Tafuta mali';
-			case 'common.categories': return 'Kategoria';
-			case 'common.recmmendedProperties': return 'Mali Zinazopendekezwa';
-			case 'common.recentSearch': return 'Utafutaji wa Hivi Karibuni';
-			case 'common.pleaseEnterYourAccountNumber': return 'Tafadhali weka namba ya akaunti yako.';
-			case 'common.pleaseSelectALanguageToContinue': return 'Tafadhali chagua lugha ili kuendelea.';
-			case 'common.subscribe': return 'Jisajili';
-			case 'common.noFacilitiesFound': return 'Hakuna vifaa vilivyopatikana!';
-			case 'common.invalidLaborDetailsPleaseTryAgain': return 'Maelezo ya kazi si sahihi, tafadhali jaribu tena';
-			case 'common.maintenanceWork': return 'Kazi ya matengenezo';
-			case 'common.selectLabor': return 'Chagua Kazi';
-			case 'common.enterMaintenanceCost': return 'Weka gharama ya matengenezo';
-			case 'common.pleaseEnterMaintenanceCost': return 'Tafadhali weka gharama ya matengenezo';
-			case 'common.writeComment': return 'Andika maoni';
-			case 'common.maintenancePending': return 'Matengenezo Yanayosubiri';
-			case 'common.yourEarnings': return 'Mapato Yako';
-			case 'common.totalPaid': return 'Jumla Iliyolipwa';
-			case 'common.linkANewBankAccount': return 'Unganisha akaunti mpya ya benki';
-			case 'common.payoutRequest': return 'Ombi la Malipo';
-			case 'exceptions.somethingWentWrong': return 'Kuna kitu kimekosea, tafadhali jaribu tena';
-			case 'exceptions.noNidPassport': return 'Hakuna picha ya NID/Pasipoti iliyotolewa.';
-			case 'exceptions.noRentPropertyFound': return 'Hakuna mali ya kukodi iliyopatikana kwa mpangaji huyu.';
-			case 'exceptions.noPropertyFoundWithKeyWord': return 'Hakuna mali iliyopatikana!\nTafadhali jaribu na maneno tofauti';
-			case 'exceptions.noSubscriptionFoundRefreshPage': return 'Hakuna mpango wa usajili uliopatikana!\nTafadhali onyesha upya ukurasa na ujaribu tena.';
-			case 'exceptions.invalidApiDataRefreshPage': return ({required String dataType}) => 'Maelezo ya ${dataType} si sahihi! Tafadhali onyesha upya ukurasa na ujaribu tena.';
-			case 'exceptions.invalidDownloadUrl': return 'Kiungo cha kupakua si sahihi!';
-			case 'exceptions.failedToSaveFile': return ({required String error}) => 'Imeshindwa kuhifadhi faili! ${error}';
-			case 'exceptions.errorOpeningFile': return ({required String error}) => 'Kuna kosa katika kufungua faili! ${error}';
-			case 'exceptions.noVehicleInfoProvided': return 'Hakuna taarifa za gari zilizotolewa.';
-			case 'exceptions.yourApplicationRejected': return 'Ombi Lako limekataliwa';
-			case 'exceptions.noApplicationFoundHint.template': return ({required String subject}) => 'Hakuna ombi lililopatikana!\n${subject} itaonyeshwa hapa itakapopatikana.';
-			case 'exceptions.noApplicationFoundHint.subjects.tenant': return 'Ombi lako';
-			case 'exceptions.noApplicationFoundHint.subjects.landlord': return 'Ombi la mpangaji';
-			case 'exceptions.noPropertyFoundHint.landlordHome': return 'Hakuna mali iliyopatikana!\nTafadhali jaribu kuongeza mali ili kuona hapa.';
-			case 'exceptions.noPropertyFoundHint.tenantRecommended': return 'Hakuna Mali Zilizopendekezwa zilizopatikana\nTafadhali jaribu tena baadaye.';
-			case 'exceptions.noPropertyFoundHint.tenantAllProperty': return 'Mali hazipatikani\nTafadhali jaribu tena baadaye.';
-			case 'exceptions.noImageProvided': return 'Hakuna Picha Iliyotolewa';
-			case 'exceptions.noStatusMaintenantFound.landlord': return ({required Object status}) => 'Hakuna matengenezo ya ${status} yaliyopatikana.';
-			case 'exceptions.noStatusMaintenantFound.tenant': return 'Hakuna matengenezo yaliyopatikana! Unaweza kuunda ombi la matengenezo ili kuona hapa.';
-			case 'exceptions.noDepositFound': return 'Hakuna amana ya usalama iliyopatikana!\nUnaweza kuona amana za usalama zitakapopatikana';
-			case 'exceptions.noRentPaymentFound': return 'Hakuna malipo ya kodi yaliyopatikana!\nUnaweza kuona malipo ya kodi yanapopatikana';
-			case 'exceptions.transactionSummaryApiException': return 'Imeshindwa kupata muhtasari wa muamala.';
-			case 'exceptions.noWithdrawRequestFound': return 'Hakuna ombi lililopatikana!\nTafadhali jaribu kuunda ombi la kutoa pesa ili kuona hapa.';
-			case 'exceptions.withdrawRequestNotApproved': return 'Ombi hili la kutoa pesa halijaidhinishwa!.';
-			case 'exceptions.nonZeroError': return 'Tafadhali weka kiasi halali zaidi ya sifuri.';
-			case 'exceptions.minAmountError': return ({required String minValue}) => 'Kiasi lazima kiwe angalau ${minValue}.';
-			case 'exceptions.maxAmountError': return ({required String maxValue}) => 'Kiasi lazima kisizidi ${maxValue}.';
-			case 'exceptions.selectPaymentMethodHint': return 'Tafadhali chagua njia ya malipo kwanza.';
-			case 'exceptions.noStatusRefundReqFound.landlord': return ({required Object status}) => 'Hakuna ombi la marejesho ya ${status} lililopatikana!\nUnaweza kuona ombi la marejesho hapa litakapopatikana.';
-			case 'exceptions.noStatusRefundReqFound.tenant': return 'Hakuna ombi la marejesho lililopatikana!\nUnaweza kuunda ombi la marejesho ili kuona hapa.';
-			case 'exceptions.refundRequestHint.inTenantList': return 'Mpangaji ataidhinisha marejesho atakapopata pesa kurudi';
-			case 'exceptions.refundRequestHint.tenantReqSuccess': return 'Tutakagua ombi la Marejesho & kulidhinisha ndani ya masaa 24.';
-			case 'exceptions.oneToTenRequiredField': return ({required String value}) => 'Tafadhali chagua idadi ya ${value}';
-			case 'exceptions.invalidDateRange': return 'Kiwango cha tarehe si sahihi.';
-			case 'exceptions.valueMustBeGreaterThanZero': return ({required String value}) => '${value} lazima iwe kubwa kuliko sifuri.';
-			case 'exceptions.editProperty.rentalChange': return 'Mali ya kukodisha inabadilika. Lazima iwe halali (inayofaa) kwa malipo ya kodi ya mwezi ujao tu.';
-			case 'exceptions.editProperty.deleteOnRent': return 'Mali yako tayari imekodiwa na mpangaji. Haiwezi kufutwa hadi umwondoe mpangaji kwanza';
-			case 'exceptions.editProperty.alreayRented': return 'Mali hii tayari imekodiwa. Tafadhali jaribu tena baadaye.\nAu unaweza kuwasiliana na mwenye nyumba kwa maelezo zaidi.';
-			case 'exceptions.rentInvitation.landlordNoRentInvitation': return 'Hakuna mwaliko wa kodi uliopatikana!\nTafadhali jaribu kuunda mwaliko wa kodi ili kuona hapa.';
-			case 'exceptions.rentInvitation.tenantNoRentInvitation': return 'Hakuna mwaliko wa kodi uliopatikana!\nUnaweza kuona mwaliko wa kodi hapa utakapopatikana.';
-			case 'exceptions.notenantFoundList': return 'Hakuna wapangaji!\nTafadhali jaribu kuongeza mpangaji ili kuona hapa.';
-			case 'exceptions.noFeaturesProvided': return 'Hakuna vipengele vilivyotolewa.';
-			case 'exceptions.noNotificationFound': return 'Hakuna arifa inayopatikana.\nUnaweza kuona arifa yako hapa itakapopatikana.';
-			case 'exceptions.noFacilitiesFound': return 'Hakuna vifaa vilivyopatikana.';
-			case 'exceptions.noAmenitiesFound': return 'Hakuna huduma zilizopatikana!';
-			case 'exceptions.noLaborFound': return 'Hakuna kazi iliyopatikana\nTafadhali jaribu tena baadaye.';
-			case 'exceptions.areYouSureYouWantToRemoveThisUnit': return 'Una uhakika unataka kuondoa sehemu hii?';
-			case 'prompt.logout.title': return _root.common.logout;
-			case 'prompt.logout.message': return 'Una uhakika wa kutoka?';
-			case 'prompt.application.rejectTitle': return 'Kwa nini unakataa ombi hili?';
-			case 'prompt.application.applicationSent.successfully': return 'Ombi limetumwa kwa ufanisi!';
-			case 'prompt.application.applicationSent.sucessDescription': return 'Unaweza kuona ombi hili katika orodha yako ya maombi';
-			case 'prompt.labor.delete.title': return 'Futa Kazi?';
-			case 'prompt.labor.delete.description': return 'Una uhakika wa kufuta kazi hii?';
-			case 'prompt.maintenanceRequest.rejectTitle': return 'Kwa nini ombi hili linakataliwa?';
-			case 'prompt.maintenanceRequest.processTitle': return 'Una uhakika wa Kushughulikia ombi hili la Matengenezo?';
-			case 'prompt.maintenanceRequest.completeTitle': return 'Kazi imekamilika?';
-			case 'prompt.withdrawMethod.deleteTitle': return 'Futa Njia ya Kutoa Pesa?';
-			case 'prompt.withdrawMethod.deleteDescription': return 'Una uhakika wa kufuta njia hii ya kutoa pesa?';
-			case 'prompt.unsavedChanges.title': return 'Una uhakika wa kurudi nyuma?';
-			case 'prompt.unsavedChanges.message': return 'Sehemu ambazo zimebadilishwa hazitahifadhiwa!';
-			case 'prompt.property.delete.title': return 'Futa Mali?';
-			case 'prompt.property.delete.message': return 'Una uhakika wa kufuta mali hii?';
-			case 'prompt.rentInvitation.landlordApprove.title': return 'Una uhakika wa kuidhinisha kodi hii?';
-			case 'prompt.rentInvitation.landlordApprove.description': return 'Hakikisha umepitia mkataba uliosainiwa na mpangaji.';
-			case 'prompt.rentInvitation.tenantAccept.title': return 'Una uhakika wa kukubali mwaliko huu?';
-			case 'prompt.rentInvitation.tenantAccept.description': return 'Hakikisha umepakua faili ya mkataba ya pdf!';
-			case 'prompt.sessionExpired.title': return 'Kikao kimeisha muda wake';
-			case 'prompt.sessionExpired.message': return 'Kikao chako kimeisha muda wake. Tafadhali ingia tena';
-			case 'prompt.sessionExpired.action': return 'Ingia';
-			case 'prompt.noInternet.title': return 'Hakuna Muunganisho wa Mtandao';
-			case 'prompt.noInternet.message': return 'Tafadhali angalia muunganisho wako wa Wi-Fi au mtandao wa simu na ujaribu tena';
-			case 'prompt.noInternet.action': return 'Jaribu Tena';
-			case 'prompt.permissionHandler.title': return 'Ruhusa inahitajika!';
-			case 'prompt.permissionHandler.message': return 'Unahitaji kutoa ruhusa katika mipangilio ya programu. Ungependa kufungua mipangilio sasa?';
-			case 'prompt.imagePicker.title': return 'Chagua Chaguo';
-			case 'prompt.imagePicker.gallery': return 'Matunzio';
-			case 'prompt.imagePicker.camera': return 'Kamera';
-			case 'prompt.verificationDialog.title': return 'Thibitisha Barua Pepe Yako';
-			case 'prompt.verificationDialog.message': return 'Tumetuma barua pepe ya msimbo wa uthibitisho';
-			case 'prompt.verificationDialog.messageWithEmail': return ({required String? email}) => '${_root.prompt.verificationDialog.message} kwa ${email}';
-			case 'prompt.notification.clearTitle': return 'Futa arifa?';
-			case 'prompt.notification.clearMessage': return 'Una uhakika wa kufuta arifa zote?';
-			case 'prompt.genericDeletePrompt.title': return ({required String item}) => 'Je, unataka kufuta ${item} hii';
-			case 'prompt.subscriptionModal.title': return 'Usajili umeisha muda!';
-			case 'prompt.subscriptionModal.message': return 'Tafadhali jisajili ili kuendelea.';
-			case 'form.fullName.label': return _root.common.fullName;
-			case 'form.fullName.hint': return 'Weka ${_root.common.fullName}';
-			case 'form.fullName.errors.required': return 'Tafadhali weka ${_root.common.fullName} yako';
-			case 'form.email.label': return _root.common.email;
-			case 'form.email.hint': return 'Weka ${_root.common.email} yako';
-			case 'form.email.errors.required': return 'Tafadhali weka anwani yako ya ${_root.common.email}';
-			case 'form.email.errors.invalid': return '⦸ Barua Pepe Si Sahihi, Tafadhali Jaribu Tena';
-			case 'form.password.label': return _root.common.password;
-			case 'form.password.hint': return '* * * * * * * *';
-			case 'form.password.errors.required': return 'Tafadhali weka ${_root.common.password} yako';
-			case 'form.password.errors.minLength': return ({required Object count}) => 'Nenosiri lazima liwe na angalau herufi ${count}!';
-			case 'form.confirmPassword.label': return 'Thibitisha ${_root.common.password}';
-			case 'form.confirmPassword.hint': return '* * * * * * * *';
-			case 'form.confirmPassword.errors.required': return 'Tafadhali weka ${_root.common.password} yako';
-			case 'form.confirmPassword.errors.notMatched': return 'Thibitisha nenosiri hailingani!';
-			case 'form.mobileNumber.label': return _root.common.mobileNumber;
-			case 'form.mobileNumber.hint': return '(+60) 555-0123';
-			case 'form.mobileNumber.errors.required': return 'Tafadhali weka ${_root.common.mobileNumber} yako';
-			case 'form.address1.label': return '${_root.common.address} 1';
-			case 'form.address1.hint': return 'Namba ya nyumba na jina la barabara';
-			case 'form.address1.errors.required': return 'Tafadhali weka ${_root.form.address1.label} yako';
-			case 'form.address2.label': return '${_root.common.address} 2';
-			case 'form.address2.hint': return 'Ghorofa, seti, kitengo, n.k.';
-			case 'form.address2.errors.required': return 'Tafadhali weka ${_root.form.address2.label} yako';
-			case 'form.postalCode.label': return _root.common.postalCode;
-			case 'form.postalCode.hint': return 'Weka ${_root.common.postalCode}';
-			case 'form.postalCode.errors.required': return 'Tafadhali weka ${_root.common.postalCode} yako';
-			case 'form.city.label': return _root.common.city;
-			case 'form.city.hint': return 'Weka jina la ${_root.common.city}.';
-			case 'form.city.errors.required': return 'Tafadhali weka jina la ${_root.common.city} yako.';
-			case 'form.state.label': return _root.common.state;
-			case 'form.state.hint': return 'Weka jina la ${_root.common.state}.';
-			case 'form.state.errors.required': return 'Tafadhali weka jina la ${_root.common.state} yako.';
-			case 'form.country.label': return _root.common.country;
-			case 'form.country.hint': return 'Chagua ${_root.common.country}.';
-			case 'form.country.errors.required': return 'Tafadhali chagua ${_root.common.country} yako';
-			case 'form.otp.errors.required': return 'Tafadhali weka otp.';
-			case 'form.otp.errors.invalid': return 'Tafadhali weka otp sahihi.';
-			case 'form.title.label': return 'Kichwa';
-			case 'form.title.hint': return 'Weka kichwa';
-			case 'form.title.errors.required': return 'Tafadhali weka kichwa';
-			case 'form.date.label': return ({required String label}) => '${label}';
-			case 'form.date.hint': return ({required String label}) => 'Chagua ${_root.form.date.label(label: label)}';
-			case 'form.date.errors.required': return ({required String label}) => 'Tafadhali chagua ${_root.form.date.label(label: label)}';
-			case 'form.reason.label': return 'Sababu';
-			case 'form.reason.hint': return 'Weka sababu';
-			case 'form.reason.errors.required': return 'Tafadhali weka sababu';
-			case 'form.withdrawMethod.label': return _root.common.withdrawMethod;
-			case 'form.withdrawMethod.hint': return 'Chagua ${_root.common.withdrawMethod}';
-			case 'form.withdrawMethod.errors.required': return 'Tafadhali chagua ${_root.common.withdrawMethod}';
-			case 'form.fileField.label': return ({required String label}) => '${label}';
-			case 'form.fileField.hint': return ({required String label}) => 'Pakia ${label}';
-			case 'form.fileField.errors.required': return ({required String label}) => 'Tafadhali chagua ${label}';
-			case 'form.note.label': return ({required String note}) => '${note}';
-			case 'form.note.hint': return ({required String note}) => 'Weka ${_root.form.note.label(note: note)}';
-			case 'form.note.errors.required': return ({required String note}) => 'Tafadhali weka ${_root.form.note.label(note: note)}';
-			case 'form.gender.label': return _root.common.gender;
-			case 'form.gender.hint': return 'Chagua ${_root.common.gender}';
-			case 'form.gender.errors.required': return 'Tafadhali chagua ${_root.common.gender}';
-			case 'form.anyField.label': return ({required String label}) => '${label}';
-			case 'form.anyField.hint': return ({required String label}) => 'Weka ${_root.form.anyField.label(label: label)}';
-			case 'form.anyField.errors.required': return ({required String label}) => 'Tafadhali weka ${_root.form.anyField.label(label: label)}';
-			case 'form.anyField.errors.invalid': return ({required String label}) => 'Tafadhali weka ${_root.form.anyField.label(label: label)} sahihi';
-			case 'form.anyDropdown.label': return ({required String label}) => '${label}';
-			case 'form.anyDropdown.hint': return ({required String label}) => 'Chagua ${_root.form.anyDropdown.label(label: label)}';
-			case 'form.anyDropdown.errors.required': return ({required String label}) => 'Tafadhali chagua ${_root.form.anyDropdown.label(label: label)}';
-			case 'form.anyDropdown.errors.invalid': return ({required String label}) => 'Tafadhali chagua ${_root.form.anyDropdown.label(label: label)} sahihi';
-			case 'action.next': return 'Inayofuata';
-			case 'action.getStarted': return 'Anza';
-			case 'action.skip': return 'Ruka';
-			case 'action.select': return 'Chagua';
-			case 'action.save': return 'Hifadhi';
-			case 'action.signIn': return 'Ingia';
-			case 'action.signUp': return 'Jisajili';
-			case 'action.kContinue': return 'Endelea';
-			case 'action.clearAll': return 'Futa Zote';
-			case 'action.cancelRenting': return _root.common.cancelRenting;
-			case 'action.send': return 'Tuma';
-			case 'action.pay': return 'Lipa';
-			case 'action.remove': return 'Ondoa';
-			case 'action.goBack': return 'Rudi Nyuma';
-			case 'action.buyNow': return 'Nunua Sasa';
-			case 'action.no': return 'Hapana';
-			case 'action.open': return 'Fungua';
-			case 'action.addProperty': return 'Ongeza Mali';
-			case 'action.process': return 'Shughulikia';
-			case 'action.approve': return 'Idhinisha';
-			case 'action.reject': return 'Kataa';
-			case 'action.viewRent': return 'Angalia Kodi';
-			case 'action.openNavigationMenu': return 'Fungua menyu ya kusogeza';
-			case 'action.seeAll': return 'Angalia Zote';
-			case 'action.update': return 'Sasisha';
-			case 'action.printTransaction': return 'Chapisha Muamala';
-			case 'action.payoutRequest': return 'Ombi la Malipo';
-			case 'action.addNew': return '+ Ongeza Mpya';
-			case 'action.sendRequest': return 'Tuma Ombi';
-			case 'action.print': return 'Chapisha';
-			case 'action.requestForRefund': return 'Ombi la Marejesho';
-			case 'action.previous': return 'Iliyotangulia';
-			case 'action.delete': return 'Futa';
-			case 'action.applyProperty': return 'Ombea Mali';
-			case 'action.viewApplication': return 'Angalia Maombi';
-			case 'action.inviteTenant': return 'Mwaliko wa Mpangaji';
-			case 'action.inviteRent': return 'Mwaliko wa Kodi';
-			case 'action.cancel': return 'Ghairi';
-			case 'action.accept': return 'Kubali';
-			case 'action.submit': return 'Wasilisha';
-			case 'action.yes': return 'Ndio';
-			case 'action.okay': return 'Sawa';
-			case 'action.confirm': return 'Thibitisha';
-			case 'action.apply': return 'Tuma';
-			case 'action.reset': return 'Weka Upya';
-			case 'action.retry': return 'Jaribu Tena';
-			case 'action.viewAll': return 'Angalia Zote';
-			case 'action.addMore': return 'Ongeza Zaidi';
-			case 'action.done': return 'Kamilika';
-			case 'pages.language.appbarTitle': return '${_root.action.select} ${_root.common.language}';
-			case 'pages.onboard.onboardData.data1.title': return 'Tafuta Mali Yako';
-			case 'pages.onboard.onboardData.data1.description': return 'Tumefanya iwe rahisi kupata mahali panapofaa maisha yako — iwe ni chumba, ghorofa, au nyumba.';
-			case 'pages.onboard.onboardData.data2.title': return 'Ghorofa Mjini';
-			case 'pages.onboard.onboardData.data2.description': return 'Tunakuokoa wakati kwa kulinganisha haraka na mali inayofaa kabla haijaondoka ili uweze kufurahia nyumba yako mpya, au uorodheshe yako mwenyewe bure.';
-			case 'pages.onboard.onboardData.data3.title': return 'Nyumba Yako ya Starehe';
-			case 'pages.onboard.onboardData.data3.description': return 'Ikiwa unatafuta mahali pa kuishi basi angalia nyumba zetu za kukodi. Tuna aina mbalimbali za nyumba za kuchagua kutoka nchi nzima.';
-			case 'pages.signIn.title': return 'Karibu Tena';
-			case 'pages.signIn.subtitle': return 'Ingia sasa ili uanze safari ya kushangaza.';
-			case 'pages.signIn.extra.rememberMe': return 'Nikumbuke';
-			case 'pages.signIn.extra.signUpNavigator': return ({required InlineSpanBuilder getStarted}) => TextSpan(children: [
-				const TextSpan(text: 'Huna akaunti? '),
-				getStarted(_root.action.getStarted),
-			]);
-			case 'pages.signIn.extra.forgotPassword': return '${_root.common.forgotPassword}?';
-			case 'pages.forgotPassword.title': return 'Umesahau nenosiri';
-			case 'pages.forgotPassword.subtitle': return 'Weka anwani yako ya Barua Pepe ili kurejesha nenosiri lako.';
-			case 'pages.otpVerification.title': return 'Uthibitisho';
-			case 'pages.otpVerification.subtitle': return ({required String email}) => 'Pini ya tarakimu 6 imetumwa kwa anwani yako ya barua pepe. ${email}';
-			case 'pages.otpVerification.extra.codeResend.codeSendIn': return ({required Object minutes, required Object seconds}) => 'Msimbo utatumwa baada ya ${minutes}:${seconds}';
-			case 'pages.otpVerification.extra.codeResend.resendCode': return ({required InlineSpanBuilder resendCode}) => TextSpan(children: [
-				const TextSpan(text: ' '),
-				resendCode('Tuma msimbo tena'),
-				const TextSpan(text: ' '),
-			]);
-			case 'pages.resetPassword.title': return 'Weka upya nenosiri';
-			case 'pages.resetPassword.subtitle': return 'Weka upya nenosiri lako ili kurejesha na kuingia katika akaunti yako';
-			case 'pages.resetPassword.extra.dialog.title': return 'Imefanywa kwa ufanisi!';
-			case 'pages.resetPassword.extra.dialog.subtitle': return 'Ingia kwa nenosiri lako jipya.\n Inakuelekeza kwenye Ingia...';
-			case 'pages.signUp.title': return 'Fungua Akaunti';
-			case 'pages.signUp.subtitle': return 'Jisajili sasa ili uanze safari ya kushangaza';
-			case 'pages.signUp.extra.signInNavigator': return ({required InlineSpanBuilder signIn}) => TextSpan(children: [
-				const TextSpan(text: 'Una akaunti? '),
-				signIn(_root.action.signIn),
-			]);
-			case 'pages.welcome.title': return 'Wewe ni nani?';
-			case 'pages.welcome.subtitle': return 'Tafadhali chagua chaguo hapa chini.';
-			case 'pages.welcome.extra.landlordTag': return 'Dhibiti mali zako mwenyewe';
-			case 'pages.welcome.extra.tenantTag': return 'Ingia katika akaunti yako ya kodi';
-			case 'pages.aboutUs.appbarTitle': return _root.common.aboutUs;
-			case 'pages.termsAndConditions.appbarTitle': return _root.common.termsAndConditions;
-			case 'pages.notificationList.appbarTitle': return 'Arifa';
-			case 'pages.contactUs.appbarTitle': return _root.common.contactUs;
-			case 'pages.contactUs.extra.messageHint': return 'Ujumbe...';
-			case 'pages.cancelRenting.appbarTitle': return _root.common.cancelRenting;
-			case 'pages.cancelRenting.title': return 'Kwa nini una ${_root.common.cancelRenting}?';
-			case 'pages.cancelRenting.form.reason.hint': return 'Andika sababu';
-			case 'pages.cancelRenting.form.reason.errors.required': return 'Tafadhali weka sababu ya kughairi kodi';
-			case 'pages.invoiceDetails.appbarTitle': return _root.common.viewDetails;
-			case 'pages.offlinePayment.appbarTitle': return 'Malipo ya Nje ya Mtandao';
-			case 'pages.offlinePayment.form.paymentNote.label': return 'Kumbuka Malipo (${_root.common.optional})';
-			case 'pages.offlinePayment.form.paymentNote.hint': return 'Weka maandishi fulani...';
-			case 'pages.offlinePayment.extra.payAmount': return ({required InlineSpan amount}) => TextSpan(children: [
-				const TextSpan(text: 'Kiasi cha Kulipa: '),
-				amount,
-			]);
-			case 'pages.offlinePayment.extra.accountHolderName': return 'Jina la Mwenye Akaunti';
-			case 'pages.offlinePayment.extra.accountNumber': return 'Namba ya Akaunti';
-			case 'pages.offlinePayment.extra.swiftCode': return 'Msimbo wa Swift';
-			case 'pages.offlinePayment.extra.branch': return 'Tawi';
-			case 'pages.offlinePayment.extra.fileTypeHint': return ({required InlineSpanBuilder fileType, required InlineSpanBuilder fileSize}) => TextSpan(children: [
-				const TextSpan(text: 'Chagua '),
-				fileType('JPG, PNG,PDF'),
-				const TextSpan(text: ' Au faili za fomati '),
-				fileType('DOC'),
-				const TextSpan(text: ' pekee. Ukubwa wa faili '),
-				fileSize('2000 KB'),
-			]);
-			case 'pages.paymentStatus.success.actionButton': return 'Angalia Ankara';
-			case 'pages.paymentStatus.success.title': return _root.common.thankYou;
-			case 'pages.paymentStatus.success.description': return 'Tutakagua malipo & kuyidhinisha ndani ya masaa 24.';
-			case 'pages.paymentStatus.fail.actionButton': return 'Jaribu Tena';
-			case 'pages.paymentStatus.fail.title': return 'Loo! Malipo Yameshindwa';
-			case 'pages.paymentStatus.fail.description': return 'Muamala wako umeshindwa kwa sababu ya hitilafu ya kiufundi.';
-			case 'pages.propertyDetails.extra.landlord': return ({required InlineSpan landlordName}) => TextSpan(children: [
-				TextSpan(text: '${_root.common.landlord}: '),
-				landlordName,
-			]);
-			case 'pages.propertyDetails.extra.ratingReviews': return ({required InlineSpan rating, required InlineSpanBuilder reviews}) => TextSpan(children: [
-				rating,
-				const TextSpan(text: ' '),
-				reviews(_root.common.reviews),
-			]);
-			case 'pages.propertyDetails.extra.features': return ({required InlineSpanBuilder fa}) => TextSpan(children: [
-				const TextSpan(text: 'Vipengele '),
-				fa('(Vifaa & Huduma)'),
-			]);
-			case 'pages.propertyDetails.extra.selectRentalPeriod': return 'Chagua Kipindi cha Kodi';
-			case 'pages.propertyDetails.extra.writeAReview': return '+ Andika tathmini';
-			case 'pages.search.appbarTitle': return 'Tafuta';
-			case 'pages.search.extra.hint': return 'Tafuta viwanja, vyumba, vyumba vya kulala...';
-			case 'pages.search.extra.noRecentSearch': return 'Huna utafutaji wa hivi karibuni.';
-			case 'pages.subscriptionPlan.appbarTitle': return 'Chagua Mpango Wako';
-			case 'pages.subscriptionPlan.extra.subscriptionPaymentSuccess': return 'Malipo ya usajili yamefanikiwa.\nUnaweza kufikia vipengele vilivyojisajili sasa.';
-			case 'pages.landlordMaintenanceReport.totalMaintenanceCost': return ({required InlineSpan amount}) => TextSpan(children: [
-				const TextSpan(text: 'Jumla ya Gharama ya Matengenezo: '),
-				amount,
-			]);
-			case 'pages.landlordMaintenanceReport.maintenancePending': return '${_root.common.maintenance} ${_root.enums.maintenanceStatus.pending}';
-			case 'pages.landlordMaintenanceReport.maintenanceProcessing': return '${_root.common.maintenance} ${_root.enums.maintenanceStatus.processing}';
-			case 'pages.landlordMaintenanceReport.maintenanceCompleted': return '${_root.common.maintenance} ${_root.enums.maintenanceStatus.completed}';
-			case 'pages.landlordMaintenanceReport.maintenanceRejected': return '${_root.common.maintenance} ${_root.enums.maintenanceStatus.rejected}';
-			case 'enums.propertyStatus.allProperty': return 'Mali Zote';
-			case 'enums.propertyStatus.pending': return 'Inasubiri';
-			case 'enums.propertyStatus.active': return 'Inatumika';
-			case 'enums.propertyStatus.inactive': return 'Haifanyi kazi';
-			case 'enums.propertyStatus.rejected': return 'Imekataliwa';
-			case 'enums.propertyType.rent': return 'Kodi';
-			case 'enums.propertyType.sale': return 'Uuzaji';
-			case 'enums.propertyCategory.apartment': return 'Ghorofa';
-			case 'enums.propertyCategory.house': return 'Nyumba';
-			case 'enums.propertyCategory.commercial': return 'Biashara';
-			case 'enums.propertyCategory.land': return 'Ardhi';
-			case 'enums.propertyCategory.room': return 'Chumba';
-			case 'enums.propertyCategory.unitOrFlat': return 'Sehemu / Fleti';
-			case 'enums.propertyCategory.bungalow': return 'Bungalow';
-			case 'enums.propertyCategory.plot': return 'Kiwanja';
-			case 'enums.applicationStatus.all': return 'Zote';
-			case 'enums.applicationStatus.pending': return 'Inasubiri';
-			case 'enums.applicationStatus.processing': return 'Inashughulikiwa';
-			case 'enums.applicationStatus.approved': return 'Imeidhinishwa';
-			case 'enums.applicationStatus.rejected': return 'Imekataliwa';
-			case 'enums.myRentStatus.pending': return 'Inasubiri';
-			case 'enums.myRentStatus.processing': return 'Inashughulikiwa';
-			case 'enums.myRentStatus.active': return 'Inatumika';
-			case 'enums.myRentStatus.expired': return 'Imeisha Muda';
-			case 'enums.myRentStatus.cancelled': return 'Imeghairiwa';
-			case 'enums.maintenanceStatus.pending': return 'Inasubiri';
-			case 'enums.maintenanceStatus.processing': return 'Inashughulikiwa';
-			case 'enums.maintenanceStatus.rejected': return 'Imekataliwa';
-			case 'enums.maintenanceStatus.completed': return 'Imekamilika';
-			case 'enums.tenantProfileType.privateIndividual': return 'Binafsi (Mtu Mmoja)';
-			case 'enums.tenantProfileType.company': return 'Kampuni';
-			case 'enums.tenantType.newTenant': return 'Mpangaji Mpya';
-			case 'enums.tenantType.activeTenant': return 'Mpangaji Anayefanya Kazi';
-			case 'enums.tenantType.expiredTenant': return 'Mpangaji Aliyeisha Muda';
-			case 'enums.paymentStatus.all': return 'Zote';
-			case 'enums.paymentStatus.pending': return 'Inasubiri';
-			case 'enums.paymentStatus.paid': return 'Imelipwa';
-			case 'enums.paymentStatus.unpaid': return 'Haijalipwa';
-			case 'enums.paymentStatus.rejected': return 'Imekataliwa';
-			case 'enums.paymentStatus.refund': return 'Marejesho';
-			case 'enums.paymentOptions.onlinePayment': return 'Malipo ya Mtandaoni';
-			case 'enums.paymentOptions.offlinePayment': return 'Malipo ya Nje ya Mtandao';
-			case 'enums.paymentType.securityDeposit': return 'Amana ya Usalama';
-			case 'enums.paymentType.rentPayment': return 'Malipo ya Kodi';
-			case 'enums.paymentType.subscription': return 'Usajili';
-			case 'enums.gender.male': return 'Mwanamume';
-			case 'enums.gender.female': return 'Mwanamke';
-			case 'enums.gender.other': return 'Nyingine';
-			case 'enums.ecRelation.wife': return 'Mke';
-			case 'enums.ecRelation.parent': return 'Mzazi';
-			case 'enums.ecRelation.friend': return 'Rafiki';
-			case 'enums.ecRelation.brother': return 'Kaka';
-			case 'enums.ecRelation.sister': return 'Dada';
-			case 'enums.ecRelation.child': return 'Mtoto';
-			case 'enums.vehicleType.car': return 'Gari';
-			case 'enums.vehicleType.motorcycles': return 'Pikipiki';
-			case 'enums.vehicleType.lorry': return 'Lori';
-			case 'enums.sortBy.lowToHigh': return 'Chini kwenda Juu';
-			case 'enums.sortBy.highToLow': return 'Juu kwenda Chini';
-			case 'enums.residentialType.flat': return 'Fleti';
-			case 'enums.residentialType.apartment': return 'Ghorofa';
-			case 'enums.residentialType.condominium': return 'Kondominiamu';
-			case 'enums.residentialType.serviceResidence': return 'Makazi ya Huduma';
-			case 'enums.residentialType.studio': return 'Studio';
-			case 'enums.residentialType.duplex': return 'Duplex';
-			case 'enums.residentialType.townhouseCondo': return 'Nyumba ya Mjini Kondomu';
-			case 'enums.residentialType.condo': return 'Kondomu / Makazi ya Huduma / Penthouse';
-			case 'enums.residentialType.house': return 'Nyumba';
-			case 'enums.residentialType.shoplot': return 'Sehemu ya Duka';
-			case 'enums.residentialType.sharing': return 'Kushiriki nyumba / Fleti';
-			case 'enums.residentialType.others': return 'Nyingine';
-			case 'enums.floorRange.high': return 'Juu';
-			case 'enums.floorRange.medium': return 'Kati';
-			case 'enums.floorRange.low': return 'Chini';
-			case 'enums.furnishings.fullyFurnished': return 'Samani Kamili';
-			case 'enums.furnishings.partiallyFurnished': return 'Samani Kiasi';
-			case 'enums.furnishings.notFurnished': return 'Bila Samani';
-			case 'enums.commercialPropertyType.officeSpace': return 'Eneo la Ofisi';
-			case 'enums.commercialPropertyType.retailSpace': return 'Eneo la Rejareja';
-			case 'enums.commercialPropertyType.shopLot': return 'Sehemu ya Duka';
-			case 'enums.commercialPropertyType.warehouseFactory': return 'Ghala / Kiwanda';
-			case 'enums.commercialPropertyType.hotelResort': return 'Hoteli / Mapumziko';
-			case 'enums.commercialPropertyType.sofo': return 'Sofo';
-			case 'enums.commercialPropertyType.soho': return 'Soho';
-			case 'enums.commercialPropertyType.sovo': return 'Sovo';
-			case 'enums.commercialPropertyType.others': return 'Nyingine';
-			case 'enums.landPropertyType.residential': return 'Makazi';
-			case 'enums.landPropertyType.industrial': return 'Viwanda';
-			case 'enums.landPropertyType.agricultural': return 'Kilimo';
-			case 'enums.landPropertyType.commercial': return 'Biashara';
-			case 'enums.landPropertyType.mixedDevelopment': return 'Maendeleo Mchanganyiko';
-			case 'enums.landPropertyType.others': return 'Nyingine';
-			case 'enums.minimumRentalPeriod.sixMonths': return 'Miezi 6';
-			case 'enums.minimumRentalPeriod.oneYear': return 'Mwaka 1';
-			case 'enums.minimumRentalPeriod.oneAndHalfYears': return 'Miaka 1.5';
-			case 'enums.minimumRentalPeriod.twoYears': return 'Miaka 2';
-			case 'enums.minimumRentalPeriod.twoAndHalfYears': return 'Miaka 2.5';
-			case 'enums.dropdownDateFilter.daily': return 'Kila Siku';
-			case 'enums.dropdownDateFilter.weekly': return 'Kila Wiki';
-			case 'enums.dropdownDateFilter.monthly': return 'Kila Mwezi';
-			case 'enums.dropdownDateFilter.yearly': return 'Kila Mwaka';
-			case 'enums.dropdownDateFilter.custom': return 'Maalum';
-			case 'enums.bungalowType.modern': return 'Ya Kisasa';
-			case 'enums.bungalowType.cottage': return 'Kijumba';
-			case 'enums.bungalowType.luxury': return 'Anasa';
-			case 'enums.bungalowType.ecoSmart': return 'Eco / Smart';
-			case 'enums.bungalowType.beachSide': return 'Kando ya Pwani';
-			case 'enums.bungalowType.others': return 'Nyingine';
-			default: return null;
-		}
+		return switch (path) {
+			'common.profile' => 'Profaili',
+			'common.language' => 'Lugha',
+			'common.subscriptionPlan' => 'Mpango wa Usajili',
+			'common.contactUs' => 'Wasiliana Nasi',
+			'common.termsAndConditions' => 'Masharti & Vigezo',
+			'common.aboutUs' => 'Kuhusu Sisi',
+			'common.logout' => 'Toka',
+			'common.editProfile' => 'Hariri Profaili',
+			'common.fullName' => 'Jina Kamili',
+			'common.email' => 'Barua Pepe',
+			'common.mobileNumber' => 'Namba ya Simu',
+			'common.address' => 'Anwani',
+			'common.postalCode' => 'Msimbo wa Posta',
+			'common.city' => 'Jiji',
+			'common.country' => 'Nchi',
+			'common.state' => 'Jimbo/Mkoa',
+			'common.password' => 'Nenosiri',
+			'common.forgotPassword' => 'Umesahau nenosiri',
+			'common.tenant' => 'Mpangaji',
+			'common.landlord' => 'Mwenye Nyumba',
+			'common.cancelRenting' => 'Batilisha Ukodishaji',
+			'common.startDate' => 'Tarehe ya Kuanza',
+			'common.endDate' => 'Tarehe ya Kuisha',
+			'common.fromDate' => 'Kutoka Tarehe',
+			'common.toDate' => 'Hadi Tarehe',
+			'common.online' => 'Mtandaoni',
+			'common.bankList' => 'Orodha ya Benki',
+			'common.withdrawMethod' => 'Njia ya Kutoa Pesa',
+			'common.uploadPaymentReceipt' => 'Pakia Stakabadhi ya Malipo',
+			'common.offlinePaymentNote' => ({required InlineSpanBuilder note, required InlineSpanBuilder duraion}) => TextSpan(children: [ const TextSpan(text: 'Kumbuka: '), note('Malipo yanahitaji idhini ya kibinafsi na msimamizi ndani ya'), const TextSpan(text: ' '), duraion('masaa 24~48.'), ]), 
+			'common.reviews' => 'Tathmini',
+			'common.description' => 'Maelezo',
+			'common.about' => 'Kuhusu',
+			'common.propertyTypes' => 'Aina za Mali',
+			'common.features' => 'Vipengele',
+			'common.floorPlans' => 'Ramani za Ghorofa',
+			'common.buildingDetails' => 'Maelezo ya Jengo',
+			'common.buildingName' => 'Jina la Jengo',
+			'common.propertyAddress' => 'Anwani ya Mali',
+			'common.completionYear' => 'Mwaka wa Kukamilika',
+			'common.lotNumber' => 'Namba ya Kiwanja',
+			'common.residentialType' => 'Aina ya Makazi',
+			'common.furnishings' => 'Samani',
+			'common.floorRange' => 'Kiwango cha Ghorofa',
+			'common.bedrooms' => 'Vyumba vya Kulala',
+			'common.bathrooms' => 'Bafu',
+			'common.propertySize' => 'Ukubwa wa Mali',
+			'common.rentalPeriod' => 'Kipindi cha Kodi',
+			'common.securityDeposit' => 'Amana ya Usalama',
+			'common.utilityBill' => 'Bili ya Huduma',
+			'common.facilities' => 'Vifaa',
+			'common.amenities' => 'Huduma',
+			'common.expiringReason' => 'Sababu ya Kuisha Muda',
+			'common.tenantDetails' => 'Maelezo ya Mpangaji',
+			'common.typeOfTenant' => 'Aina ya Mpangaji',
+			'common.tenantName' => 'Jina la Mpangaji',
+			'common.nidPassport' => 'NID/Pasipoti',
+			'common.nidPassportId' => '${_root.common.nidPassport} ID',
+			'common.tenantId' => 'Kitambulisho cha Mpangaji',
+			'common.dateOfBirth' => 'Tarehe ya Kuzaliwa',
+			'common.gender' => 'Jinsia',
+			'common.nominee' => 'Mteule',
+			'common.name' => 'Jina',
+			'common.optional' => 'Si lazima',
+			'common.nomineeName' => '${_root.common.nominee} ${_root.common.name}',
+			'common.nomineeEmail' => '${_root.common.nominee} ${_root.common.email}',
+			'common.nomineeMobile.short' => '${_root.common.nominee} Namba ya Simu ya Mkononi (Mo. No.)',
+			'common.nomineeMobile.full' => '${_root.common.nominee} ${_root.common.mobileNumber}',
+			'common.emergencyContact' => 'Mawasiliano ya Dharura',
+			'common.relation' => 'Uhusiano',
+			'common.relationWith' => '${_root.common.relation} Na',
+			'common.relationWithYou' => '${_root.common.relationWith} Wewe',
+			'common.company' => 'Kampuni',
+			'common.companyName' => '${_root.common.company} ${_root.common.name}',
+			'common.companySSMNo' => '${_root.common.company} Namba ya SSM',
+			'common.workplace' => 'Mahali pa Kazi',
+			'common.officePhoneNo' => 'Namba ya Simu ya Ofisi',
+			'common.officeMobileNo' => 'Ofisi ${_root.common.mobileNumber}',
+			'common.vehicle' => 'Gari',
+			'common.vehiclesInfo.plain' => 'Maelezo ya Magari',
+			'common.vehiclesInfo.optional' => 'Maelezo ya Magari (${_root.common.optional})',
+			'common.vehiclesType' => '${_root.common.vehicle} Aina',
+			'common.vehicleRegistrationNo.normal' => 'Namba ya Usajili wa Gari',
+			'common.vehicleRegistrationNo.short' => 'Namba ya Usajili',
+			'common.vehicleRegistrationNo.alt' => 'Namba ya Bamba',
+			'common.vehicleBrand' => '${_root.common.vehicle} Chapa',
+			'common.rentProperty' => 'Kodisha Mali',
+			'common.propertyDetails' => 'Maelezo ya Mali',
+			'common.propertyId' => 'Kitambulisho cha Mali',
+			'common.propertyType' => 'Aina ya Mali',
+			'common.propertyName' => 'Jina la Mali',
+			'common.paymentDetails' => 'Maelezo ya Malipo',
+			'common.monthlyRent' => 'Kodi ya Mwezi',
+			'common.thisMonthPayment' => 'Malipo ya Mwezi Huu',
+			'common.totalPaidRent' => 'Jumla ya Kodi Iliyolipwa',
+			'common.dueRent' => 'Kodi Inayodaiwa',
+			'common.rentStartDate' => 'Kodi ${_root.common.startDate}',
+			'common.rentEndDate' => 'Kodi ${_root.common.endDate}',
+			'common.status' => 'Hali',
+			'common.rentAgreementPdf' => 'Mkataba wa Kodi (PDF)',
+			'common.noFile' => 'Hakuna Faili',
+			'common.tenantImageOp' => 'Picha ya Mpangaji ${_root.common.optional}',
+			'common.addNewVechicle' => 'Ongeza Magari Mapya',
+			'common.uploadNidPassport' => 'Pakia NID/Pasipoti',
+			'common.nidPassportUploadNote' => 'Aina ya faili ya picha pekee ndiyo itakubalika. Kiwango cha faili hadi MB 2.5.',
+			'common.search' => 'Tafuta',
+			'common.sortBy' => 'Panga Kwa',
+			'common.subscription' => 'Usajili',
+			'common.downloading' => 'Inapakua...',
+			'common.downloadSuccess' => 'Faili imepakuliwa kwa ufanisi!',
+			'common.addPropertyBannerTitle' => 'Unatafuta Kukodisha Mali Yako?',
+			'common.application' => 'Maombi',
+			'common.tenantHasPaidDeposit' => 'Mpangaji amelipa amana.',
+			'common.askProcessingRentApplication' => 'Una uhakika wa kushughulikia ombi hili la kukodisha mali?',
+			'common.dateAndTime' => 'Tarehe na Saa',
+			'common.applicationDetails' => 'Maelezo ya Maombi',
+			'common.depositStatus' => 'Hali ya Amana',
+			'common.uploadRentAgreement' => 'Pakia Mkataba wa Kodi',
+			'common.uploadFilePDF' => 'Pakia Faili (PDF)',
+			'common.askSelectRentAgreement' => 'Tafadhali chagua faili ya hati ya mkataba.',
+			'common.landlordRentAgreementPDF' => 'Mkataba wa Kodi wa Mwenye Nyumba (PDF)',
+			'common.tenantRentAgreementPDF' => 'Mkataba wa Kodi wa Mpangaji (PDF)',
+			'common.landlordApplicationApproveNote' => ({required InlineSpanBuilder note}) => TextSpan(children: [ const TextSpan(text: 'Kumbuka: '), note('Idhinisha ombi tu baada ya mpangaji kufanya malipo ya amana.'), ]), 
+			'common.reasonOfRejection' => 'Sababu ya Kukataliwa',
+			'common.youveRejectedThisApplication' => 'Umekataa ombi hili',
+			'common.landlordDetails' => 'Maelezo ya Mwenye Nyumba',
+			'common.landlordName' => 'Jina la Mwenye Nyumba',
+			'common.downloadRentAgreement' => 'Pakua Mkataba wa Kodi',
+			'common.acceptTermsConditions' => ({required InlineSpanBuilder toc}) => TextSpan(children: [ const TextSpan(text: 'Kubali '), toc('Masharti & Vigezo'), ]), 
+			'common.tenantAgreementSignNote1' => ({required InlineSpanBuilder note}) => TextSpan(children: [ const TextSpan(text: 'Kumbuka: '), note('Tafadhali pakua na usome mkataba. Tafadhali tuma mkataba uliosainiwa kwa mwenye nyumba kupitia WhatsApp au barua pepe.'), ]), 
+			'common.tenantAgreementSignNote2' => ({required InlineSpanBuilder note}) => TextSpan(children: [ const TextSpan(text: 'Kumbuka: '), note('Mwenye nyumba anaidhinisha ombi, wakati mpangaji anapolipwa usalama, bili ya huduma, na malipo ya kodi ya mwezi mmoja mapema.'), ]), 
+			'common.completeRentAgreementPdf' => ({required InlineSpanBuilder complete}) => TextSpan(children: [ const TextSpan(text: 'Mkataba wa Kodi (PDF) '), complete('Mkataba Kamili'), ]), 
+			'common.tenantApplicationDepositNote' => ({required InlineSpanBuilder note}) => TextSpan(children: [ const TextSpan(text: 'Kumbuka : '), note('Mwenye nyumba anaidhinisha ombi, wakati mpangaji anapolipwa usalama, bili ya huduma, na malipo ya kodi ya mwezi mmoja mapema.'), ]), 
+			'common.whatsapp' => 'Whatsapp',
+			'common.applicationList' => 'Orodha ya Maombi',
+			'common.viewDetails' => 'Angalia Maelezo',
+			'common.searchHint' => '${_root.common.search}...',
+			'common.home' => 'Nyumbani',
+			'common.dashboard' => 'Dashibodi',
+			'common.tenants' => 'Wapangaji',
+			'common.maintenance' => 'Matengenezo',
+			'common.maintenanceList' => 'Orodha ya Matengenezo',
+			'common.maintenanceReport' => 'Ripoti ya Matengenezo',
+			'common.labor' => 'Kazi',
+			'common.applications' => 'Maombi',
+			'common.rentInvitation' => 'Mwaliko wa Kodi',
+			'common.payment' => 'Malipo',
+			'common.rentPayment' => 'Malipo ya Kodi',
+			'common.depositUtilityPayment' => 'Amana & Malipo ya Huduma',
+			'common.refundRequest' => 'Ombi la Marejesho',
+			'common.withdrawRequest' => 'Ombi la Kutoa Pesa',
+			'common.myProperty' => 'Mali Yangu',
+			'common.myRent' => 'Kodi Yangu',
+			'common.wishlist' => 'Orodha ya Matamanio',
+			'common.properties' => 'Mali',
+			'common.allProperties' => 'Mali Zote',
+			'common.totalPropery' => 'Jumla ya Mali',
+			'common.occupied' => 'Imekaliwa',
+			'common.vacant' => 'Wazi',
+			'common.accounting' => 'Uhasibu',
+			'common.totalIncome' => 'Jumla ya Mapato',
+			'common.totalExpense' => 'Jumla ya Gharama',
+			'common.currentBalance' => 'Salio la Sasa',
+			'common.totalWithdrawal' => 'Jumla (Kutoa Pesa)',
+			'common.totalProperties' => 'Jumla ya Mali',
+			'common.totalTenant' => 'Jumla ya Mpangaji',
+			'common.totalRentPaid' => 'Jumla ya Kodi Iliyolipwa',
+			'common.totalRentDue' => 'Jumla ya Kodi Inayodaiwa',
+			'common.totalApplication' => 'Jumla ya Maombi',
+			'common.pendingApplication' => 'Maombi Yanayosubiri',
+			'common.processingApplication' => 'Maombi Yanayoshughulikiwa',
+			'common.approveApplication' => 'Idhinisha Maombi',
+			'common.rejectApplication' => 'Kataa Maombi',
+			'common.maintenanceCost' => 'Gharama ya Matengenezo',
+			'common.transactionSummary' => 'Muhtasari wa Muamala',
+			'common.maintenanceRequest' => 'Ombi la Matengenezo',
+			'common.notifications' => 'Arifa',
+			'common.myProperties' => 'Mali Zangu',
+			'common.recommendationProperties' => 'Mali Zinazopendekezwa',
+			'common.laborList' => 'Orodha ya Kazi',
+			'common.addLabor' => 'Ongeza Kazi',
+			'common.laborDetails' => 'Maelezo ya Kazi',
+			'common.laborSalary' => 'Mshahara wa Kazi',
+			'common.editLabor' => 'Hariri Kazi',
+			'common.addNewLabor' => 'Ongeza Kazi Mpya',
+			'common.enterAmount' => 'Weka Kiasi',
+			'common.maintenanceDetails' => 'Maelezo ya Matengenezo',
+			'common.laborName' => 'Jina la Kazi',
+			'common.comment' => 'Maoni',
+			'common.image' => 'Picha',
+			'common.complete' => 'Kamilisha',
+			'common.details' => 'Maelezo',
+			'common.title' => 'Kichwa',
+			'common.date' => 'Tarehe',
+			'common.reason' => 'Sababu',
+			'common.edit' => 'Hariri',
+			'common.property' => 'Mali',
+			'common.completeYourProfile' => 'Kamilisha Profaili Yako',
+			'common.profileImage' => 'Picha ya Profaili',
+			'common.imagePickHint' => 'Picha ya JPEG & PNG pekee yenye ukubwa wa juu wa pikseli 120x120.',
+			'common.invoiceId' => 'Kitambulisho cha Ankara',
+			'common.depositAmount' => 'Kiasi cha Amana',
+			'common.landlordPhone' => 'Simu ya Mwenye Nyumba',
+			'common.rentalAdvance' => 'Kodi (Mapema)',
+			'common.totalAmount' => 'Jumla ya Kiasi',
+			'common.rentAmount' => 'Kiasi cha Kodi',
+			'common.adminCharge' => 'Malipo ya Utawala',
+			'common.editAccount' => 'Hariri Akaunti',
+			'common.addNewAccount' => 'Ongeza Akaunti Mpya',
+			'common.transactionId' => 'Kitambulisho cha Muamala',
+			'common.transactionType' => 'Aina ya Muamala',
+			'common.requestDate' => 'Tarehe ya Ombi',
+			'common.amount' => 'Kiasi',
+			'common.fee' => 'Ada',
+			'common.paymentStatus' => 'Hali ya Malipo',
+			'common.generatedTime' => 'Wakati Uliotolewa',
+			'common.systemGeneratedReportHint' => ({required InlineSpan appName}) => TextSpan(children: [ const TextSpan(text: 'Hii ni ripoti iliyotolewa na mfumo wa '), appName, ]), 
+			'common.withdrawHistory' => 'Historia ya Kutoa Pesa',
+			'common.history' => 'Historia',
+			'common.withdrawAmount' => 'Kiasi cha Kutoa Pesa',
+			'common.availableBalance' => 'Salio Lililopo',
+			'common.withdrawCharge' => 'Malipo ya Kutoa Pesa',
+			'common.paymentMethod' => 'Njia ya Malipo',
+			'common.requestSendSuccess' => 'Ombi limetumwa kwa ufanisi!',
+			'common.paymentReceiptSubmitSuccess' => 'Stakabadhi ya malipo imewasilishwa kwa ufanisi.',
+			'common.refundReason' => 'Sababu ya Marejesho',
+			'common.note' => 'Kumbuka',
+			'common.refundReceiveSuccess' => 'Marejesho yamepokelewa kwa ufanisi.',
+			'common.downloadPaymentReceipt' => 'Pakua Stakabadhi ya Malipo',
+			'common.invoice' => 'Ankara',
+			'common.selectPropertyToSeeInvoice' => 'Chagua mali ili kuona namba ya ankara...',
+			'common.bankAccName' => 'Jina la Akaunti ya Benki',
+			'common.bankName' => 'Jina la Benki',
+			'common.bankAccNum' => 'Namba ya Akaunti ya Benki',
+			'common.thankYou' => 'Asante!',
+			'common.basicInfo' => 'Taarifa za Msingi',
+			'common.descriptionPricing' => 'Maelezo & Bei',
+			'common.contact' => 'Mawasiliano',
+			'common.photos' => 'Picha',
+			'common.successfullySubmitted' => 'Imewasilishwa kwa ufanisi!',
+			'common.editProperty' => 'Hariri Mali',
+			'common.addNewProperty' => 'Ongeza Mali Mpya',
+			'common.propertyManageRequestSuccess' => 'Tangazo lako limewasilishwa kwa ajili ya ukaguzi.',
+			'common.postAnotherProperty' => 'Tuma Mali Nyingine',
+			'common.browseYourProperty' => 'Vinjari Mali Yako',
+			'common.stepIndicator' => ({required InlineSpan step, required InlineSpan totalSteps}) => TextSpan(children: [ const TextSpan(text: 'Hatua '), step, const TextSpan(text: ' kati ya '), totalSteps, ]), 
+			'common.whatWouldYouLikeToPost' => 'Ungependa Kutuma Nini?',
+			'common.category' => 'Kategoria',
+			'common.invalidCategory' => 'Kategoria Batili',
+			'common.unitNumber' => 'Namba ya Sehemu',
+			'common.sqft' => 'sq.ft.',
+			'common.propertySizeMustBeGreaterThan0' => 'Ukubwa wa mali unapaswa kuwa mkubwa kuliko sifuri',
+			'common.whatAreTheFacility' => 'Ni vifaa gani vipo?',
+			'common.whatAreTheAmenity' => 'Ni huduma gani zipo?',
+			'common.parkingLot' => 'Eneo la Kuegesha Magari',
+			'common.houseType' => 'Aina ya Nyumba',
+			'common.value' => 'Thamani',
+			'common.unitLotSize' => 'Ukubwa wa Sehemu / Kiwanja',
+			'common.landSize' => 'Ukubwa wa Ardhi',
+			'common.acres' => 'ekari',
+			'common.roomSize' => 'Ukubwa wa Chumba',
+			'common.askTenantPreference' => 'Upendeleo wako wa mpangaji ni upi?',
+			'common.couple' => 'Wanandoa',
+			'common.describeTheProperty' => ({required String propertyType}) => 'Elezea ${propertyType}',
+			'common.adTitle' => 'Kichwa cha Tangazo',
+			'common.minimumRentalPeriod' => 'Kipindi cha Chini cha Kodi',
+			'common.whatsappNumber' => '${_root.common.whatsapp} Namba',
+			'common.hideOrDisplayEmail' => 'Ficha au onyesha anwani ya barua pepe',
+			'common.thankYouForPostingProperty' => ({required String appName}) => 'Asante kwa kutuma kwenye ${appName}!',
+			'common.propertyList' => 'Orodha ya Mali',
+			'common.newInviteRent' => 'Mwaliko Mpya wa Kodi',
+			'common.rentAgreement' => 'Mkataba wa Kodi',
+			'common.rentDetails' => 'Maelezo ya Kodi',
+			'common.landlordRentInvitationPendingNote' => ({required InlineSpanBuilder note}) => TextSpan(children: [ const TextSpan(text: 'Kumbuka: '), note('Tafadhali subiri mpangaji akubali mwaliko.'), ]), 
+			'common.rent' => 'Kodi',
+			'common.editTenant' => 'Hariri Mpangaji',
+			'common.addNewTenant' => 'Ongeza Mpangaji Mpya',
+			'common.shareInstallLink' => 'Shiriki Kiungo cha Kusakinisha',
+			'common.tenantList' => 'Orodha ya Wapangaji',
+			'common.editMaintenanceRequest' => 'Hariri Ombi la Matengenezo',
+			'common.addNewMaintenance' => 'Ongeza Matengenezo Mapya',
+			'common.landlordId' => 'Kitambulisho cha Mwenye Nyumba',
+			'common.tenantAgrementUnderReviewNote' => ({required InlineSpanBuilder note}) => TextSpan(children: [ const TextSpan(text: 'Kumbuka '), note('Mkataba wako unakaguliwa. Tafadhali subiri hadi mwenye nyumba aruhusu kodi yako.'), ]), 
+			'common.editReview' => 'Hariri Tathmini',
+			'common.writeAReview' => 'Andika tathmini',
+			'common.selectRating' => 'Chagua Ukadiriaji',
+			'common.enterYourOpinion' => 'Weka Maoni Yako',
+			'common.askToEnterReviewMsg' => 'Tafadhali weka ujumbe wa tathmini',
+			'common.pressBackAgainToExit' => 'Bonyeza tena kurudi nyuma ili kutoka.',
+			'common.selectPaymentMethod' => 'Chagua Njia ya Malipo',
+			'common.filter' => 'Chuja',
+			'common.perMonth' => '/Mwezi 1',
+			'common.searchHintWithAppName' => ({required String appName}) => 'Tafuta chochote katika ${appName}...',
+			'common.propertyInfo' => 'Taarifa za Mali',
+			'common.units' => 'Sehemu',
+			'common.depositPeriod' => 'Kipindi cha Amana',
+			'common.facilitiesList' => 'Orodha ya Vifaa',
+			'common.facility' => 'Kifaa',
+			'common.amenity' => 'Huduma',
+			'common.amenitiesList' => 'Orodha ya Huduma',
+			'common.addNewFacility' => 'Ongeza Kifaa Kipya',
+			'common.editFacility' => 'Hariri Kifaa',
+			'common.facilityName' => 'Jina la Kifaa',
+			'common.amenityName' => 'Jina la Huduma',
+			'common.addNewAmenity' => 'Ongeza Huduma Mpya',
+			'common.editAmenity' => 'Hariri Huduma',
+			'common.family' => 'Familia',
+			'common.lateFee' => 'Ada ya Kuchelewa',
+			'common.lateFeeAfterDays' => '${_root.common.lateFee} Baada ya (Siku)',
+			'common.propertyPricing' => ({required String propertyType}) => 'Bei ya ${propertyType}',
+			'common.thankYouSoMuchYouHaveJustPublishedYourProperty' => 'Asante sana umemaliza kuchapisha mali yako',
+			'common.titleAndDescription' => 'Kichwa na Maelezo',
+			'common.rentPricing' => 'Bei ya Kodi',
+			'common.step' => 'Hatua',
+			'common.of' => 'KATI YA',
+			'common.pricing' => 'Bei',
+			'common.sameRentForAllUnit' => 'Kodi sawa kwa sehemu zote',
+			'common.unit' => 'sehemu',
+			'common.pleaseSelectAnUnitFirst' => 'Tafadhali chagua sehemu kwanza.',
+			'common.saleAmount' => 'Kiasi cha Uuzaji',
+			'common.selectCategory' => 'Chagua Kategoria',
+			'common.pleaseSelectACategory' => 'Tafadhali chagua kategoria',
+			'common.pleaseEnterAdTitle' => 'Tafadhali weka kichwa cha tangazo',
+			'common.addCoverPhoto' => 'Ongeza Picha ya Jalada',
+			'common.findAProperty' => 'Tafuta mali',
+			'common.categories' => 'Kategoria',
+			'common.recmmendedProperties' => 'Mali Zinazopendekezwa',
+			'common.recentSearch' => 'Utafutaji wa Hivi Karibuni',
+			'common.pleaseEnterYourAccountNumber' => 'Tafadhali weka namba ya akaunti yako.',
+			'common.pleaseSelectALanguageToContinue' => 'Tafadhali chagua lugha ili kuendelea.',
+			'common.subscribe' => 'Jisajili',
+			'common.noFacilitiesFound' => 'Hakuna vifaa vilivyopatikana!',
+			'common.invalidLaborDetailsPleaseTryAgain' => 'Maelezo ya kazi si sahihi, tafadhali jaribu tena',
+			'common.maintenanceWork' => 'Kazi ya matengenezo',
+			'common.selectLabor' => 'Chagua Kazi',
+			'common.enterMaintenanceCost' => 'Weka gharama ya matengenezo',
+			'common.pleaseEnterMaintenanceCost' => 'Tafadhali weka gharama ya matengenezo',
+			'common.writeComment' => 'Andika maoni',
+			'common.maintenancePending' => 'Matengenezo Yanayosubiri',
+			'common.yourEarnings' => 'Mapato Yako',
+			'common.totalPaid' => 'Jumla Iliyolipwa',
+			'common.linkANewBankAccount' => 'Unganisha akaunti mpya ya benki',
+			'common.payoutRequest' => 'Ombi la Malipo',
+			'exceptions.somethingWentWrong' => 'Kuna kitu kimekosea, tafadhali jaribu tena',
+			'exceptions.noNidPassport' => 'Hakuna picha ya NID/Pasipoti iliyotolewa.',
+			'exceptions.noRentPropertyFound' => 'Hakuna mali ya kukodi iliyopatikana kwa mpangaji huyu.',
+			'exceptions.noPropertyFoundWithKeyWord' => 'Hakuna mali iliyopatikana!\nTafadhali jaribu na maneno tofauti',
+			'exceptions.noSubscriptionFoundRefreshPage' => 'Hakuna mpango wa usajili uliopatikana!\nTafadhali onyesha upya ukurasa na ujaribu tena.',
+			'exceptions.invalidApiDataRefreshPage' => ({required String dataType}) => 'Maelezo ya ${dataType} si sahihi! Tafadhali onyesha upya ukurasa na ujaribu tena.',
+			'exceptions.invalidDownloadUrl' => 'Kiungo cha kupakua si sahihi!',
+			'exceptions.failedToSaveFile' => ({required String error}) => 'Imeshindwa kuhifadhi faili! ${error}',
+			'exceptions.errorOpeningFile' => ({required String error}) => 'Kuna kosa katika kufungua faili! ${error}',
+			'exceptions.noVehicleInfoProvided' => 'Hakuna taarifa za gari zilizotolewa.',
+			'exceptions.yourApplicationRejected' => 'Ombi Lako limekataliwa',
+			'exceptions.noApplicationFoundHint.template' => ({required String subject}) => 'Hakuna ombi lililopatikana!\n${subject} itaonyeshwa hapa itakapopatikana.',
+			'exceptions.noApplicationFoundHint.subjects.tenant' => 'Ombi lako',
+			'exceptions.noApplicationFoundHint.subjects.landlord' => 'Ombi la mpangaji',
+			'exceptions.noPropertyFoundHint.landlordHome' => 'Hakuna mali iliyopatikana!\nTafadhali jaribu kuongeza mali ili kuona hapa.',
+			'exceptions.noPropertyFoundHint.tenantRecommended' => 'Hakuna Mali Zilizopendekezwa zilizopatikana\nTafadhali jaribu tena baadaye.',
+			'exceptions.noPropertyFoundHint.tenantAllProperty' => 'Mali hazipatikani\nTafadhali jaribu tena baadaye.',
+			'exceptions.noImageProvided' => 'Hakuna Picha Iliyotolewa',
+			'exceptions.noStatusMaintenantFound.landlord' => ({required Object status}) => 'Hakuna matengenezo ya ${status} yaliyopatikana.',
+			'exceptions.noStatusMaintenantFound.tenant' => 'Hakuna matengenezo yaliyopatikana! Unaweza kuunda ombi la matengenezo ili kuona hapa.',
+			'exceptions.noDepositFound' => 'Hakuna amana ya usalama iliyopatikana!\nUnaweza kuona amana za usalama zitakapopatikana',
+			'exceptions.noRentPaymentFound' => 'Hakuna malipo ya kodi yaliyopatikana!\nUnaweza kuona malipo ya kodi yanapopatikana',
+			'exceptions.transactionSummaryApiException' => 'Imeshindwa kupata muhtasari wa muamala.',
+			'exceptions.noWithdrawRequestFound' => 'Hakuna ombi lililopatikana!\nTafadhali jaribu kuunda ombi la kutoa pesa ili kuona hapa.',
+			'exceptions.withdrawRequestNotApproved' => 'Ombi hili la kutoa pesa halijaidhinishwa!.',
+			'exceptions.nonZeroError' => 'Tafadhali weka kiasi halali zaidi ya sifuri.',
+			'exceptions.minAmountError' => ({required String minValue}) => 'Kiasi lazima kiwe angalau ${minValue}.',
+			'exceptions.maxAmountError' => ({required String maxValue}) => 'Kiasi lazima kisizidi ${maxValue}.',
+			'exceptions.selectPaymentMethodHint' => 'Tafadhali chagua njia ya malipo kwanza.',
+			'exceptions.noStatusRefundReqFound.landlord' => ({required Object status}) => 'Hakuna ombi la marejesho ya ${status} lililopatikana!\nUnaweza kuona ombi la marejesho hapa litakapopatikana.',
+			'exceptions.noStatusRefundReqFound.tenant' => 'Hakuna ombi la marejesho lililopatikana!\nUnaweza kuunda ombi la marejesho ili kuona hapa.',
+			'exceptions.refundRequestHint.inTenantList' => 'Mpangaji ataidhinisha marejesho atakapopata pesa kurudi',
+			'exceptions.refundRequestHint.tenantReqSuccess' => 'Tutakagua ombi la Marejesho & kulidhinisha ndani ya masaa 24.',
+			'exceptions.oneToTenRequiredField' => ({required String value}) => 'Tafadhali chagua idadi ya ${value}',
+			'exceptions.invalidDateRange' => 'Kiwango cha tarehe si sahihi.',
+			'exceptions.valueMustBeGreaterThanZero' => ({required String value}) => '${value} lazima iwe kubwa kuliko sifuri.',
+			'exceptions.editProperty.rentalChange' => 'Mali ya kukodisha inabadilika. Lazima iwe halali (inayofaa) kwa malipo ya kodi ya mwezi ujao tu.',
+			'exceptions.editProperty.deleteOnRent' => 'Mali yako tayari imekodiwa na mpangaji. Haiwezi kufutwa hadi umwondoe mpangaji kwanza',
+			'exceptions.editProperty.alreayRented' => 'Mali hii tayari imekodiwa. Tafadhali jaribu tena baadaye.\nAu unaweza kuwasiliana na mwenye nyumba kwa maelezo zaidi.',
+			'exceptions.rentInvitation.landlordNoRentInvitation' => 'Hakuna mwaliko wa kodi uliopatikana!\nTafadhali jaribu kuunda mwaliko wa kodi ili kuona hapa.',
+			'exceptions.rentInvitation.tenantNoRentInvitation' => 'Hakuna mwaliko wa kodi uliopatikana!\nUnaweza kuona mwaliko wa kodi hapa utakapopatikana.',
+			'exceptions.notenantFoundList' => 'Hakuna wapangaji!\nTafadhali jaribu kuongeza mpangaji ili kuona hapa.',
+			'exceptions.noFeaturesProvided' => 'Hakuna vipengele vilivyotolewa.',
+			'exceptions.noNotificationFound' => 'Hakuna arifa inayopatikana.\nUnaweza kuona arifa yako hapa itakapopatikana.',
+			'exceptions.noFacilitiesFound' => 'Hakuna vifaa vilivyopatikana.',
+			'exceptions.noAmenitiesFound' => 'Hakuna huduma zilizopatikana!',
+			'exceptions.noLaborFound' => 'Hakuna kazi iliyopatikana\nTafadhali jaribu tena baadaye.',
+			'exceptions.areYouSureYouWantToRemoveThisUnit' => 'Una uhakika unataka kuondoa sehemu hii?',
+			'prompt.logout.title' => _root.common.logout,
+			'prompt.logout.message' => 'Una uhakika wa kutoka?',
+			'prompt.application.rejectTitle' => 'Kwa nini unakataa ombi hili?',
+			'prompt.application.applicationSent.successfully' => 'Ombi limetumwa kwa ufanisi!',
+			'prompt.application.applicationSent.sucessDescription' => 'Unaweza kuona ombi hili katika orodha yako ya maombi',
+			'prompt.labor.delete.title' => 'Futa Kazi?',
+			'prompt.labor.delete.description' => 'Una uhakika wa kufuta kazi hii?',
+			'prompt.maintenanceRequest.rejectTitle' => 'Kwa nini ombi hili linakataliwa?',
+			'prompt.maintenanceRequest.processTitle' => 'Una uhakika wa Kushughulikia ombi hili la Matengenezo?',
+			'prompt.maintenanceRequest.completeTitle' => 'Kazi imekamilika?',
+			'prompt.withdrawMethod.deleteTitle' => 'Futa Njia ya Kutoa Pesa?',
+			'prompt.withdrawMethod.deleteDescription' => 'Una uhakika wa kufuta njia hii ya kutoa pesa?',
+			'prompt.unsavedChanges.title' => 'Una uhakika wa kurudi nyuma?',
+			'prompt.unsavedChanges.message' => 'Sehemu ambazo zimebadilishwa hazitahifadhiwa!',
+			'prompt.property.delete.title' => 'Futa Mali?',
+			'prompt.property.delete.message' => 'Una uhakika wa kufuta mali hii?',
+			'prompt.rentInvitation.landlordApprove.title' => 'Una uhakika wa kuidhinisha kodi hii?',
+			'prompt.rentInvitation.landlordApprove.description' => 'Hakikisha umepitia mkataba uliosainiwa na mpangaji.',
+			'prompt.rentInvitation.tenantAccept.title' => 'Una uhakika wa kukubali mwaliko huu?',
+			'prompt.rentInvitation.tenantAccept.description' => 'Hakikisha umepakua faili ya mkataba ya pdf!',
+			'prompt.sessionExpired.title' => 'Kikao kimeisha muda wake',
+			'prompt.sessionExpired.message' => 'Kikao chako kimeisha muda wake. Tafadhali ingia tena',
+			'prompt.sessionExpired.action' => 'Ingia',
+			'prompt.noInternet.title' => 'Hakuna Muunganisho wa Mtandao',
+			'prompt.noInternet.message' => 'Tafadhali angalia muunganisho wako wa Wi-Fi au mtandao wa simu na ujaribu tena',
+			'prompt.noInternet.action' => 'Jaribu Tena',
+			'prompt.permissionHandler.title' => 'Ruhusa inahitajika!',
+			'prompt.permissionHandler.message' => 'Unahitaji kutoa ruhusa katika mipangilio ya programu. Ungependa kufungua mipangilio sasa?',
+			'prompt.imagePicker.title' => 'Chagua Chaguo',
+			'prompt.imagePicker.gallery' => 'Matunzio',
+			'prompt.imagePicker.camera' => 'Kamera',
+			'prompt.verificationDialog.title' => 'Thibitisha Barua Pepe Yako',
+			'prompt.verificationDialog.message' => 'Tumetuma barua pepe ya msimbo wa uthibitisho',
+			'prompt.verificationDialog.messageWithEmail' => ({required String? email}) => '${_root.prompt.verificationDialog.message} kwa ${email}',
+			'prompt.notification.clearTitle' => 'Futa arifa?',
+			'prompt.notification.clearMessage' => 'Una uhakika wa kufuta arifa zote?',
+			'prompt.genericDeletePrompt.title' => ({required String item}) => 'Je, unataka kufuta ${item} hii',
+			'prompt.subscriptionModal.title' => 'Usajili umeisha muda!',
+			'prompt.subscriptionModal.message' => 'Tafadhali jisajili ili kuendelea.',
+			'form.fullName.label' => _root.common.fullName,
+			'form.fullName.hint' => 'Weka ${_root.common.fullName}',
+			'form.fullName.errors.required' => 'Tafadhali weka ${_root.common.fullName} yako',
+			'form.email.label' => _root.common.email,
+			'form.email.hint' => 'Weka ${_root.common.email} yako',
+			'form.email.errors.required' => 'Tafadhali weka anwani yako ya ${_root.common.email}',
+			'form.email.errors.invalid' => '⦸ Barua Pepe Si Sahihi, Tafadhali Jaribu Tena',
+			'form.password.label' => _root.common.password,
+			'form.password.hint' => '* * * * * * * *',
+			'form.password.errors.required' => 'Tafadhali weka ${_root.common.password} yako',
+			'form.password.errors.minLength' => ({required Object count}) => 'Nenosiri lazima liwe na angalau herufi ${count}!',
+			'form.confirmPassword.label' => 'Thibitisha ${_root.common.password}',
+			'form.confirmPassword.hint' => '* * * * * * * *',
+			'form.confirmPassword.errors.required' => 'Tafadhali weka ${_root.common.password} yako',
+			'form.confirmPassword.errors.notMatched' => 'Thibitisha nenosiri hailingani!',
+			'form.mobileNumber.label' => _root.common.mobileNumber,
+			'form.mobileNumber.hint' => '(+60) 555-0123',
+			'form.mobileNumber.errors.required' => 'Tafadhali weka ${_root.common.mobileNumber} yako',
+			'form.address1.label' => '${_root.common.address} 1',
+			'form.address1.hint' => 'Namba ya nyumba na jina la barabara',
+			'form.address1.errors.required' => 'Tafadhali weka ${_root.form.address1.label} yako',
+			'form.address2.label' => '${_root.common.address} 2',
+			'form.address2.hint' => 'Ghorofa, seti, kitengo, n.k.',
+			'form.address2.errors.required' => 'Tafadhali weka ${_root.form.address2.label} yako',
+			'form.postalCode.label' => _root.common.postalCode,
+			'form.postalCode.hint' => 'Weka ${_root.common.postalCode}',
+			'form.postalCode.errors.required' => 'Tafadhali weka ${_root.common.postalCode} yako',
+			'form.city.label' => _root.common.city,
+			'form.city.hint' => 'Weka jina la ${_root.common.city}.',
+			'form.city.errors.required' => 'Tafadhali weka jina la ${_root.common.city} yako.',
+			'form.state.label' => _root.common.state,
+			'form.state.hint' => 'Weka jina la ${_root.common.state}.',
+			'form.state.errors.required' => 'Tafadhali weka jina la ${_root.common.state} yako.',
+			'form.country.label' => _root.common.country,
+			'form.country.hint' => 'Chagua ${_root.common.country}.',
+			'form.country.errors.required' => 'Tafadhali chagua ${_root.common.country} yako',
+			'form.otp.errors.required' => 'Tafadhali weka otp.',
+			'form.otp.errors.invalid' => 'Tafadhali weka otp sahihi.',
+			'form.title.label' => 'Kichwa',
+			'form.title.hint' => 'Weka kichwa',
+			'form.title.errors.required' => 'Tafadhali weka kichwa',
+			'form.date.label' => ({required String label}) => '${label}',
+			'form.date.hint' => ({required String label}) => 'Chagua ${_root.form.date.label(label: label)}',
+			'form.date.errors.required' => ({required String label}) => 'Tafadhali chagua ${_root.form.date.label(label: label)}',
+			'form.reason.label' => 'Sababu',
+			'form.reason.hint' => 'Weka sababu',
+			'form.reason.errors.required' => 'Tafadhali weka sababu',
+			'form.withdrawMethod.label' => _root.common.withdrawMethod,
+			'form.withdrawMethod.hint' => 'Chagua ${_root.common.withdrawMethod}',
+			'form.withdrawMethod.errors.required' => 'Tafadhali chagua ${_root.common.withdrawMethod}',
+			'form.fileField.label' => ({required String label}) => '${label}',
+			'form.fileField.hint' => ({required String label}) => 'Pakia ${label}',
+			'form.fileField.errors.required' => ({required String label}) => 'Tafadhali chagua ${label}',
+			'form.note.label' => ({required String note}) => '${note}',
+			'form.note.hint' => ({required String note}) => 'Weka ${_root.form.note.label(note: note)}',
+			'form.note.errors.required' => ({required String note}) => 'Tafadhali weka ${_root.form.note.label(note: note)}',
+			'form.gender.label' => _root.common.gender,
+			'form.gender.hint' => 'Chagua ${_root.common.gender}',
+			'form.gender.errors.required' => 'Tafadhali chagua ${_root.common.gender}',
+			'form.anyField.label' => ({required String label}) => '${label}',
+			'form.anyField.hint' => ({required String label}) => 'Weka ${_root.form.anyField.label(label: label)}',
+			'form.anyField.errors.required' => ({required String label}) => 'Tafadhali weka ${_root.form.anyField.label(label: label)}',
+			'form.anyField.errors.invalid' => ({required String label}) => 'Tafadhali weka ${_root.form.anyField.label(label: label)} sahihi',
+			'form.anyDropdown.label' => ({required String label}) => '${label}',
+			'form.anyDropdown.hint' => ({required String label}) => 'Chagua ${_root.form.anyDropdown.label(label: label)}',
+			'form.anyDropdown.errors.required' => ({required String label}) => 'Tafadhali chagua ${_root.form.anyDropdown.label(label: label)}',
+			'form.anyDropdown.errors.invalid' => ({required String label}) => 'Tafadhali chagua ${_root.form.anyDropdown.label(label: label)} sahihi',
+			'action.next' => 'Inayofuata',
+			'action.getStarted' => 'Anza',
+			'action.skip' => 'Ruka',
+			'action.select' => 'Chagua',
+			'action.save' => 'Hifadhi',
+			'action.signIn' => 'Ingia',
+			'action.signUp' => 'Jisajili',
+			'action.kContinue' => 'Endelea',
+			'action.clearAll' => 'Futa Zote',
+			'action.cancelRenting' => _root.common.cancelRenting,
+			'action.send' => 'Tuma',
+			'action.pay' => 'Lipa',
+			'action.remove' => 'Ondoa',
+			'action.goBack' => 'Rudi Nyuma',
+			'action.buyNow' => 'Nunua Sasa',
+			_ => null,
+		} ?? switch (path) {
+			'action.no' => 'Hapana',
+			'action.open' => 'Fungua',
+			'action.addProperty' => 'Ongeza Mali',
+			'action.process' => 'Shughulikia',
+			'action.approve' => 'Idhinisha',
+			'action.reject' => 'Kataa',
+			'action.viewRent' => 'Angalia Kodi',
+			'action.openNavigationMenu' => 'Fungua menyu ya kusogeza',
+			'action.seeAll' => 'Angalia Zote',
+			'action.update' => 'Sasisha',
+			'action.printTransaction' => 'Chapisha Muamala',
+			'action.payoutRequest' => 'Ombi la Malipo',
+			'action.addNew' => '+ Ongeza Mpya',
+			'action.sendRequest' => 'Tuma Ombi',
+			'action.print' => 'Chapisha',
+			'action.requestForRefund' => 'Ombi la Marejesho',
+			'action.previous' => 'Iliyotangulia',
+			'action.delete' => 'Futa',
+			'action.applyProperty' => 'Ombea Mali',
+			'action.viewApplication' => 'Angalia Maombi',
+			'action.inviteTenant' => 'Mwaliko wa Mpangaji',
+			'action.inviteRent' => 'Mwaliko wa Kodi',
+			'action.cancel' => 'Ghairi',
+			'action.accept' => 'Kubali',
+			'action.submit' => 'Wasilisha',
+			'action.yes' => 'Ndio',
+			'action.okay' => 'Sawa',
+			'action.confirm' => 'Thibitisha',
+			'action.apply' => 'Tuma',
+			'action.reset' => 'Weka Upya',
+			'action.retry' => 'Jaribu Tena',
+			'action.viewAll' => 'Angalia Zote',
+			'action.addMore' => 'Ongeza Zaidi',
+			'action.done' => 'Kamilika',
+			'pages.language.appbarTitle' => '${_root.action.select} ${_root.common.language}',
+			'pages.onboard.onboardData.data1.title' => 'Tafuta Mali Yako',
+			'pages.onboard.onboardData.data1.description' => 'Tumefanya iwe rahisi kupata mahali panapofaa maisha yako — iwe ni chumba, ghorofa, au nyumba.',
+			'pages.onboard.onboardData.data2.title' => 'Ghorofa Mjini',
+			'pages.onboard.onboardData.data2.description' => 'Tunakuokoa wakati kwa kulinganisha haraka na mali inayofaa kabla haijaondoka ili uweze kufurahia nyumba yako mpya, au uorodheshe yako mwenyewe bure.',
+			'pages.onboard.onboardData.data3.title' => 'Nyumba Yako ya Starehe',
+			'pages.onboard.onboardData.data3.description' => 'Ikiwa unatafuta mahali pa kuishi basi angalia nyumba zetu za kukodi. Tuna aina mbalimbali za nyumba za kuchagua kutoka nchi nzima.',
+			'pages.signIn.title' => 'Karibu Tena',
+			'pages.signIn.subtitle' => 'Ingia sasa ili uanze safari ya kushangaza.',
+			'pages.signIn.extra.rememberMe' => 'Nikumbuke',
+			'pages.signIn.extra.signUpNavigator' => ({required InlineSpanBuilder getStarted}) => TextSpan(children: [ const TextSpan(text: 'Huna akaunti? '), getStarted(_root.action.getStarted), ]), 
+			'pages.signIn.extra.forgotPassword' => '${_root.common.forgotPassword}?',
+			'pages.forgotPassword.title' => 'Umesahau nenosiri',
+			'pages.forgotPassword.subtitle' => 'Weka anwani yako ya Barua Pepe ili kurejesha nenosiri lako.',
+			'pages.otpVerification.title' => 'Uthibitisho',
+			'pages.otpVerification.subtitle' => ({required String email}) => 'Pini ya tarakimu 6 imetumwa kwa anwani yako ya barua pepe. ${email}',
+			'pages.otpVerification.extra.codeResend.codeSendIn' => ({required Object minutes, required Object seconds}) => 'Msimbo utatumwa baada ya ${minutes}:${seconds}',
+			'pages.otpVerification.extra.codeResend.resendCode' => ({required InlineSpanBuilder resendCode}) => TextSpan(children: [ const TextSpan(text: ' '), resendCode('Tuma msimbo tena'), const TextSpan(text: ' '), ]), 
+			'pages.resetPassword.title' => 'Weka upya nenosiri',
+			'pages.resetPassword.subtitle' => 'Weka upya nenosiri lako ili kurejesha na kuingia katika akaunti yako',
+			'pages.resetPassword.extra.dialog.title' => 'Imefanywa kwa ufanisi!',
+			'pages.resetPassword.extra.dialog.subtitle' => 'Ingia kwa nenosiri lako jipya.\n Inakuelekeza kwenye Ingia...',
+			'pages.signUp.title' => 'Fungua Akaunti',
+			'pages.signUp.subtitle' => 'Jisajili sasa ili uanze safari ya kushangaza',
+			'pages.signUp.extra.signInNavigator' => ({required InlineSpanBuilder signIn}) => TextSpan(children: [ const TextSpan(text: 'Una akaunti? '), signIn(_root.action.signIn), ]), 
+			'pages.welcome.title' => 'Wewe ni nani?',
+			'pages.welcome.subtitle' => 'Tafadhali chagua chaguo hapa chini.',
+			'pages.welcome.extra.landlordTag' => 'Dhibiti mali zako mwenyewe',
+			'pages.welcome.extra.tenantTag' => 'Ingia katika akaunti yako ya kodi',
+			'pages.aboutUs.appbarTitle' => _root.common.aboutUs,
+			'pages.termsAndConditions.appbarTitle' => _root.common.termsAndConditions,
+			'pages.notificationList.appbarTitle' => 'Arifa',
+			'pages.contactUs.appbarTitle' => _root.common.contactUs,
+			'pages.contactUs.extra.messageHint' => 'Ujumbe...',
+			'pages.cancelRenting.appbarTitle' => _root.common.cancelRenting,
+			'pages.cancelRenting.title' => 'Kwa nini una ${_root.common.cancelRenting}?',
+			'pages.cancelRenting.form.reason.hint' => 'Andika sababu',
+			'pages.cancelRenting.form.reason.errors.required' => 'Tafadhali weka sababu ya kughairi kodi',
+			'pages.invoiceDetails.appbarTitle' => _root.common.viewDetails,
+			'pages.offlinePayment.appbarTitle' => 'Malipo ya Nje ya Mtandao',
+			'pages.offlinePayment.form.paymentNote.label' => 'Kumbuka Malipo (${_root.common.optional})',
+			'pages.offlinePayment.form.paymentNote.hint' => 'Weka maandishi fulani...',
+			'pages.offlinePayment.extra.payAmount' => ({required InlineSpan amount}) => TextSpan(children: [ const TextSpan(text: 'Kiasi cha Kulipa: '), amount, ]), 
+			'pages.offlinePayment.extra.accountHolderName' => 'Jina la Mwenye Akaunti',
+			'pages.offlinePayment.extra.accountNumber' => 'Namba ya Akaunti',
+			'pages.offlinePayment.extra.swiftCode' => 'Msimbo wa Swift',
+			'pages.offlinePayment.extra.branch' => 'Tawi',
+			'pages.offlinePayment.extra.fileTypeHint' => ({required InlineSpanBuilder fileType, required InlineSpanBuilder fileSize}) => TextSpan(children: [ const TextSpan(text: 'Chagua '), fileType('JPG, PNG,PDF'), const TextSpan(text: ' Au faili za fomati '), fileType('DOC'), const TextSpan(text: ' pekee. Ukubwa wa faili '), fileSize('2000 KB'), ]), 
+			'pages.paymentStatus.success.actionButton' => 'Angalia Ankara',
+			'pages.paymentStatus.success.title' => _root.common.thankYou,
+			'pages.paymentStatus.success.description' => 'Tutakagua malipo & kuyidhinisha ndani ya masaa 24.',
+			'pages.paymentStatus.fail.actionButton' => 'Jaribu Tena',
+			'pages.paymentStatus.fail.title' => 'Loo! Malipo Yameshindwa',
+			'pages.paymentStatus.fail.description' => 'Muamala wako umeshindwa kwa sababu ya hitilafu ya kiufundi.',
+			'pages.propertyDetails.extra.landlord' => ({required InlineSpan landlordName}) => TextSpan(children: [ TextSpan(text: '${_root.common.landlord}: '), landlordName, ]), 
+			'pages.propertyDetails.extra.ratingReviews' => ({required InlineSpan rating, required InlineSpanBuilder reviews}) => TextSpan(children: [ rating, const TextSpan(text: ' '), reviews(_root.common.reviews), ]), 
+			'pages.propertyDetails.extra.features' => ({required InlineSpanBuilder fa}) => TextSpan(children: [ const TextSpan(text: 'Vipengele '), fa('(Vifaa & Huduma)'), ]), 
+			'pages.propertyDetails.extra.selectRentalPeriod' => 'Chagua Kipindi cha Kodi',
+			'pages.propertyDetails.extra.writeAReview' => '+ Andika tathmini',
+			'pages.search.appbarTitle' => 'Tafuta',
+			'pages.search.extra.hint' => 'Tafuta viwanja, vyumba, vyumba vya kulala...',
+			'pages.search.extra.noRecentSearch' => 'Huna utafutaji wa hivi karibuni.',
+			'pages.subscriptionPlan.appbarTitle' => 'Chagua Mpango Wako',
+			'pages.subscriptionPlan.extra.subscriptionPaymentSuccess' => 'Malipo ya usajili yamefanikiwa.\nUnaweza kufikia vipengele vilivyojisajili sasa.',
+			'pages.landlordMaintenanceReport.totalMaintenanceCost' => ({required InlineSpan amount}) => TextSpan(children: [ const TextSpan(text: 'Jumla ya Gharama ya Matengenezo: '), amount, ]), 
+			'pages.landlordMaintenanceReport.maintenancePending' => '${_root.common.maintenance} ${_root.enums.maintenanceStatus.pending}',
+			'pages.landlordMaintenanceReport.maintenanceProcessing' => '${_root.common.maintenance} ${_root.enums.maintenanceStatus.processing}',
+			'pages.landlordMaintenanceReport.maintenanceCompleted' => '${_root.common.maintenance} ${_root.enums.maintenanceStatus.completed}',
+			'pages.landlordMaintenanceReport.maintenanceRejected' => '${_root.common.maintenance} ${_root.enums.maintenanceStatus.rejected}',
+			'enums.propertyStatus.allProperty' => 'Mali Zote',
+			'enums.propertyStatus.pending' => 'Inasubiri',
+			'enums.propertyStatus.active' => 'Inatumika',
+			'enums.propertyStatus.inactive' => 'Haifanyi kazi',
+			'enums.propertyStatus.rejected' => 'Imekataliwa',
+			'enums.propertyType.rent' => 'Kodi',
+			'enums.propertyType.sale' => 'Uuzaji',
+			'enums.propertyCategory.apartment' => 'Ghorofa',
+			'enums.propertyCategory.house' => 'Nyumba',
+			'enums.propertyCategory.commercial' => 'Biashara',
+			'enums.propertyCategory.land' => 'Ardhi',
+			'enums.propertyCategory.room' => 'Chumba',
+			'enums.propertyCategory.unitOrFlat' => 'Sehemu / Fleti',
+			'enums.propertyCategory.bungalow' => 'Bungalow',
+			'enums.propertyCategory.plot' => 'Kiwanja',
+			'enums.applicationStatus.all' => 'Zote',
+			'enums.applicationStatus.pending' => 'Inasubiri',
+			'enums.applicationStatus.processing' => 'Inashughulikiwa',
+			'enums.applicationStatus.approved' => 'Imeidhinishwa',
+			'enums.applicationStatus.rejected' => 'Imekataliwa',
+			'enums.myRentStatus.pending' => 'Inasubiri',
+			'enums.myRentStatus.processing' => 'Inashughulikiwa',
+			'enums.myRentStatus.active' => 'Inatumika',
+			'enums.myRentStatus.expired' => 'Imeisha Muda',
+			'enums.myRentStatus.cancelled' => 'Imeghairiwa',
+			'enums.maintenanceStatus.pending' => 'Inasubiri',
+			'enums.maintenanceStatus.processing' => 'Inashughulikiwa',
+			'enums.maintenanceStatus.rejected' => 'Imekataliwa',
+			'enums.maintenanceStatus.completed' => 'Imekamilika',
+			'enums.tenantProfileType.privateIndividual' => 'Binafsi (Mtu Mmoja)',
+			'enums.tenantProfileType.company' => 'Kampuni',
+			'enums.tenantType.newTenant' => 'Mpangaji Mpya',
+			'enums.tenantType.activeTenant' => 'Mpangaji Anayefanya Kazi',
+			'enums.tenantType.expiredTenant' => 'Mpangaji Aliyeisha Muda',
+			'enums.paymentStatus.all' => 'Zote',
+			'enums.paymentStatus.pending' => 'Inasubiri',
+			'enums.paymentStatus.paid' => 'Imelipwa',
+			'enums.paymentStatus.unpaid' => 'Haijalipwa',
+			'enums.paymentStatus.rejected' => 'Imekataliwa',
+			'enums.paymentStatus.refund' => 'Marejesho',
+			'enums.paymentOptions.onlinePayment' => 'Malipo ya Mtandaoni',
+			'enums.paymentOptions.offlinePayment' => 'Malipo ya Nje ya Mtandao',
+			'enums.paymentType.securityDeposit' => 'Amana ya Usalama',
+			'enums.paymentType.rentPayment' => 'Malipo ya Kodi',
+			'enums.paymentType.subscription' => 'Usajili',
+			'enums.gender.male' => 'Mwanamume',
+			'enums.gender.female' => 'Mwanamke',
+			'enums.gender.other' => 'Nyingine',
+			'enums.ecRelation.wife' => 'Mke',
+			'enums.ecRelation.parent' => 'Mzazi',
+			'enums.ecRelation.friend' => 'Rafiki',
+			'enums.ecRelation.brother' => 'Kaka',
+			'enums.ecRelation.sister' => 'Dada',
+			'enums.ecRelation.child' => 'Mtoto',
+			'enums.vehicleType.car' => 'Gari',
+			'enums.vehicleType.motorcycles' => 'Pikipiki',
+			'enums.vehicleType.lorry' => 'Lori',
+			'enums.sortBy.lowToHigh' => 'Chini kwenda Juu',
+			'enums.sortBy.highToLow' => 'Juu kwenda Chini',
+			'enums.residentialType.flat' => 'Fleti',
+			'enums.residentialType.apartment' => 'Ghorofa',
+			'enums.residentialType.condominium' => 'Kondominiamu',
+			'enums.residentialType.serviceResidence' => 'Makazi ya Huduma',
+			'enums.residentialType.studio' => 'Studio',
+			'enums.residentialType.duplex' => 'Duplex',
+			'enums.residentialType.townhouseCondo' => 'Nyumba ya Mjini Kondomu',
+			'enums.residentialType.condo' => 'Kondomu / Makazi ya Huduma / Penthouse',
+			'enums.residentialType.house' => 'Nyumba',
+			'enums.residentialType.shoplot' => 'Sehemu ya Duka',
+			'enums.residentialType.sharing' => 'Kushiriki nyumba / Fleti',
+			'enums.residentialType.others' => 'Nyingine',
+			'enums.floorRange.high' => 'Juu',
+			'enums.floorRange.medium' => 'Kati',
+			'enums.floorRange.low' => 'Chini',
+			'enums.furnishings.fullyFurnished' => 'Samani Kamili',
+			'enums.furnishings.partiallyFurnished' => 'Samani Kiasi',
+			'enums.furnishings.notFurnished' => 'Bila Samani',
+			'enums.commercialPropertyType.officeSpace' => 'Eneo la Ofisi',
+			'enums.commercialPropertyType.retailSpace' => 'Eneo la Rejareja',
+			'enums.commercialPropertyType.shopLot' => 'Sehemu ya Duka',
+			'enums.commercialPropertyType.warehouseFactory' => 'Ghala / Kiwanda',
+			'enums.commercialPropertyType.hotelResort' => 'Hoteli / Mapumziko',
+			'enums.commercialPropertyType.sofo' => 'Sofo',
+			'enums.commercialPropertyType.soho' => 'Soho',
+			'enums.commercialPropertyType.sovo' => 'Sovo',
+			'enums.commercialPropertyType.others' => 'Nyingine',
+			'enums.landPropertyType.residential' => 'Makazi',
+			'enums.landPropertyType.industrial' => 'Viwanda',
+			'enums.landPropertyType.agricultural' => 'Kilimo',
+			'enums.landPropertyType.commercial' => 'Biashara',
+			'enums.landPropertyType.mixedDevelopment' => 'Maendeleo Mchanganyiko',
+			'enums.landPropertyType.others' => 'Nyingine',
+			'enums.minimumRentalPeriod.sixMonths' => 'Miezi 6',
+			'enums.minimumRentalPeriod.oneYear' => 'Mwaka 1',
+			'enums.minimumRentalPeriod.oneAndHalfYears' => 'Miaka 1.5',
+			'enums.minimumRentalPeriod.twoYears' => 'Miaka 2',
+			'enums.minimumRentalPeriod.twoAndHalfYears' => 'Miaka 2.5',
+			'enums.dropdownDateFilter.daily' => 'Kila Siku',
+			'enums.dropdownDateFilter.weekly' => 'Kila Wiki',
+			'enums.dropdownDateFilter.monthly' => 'Kila Mwezi',
+			'enums.dropdownDateFilter.yearly' => 'Kila Mwaka',
+			'enums.dropdownDateFilter.custom' => 'Maalum',
+			'enums.bungalowType.modern' => 'Ya Kisasa',
+			'enums.bungalowType.cottage' => 'Kijumba',
+			'enums.bungalowType.luxury' => 'Anasa',
+			'enums.bungalowType.ecoSmart' => 'Eco / Smart',
+			'enums.bungalowType.beachSide' => 'Kando ya Pwani',
+			'enums.bungalowType.others' => 'Nyingine',
+			_ => null,
+		};
 	}
 }
-
