@@ -10,14 +10,16 @@ class OverlayContextMiddleware extends AutoRouteGuard {
   @override
   void onNavigation(NavigationResolver resolver, StackRouter router) {
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      GlobalContextHolder.setContext(router.navigatorKey.currentContext!);
-      ref.read(globalOverlayService);
+      final ctx = router.navigatorKey.currentContext;
+      if (ctx == null) return;
+      ref.read(globalOverlayService).setContext(ctx);
     });
     return resolver.next();
   }
 
   void handleContextUsages(StackRouter router) {
-    GlobalContextHolder.setContext(router.navigatorKey.currentContext!);
-    ref.read(globalOverlayService);
+    final ctx = router.navigatorKey.currentContext;
+    if (ctx == null) return;
+    ref.read(globalOverlayService).setContext(ctx);
   }
 }

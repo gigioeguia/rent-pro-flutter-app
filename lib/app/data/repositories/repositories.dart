@@ -1,5 +1,4 @@
-import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../services/services.dart' show GlobalEventListener, HTTPDioClient, gEventListener, httpDioClientProvider;
+import '../../services/services.dart' show GlobalEventListener, HTTPDioClient, gEventListener;
 
 export 'dart:io';
 export 'package:fdevs_fitkit/fdevs_fitkit.dart' show Either;
@@ -17,14 +16,12 @@ export 'property/property_repository.dart';
 export 'user_repository/user_repository.dart';
 
 abstract class BaseRepository {
-  final Ref ref;
   final HTTPDioClient repoClient;
   final GlobalEventListener eventBus;
   late final dioClient = repoClient.restClient;
 
-  BaseRepository(this.ref, {bool putAuthHeader = false})
-    : eventBus = gEventListener,
-      repoClient = ref.read(httpDioClientProvider) {
+  BaseRepository(this.repoClient, {bool putAuthHeader = false})
+    : eventBus = gEventListener {
     if (putAuthHeader) {
       dioClient.options.headers.addAll(repoClient.getAuthHeader);
     }
