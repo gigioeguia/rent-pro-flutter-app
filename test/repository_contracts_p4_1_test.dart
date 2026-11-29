@@ -4,6 +4,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:rent_pro_own/app/data/repositories/repositories.dart';
 
+import 'helpers/helpers.dart';
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
@@ -73,6 +75,42 @@ void main() {
       final client = await makeClient();
       final repo = CommonRepository(client);
       final ICommonRepository typed = repo;
+      expect(typed, isA<ICommonRepository>());
+    });
+
+    test('T7 MockPaymentsRepository is IPaymentsRepository', () {
+      final mock = MockPaymentsRepository();
+      final IPaymentsRepository typed = mock;
+      expect(typed, isA<IPaymentsRepository>());
+    });
+
+    test('T8 MockPropertyRepository is IPropertyRepository', () {
+      final mock = MockPropertyRepository();
+      final IPropertyRepository typed = mock;
+      expect(typed, isA<IPropertyRepository>());
+    });
+
+    test('T9 MockMyRentRepository is IMyRentRepository', () {
+      final mock = MockMyRentRepository();
+      final IMyRentRepository typed = mock;
+      expect(typed, isA<IMyRentRepository>());
+    });
+
+    test('T10 MockMaintenanceRepository is IMaintenanceRepository', () {
+      final mock = MockMaintenanceRepository();
+      final IMaintenanceRepository typed = mock;
+      expect(typed, isA<IMaintenanceRepository>());
+    });
+
+    test('T11 MockApplicationRepository is IApplicationRepository', () {
+      final mock = MockApplicationRepository();
+      final IApplicationRepository typed = mock;
+      expect(typed, isA<IApplicationRepository>());
+    });
+
+    test('T12 MockCommonRepository is ICommonRepository', () {
+      final mock = MockCommonRepository();
+      final ICommonRepository typed = mock;
       expect(typed, isA<ICommonRepository>());
     });
   });
