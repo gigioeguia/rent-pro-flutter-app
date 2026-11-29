@@ -2,13 +2,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../repositories.dart';
 
-class LandlordWithdrawRepository {
+class LandlordWithdrawRepository implements IWithdrawRepository {
   LandlordWithdrawRepository(this._httpClient);
 
   final HTTPDioClient _httpClient;
   late final dioClient = _httpClient.restClient;
 
   //-----------------------Get Admin Withdraw Methods-----------------------//
+  @override
   Future<AdminWithdrawMethodModel> getAdminWithdrawMethods() async {
     try {
       final _response = await dioClient.get(
@@ -35,6 +36,7 @@ class LandlordWithdrawRepository {
   //-----------------------Get Admin Withdraw Methods-----------------------//
 
   //-----------------------Get User Withdraw Methods-----------------------//
+  @override
   Future<UserWithdrawMethodModel> getUserWithdrawMethods() async {
     try {
       final _response = await dioClient.get(
@@ -61,6 +63,7 @@ class LandlordWithdrawRepository {
   //-----------------------Get User Withdraw Methods-----------------------//
 
   //-----------------------Manage User Withdraw Methods-----------------------//
+  @override
   Future<Either<String, UserWithdrawMethod>> manageUserWithdrawMethod({
     int? id,
     required UserWithdrawMethod data,
@@ -103,6 +106,7 @@ class LandlordWithdrawRepository {
   //-----------------------Manage User Withdraw Methods-----------------------//
 
   //-----------------------Delete User Withdraw Method-----------------------//
+  @override
   Future<Either<String, String>> deleteUserWithdrawMethod(int id) async {
     try {
       final _response = await dioClient.delete(
@@ -132,6 +136,7 @@ class LandlordWithdrawRepository {
   //-----------------------Delete User Withdraw Method-----------------------//
 
   //-----------------------Create User Withdraw Request-----------------------//
+  @override
   Future<Either<String, WithdrawDetailsModel>> createUserWithdrawRequest({
     required int methodId,
     required num amount,
@@ -171,6 +176,7 @@ class LandlordWithdrawRepository {
   //-----------------------Create User Withdraw Request-----------------------//
 
   //-----------------------Get Withdraw Requests-----------------------//
+  @override
   Future<PaginatedWithdrawRequestListModel> getWithdrawRequests({
     int page = 1,
     bool noPaging = false,
@@ -212,6 +218,7 @@ class LandlordWithdrawRepository {
   //-----------------------Get Withdraw Requests-----------------------//
 
   //-------------------Get Withdraw Request Summary-------------------//
+  @override
   Future<WithdrawSummaryModel> getWithdrawSummary(int id) async {
     try {
       final _response = await dioClient.get(

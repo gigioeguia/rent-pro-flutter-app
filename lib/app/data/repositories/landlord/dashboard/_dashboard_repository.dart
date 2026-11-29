@@ -2,13 +2,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../repositories.dart';
 
-class LandlordDashboardRepository {
+class LandlordDashboardRepository implements IDashboardRepository {
   LandlordDashboardRepository(this._httpClient);
 
   final HTTPDioClient _httpClient;
   late final dioClient = _httpClient.restClient;
 
   //----------------------Get Dashboard Data----------------------//
+  @override
   Future<DashboardDataModel<T>> getDashboardData<T>({
     required String path,
     required T Function(Map<String, dynamic>) dataType,
