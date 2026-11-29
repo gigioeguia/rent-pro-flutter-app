@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:rent_pro_own/app/pages/common/pages/property_details/components/mortgage_calculator/_mortgage_calculator.dart';
+import 'package:rent_pro_own/app/core/calculators/mortgage_calculator.dart';
 
 void main() {
   group('MortgageCalculator - Input Validation', () {

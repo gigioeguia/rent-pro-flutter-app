@@ -1,4 +1,4 @@
-part of '_mortgage_calculator.dart';
+import 'dart:math' as math;
 
 class MortgageCalculatedData {
   final num propertyValue;

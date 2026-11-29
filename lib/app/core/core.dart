@@ -3,3 +3,4 @@ export 'helpers/helpers.dart';
 export 'static/static.dart';
 export 'theme/theme.dart';
 export 'types/types.dart';
+export 'calculators/calculators.dart';
