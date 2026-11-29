@@ -2,13 +2,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../repositories.dart';
 
-class LandlordLaborRepository {
+class LandlordLaborRepository implements ILaborRepository {
   LandlordLaborRepository(this._httpClient);
 
   final HTTPDioClient _httpClient;
   late final dioClient = _httpClient.restClient;
 
   //-----------------------Get Labors-----------------------//
+  @override
   Future<PaginatedLaborListModel> getLabors({
     int page = 1,
     bool noPaging = false,
@@ -46,6 +47,7 @@ class LandlordLaborRepository {
   //-----------------------Get Labors-----------------------//
 
   //-------------------Get Labor Details-------------------//
+  @override
   Future<Labor> getLabor(int id) async {
     try {
       final _response = await dioClient.get(
@@ -71,6 +73,7 @@ class LandlordLaborRepository {
   //-------------------Get Labor Details-------------------//
 
   //-----------------------Manage Labor-----------------------//
+  @override
   Future<Either<String, Labor>> manageLabor({
     int? id,
     required Labor labor,
@@ -113,6 +116,7 @@ class LandlordLaborRepository {
   //-----------------------Manage Labor-----------------------//
 
   //--------------------Delete Labor--------------------//
+  @override
   Future<Either<String, String>> deleteLabor(int id) async {
     try {
       final _response = await dioClient.delete(

@@ -2,13 +2,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../repositories.dart';
 
-class LandlordTenantRepository {
+class LandlordTenantRepository implements ITenantRepository {
   LandlordTenantRepository(this._httpClient);
 
   final HTTPDioClient _httpClient;
   late final dioClient = _httpClient.restClient;
 
   //-----------------------Get Tenants-----------------------//
+  @override
   Future<PaginatedTenantListModel> getTenants({
     int page = 1,
     String? search,
@@ -50,6 +51,7 @@ class LandlordTenantRepository {
   //-----------------------Get Tenants-----------------------//
 
   //-------------------Get Tenant Details-------------------//
+  @override
   Future<TenantDetails> getTenant(int id) async {
     try {
       final _response = await dioClient.get(
@@ -75,6 +77,7 @@ class LandlordTenantRepository {
   //-------------------Get Tenant Details-------------------//
 
   //-----------------------Manage Tenant-----------------------//
+  @override
   Future<Tenant> manageTenant({
     int? id,
     required Tenant tenant,

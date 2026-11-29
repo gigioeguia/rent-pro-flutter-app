@@ -245,3 +245,70 @@ abstract class ICommonRepository {
     File? attachment,
   });
 }
+
+abstract class IDashboardRepository {
+  Future<DashboardDataModel<T>> getDashboardData<T>({
+    required String path,
+    required T Function(Map<String, dynamic>) dataType,
+    DashboardFilterModel? filter,
+  });
+}
+
+abstract class IWithdrawRepository {
+  Future<AdminWithdrawMethodModel> getAdminWithdrawMethods();
+
+  Future<UserWithdrawMethodModel> getUserWithdrawMethods();
+
+  Future<Either<String, UserWithdrawMethod>> manageUserWithdrawMethod({
+    int? id,
+    required UserWithdrawMethod data,
+  });
+
+  Future<Either<String, String>> deleteUserWithdrawMethod(int id);
+
+  Future<Either<String, WithdrawDetailsModel>> createUserWithdrawRequest({
+    required int methodId,
+    required num amount,
+  });
+
+  Future<PaginatedListModel<WithdrawDetails>> getWithdrawRequests({
+    int page = 1,
+    bool noPaging = false,
+    String? fromDate,
+    String? toDate,
+  });
+
+  Future<WithdrawSummaryModel> getWithdrawSummary(int id);
+}
+
+abstract class ITenantRepository {
+  Future<PaginatedListModel<Tenant>> getTenants({
+    int page = 1,
+    String? search,
+    String? filter,
+    bool noPaging = false,
+  });
+
+  Future<TenantDetails> getTenant(int id);
+
+  Future<Tenant> manageTenant({
+    int? id,
+    required Tenant tenant,
+  });
+}
+
+abstract class ILaborRepository {
+  Future<PaginatedListModel<Labor>> getLabors({
+    int page = 1,
+    bool noPaging = false,
+  });
+
+  Future<Labor> getLabor(int id);
+
+  Future<Either<String, Labor>> manageLabor({
+    int? id,
+    required Labor labor,
+  });
+
+  Future<Either<String, String>> deleteLabor(int id);
+}
