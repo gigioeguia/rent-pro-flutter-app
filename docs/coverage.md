@@ -23,7 +23,17 @@ Los siguientes patrones se excluyen del reporte (no se consideran código de pro
 
 ## Umbral actual
 
-- **2%** (baseline medido: 2.4% con 26 tests).
+- **20%** (ratchet P5-3: global). Módulos críticos: core ≥60%, auth ≥60%, pagos ≥60%.
+
+## Cobertura por módulo (P5-3)
+
+El reporte por módulo se configura en `tool/coverage_modules.json` (mapa de módulos con globs y umbrales). `tool/coverage_report.dart` asigna cada archivo fuente al primer módulo cuyo glob coincida; los no asignados van a `other` (informativo).
+
+- Módulos con umbral: `core`, `auth`, `pagos` (60%).
+- Módulos informativos (sin gate): `property`, `maintenance`, `my_rent`, `application`, `profile`, `notifications`, `common`, `services`, `widgets`, `middlewares`, `app-shell`, `other`.
+- Artefacto generado: `coverage/modules.json` (detalle por módulo + global).
+
+Para editar módulos/umbrales, modificar `tool/coverage_modules.json` y documentar el cambio en el PR.
 
 ## Plan de ratchet
 

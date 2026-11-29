@@ -1,0 +1,28 @@
+{
+  "globalThreshold": 20.0,
+  "fallbackModule": "other",
+  "modules": [
+    { "name": "core", "globs": ["lib/app/core/**"], "threshold": 60.0 },
+    { "name": "auth", "globs": ["lib/app/pages/auth/**", "lib/app/data/models/user/**", "lib/app/data/repositories/user_repository/**"], "threshold": 60.0 },
+    { "name": "pagos", "globs": [
+        "lib/app/pages/landlord/landlord_payments/**",
+        "lib/app/pages/tenant/tenant_payments/**",
+        "lib/app/pages/common/pages/offline_payment/**",
+        "lib/app/pages/common/pages/online_payment/**",
+        "lib/app/pages/common/pages/payment_status/**",
+        "lib/app/data/models/payments/**",
+        "lib/app/data/repositories/payments/**"
+      ], "threshold": 60.0 },
+    { "name": "property", "globs": ["lib/app/data/models/property/**", "lib/app/data/repositories/property/**", "lib/app/pages/landlord/landlord_property/**", "lib/app/pages/tenant/tenant_property/**", "**/property_details/**"], "threshold": null },
+    { "name": "maintenance", "globs": ["lib/app/data/models/maintenance/**", "lib/app/data/repositories/maintenance/**", "lib/app/pages/landlord/landlord_maintenance/**", "lib/app/pages/tenant/maintenance/**"], "threshold": null },
+    { "name": "my_rent", "globs": ["lib/app/data/models/my_rent/**", "lib/app/data/repositories/my_rent/**", "lib/app/pages/tenant/tenant_my_rent/**"], "threshold": null },
+    { "name": "application", "globs": ["lib/app/data/models/application/**", "lib/app/data/repositories/application/**", "lib/app/pages/landlord/landlord_application/**", "lib/app/pages/tenant/tenant_application/**"], "threshold": null },
+    { "name": "profile", "globs": ["lib/app/pages/landlord/landlord_manage_profile/**", "lib/app/pages/tenant/tenant_manage_profile/**"], "threshold": null },
+    { "name": "notifications", "globs": ["lib/app/pages/common/notifications/**", "lib/app/pages/common/pages/notification_details/**"], "threshold": null },
+    { "name": "common", "globs": ["lib/app/pages/common/**"], "threshold": null },
+    { "name": "services", "globs": ["lib/app/services/**"], "threshold": null },
+    { "name": "widgets", "globs": ["lib/app/widgets/**"], "threshold": null },
+    { "name": "middlewares", "globs": ["lib/app/middlewares/**"], "threshold": null },
+    { "name": "app-shell", "globs": ["lib/main.dart", "lib/app/routes/**"], "threshold": null }
+  ]
+}
