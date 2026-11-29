@@ -155,3 +155,5 @@
 
 - (Resueltas en sesión: alcance = MortgageCalculator + modelos + percentFormatter; ubicación = `lib/app/core/calculators/`; formateador en `_text_formatter.dart`; tests existentes actualizados; DownPaymentType y clock fuera de alcance.)
 - (Pendiente de decisión del mantenedor: ¿añadir tests unitarios para `percentFormatter` en este PR o diferir a P4-7? Recomendación: añadir un test mínimo en este PR para validar la reubicación.)
+
+Revisar el pull request
