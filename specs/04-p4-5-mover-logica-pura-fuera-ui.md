@@ -1,6 +1,6 @@
 # SPEC 04 (P4-5) — Mover lógica pura fuera de UI
 
-> **Status:** Implemented
+> **Status:** Implementado
 > **Depends on:** SPEC 00 (Fase 0), SPEC 01 (P1-3, P1-4, P1-7), SPEC 02 (P2-1…P2-10), SPEC 03 (P3-1…P3-9), SPEC 04 (P4-1, P4-2, P4-3, P4-4a, P4-4b)
 > **Date:** 2026-11-29
 > **Objective:** Extraer la lógica pura (calculador de hipoteca y sus modelos, y el formateador de porcentaje) que hoy vive en archivos de UI (`part of` / métodos de `State`) a módulos testeables sin `BuildContext`, sin alterar contratos ni resultados.
