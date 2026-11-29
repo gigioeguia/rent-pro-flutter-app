@@ -12,7 +12,7 @@ class GlobalPermissionHandler {
 
   Future<bool> showOpenSettingsDialog() async {
     final _confirmation = await showDialog<bool>(
-      context: GlobalContextHolder.context,
+      context: ref.read(globalOverlayService).context,
       builder: (popContext) {
         return InfoDialog.confirmation(
           // title: 'Permission required!',

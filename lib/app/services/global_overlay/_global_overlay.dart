@@ -11,20 +11,34 @@ import '../../routes/app_routes.gr.dart';
 import '../../widgets/widgets.dart';
 
 class GlobalOverlayService {
-  static GlobalOverlayService? _instance;
-  GlobalOverlayService._(this.ref, this.context);
+  GlobalOverlayService(this.ref) {
+    _registerAuthListener();
+  }
+
   final Ref ref;
-  final BuildContext context;
+
+  BuildContext? _context;
+  bool _connectivityRegistered = false;
+
+  BuildContext get context {
+    final c = _context;
+    if (c == null) {
+      throw StateError(
+        'Global context is not set. Please set it before accessing.',
+      );
+    }
+    return c;
+  }
+
+  void setContext(BuildContext context) {
+    _context = context;
+    if (!_connectivityRegistered) {
+      _connectivityRegistered = true;
+      unawaited(_registerConnectionChecker());
+    }
+  }
 
   bool _isRevoking = false;
-
-  factory GlobalOverlayService.init(Ref ref, BuildContext context) {
-    final _i = _instance ??= GlobalOverlayService._(ref, context)
-      .._registerAuthListener()
-      .._registerConnectionChecker();
-
-    return _i;
-  }
 
   void _registerAuthListener() {
     ref.read(httpDioClientProvider).restClient.interceptors.add(
@@ -67,11 +81,8 @@ class GlobalOverlayService {
               return PopScope(
                 canPop: false,
                 child: InfoDialog.info(
-                  // title: 'Session expired',
                   title: context.t.prompt.sessionExpired.title,
-                  // description: 'Your session has expired. Please sign in again',
                   description: context.t.prompt.sessionExpired.message,
-                  // buttonText: 'Sign In',
                   buttonText: context.t.prompt.sessionExpired.action,
                   iconType: InfoDialogIconType.splashError,
                   onPressed: () {
@@ -96,7 +107,7 @@ class GlobalOverlayService {
   }
 
   late final Connectivity _connectivity = Connectivity();
-  late StreamSubscription<List<ConnectivityResult>> _streamSubscription;
+  StreamSubscription<List<ConnectivityResult>>? _streamSubscription;
   Future<void> _registerConnectionChecker() async {
     await _checkAndShowDialog(await _connectivity.checkConnectivity());
     _streamSubscription = _connectivity.onConnectivityChanged.listen(
@@ -140,30 +151,12 @@ class GlobalOverlayService {
   }
 
   void dispose() {
-    _streamSubscription.cancel();
+    _streamSubscription?.cancel();
   }
 }
 
-final globalOverlayService = Provider.autoDispose(
-  (ref) => GlobalOverlayService.init(
-    ref,
-    GlobalContextHolder.context,
-  ),
-);
-
-abstract class GlobalContextHolder {
-  static BuildContext? _context;
-
-  static void setContext(BuildContext context) {
-    _context = context;
-  }
-
-  static BuildContext get context {
-    if (_context == null) {
-      throw Exception(
-        "Global context is not set. Please set it before accessing.",
-      );
-    }
-    return _context!;
-  }
-}
+final globalOverlayService = Provider<GlobalOverlayService>((ref) {
+  final service = GlobalOverlayService(ref);
+  ref.onDispose(service.dispose);
+  return service;
+});

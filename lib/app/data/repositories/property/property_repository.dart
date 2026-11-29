@@ -7,7 +7,7 @@ part '_facility_amenity_repo_mixin.dart';
 class PropertyRepository extends BaseRepository
     with FacilityRepoMixin, AmenityRepoMixin
     implements IPropertyRepository {
-  PropertyRepository(super.ref) : super(putAuthHeader: true);
+  PropertyRepository(super.repoClient) : super(putAuthHeader: true);
 
   //--------------------Get Properties--------------------//
   @override
@@ -264,7 +264,9 @@ class PropertyRepository extends BaseRepository
   //--------------------Delete Favorite--------------------//
 }
 
-final propertyRepoProvider = Provider.autoDispose<PropertyRepository>(PropertyRepository.new);
+final propertyRepoProvider = Provider.autoDispose<PropertyRepository>(
+  (ref) => PropertyRepository(ref.watch(httpDioClientProvider)),
+);
 
 final houseTypesProvider = FutureProvider(
   (ref) => Future.microtask(ref.read(propertyRepoProvider).getHouseType),

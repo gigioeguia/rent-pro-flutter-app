@@ -26,7 +26,6 @@ class HTTPDioClient {
 
   final SharedPreferences prefs;
   final SecureStorageService secureStorage;
-  static HTTPDioClient? _instance;
   final bool enableLogging;
   late dio.Dio restClient;
 
@@ -47,7 +46,7 @@ class HTTPDioClient {
     required SecureStorageService secureStorage,
   }) async {
     try {
-      final _i = _instance ??= HTTPDioClient._(
+      final _i = HTTPDioClient._(
         prefs: prefs,
         secureStorage: secureStorage,
         enableLogging: kDebugMode,
