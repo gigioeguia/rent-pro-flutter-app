@@ -4,10 +4,13 @@ import '../repositories.dart';
 
 part '_facility_amenity_repo_mixin.dart';
 
-class PropertyRepository extends BaseRepository with FacilityRepoMixin, AmenityRepoMixin {
+class PropertyRepository extends BaseRepository
+    with FacilityRepoMixin, AmenityRepoMixin
+    implements IPropertyRepository {
   PropertyRepository(super.ref) : super(putAuthHeader: true);
 
   //--------------------Get Properties--------------------//
+  @override
   Future<PaginatedPropertyListModel> getProperties({
     int page = 1,
     String? search,
@@ -56,6 +59,7 @@ class PropertyRepository extends BaseRepository with FacilityRepoMixin, AmenityR
   //--------------------Get Properties--------------------//
 
   //--------------------Get Property By Id--------------------//
+  @override
   Future<PropertyResponseModel> getProperty(
     int id,
   ) async {
@@ -74,6 +78,7 @@ class PropertyRepository extends BaseRepository with FacilityRepoMixin, AmenityR
   //--------------------Get Property By Id--------------------//
 
   //--------------------Manage Property--------------------//
+  @override
   Future<PropertyModel> manageProperty(PropertyModel data) async {
     try {
       final _formData = await Future.microtask(data.toJson().getTypedData);
@@ -102,6 +107,7 @@ class PropertyRepository extends BaseRepository with FacilityRepoMixin, AmenityR
   //--------------------Manage Property--------------------//
 
   //--------------------Delete Property--------------------//
+  @override
   Future<String> deleteProperty(int id) async {
     try {
       final _response = await dioClient.delete(DAPIEndpoints.property(id));
@@ -118,6 +124,7 @@ class PropertyRepository extends BaseRepository with FacilityRepoMixin, AmenityR
   //--------------------Delete Property--------------------//
 
   //--------------------Change Property Visibility--------------------//
+  @override
   Future<String> changePropertyVisibility({
     required int id,
     required bool isPublished,
@@ -144,6 +151,7 @@ class PropertyRepository extends BaseRepository with FacilityRepoMixin, AmenityR
   //--------------------Change Property Visibility--------------------//
 
   //--------------------Get House Type--------------------//
+  @override
   Future<HouseTypeListModel> getHouseType() async {
     try {
       final _response = await dioClient.get(DAPIEndpoints.houseTypes);
@@ -161,6 +169,7 @@ class PropertyRepository extends BaseRepository with FacilityRepoMixin, AmenityR
   //--------------------Get House Type--------------------//
 
   //--------------------Manage Review--------------------//
+  @override
   Future<Either<String, PropertyReview>> manageReview({
     int? id,
     required int propertyId,
@@ -193,6 +202,7 @@ class PropertyRepository extends BaseRepository with FacilityRepoMixin, AmenityR
   //--------------------Manage Review--------------------//
 
   //--------------------Favorite List--------------------//
+  @override
   Future<PaginatedFavoriteListModel> getFavorites({int page = 1}) async {
     try {
       final response = await dioClient.get(
@@ -214,6 +224,7 @@ class PropertyRepository extends BaseRepository with FacilityRepoMixin, AmenityR
   //--------------------Favorite List--------------------//
 
   //--------------------Manage Favorite--------------------//
+  @override
   Future<String> createFavorite(int propertyId) async {
     try {
       final response = await dioClient.post(
@@ -233,6 +244,7 @@ class PropertyRepository extends BaseRepository with FacilityRepoMixin, AmenityR
   //--------------------Manage Favorite--------------------//
 
   //--------------------Delete Favorite--------------------//
+  @override
   Future<String> deleteFavorite(int favoriteId) async {
     try {
       final response = await dioClient.delete(

@@ -102,14 +102,14 @@ Objetivo: establecer pipeline reproducible, documentar excepciones y tener una b
 | ID | Tarea | Archivos clave | Criterio |
 |----|-------|----------------|----------|
 | P4-1 | Definir interfaces de repositorios | `repositories.dart`, repos | Contratos testables |
-| P4-2 | Eliminar singletons globales | `HTTPDioClient`, `CurrencyService`, `GlobalOverlayService` | DI consistente |
-| P4-3 | Unificar paginación | 14 vistas manuales | Uso de mixin |
-| P4-4 | Mover lógica pura fuera de UI | `_mortgage_calculator.dart`, formatters | Testable sin BuildContext |
-| P4-5 | Agregar mocktail y harness de tests | `pubspec.yaml`, `test/helpers` | Mocks reutilizables |
-| P4-6 | Tests de modelos | 30 modelos | Parsing validado |
-| P4-7 | Tests de repositorios críticos | auth, payments, property | Endpoints y null-safety |
-| P4-8 | Reducir god files | `_property_model.dart`, `_tenant_profile_form_fields.dart`, `_property_details.dart` | <500 LOC por archivo |
-
+| P4-2 | Interfaces de repositorios no críticos | `dashboard`, `withdraw`, `landlord/tenants`, `labor` repos | Contratos testables + tests de contrato (asignabilidad) para los 4 repos, siguiendo el patrón de P4-1 |
+| P4-3 | Eliminar singletons globales | `HTTPDioClient`, `CurrencyService`, `GlobalOverlayService` | DI consistente |
+| P4-4 | Unificar paginación | 14 vistas manuales | Uso de mixin |
+| P4-5 | Mover lógica pura fuera de UI | `_mortgage_calculator.dart`, formatters | Testable sin BuildContext |
+| P4-6 | Agregar mocktail y harness de tests | `pubspec.yaml`, `test/helpers` | Mocks reutilizables |
+| P4-7 | Tests de modelos | 30 modelos | Parsing validado |
+| P4-8 | Tests de repositorios críticos | auth, payments, property | Endpoints y null-safety |
+| P4-9 | Reducir god files | `_property_model.dart`, `_tenant_profile_form_fields.dart`, `_property_details.dart` | <500 LOC por archivo |
 ### Fase 5 – Modernización y calidad (P5, 6-12 semanas)
 
 | ID | Tarea | Criterio |

@@ -142,7 +142,7 @@ Justificación: `shared_preferences` no cifra en reposo; el token de auth y el p
 
 - Migración a `flutter_secure_storage` para otros secretos (none).
 - Certificado pinning / obfuscación (P1-5).
-- Refactor completo de singletons HTTP (P4-2).
+- Refactor completo de singletons HTTP (P4-3).
 - Cambio de política "remember me" (no se elimina el almacenamiento de password; se cifra).
 - iOS Keychain accessibility options avanzadas (usar defaults).
 

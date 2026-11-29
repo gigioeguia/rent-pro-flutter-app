@@ -102,7 +102,7 @@
 ## 10. Fuera de alcance
 
 - Helper reutilizable de bootstrap (`test/helpers/`) — P4/P5.
-- Mocktail/mocks tipados — P4-5.
+- Mocktail/mocks tipados — P4-6.
 - Tests de otras pantallas o flujos — P5-2.
 - Cambios en `lib/` o en el pipeline de CI — fuera de P0-6.
 - Ofuscación/firma — Fase 1.

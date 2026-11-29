@@ -146,7 +146,7 @@
 - Validación de longitud o formato de la nota.
 - Cambios en el repositorio o backend (ya soportan `payment_note`).
 - Tests de widget del formulario (solo lógica pura + captura repo).
-- Migración a Riverpod `ref.onDispose` (P4-2).
+- Migración a Riverpod `ref.onDispose` (P4-3).
 
 ---
 

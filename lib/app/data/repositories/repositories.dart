@@ -8,6 +8,7 @@ export '../../services/services.dart';
 
 export 'application/_application_repository.dart';
 export 'common/_common_repository.dart';
+export 'contracts/_repository_contracts.dart';
 export 'landlord/landlord_repositories.dart';
 export 'maintenance/_maintenance_repository.dart';
 export 'my_rent/_my_rent_repository.dart';

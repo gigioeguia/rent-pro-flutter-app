@@ -163,7 +163,7 @@
 - Garantizar supervivencia del provider autoDispose entre `initState` y `build` (keepAlive) — solo si la validación manual detecta pérdida de datos.
 - Cambios en los providers, modelos, repositorios, backend o i18n.
 - Widget tests de los views en modo edición (P5-2).
-- Refactor de god files (P4-8).
+- Refactor de god files (P4-9).
 
 ---
 

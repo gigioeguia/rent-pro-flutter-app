@@ -2,13 +2,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../repositories.dart';
 
-class MaintenanceRepository {
+class MaintenanceRepository implements IMaintenanceRepository {
   MaintenanceRepository(this._httpClient);
 
   final HTTPDioClient _httpClient;
   late final dioClient = _httpClient.restClient;
 
   //--------------------------Get Maintenance List--------------------------//
+  @override
   Future<PaginatedMaintenanceListModel> getMaintenanceList({
     int page = 1,
     String? search,
@@ -46,6 +47,7 @@ class MaintenanceRepository {
   //--------------------------Get Maintenance List--------------------------//
 
   //--------------------------Get Maintenance Details--------------------------//
+  @override
   Future<MaintenanceDetailsModel> getMaintenanceDetails(int id) async {
     try {
       final _response = await dioClient.get(
@@ -72,6 +74,7 @@ class MaintenanceRepository {
   //--------------------------Get Maintenance Details--------------------------//
 
   //--------------------------Manage Maintenance--------------------------//
+  @override
   Future<Either<String, MaintenanceDetailsModel>> manageMaintenance({
     int? id,
     required Maintenance data,
@@ -109,6 +112,7 @@ class MaintenanceRepository {
   //--------------------------Manage Maintenance--------------------------//
 
   //--------------------------Reject Maintenance--------------------------//
+  @override
   Future<Either<String, MaintenanceDetailsModel>> rejectMaintenance(
     int id, {
     required String note,
@@ -140,6 +144,7 @@ class MaintenanceRepository {
   //--------------------------Reject Maintenance--------------------------//
 
   //--------------------------Approve Maintenance--------------------------//
+  @override
   Future<Either<String, MaintenanceDetailsModel>> approveMaintenance(
     int id, {
     required int laborId,
@@ -179,6 +184,7 @@ class MaintenanceRepository {
   //--------------------------Approve Maintenance--------------------------//
 
   //--------------------------Complete Maintenance--------------------------//
+  @override
   Future<Either<String, MaintenanceDetailsModel>> completeMaintenance(
     int id, {
     required String comments,
@@ -212,6 +218,7 @@ class MaintenanceRepository {
   //--------------------------Complete Maintenance--------------------------//
 
   //--------------------------Get Maintenance Report--------------------------//
+  @override
   Future<MaintenanceReportModel> getMaintenanceReport({
     String? fromDate,
     String? toDate,

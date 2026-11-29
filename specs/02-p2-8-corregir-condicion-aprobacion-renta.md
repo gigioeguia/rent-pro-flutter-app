@@ -123,7 +123,7 @@
 
 ### 10. Fuera de alcance
 
-- Refactor de singletons HTTP (P4-2).
+- Refactor de singletons HTTP (P4-3).
 - Mensajes i18n nuevos específicos para "acuerdo no recibido" (se reutiliza el existente).
 - Tests de UI/widget para la vista (requerirían refactor, fuera de alcance P2-8).
 - Cambios en el modelo `RentDetails` o en el repositorio.

@@ -136,7 +136,7 @@
 
 - Parsing de mensajes de éxito (`response.data?['message']`) — se mantiene como está (no es error path).
 - Soporte de `errors: {field: [msg]}` de Laravel (futuro P2/P3).
-- Refactor de singletons HTTP (P4-2).
+- Refactor de singletons HTTP (P4-3).
 - Cambios de UX de errores (P3).
 - Ofuscación/firma (P1-5/P1-2).
 

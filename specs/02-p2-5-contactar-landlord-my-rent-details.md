@@ -115,7 +115,7 @@
 
 ## 10. Fuera de alcance
 
-- Refactor de singletons HTTP (P4-2).
+- Refactor de singletons HTTP (P4-3).
 - Unificación visual de botones con `tenant_application_details_view.dart` (P3/P5).
 - Tests automatizados de UI (requerirían refactor, fuera de alcance P2-5).
 - Agregar affordance de contacto en otros estados (pending/active).
