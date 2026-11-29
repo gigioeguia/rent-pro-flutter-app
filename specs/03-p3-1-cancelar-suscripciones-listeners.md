@@ -15,7 +15,7 @@
 | Vistas detalle con `.listen` sin `dispose` | 10 archivos | Obligatoria | Medio | Alto (leak por instancia) | 0.5 día | Idem |
 | Listeners de `DefaultTabController` registrados en `build()` | 12 archivos, se acumulan por rebuild | Obligatoria | Medio | Alto (N listeners por rebuild) | 1.5 días | Mover registro a `initState`/`didChangeDependencies` + `removeListener` en `dispose` |
 | `ValueNotifier` sin `removeListener` | 4 archivos | Recomendada | Bajo | Bajo (notifier local) | 0.25 día | Disponer el notifier en `dispose()` |
-| Migración a Riverpod `ref.onDispose` | No aplicable | No recomendada (fuera de alcance) | — | — | — | Diferir a P4-2 |
+| Migración a Riverpod `ref.onDispose` | No aplicable | No recomendada (fuera de alcance) | — | — | — | Diferir a P4-3 |
 | Tests de cancelación dinámica (DevTools) | Sin infraestructura | Opcional | Bajo | Bajo | — | Evidencia manual opcional |
 
 ---
@@ -81,7 +81,7 @@
 - RNF-1 (compatibilidad): firmas públicas de providers/vistas sin cambios; solo gestión de suscripciones.
 - RNF-2 (calidad): `fvm flutter analyze --fatal-infos` 0 issues; `fvm flutter test` en verde.
 - RNF-3 (estilo): nombres en inglés; comentarios en español solo si aportan valor.
-- RNF-4 (testabilidad): providers deben permitir inyectar/fakear el event bus para tests; si no es posible, documentar como deuda P4-5.
+- RNF-4 (testabilidad): providers deben permitir inyectar/fakear el event bus para tests; si no es posible, documentar como deuda P4-6.
 - RNF-5 (consistencia): seguir el patrón existente de `_apiEventSub` en `landlord_property_list_view.dart`.
 
 ---
@@ -178,8 +178,8 @@
 
 ### 10. Fuera de alcance
 
-- Migración a Riverpod `ref.onDispose` / `ref.listen` (P4-2).
-- Refactor de god files (P4-8).
+- Migración a Riverpod `ref.onDispose` / `ref.listen` (P4-3).
+- Refactor de god files (P4-9).
 - Tests de widget para listeners de tabs (opcional, diferido).
 - Cambios en el event bus o en la arquitectura de navegación.
 - Cancelación de `StreamSubscription` ya manejados correctamente (sección 6 del inventario) — no tocar.
@@ -190,7 +190,7 @@
 
 - **Riesgo:** En vistas con `addPostFrameCallback`, mover el registro del listener puede cambiar el timing del primer refresh. Mitigación: mantener el callback idéntico y solo cambiar dónde se registra.
 - **Riesgo:** `DefaultTabController.of(context)` puede ser null en `initState` en algunas vistas; mitigación: usar `didChangeDependencies` con flag.
-- **Riesgo:** Tests de cancelación requieren fake del event bus; si no existe infraestructura de mocks, documentar como deuda P4-5 y limitar tests a verificación de no-crash.
+- **Riesgo:** Tests de cancelación requieren fake del event bus; si no existe infraestructura de mocks, documentar como deuda P4-6 y limitar tests a verificación de no-crash.
 - **Dependencia:** Ninguna bloqueante.
 
 ---

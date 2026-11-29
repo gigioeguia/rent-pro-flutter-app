@@ -2,13 +2,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../repositories.dart';
 
-class ApplicationRepository {
+class ApplicationRepository implements IApplicationRepository {
   ApplicationRepository(this._httpClient);
 
   final HTTPDioClient _httpClient;
   late final dioClient = _httpClient.restClient;
 
   //--------------------------Get Application List--------------------------//
+  @override
   Future<PaginatedApplicationListModel> getApplicationList({
     int page = 1,
     String? search,
@@ -46,6 +47,7 @@ class ApplicationRepository {
   //--------------------------Get Application List--------------------------//
 
   //--------------------------Get Application Details--------------------------//
+  @override
   Future<ApplicationDetailsModel> getApplicationDetails(int id) async {
     try {
       final _response = await dioClient.get(
@@ -72,6 +74,7 @@ class ApplicationRepository {
   //--------------------------Get Application Details--------------------------//
 
   //--------------------------Manage Application--------------------------//
+  @override
   Future<ApplicationDetailsModel> manageApplication(Application data) async {
     final _formData = await Future.microtask(data.toRequest().getTypedData);
 
@@ -98,6 +101,7 @@ class ApplicationRepository {
   //--------------------------Manage Application--------------------------//
 
   //--------------------------Process Application--------------------------//
+  @override
   Future<Either<String, ApplicationDetailsModel>> processApplication(
     int id,
     File agreementFile,
@@ -137,6 +141,7 @@ class ApplicationRepository {
   //--------------------------Process Application--------------------------//
 
   //-----------------------Sign Application (Tenant)-----------------------//
+  @override
   Future<Either<String, ApplicationDetailsModel>> signApplication(
     int id,
     File agreementFile,
@@ -176,6 +181,7 @@ class ApplicationRepository {
   //-----------------------Sign Application (Tenant)-----------------------//
 
   //--------------------------Reject Application--------------------------//
+  @override
   Future<Either<String, ApplicationDetailsModel>> rejectApplication(
     int id, {
     required String reason,
@@ -207,6 +213,7 @@ class ApplicationRepository {
   //--------------------------Reject Application--------------------------//
 
   //--------------------------Complete Application--------------------------//
+  @override
   Future<Either<String, ApplicationDetailsModel>> approveApplication(
     int id,
   ) async {

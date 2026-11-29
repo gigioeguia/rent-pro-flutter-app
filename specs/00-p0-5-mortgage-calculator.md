@@ -9,7 +9,7 @@
 
 - **Problema:** `MortgageCalculator` dependía de `DateTime.now()` para calcular los años/meses del desglose anual, por lo que los tests que esperaban años `1` y `2` fallaban en otros momentos del año (años calendario reales). Además, faltaban validaciones para entradas extremas (`interestRate: 1000`, `totalPropertyValue: 1e20`), que no lanzaban `ArgumentError` y podían producir overflow o resultados inválidos.
 - **Motivación:** Estabilizar la base de tests de lógica pura (único test unitario del proyecto) antes de tocar código de producción, cumpliendo el criterio de Fase 0 (`fvm flutter test` en verde) y reduciendo la fragilidad del calculador.
-- **Alcance:** `lib/app/pages/common/pages/property_details/components/mortgage_calculator/_mortgage_data_model.dart` (clase `MortgageCalculator` y su método `_validateInputs`/`calculateMortgageData`) y `test/mortgage_calculator_test.dart`. No se toca la UI (`_mortgage_calculator.dart`), ni se refactoriza la lógica fuera del componente (reservado a P4-4).
+- **Alcance:** `lib/app/pages/common/pages/property_details/components/mortgage_calculator/_mortgage_data_model.dart` (clase `MortgageCalculator` y su método `_validateInputs`/`calculateMortgageData`) y `test/mortgage_calculator_test.dart`. No se toca la UI (`_mortgage_calculator.dart`), ni se refactoriza la lógica fuera del componente (reservado a P4-5).
 
 ## 2. Objetivos
 
@@ -105,14 +105,14 @@
 
 ## 10. Fuera de alcance
 
-- Refactorizar `MortgageCalculator` fuera de la UI / inyección de clock (P4-4).
+- Refactorizar `MortgageCalculator` fuera de la UI / inyección de clock (P4-5).
 - Widget/provider tests del modal de hipoteca (P5-2).
 - Cambios en la UI del calculador (`MortgageInputModal`, `MortgageResultModal`).
 - Cobertura adicional más allá de los 25 casos existentes.
 
 ## 11. Riesgos y dependencias
 
-- Riesgo: si en el futuro se requiere mostrar años calendario reales en la UI, habrá que reintroducir fecha de forma inyectable (clock) en lugar de `DateTime.now()` directo (P4-4).
+- Riesgo: si en el futuro se requiere mostrar años calendario reales en la UI, habrá que reintroducir fecha de forma inyectable (clock) en lugar de `DateTime.now()` directo (P4-5).
 - Riesgo: las validaciones de umbral (`interestRate > 100`, `totalPropertyValue > 1e15`) son heurísticas; podrían rechazar casos legítimos de alto valor (mitigado por ser conservadoras y documentadas).
 - Dependencia: SPEC 00 (P0-1) implementado (CI base) para ejecutar `fvm flutter test` en pipeline.
 - Dependencia: FVM con Flutter 3.35.0 / Dart 3.9.0 (P0-2) para reproducibilidad.
@@ -128,5 +128,5 @@
 
 ## 13. Preguntas abiertas
 
-- ¿Se debe exponer un parámetro `clock`/`now` inyectable para permitir años calendario en la UI sin romper determinismo de tests? R: reservado a P4-4; por ahora se mantiene 1-based.
+- ¿Se debe exponer un parámetro `clock`/`now` inyectable para permitir años calendario en la UI sin romper determinismo de tests? R: reservado a P4-5; por ahora se mantiene 1-based.
 - ¿Los umbrales de validación (`100%` interés, `1e15` valor) deben ser configurables? R: por ahora constantes; evaluar si el negocio requiere valores más altos.

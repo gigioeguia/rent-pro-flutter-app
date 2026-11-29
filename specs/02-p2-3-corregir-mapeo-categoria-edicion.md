@@ -88,8 +88,8 @@
 
 ## 10. Fuera de alcance
 
-- Refactor de singletons HTTP (P4-2).
-- Tests exhaustivos de modelos (P4-6).
+- Refactor de singletons HTTP (P4-3).
+- Tests exhaustivos de modelos (P4-7).
 - Cambios en UI/mapeo de `propertyType`.
 - Cambios en `PropertyModel.fromJson` o `initEdit`.
 

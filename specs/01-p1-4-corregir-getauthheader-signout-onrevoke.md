@@ -134,7 +134,7 @@
 ## 10. Fuera de alcance
 
 - Parsing masivo de errores en otros repositorios (P1-7).
-- Refactor de singletons HTTP (P4-2).
+- Refactor de singletons HTTP (P4-3).
 - Cambios de UX de notificaciones/online payment (P3).
 - Ofuscación/firma (P1-5/P1-2).
 - `PopScope` en OTP (opcional).

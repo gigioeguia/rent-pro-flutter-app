@@ -2,13 +2,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../repositories.dart';
 
-class MyRentRepository {
+class MyRentRepository implements IMyRentRepository {
   MyRentRepository(this._httpClient);
 
   final HTTPDioClient _httpClient;
   late final dioClient = _httpClient.restClient;
 
   //--------------------------Get Rent List--------------------------//
+  @override
   Future<PaginatedRentListModel> getRentList({
     int page = 1,
     String? search,
@@ -48,6 +49,7 @@ class MyRentRepository {
   //--------------------------Get Rent List--------------------------//
 
   //--------------------------Get Rent Details--------------------------//
+  @override
   Future<RentDetailsModel> getRentDetails(int id) async {
     try {
       final _response = await dioClient.get(
@@ -74,6 +76,7 @@ class MyRentRepository {
   //--------------------------Get Rent Details--------------------------//
 
   //--------------------------Manage Rent Invite--------------------------//
+  @override
   Future<Either<String, RentDetailsModel>> manageRentInvite({
     int? id,
     required RentDetails data,
@@ -110,6 +113,7 @@ class MyRentRepository {
   //--------------------------Manage Rent Invite--------------------------//
 
   //--------------------------Approve Rent--------------------------//
+  @override
   Future<Either<String, RentDetailsModel>> approveRent(
     int id,
   ) async {
@@ -139,6 +143,7 @@ class MyRentRepository {
   //--------------------------Approve Rent--------------------------//
 
   //--------------------------Cancel Rent--------------------------//
+  @override
   Future<Either<String, RentDetailsModel>> cancelRent(
     int id, {
     required String title,
@@ -171,6 +176,7 @@ class MyRentRepository {
   //--------------------------Cancel Rent--------------------------//
 
   //--------------------------Accept Rent--------------------------//
+  @override
   Future<Either<String, RentDetailsModel>> acceptRent(
     int id,
   ) async {
@@ -200,6 +206,7 @@ class MyRentRepository {
   //--------------------------Accept Rent--------------------------//
 
   //--------------------------Process Rent--------------------------//
+  @override
   Future<Either<String, RentDetailsModel>> processRent(
     int id,
     File agreementFile,

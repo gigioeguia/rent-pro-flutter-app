@@ -96,8 +96,8 @@
 
 ## 10. Fuera de alcance
 
-- Refactor de singletons HTTP (P4-2).
-- Tests exhaustivos de repositorios (P4-7).
+- Refactor de singletons HTTP (P4-3).
+- Tests exhaustivos de repositorios (P4-8).
 - Cambios en flujos de pago/aprobación (`makeRefundPayment`, `approveRefundPayment`).
 - Cambios en listado/detalle de refund requests.
 - Agregar claves i18n nuevas (se reutiliza mensaje existente).

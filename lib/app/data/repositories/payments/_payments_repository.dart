@@ -2,13 +2,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../repositories.dart';
 
-class PaymentsRepository {
+class PaymentsRepository implements IPaymentsRepository {
   PaymentsRepository(this._httpClient);
 
   final HTTPDioClient _httpClient;
   late final dioClient = _httpClient.restClient;
 
   //--------------------------Get Security Deposit--------------------------//
+  @override
   Future<PaginatedSecurityDepositListModel> getSecurityDepositList({
     int page = 1,
     String? search,
@@ -52,6 +53,7 @@ class PaymentsRepository {
   //--------------------------Get Security Deposit--------------------------//
 
   //----------------------Get Security Deposit Details----------------------//
+  @override
   Future<SecurityDepositDetailsModel> getSecurityDepositDetails(int id) async {
     try {
       final _response = await dioClient.get(
@@ -78,6 +80,7 @@ class PaymentsRepository {
   //----------------------Get Security Deposit Details----------------------//
 
   //--------------------------Get Rent Payments--------------------------//
+  @override
   Future<PaginatedRentPaymentListModel> getRentPaymentList({
     int page = 1,
     String? search,
@@ -121,6 +124,7 @@ class PaymentsRepository {
   //--------------------------Get Rent Payments--------------------------//
 
   //-----------------------Get Offline Payment Method-----------------------//
+  @override
   Future<OfflinePaymentMethodModel> getOfflinePaymentMethodList() async {
     try {
       final _response = await dioClient.get(
@@ -146,6 +150,7 @@ class PaymentsRepository {
   //-----------------------Get Offline Payment Method-----------------------//
 
   //-------------------------Manage Offline Payment-------------------------//
+  @override
   Future<Either<String, String>> manageOfflinePayment({
     required int gatewayId,
     required int invoiceId,
@@ -189,6 +194,7 @@ class PaymentsRepository {
   //-------------------------Manage Offline Payment-------------------------//
 
   //--------------------------Get Refund Request--------------------------//
+  @override
   Future<PaginatedRefundRequestListModel> getRefundRequestList({
     int page = 1,
     String? status,
@@ -228,6 +234,7 @@ class PaymentsRepository {
   //--------------------------Get Refund Request--------------------------//
 
   //--------------------------Get Refund Reason--------------------------//
+  @override
   Future<RefundReasonModel> getRefundReasonList() async {
     try {
       final _response = await dioClient.get(
@@ -253,6 +260,7 @@ class PaymentsRepository {
   //--------------------------Get Refund Reason--------------------------//
 
   //-------------------------Manage Refund Request-------------------------//
+  @override
   Future<Either<String, RefundRequestDetails>> manageRefundRequest({
     int? id,
     required RefundRequestDetails data,
@@ -286,6 +294,7 @@ class PaymentsRepository {
   //-------------------------Manage Refund Request-------------------------//
 
   //----------------------Make Refund Request Payment----------------------//
+  @override
   Future<Either<String, RefundRequestDetailsModel>> makeRefundPayment({
     required int id,
     required File file,
@@ -321,6 +330,7 @@ class PaymentsRepository {
   //----------------------Make Refund Request Payment----------------------//
 
   //----------------------Approve Refund Request Payment----------------------//
+  @override
   Future<Either<String, RefundRequestDetailsModel>> approveRefundPayment(
     int id,
   ) async {
@@ -350,6 +360,7 @@ class PaymentsRepository {
   //----------------------Approve Refund Request Payment----------------------//
 
   //-------------------------Get Invoice Details-------------------------//
+  @override
   Future<InvoiceDetailsModel> getInvoiceDetails(String invoicePath) async {
     try {
       final _response = await dioClient.get(

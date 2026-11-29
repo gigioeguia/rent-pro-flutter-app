@@ -122,8 +122,8 @@
 
 ## 10. Fuera de alcance
 
-- Refactor de singletons HTTP (P4-2).
-- Tests exhaustivos de repositorios (P4-7).
+- Refactor de singletons HTTP (P4-3).
+- Tests exhaustivos de repositorios (P4-8).
 - Cambios en `handleSelectTenant`, `agreementFile` o controladores de fecha.
 - Rediseño del dropdown de unidad o de la lista de unidades.
 

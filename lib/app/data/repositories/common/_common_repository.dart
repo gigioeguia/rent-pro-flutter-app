@@ -2,13 +2,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../repositories.dart';
 
-class CommonRepository {
+class CommonRepository implements ICommonRepository {
   CommonRepository(this._httpClient);
 
   final HTTPDioClient _httpClient;
   late final dioClient = _httpClient.restClient;
 
   //--------------------------Get Terms & Conditions--------------------------//
+  @override
   Future<LegalInfoModel> getTermsCondition() async {
     try {
       final _response = await dioClient.get(
@@ -34,6 +35,7 @@ class CommonRepository {
   //--------------------------Get Terms & Conditions--------------------------//
 
   //--------------------------Get About Us--------------------------//
+  @override
   Future<LegalInfoModel> getAboutUs() async {
     try {
       final _response = await dioClient.get(
@@ -59,6 +61,7 @@ class CommonRepository {
   //--------------------------Get About Us--------------------------//
 
   //--------------------------Notifications--------------------------//
+  @override
   Future<NotificationListModel> getNotifications() async {
     try {
       final _response = await dioClient.get(
@@ -84,6 +87,7 @@ class CommonRepository {
   //--------------------------Notifications--------------------------//
 
   //--------------------------Mark All As Read--------------------------//
+  @override
   Future<Either<String, String>> markAllNotificationsAsRead() async {
     try {
       final _response = await dioClient.get(
@@ -111,6 +115,7 @@ class CommonRepository {
   //--------------------------Mark All As Read--------------------------//
 
   //--------------------------Mark As Read--------------------------//
+  @override
   Future<Either<String, String>> markNotificationAsRead(String id) async {
     try {
       final _response = await dioClient.get(
@@ -138,6 +143,7 @@ class CommonRepository {
   //--------------------------Mark As Read--------------------------//
 
   //-----------------------Support Session-----------------------//
+  @override
   Future<ContactUsResponseModel> getSupportSession() async {
     try {
       final _response = await dioClient.get(
@@ -161,6 +167,7 @@ class CommonRepository {
     }
   }
 
+  @override
   Future<Either<String, ChatBubbleModel>> sendMessage({
     int? parentId,
     String? message,

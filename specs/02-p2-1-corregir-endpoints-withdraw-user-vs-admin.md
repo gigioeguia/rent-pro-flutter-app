@@ -101,8 +101,8 @@
 
 ## 10. Fuera de alcance
 
-- Refactor de singletons HTTP (P4-2).
-- Tests de repositorios exhaustivos (P4-7).
+- Refactor de singletons HTTP (P4-3).
+- Tests de repositorios exhaustivos (P4-8).
 - Cambios en UI/métodos admin.
 - Normalización adicional de errores (P1-7 ya cubre).
 
