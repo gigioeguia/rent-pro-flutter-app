@@ -1,8 +1,9 @@
 part of 'landlord_maintenance_list_view.dart';
 
-class LandlordMaintenanceListViewNotifier extends ChangeNotifier {
+class LandlordMaintenanceListViewNotifier extends ChangeNotifier
+    with PaginatedControllerMixin<Maintenance> {
   LandlordMaintenanceListViewNotifier(this._repo) {
-    pagingController.addPageRequestListener(fetchPage);
+    initPaging();
     _eventSub = gEventListener.on<MaintenanceEvent>().listen((_) {
       return pagingController.refresh();
     });
@@ -11,9 +12,6 @@ class LandlordMaintenanceListViewNotifier extends ChangeNotifier {
   EventSub<MaintenanceEvent>? _eventSub;
 
   late final searchController = TextEditingController();
-  final pagingController = PagingController<int, Maintenance>(
-    firstPageKey: 1,
-  );
 
   MaintenanceStatus selectedStatus = MaintenanceStatus.pending;
   void changeFilter(int index) {
@@ -25,36 +23,22 @@ class LandlordMaintenanceListViewNotifier extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> fetchPage(int pageKey) async {
-    try {
-      final _response = await Future.microtask(
-        () => _repo.getMaintenanceList(
-          page: pageKey,
-          status: selectedStatus.name,
-          search: searchController.text,
-        ),
-      );
-
-      final _data = _response.data;
-      final _isLastPage = _data?.currentPage == _data?.lastPage;
-      if (_isLastPage) {
-        pagingController.appendLastPage(_data?.data ?? []);
-      } else {
-        pagingController.appendPage(
-          _data?.data ?? [],
-          (_data?.currentPage ?? 0) + 1,
-        );
-      }
-    } catch (e) {
-      pagingController.error = e;
-    }
+  @override
+  Future<PaginatedListModel<Maintenance>> fetchData(int page) {
+    return Future.microtask(
+      () => _repo.getMaintenanceList(
+        page: page,
+        status: selectedStatus.name,
+        search: searchController.text,
+      ),
+    );
   }
 
   @override
   void dispose() {
     _eventSub?.cancel();
-    pagingController.dispose();
     searchController.dispose();
+    pageDispose();
     super.dispose();
   }
 }

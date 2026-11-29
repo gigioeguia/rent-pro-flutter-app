@@ -1,8 +1,10 @@
 part of 'tenant_refund_request_list_view.dart';
 
-class TenantRefundRequestListViewNotifier extends ChangeNotifier {
+
+class TenantRefundRequestListViewNotifier extends ChangeNotifier
+    with PaginatedControllerMixin<RefundRequestDetails> {
   TenantRefundRequestListViewNotifier(this._repo) {
-    pagingController.addPageRequestListener(fetchPage);
+    initPaging();
     _eventSub = gEventListener.on<PaymentsEvent>().listen((_) {
       return pagingController.refresh();
     });
@@ -10,35 +12,15 @@ class TenantRefundRequestListViewNotifier extends ChangeNotifier {
   final PaymentsRepository _repo;
   EventSub<PaymentsEvent>? _eventSub;
 
-  final pagingController = PagingController<int, RefundRequestDetails>(
-    firstPageKey: 1,
-  );
-
-  Future<void> fetchPage(int pageKey) async {
-    try {
-      final _response = await Future.microtask(
-        () => _repo.getRefundRequestList(page: pageKey),
-      );
-
-      final _data = _response.data;
-      final _isLastPage = _data?.currentPage == _data?.lastPage;
-      if (_isLastPage) {
-        pagingController.appendLastPage(_data?.data ?? []);
-      } else {
-        pagingController.appendPage(
-          _data?.data ?? [],
-          (_data?.currentPage ?? 0) + 1,
-        );
-      }
-    } catch (e) {
-      pagingController.error = e;
-    }
+  @override
+  Future<PaginatedListModel<RefundRequestDetails>> fetchData(int page) {
+    return Future.microtask(() => _repo.getRefundRequestList(page: page));
   }
 
   @override
   void dispose() {
     _eventSub?.cancel();
-    pagingController.dispose();
+    pageDispose();
     super.dispose();
   }
 }
