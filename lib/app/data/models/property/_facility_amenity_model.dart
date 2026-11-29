@@ -1,4 +1,4 @@
-part of '_property_model.dart';
+import '../models.dart' as model show PaginatedListModel;
 
 class FacilityAmenity {
   final int? id;

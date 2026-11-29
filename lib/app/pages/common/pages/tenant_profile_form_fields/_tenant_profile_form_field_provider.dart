@@ -1,4 +1,11 @@
-part of '_tenant_profile_form_fields.dart';
+import 'dart:io';
+import 'package:flutter/material.dart';
+import 'package:fdevs_fitkit/fdevs_fitkit.dart' show Either;
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../../../core/core.dart';
+import '../../../../data/models/models.dart';
+import '../../../../widgets/widgets.dart';
 
 class TenantProfileFormFieldNotifier extends ChangeNotifier {
   TenantProfileFormFieldNotifier(this.ref);
