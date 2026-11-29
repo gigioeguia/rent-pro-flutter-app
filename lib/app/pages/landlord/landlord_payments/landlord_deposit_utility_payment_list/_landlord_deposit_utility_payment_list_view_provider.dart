@@ -1,8 +1,9 @@
 part of 'landlord_deposit_utility_payment_list_view.dart';
 
-class LandlordDepositUtilityPaymentListViewNotifier extends ChangeNotifier {
+class LandlordDepositUtilityPaymentListViewNotifier extends ChangeNotifier
+    with PaginatedControllerMixin<SecurityDepositDetails> {
   LandlordDepositUtilityPaymentListViewNotifier(this._repo) {
-    pagingController.addPageRequestListener(fetchPage);
+    initPaging();
     final _initDate = DateTime.now().formatDate(pattern: 'yyyy-MM-dd');
     _fromDate = _toDate = _initDate;
     _eventSub = gEventListener.on<PaymentsEvent>().listen((_) {
@@ -11,10 +12,6 @@ class LandlordDepositUtilityPaymentListViewNotifier extends ChangeNotifier {
   }
   final PaymentsRepository _repo;
   EventSub<PaymentsEvent>? _eventSub;
-
-  final pagingController = PagingController<int, SecurityDepositDetails>(
-    firstPageKey: 1,
-  );
 
   final tabFilters = [...PaymentStatus.values];
 
@@ -39,36 +36,22 @@ class LandlordDepositUtilityPaymentListViewNotifier extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> fetchPage(int pageKey) async {
-    try {
-      final _response = await Future.microtask(
-        () => _repo.getSecurityDepositList(
-          page: pageKey,
-          status: selectedFilter.status,
-          fromDate: _fromDate,
-          toDate: _toDate,
-        ),
-      );
-
-      final _data = _response.data;
-      final _isLastPage = _data?.currentPage == _data?.lastPage;
-      if (_isLastPage) {
-        pagingController.appendLastPage(_data?.data ?? []);
-      } else {
-        pagingController.appendPage(
-          _data?.data ?? [],
-          (_data?.currentPage ?? 0) + 1,
-        );
-      }
-    } catch (e) {
-      pagingController.error = e;
-    }
+  @override
+  Future<PaginatedListModel<SecurityDepositDetails>> fetchData(int page) {
+    return Future.microtask(
+      () => _repo.getSecurityDepositList(
+        page: page,
+        status: selectedFilter.status,
+        fromDate: _fromDate,
+        toDate: _toDate,
+      ),
+    );
   }
 
   @override
   void dispose() {
     _eventSub?.cancel();
-    pagingController.dispose();
+    pageDispose();
     super.dispose();
   }
 }

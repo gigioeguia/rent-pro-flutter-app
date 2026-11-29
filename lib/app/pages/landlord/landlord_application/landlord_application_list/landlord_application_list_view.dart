@@ -195,6 +195,7 @@ abstract class _$LandlordApplicationListViewState extends ConsumerState<Landlord
       _tabController!.removeListener(_onTabChanged!);
     }
     selectedFilterNotifier.dispose();
+    pageDispose();
     super.dispose();
   }
 

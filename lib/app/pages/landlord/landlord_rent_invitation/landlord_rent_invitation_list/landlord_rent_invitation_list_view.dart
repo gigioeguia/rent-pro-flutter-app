@@ -40,6 +40,7 @@ class _LandlordRentInvitationListViewState extends ConsumerState<LandlordRentInv
       _tabController!.removeListener(_onTabChanged!);
     }
     selectedFilterNotifier.dispose();
+    pageDispose();
     super.dispose();
   }
 

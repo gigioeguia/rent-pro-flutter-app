@@ -34,6 +34,7 @@ class _LandlordPropertyListViewState extends ConsumerState<LandlordPropertyListV
       _tabController!.removeListener(_onTabChanged!);
     }
     selectedStatus.dispose();
+    pageDispose();
     super.dispose();
   }
 

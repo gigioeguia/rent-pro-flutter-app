@@ -327,6 +327,7 @@ abstract class _$SearchViewState extends ConsumerState<SearchView> with Paginate
   @override
   void dispose() {
     _apiEventSub?.cancel();
+    pageDispose();
     super.dispose();
   }
 

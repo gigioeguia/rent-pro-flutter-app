@@ -1,8 +1,10 @@
 part of 'tenant_wishlist_view.dart';
 
-class TenantWishListViewNotifier extends ChangeNotifier {
+
+class TenantWishListViewNotifier extends ChangeNotifier
+    with PaginatedControllerMixin<FavoriteProperty> {
   TenantWishListViewNotifier(this._repo) {
-    pagingController.addPageRequestListener(fetchPage);
+    initPaging();
     _eventSub = gEventListener.on<PropertyEvent>().listen((_) {
       return pagingController.refresh();
     });
@@ -10,35 +12,15 @@ class TenantWishListViewNotifier extends ChangeNotifier {
   final PropertyRepository _repo;
   EventSub<PropertyEvent>? _eventSub;
 
-  final pagingController = PagingController<int, FavoriteProperty>(
-    firstPageKey: 1,
-  );
-
-  Future<void> fetchPage(int pageKey) async {
-    try {
-      final _response = await Future.microtask(
-        () => _repo.getFavorites(page: pageKey),
-      );
-
-      final _data = _response.data;
-      final _isLastPage = _data?.currentPage == _data?.lastPage;
-      if (_isLastPage) {
-        pagingController.appendLastPage(_data?.data ?? []);
-      } else {
-        pagingController.appendPage(
-          _data?.data ?? [],
-          (_data?.currentPage ?? 0) + 1,
-        );
-      }
-    } catch (e) {
-      pagingController.error = e;
-    }
+  @override
+  Future<PaginatedListModel<FavoriteProperty>> fetchData(int page) {
+    return Future.microtask(() => _repo.getFavorites(page: page));
   }
 
   @override
   void dispose() {
     _eventSub?.cancel();
-    pagingController.dispose();
+    pageDispose();
     super.dispose();
   }
 }

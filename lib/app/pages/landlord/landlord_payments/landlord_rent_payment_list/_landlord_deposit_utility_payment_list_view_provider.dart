@@ -1,8 +1,9 @@
 part of 'landlord_rent_payment_list_view.dart';
 
-class LandlordRentPaymentListViewNotifier extends ChangeNotifier {
+class LandlordRentPaymentListViewNotifier extends ChangeNotifier
+    with PaginatedControllerMixin<RentPaymentDetails> {
   LandlordRentPaymentListViewNotifier(this._repo) {
-    pagingController.addPageRequestListener(fetchPage);
+    initPaging();
     final _initDate = DateTime.now().formatDate(pattern: 'yyyy-MM-dd');
     _fromDate = _toDate = _initDate;
     _eventSub = gEventListener.on<PaymentsEvent>().listen((_) {
@@ -11,10 +12,6 @@ class LandlordRentPaymentListViewNotifier extends ChangeNotifier {
   }
   final PaymentsRepository _repo;
   EventSub<PaymentsEvent>? _eventSub;
-
-  final pagingController = PagingController<int, RentPaymentDetails>(
-    firstPageKey: 1,
-  );
 
   final tabFilters = [
     ...PaymentStatus.values.where(
@@ -45,36 +42,22 @@ class LandlordRentPaymentListViewNotifier extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> fetchPage(int pageKey) async {
-    try {
-      final _response = await Future.microtask(
-        () => _repo.getRentPaymentList(
-          page: pageKey,
-          status: selectedFilter.status,
-          fromDate: _fromDate,
-          toDate: _toDate,
-        ),
-      );
-
-      final _data = _response.data;
-      final _isLastPage = _data?.currentPage == _data?.lastPage;
-      if (_isLastPage) {
-        pagingController.appendLastPage(_data?.data ?? []);
-      } else {
-        pagingController.appendPage(
-          _data?.data ?? [],
-          (_data?.currentPage ?? 0) + 1,
-        );
-      }
-    } catch (e) {
-      pagingController.error = e;
-    }
+  @override
+  Future<PaginatedListModel<RentPaymentDetails>> fetchData(int page) {
+    return Future.microtask(
+      () => _repo.getRentPaymentList(
+        page: page,
+        status: selectedFilter.status,
+        fromDate: _fromDate,
+        toDate: _toDate,
+      ),
+    );
   }
 
   @override
   void dispose() {
     _eventSub?.cancel();
-    pagingController.dispose();
+    pageDispose();
     super.dispose();
   }
 }

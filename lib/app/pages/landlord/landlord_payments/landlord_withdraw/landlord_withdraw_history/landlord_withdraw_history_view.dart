@@ -17,47 +17,29 @@ class LandlordWithdrawHistoryView extends ConsumerStatefulWidget {
   ConsumerState<LandlordWithdrawHistoryView> createState() => _LandlordWithdrawHistoryViewState();
 }
 
-class _LandlordWithdrawHistoryViewState extends ConsumerState<LandlordWithdrawHistoryView> {
+class _LandlordWithdrawHistoryViewState extends ConsumerState<LandlordWithdrawHistoryView>
+    with PaginatedControllerMixin<WithdrawDetails> {
   EventSub<LandlordWithdrawEvent>? _eventSub;
   ({String? fromDate, String? toDate})? filter;
-  final pagingController = PagingController<int, WithdrawDetails>(
-    firstPageKey: 1,
-  );
 
-  Future<void> fetchPage(int pageKey) async {
-    try {
-      final _response = await Future.microtask(
-        () => ref
-            .read(landlordWithdrawRepoProvider)
-            .getWithdrawRequests(
-              page: pageKey,
-              fromDate: filter?.fromDate,
-              toDate: filter?.toDate,
-            ),
-      );
-
-      final _data = _response.data;
-      final _isLastPage = _data?.currentPage == _data?.lastPage;
-      if (_isLastPage) {
-        pagingController.appendLastPage(_data?.data ?? []);
-      } else {
-        pagingController.appendPage(
-          _data?.data ?? [],
-          (_data?.currentPage ?? 0) + 1,
-        );
-      }
-    } catch (e) {
-      pagingController.error = e;
-    }
+  @override
+  Future<PaginatedListModel<WithdrawDetails>> fetchData(int page) {
+    return Future.microtask(
+      () => ref.read(landlordWithdrawRepoProvider).getWithdrawRequests(
+            page: page,
+            fromDate: filter?.fromDate,
+            toDate: filter?.toDate,
+          ),
+    );
   }
 
   @override
   void initState() {
     final _initDate = DateTime.now().formatDate(pattern: 'yyyy-MM-dd');
     filter = (fromDate: _initDate, toDate: _initDate);
+    initPaging();
     super.initState();
 
-    pagingController.addPageRequestListener(fetchPage);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (context.mounted) {
         _eventSub = gEventListener.on<LandlordWithdrawEvent>().listen((_) {
@@ -70,6 +52,7 @@ class _LandlordWithdrawHistoryViewState extends ConsumerState<LandlordWithdrawHi
   @override
   void dispose() {
     _eventSub?.cancel();
+    pageDispose();
     super.dispose();
   }
 

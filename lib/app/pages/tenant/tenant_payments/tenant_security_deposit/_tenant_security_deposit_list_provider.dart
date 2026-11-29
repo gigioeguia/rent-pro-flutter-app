@@ -1,8 +1,10 @@
 part of 'tenant_security_deposit_list_view.dart';
 
-class TenantSecurityDepositListViewNotifier extends ChangeNotifier {
+
+class TenantSecurityDepositListViewNotifier extends ChangeNotifier
+    with PaginatedControllerMixin<SecurityDepositDetails> {
   TenantSecurityDepositListViewNotifier(this._repo) {
-    pagingController.addPageRequestListener(fetchPage);
+    initPaging();
     _eventSub = gEventListener.on<PaymentsEvent>().listen((_) {
       return pagingController.refresh();
     });
@@ -11,36 +13,17 @@ class TenantSecurityDepositListViewNotifier extends ChangeNotifier {
   EventSub<PaymentsEvent>? _eventSub;
 
   late final searchController = TextEditingController();
-  final pagingController = PagingController<int, SecurityDepositDetails>(
-    firstPageKey: 1,
-  );
 
-  Future<void> fetchPage(int pageKey) async {
-    try {
-      final _response = await Future.microtask(
-        () => _repo.getSecurityDepositList(page: pageKey),
-      );
-
-      final _data = _response.data;
-      final _isLastPage = _data?.currentPage == _data?.lastPage;
-      if (_isLastPage) {
-        pagingController.appendLastPage(_data?.data ?? []);
-      } else {
-        pagingController.appendPage(
-          _data?.data ?? [],
-          (_data?.currentPage ?? 0) + 1,
-        );
-      }
-    } catch (e) {
-      pagingController.error = e;
-    }
+  @override
+  Future<PaginatedListModel<SecurityDepositDetails>> fetchData(int page) {
+    return Future.microtask(() => _repo.getSecurityDepositList(page: page));
   }
 
   @override
   void dispose() {
     _eventSub?.cancel();
-    pagingController.dispose();
     searchController.dispose();
+    pageDispose();
     super.dispose();
   }
 }
