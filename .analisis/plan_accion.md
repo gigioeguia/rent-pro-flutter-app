@@ -124,6 +124,27 @@ Objetivo: establecer pipeline reproducible, documentar excepciones y tener una b
 | P5-5 | Documentación y convenciones | Guía de arquitectura |
 | P5-6 | CI con FVM + coverage | Pipeline verde |
 
+#### P5-1 — Majors diferidos (specs dedicados, dependen de P5-1)
+
+| ID | Tarea | Estimación | Spec |
+|----|-------|------------|------|
+| P5-1b | Bump SDK Flutter 3.35.0 → 3.50.1 + Dart 3.9 → 3.14 | 2-4 semanas | `specs/05-p5-1b-*.md` (pendiente grill-me) |
+| P5-1c | Migración flutter_riverpod 2 → 3 (Ref API) | 1-2 semanas | `specs/05-p5-1c-*.md` |
+| P5-1d | Migración auto_route 10 → 11 (material_ui) | 3-5 días | `specs/05-p5-1d-*.md` |
+| P5-1e | Migración infinite_scroll_pagination 4 → 6 | 1-2 semanas | `specs/05-p5-1e-*.md` |
+| P5-1f | Migración flutter_secure_storage 9 → 10/11 | 2-3 días | `specs/05-p5-1f-*.md` |
+| P5-1g | Evaluación bump google_fonts 6 → 8/9 | 1-2 días | `specs/05-p5-1g-*.md` |
+| P5-1h | Migración file_picker 10 → 11/13 | 1-2 días | `specs/05-p5-1h-*.md` |
+| P5-1i | Migración dropdown_button2 2 → 3/4 | 1 día | `specs/05-p5-1i-*.md` |
+| P5-1j | Migración pinput 5 → 6/7 | 1 día | `specs/05-p5-1j-*.md` |
+| P5-1k | Migración permission_handler 12 → 13 | 1-2 días | `specs/05-p5-1k-*.md` |
+| P5-1l | Migración device_info_plus 12 → 13 | 1 día | `specs/05-p5-1l-*.md` |
+| P5-1m | Migración open_file 3 → 4 | 1 día | `specs/05-p5-1m-*.md` |
+| P5-1n | Migración equatable 2 → 3 | 1 día | `specs/05-p5-1n-*.md` |
+| P5-1o | Migración skeletonizer 2 → 3 | 1 día | `specs/05-p5-1o-*.md` |
+| P5-1p | Evaluación searchfield fork → pub.dev 2.x | 2-3 días | `specs/05-p5-1p-*.md` |
+| P5-1q | Evaluación reemplazo stylish_bottom_bar | 2-4 días | `specs/05-p5-1q-*.md` |
+
 ## Dependencias entre fases
 
 - Fase 0 debe completarse antes de Fase 1.

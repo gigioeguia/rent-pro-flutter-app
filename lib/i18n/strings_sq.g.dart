@@ -3,6 +3,7 @@
 ///
 // coverage:ignore-file
 // ignore_for_file: type=lint, unused_import
+// dart format off
 
 import 'package:flutter/widgets.dart';
 import 'package:intl/intl.dart';
@@ -10,25 +11,26 @@ import 'package:slang/generated.dart';
 import 'strings.g.dart';
 
 // Path: <root>
-class TranslationsSq implements Translations {
+class TranslationsSq with BaseTranslations<AppLocale, Translations> implements Translations {
 	/// You can call this constructor and build your own translation instance of this locale.
 	/// Constructing via the enum [AppLocale.build] is preferred.
 	TranslationsSq({Map<String, Node>? overrides, PluralResolver? cardinalResolver, PluralResolver? ordinalResolver, TranslationMetadata<AppLocale, Translations>? meta})
 		: assert(overrides == null, 'Set "translation_overrides: true" in order to enable this feature.'),
-		  $meta = meta ?? TranslationMetadata(
+		  _meta = meta ?? TranslationMetadata(
 		    locale: AppLocale.sq,
 		    overrides: overrides ?? {},
 		    cardinalResolver: cardinalResolver,
 		    ordinalResolver: ordinalResolver,
 		  ) {
-		$meta.setFlatMapFunction(_flatMapFunction);
+		_meta.setFlatMapFunction(_flatMapFunction);
 	}
 
 	/// Metadata for the translations of <sq>.
-	@override final TranslationMetadata<AppLocale, Translations> $meta;
+	final TranslationMetadata<AppLocale, Translations> _meta;
+	@override TranslationMetadata<AppLocale, Translations> get $meta => _meta;
 
 	/// Access flat map
-	@override dynamic operator[](String key) => $meta.getTranslation(key);
+	@override dynamic operator[](String key) => _meta.getTranslation(key);
 
 	late final TranslationsSq _root = this; // ignore: unused_field
 
@@ -36,18 +38,18 @@ class TranslationsSq implements Translations {
 	TranslationsSq $copyWith({TranslationMetadata<AppLocale, Translations>? meta}) => TranslationsSq(meta: meta ?? this.$meta);
 
 	// Translations
-	@override late final _TranslationsCommonSq common = _TranslationsCommonSq._(_root);
-	@override late final _TranslationsExceptionsSq exceptions = _TranslationsExceptionsSq._(_root);
-	@override late final _TranslationsPromptSq prompt = _TranslationsPromptSq._(_root);
-	@override late final _TranslationsFormSq form = _TranslationsFormSq._(_root);
-	@override late final _TranslationsActionSq action = _TranslationsActionSq._(_root);
-	@override late final _TranslationsPagesSq pages = _TranslationsPagesSq._(_root);
-	@override late final _TranslationsEnumsSq enums = _TranslationsEnumsSq._(_root);
+	@override late final _Translations$common$sq common = _Translations$common$sq._(_root);
+	@override late final _Translations$exceptions$sq exceptions = _Translations$exceptions$sq._(_root);
+	@override late final _Translations$prompt$sq prompt = _Translations$prompt$sq._(_root);
+	@override late final _Translations$form$sq form = _Translations$form$sq._(_root);
+	@override late final _Translations$action$sq action = _Translations$action$sq._(_root);
+	@override late final _Translations$pages$sq pages = _Translations$pages$sq._(_root);
+	@override late final _Translations$enums$sq enums = _Translations$enums$sq._(_root);
 }
 
 // Path: common
-class _TranslationsCommonSq implements TranslationsCommonEn {
-	_TranslationsCommonSq._(this._root);
+class _Translations$common$sq implements Translations$common$en {
+	_Translations$common$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
@@ -123,7 +125,7 @@ class _TranslationsCommonSq implements TranslationsCommonEn {
 	@override String get optional => 'Opsionale';
 	@override String get nomineeName => '${_root.common.nominee} ${_root.common.name}';
 	@override String get nomineeEmail => '${_root.common.nominee} ${_root.common.email}';
-	@override late final _TranslationsCommonNomineeMobileSq nomineeMobile = _TranslationsCommonNomineeMobileSq._(_root);
+	@override late final _Translations$common$nomineeMobile$sq nomineeMobile = _Translations$common$nomineeMobile$sq._(_root);
 	@override String get emergencyContact => 'Kontakti i Emergjencës';
 	@override String get relation => 'Lidhja';
 	@override String get relationWith => '${_root.common.relation} Me';
@@ -135,9 +137,9 @@ class _TranslationsCommonSq implements TranslationsCommonEn {
 	@override String get officePhoneNo => 'Numri i Telefonit të Zyrës';
 	@override String get officeMobileNo => 'Zyra ${_root.common.mobileNumber}';
 	@override String get vehicle => 'Automjeti';
-	@override late final _TranslationsCommonVehiclesInfoSq vehiclesInfo = _TranslationsCommonVehiclesInfoSq._(_root);
+	@override late final _Translations$common$vehiclesInfo$sq vehiclesInfo = _Translations$common$vehiclesInfo$sq._(_root);
 	@override String get vehiclesType => '${_root.common.vehicle} Lloji';
-	@override late final _TranslationsCommonVehicleRegistrationNoSq vehicleRegistrationNo = _TranslationsCommonVehicleRegistrationNoSq._(_root);
+	@override late final _Translations$common$vehicleRegistrationNo$sq vehicleRegistrationNo = _Translations$common$vehicleRegistrationNo$sq._(_root);
 	@override String get vehicleBrand => '${_root.common.vehicle} Marka';
 	@override String get rentProperty => 'Jep me Qira Pronën';
 	@override String get propertyDetails => 'Detajet e Pronës';
@@ -431,8 +433,8 @@ class _TranslationsCommonSq implements TranslationsCommonEn {
 }
 
 // Path: exceptions
-class _TranslationsExceptionsSq implements TranslationsExceptionsEn {
-	_TranslationsExceptionsSq._(this._root);
+class _Translations$exceptions$sq implements Translations$exceptions$en {
+	_Translations$exceptions$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
@@ -448,10 +450,10 @@ class _TranslationsExceptionsSq implements TranslationsExceptionsEn {
 	@override String errorOpeningFile({required String error}) => 'Gabim gjatë hapjes së skedarit! ${error}';
 	@override String get noVehicleInfoProvided => 'Nuk është dhënë asnjë informacion automjeti.';
 	@override String get yourApplicationRejected => 'Aplikimi juaj është refuzuar';
-	@override late final _TranslationsExceptionsNoApplicationFoundHintSq noApplicationFoundHint = _TranslationsExceptionsNoApplicationFoundHintSq._(_root);
-	@override late final _TranslationsExceptionsNoPropertyFoundHintSq noPropertyFoundHint = _TranslationsExceptionsNoPropertyFoundHintSq._(_root);
+	@override late final _Translations$exceptions$noApplicationFoundHint$sq noApplicationFoundHint = _Translations$exceptions$noApplicationFoundHint$sq._(_root);
+	@override late final _Translations$exceptions$noPropertyFoundHint$sq noPropertyFoundHint = _Translations$exceptions$noPropertyFoundHint$sq._(_root);
 	@override String get noImageProvided => 'Nuk është dhënë asnjë imazh';
-	@override late final _TranslationsExceptionsNoStatusMaintenantFoundSq noStatusMaintenantFound = _TranslationsExceptionsNoStatusMaintenantFoundSq._(_root);
+	@override late final _Translations$exceptions$noStatusMaintenantFound$sq noStatusMaintenantFound = _Translations$exceptions$noStatusMaintenantFound$sq._(_root);
 	@override String get noDepositFound => 'Nuk u gjet asnjë depozitë sigurie!\nJu lutemi, depozitat e sigurisë mund t\'i shihni kur të jenë në dispozicion';
 	@override String get noRentPaymentFound => 'Nuk u gjet asnjë pagesë qiraje!\nJu lutemi, pagesat e qirasë mund t\'i shihni kur të jenë në dispozicion';
 	@override String get transactionSummaryApiException => 'Dështoi marrja e përmbledhjes së transaksionit.';
@@ -461,13 +463,13 @@ class _TranslationsExceptionsSq implements TranslationsExceptionsEn {
 	@override String minAmountError({required String minValue}) => 'Shuma duhet të jetë të paktën ${minValue}.';
 	@override String maxAmountError({required String maxValue}) => 'Shuma nuk duhet të tejkalojë ${maxValue}.';
 	@override String get selectPaymentMethodHint => 'Ju lutemi zgjidhni një metodë pagese së pari.';
-	@override late final _TranslationsExceptionsNoStatusRefundReqFoundSq noStatusRefundReqFound = _TranslationsExceptionsNoStatusRefundReqFoundSq._(_root);
-	@override late final _TranslationsExceptionsRefundRequestHintSq refundRequestHint = _TranslationsExceptionsRefundRequestHintSq._(_root);
+	@override late final _Translations$exceptions$noStatusRefundReqFound$sq noStatusRefundReqFound = _Translations$exceptions$noStatusRefundReqFound$sq._(_root);
+	@override late final _Translations$exceptions$refundRequestHint$sq refundRequestHint = _Translations$exceptions$refundRequestHint$sq._(_root);
 	@override String oneToTenRequiredField({required String value}) => 'Ju lutemi zgjidhni numrin e ${value}';
 	@override String get invalidDateRange => 'Gama e datës e pavlefshme.';
 	@override String valueMustBeGreaterThanZero({required String value}) => '${value} duhet të jetë më e madhe se zero.';
-	@override late final _TranslationsExceptionsEditPropertySq editProperty = _TranslationsExceptionsEditPropertySq._(_root);
-	@override late final _TranslationsExceptionsRentInvitationSq rentInvitation = _TranslationsExceptionsRentInvitationSq._(_root);
+	@override late final _Translations$exceptions$editProperty$sq editProperty = _Translations$exceptions$editProperty$sq._(_root);
+	@override late final _Translations$exceptions$rentInvitation$sq rentInvitation = _Translations$exceptions$rentInvitation$sq._(_root);
 	@override String get notenantFoundList => 'Asnjë qiramarrës!\nJu lutemi provoni të shtoni një qiramarrës për ta parë këtu.';
 	@override String get noFeaturesProvided => 'Nuk u dhanë asnjë veçori.';
 	@override String get noNotificationFound => 'Nuk ka njoftime të disponueshme.\nNjoftimet tuaja mund t\'i shihni këtu kur të jenë në dispozicion.';
@@ -478,63 +480,63 @@ class _TranslationsExceptionsSq implements TranslationsExceptionsEn {
 }
 
 // Path: prompt
-class _TranslationsPromptSq implements TranslationsPromptEn {
-	_TranslationsPromptSq._(this._root);
+class _Translations$prompt$sq implements Translations$prompt$en {
+	_Translations$prompt$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsPromptLogoutSq logout = _TranslationsPromptLogoutSq._(_root);
-	@override late final _TranslationsPromptApplicationSq application = _TranslationsPromptApplicationSq._(_root);
-	@override late final _TranslationsPromptLaborSq labor = _TranslationsPromptLaborSq._(_root);
-	@override late final _TranslationsPromptMaintenanceRequestSq maintenanceRequest = _TranslationsPromptMaintenanceRequestSq._(_root);
-	@override late final _TranslationsPromptWithdrawMethodSq withdrawMethod = _TranslationsPromptWithdrawMethodSq._(_root);
-	@override late final _TranslationsPromptUnsavedChangesSq unsavedChanges = _TranslationsPromptUnsavedChangesSq._(_root);
-	@override late final _TranslationsPromptPropertySq property = _TranslationsPromptPropertySq._(_root);
-	@override late final _TranslationsPromptRentInvitationSq rentInvitation = _TranslationsPromptRentInvitationSq._(_root);
-	@override late final _TranslationsPromptSessionExpiredSq sessionExpired = _TranslationsPromptSessionExpiredSq._(_root);
-	@override late final _TranslationsPromptNoInternetSq noInternet = _TranslationsPromptNoInternetSq._(_root);
-	@override late final _TranslationsPromptPermissionHandlerSq permissionHandler = _TranslationsPromptPermissionHandlerSq._(_root);
-	@override late final _TranslationsPromptImagePickerSq imagePicker = _TranslationsPromptImagePickerSq._(_root);
-	@override late final _TranslationsPromptVerificationDialogSq verificationDialog = _TranslationsPromptVerificationDialogSq._(_root);
-	@override late final _TranslationsPromptNotificationSq notification = _TranslationsPromptNotificationSq._(_root);
-	@override late final _TranslationsPromptGenericDeletePromptSq genericDeletePrompt = _TranslationsPromptGenericDeletePromptSq._(_root);
-	@override late final _TranslationsPromptSubscriptionModalSq subscriptionModal = _TranslationsPromptSubscriptionModalSq._(_root);
+	@override late final _Translations$prompt$logout$sq logout = _Translations$prompt$logout$sq._(_root);
+	@override late final _Translations$prompt$application$sq application = _Translations$prompt$application$sq._(_root);
+	@override late final _Translations$prompt$labor$sq labor = _Translations$prompt$labor$sq._(_root);
+	@override late final _Translations$prompt$maintenanceRequest$sq maintenanceRequest = _Translations$prompt$maintenanceRequest$sq._(_root);
+	@override late final _Translations$prompt$withdrawMethod$sq withdrawMethod = _Translations$prompt$withdrawMethod$sq._(_root);
+	@override late final _Translations$prompt$unsavedChanges$sq unsavedChanges = _Translations$prompt$unsavedChanges$sq._(_root);
+	@override late final _Translations$prompt$property$sq property = _Translations$prompt$property$sq._(_root);
+	@override late final _Translations$prompt$rentInvitation$sq rentInvitation = _Translations$prompt$rentInvitation$sq._(_root);
+	@override late final _Translations$prompt$sessionExpired$sq sessionExpired = _Translations$prompt$sessionExpired$sq._(_root);
+	@override late final _Translations$prompt$noInternet$sq noInternet = _Translations$prompt$noInternet$sq._(_root);
+	@override late final _Translations$prompt$permissionHandler$sq permissionHandler = _Translations$prompt$permissionHandler$sq._(_root);
+	@override late final _Translations$prompt$imagePicker$sq imagePicker = _Translations$prompt$imagePicker$sq._(_root);
+	@override late final _Translations$prompt$verificationDialog$sq verificationDialog = _Translations$prompt$verificationDialog$sq._(_root);
+	@override late final _Translations$prompt$notification$sq notification = _Translations$prompt$notification$sq._(_root);
+	@override late final _Translations$prompt$genericDeletePrompt$sq genericDeletePrompt = _Translations$prompt$genericDeletePrompt$sq._(_root);
+	@override late final _Translations$prompt$subscriptionModal$sq subscriptionModal = _Translations$prompt$subscriptionModal$sq._(_root);
 }
 
 // Path: form
-class _TranslationsFormSq implements TranslationsFormEn {
-	_TranslationsFormSq._(this._root);
+class _Translations$form$sq implements Translations$form$en {
+	_Translations$form$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsFormFullNameSq fullName = _TranslationsFormFullNameSq._(_root);
-	@override late final _TranslationsFormEmailSq email = _TranslationsFormEmailSq._(_root);
-	@override late final _TranslationsFormPasswordSq password = _TranslationsFormPasswordSq._(_root);
-	@override late final _TranslationsFormConfirmPasswordSq confirmPassword = _TranslationsFormConfirmPasswordSq._(_root);
-	@override late final _TranslationsFormMobileNumberSq mobileNumber = _TranslationsFormMobileNumberSq._(_root);
-	@override late final _TranslationsFormAddress1Sq address1 = _TranslationsFormAddress1Sq._(_root);
-	@override late final _TranslationsFormAddress2Sq address2 = _TranslationsFormAddress2Sq._(_root);
-	@override late final _TranslationsFormPostalCodeSq postalCode = _TranslationsFormPostalCodeSq._(_root);
-	@override late final _TranslationsFormCitySq city = _TranslationsFormCitySq._(_root);
-	@override late final _TranslationsFormStateSq state = _TranslationsFormStateSq._(_root);
-	@override late final _TranslationsFormCountrySq country = _TranslationsFormCountrySq._(_root);
-	@override late final _TranslationsFormOtpSq otp = _TranslationsFormOtpSq._(_root);
-	@override late final _TranslationsFormTitleSq title = _TranslationsFormTitleSq._(_root);
-	@override late final _TranslationsFormDateSq date = _TranslationsFormDateSq._(_root);
-	@override late final _TranslationsFormReasonSq reason = _TranslationsFormReasonSq._(_root);
-	@override late final _TranslationsFormWithdrawMethodSq withdrawMethod = _TranslationsFormWithdrawMethodSq._(_root);
-	@override late final _TranslationsFormFileFieldSq fileField = _TranslationsFormFileFieldSq._(_root);
-	@override late final _TranslationsFormNoteSq note = _TranslationsFormNoteSq._(_root);
-	@override late final _TranslationsFormGenderSq gender = _TranslationsFormGenderSq._(_root);
-	@override late final _TranslationsFormAnyFieldSq anyField = _TranslationsFormAnyFieldSq._(_root);
-	@override late final _TranslationsFormAnyDropdownSq anyDropdown = _TranslationsFormAnyDropdownSq._(_root);
+	@override late final _Translations$form$fullName$sq fullName = _Translations$form$fullName$sq._(_root);
+	@override late final _Translations$form$email$sq email = _Translations$form$email$sq._(_root);
+	@override late final _Translations$form$password$sq password = _Translations$form$password$sq._(_root);
+	@override late final _Translations$form$confirmPassword$sq confirmPassword = _Translations$form$confirmPassword$sq._(_root);
+	@override late final _Translations$form$mobileNumber$sq mobileNumber = _Translations$form$mobileNumber$sq._(_root);
+	@override late final _Translations$form$address1$sq address1 = _Translations$form$address1$sq._(_root);
+	@override late final _Translations$form$address2$sq address2 = _Translations$form$address2$sq._(_root);
+	@override late final _Translations$form$postalCode$sq postalCode = _Translations$form$postalCode$sq._(_root);
+	@override late final _Translations$form$city$sq city = _Translations$form$city$sq._(_root);
+	@override late final _Translations$form$state$sq state = _Translations$form$state$sq._(_root);
+	@override late final _Translations$form$country$sq country = _Translations$form$country$sq._(_root);
+	@override late final _Translations$form$otp$sq otp = _Translations$form$otp$sq._(_root);
+	@override late final _Translations$form$title$sq title = _Translations$form$title$sq._(_root);
+	@override late final _Translations$form$date$sq date = _Translations$form$date$sq._(_root);
+	@override late final _Translations$form$reason$sq reason = _Translations$form$reason$sq._(_root);
+	@override late final _Translations$form$withdrawMethod$sq withdrawMethod = _Translations$form$withdrawMethod$sq._(_root);
+	@override late final _Translations$form$fileField$sq fileField = _Translations$form$fileField$sq._(_root);
+	@override late final _Translations$form$note$sq note = _Translations$form$note$sq._(_root);
+	@override late final _Translations$form$gender$sq gender = _Translations$form$gender$sq._(_root);
+	@override late final _Translations$form$anyField$sq anyField = _Translations$form$anyField$sq._(_root);
+	@override late final _Translations$form$anyDropdown$sq anyDropdown = _Translations$form$anyDropdown$sq._(_root);
 }
 
 // Path: action
-class _TranslationsActionSq implements TranslationsActionEn {
-	_TranslationsActionSq._(this._root);
+class _Translations$action$sq implements Translations$action$en {
+	_Translations$action$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
@@ -591,69 +593,69 @@ class _TranslationsActionSq implements TranslationsActionEn {
 }
 
 // Path: pages
-class _TranslationsPagesSq implements TranslationsPagesEn {
-	_TranslationsPagesSq._(this._root);
+class _Translations$pages$sq implements Translations$pages$en {
+	_Translations$pages$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsPagesLanguageSq language = _TranslationsPagesLanguageSq._(_root);
-	@override late final _TranslationsPagesOnboardSq onboard = _TranslationsPagesOnboardSq._(_root);
-	@override late final _TranslationsPagesSignInSq signIn = _TranslationsPagesSignInSq._(_root);
-	@override late final _TranslationsPagesForgotPasswordSq forgotPassword = _TranslationsPagesForgotPasswordSq._(_root);
-	@override late final _TranslationsPagesOtpVerificationSq otpVerification = _TranslationsPagesOtpVerificationSq._(_root);
-	@override late final _TranslationsPagesResetPasswordSq resetPassword = _TranslationsPagesResetPasswordSq._(_root);
-	@override late final _TranslationsPagesSignUpSq signUp = _TranslationsPagesSignUpSq._(_root);
-	@override late final _TranslationsPagesWelcomeSq welcome = _TranslationsPagesWelcomeSq._(_root);
-	@override late final _TranslationsPagesAboutUsSq aboutUs = _TranslationsPagesAboutUsSq._(_root);
-	@override late final _TranslationsPagesTermsAndConditionsSq termsAndConditions = _TranslationsPagesTermsAndConditionsSq._(_root);
-	@override late final _TranslationsPagesNotificationListSq notificationList = _TranslationsPagesNotificationListSq._(_root);
-	@override late final _TranslationsPagesContactUsSq contactUs = _TranslationsPagesContactUsSq._(_root);
-	@override late final _TranslationsPagesCancelRentingSq cancelRenting = _TranslationsPagesCancelRentingSq._(_root);
-	@override late final _TranslationsPagesInvoiceDetailsSq invoiceDetails = _TranslationsPagesInvoiceDetailsSq._(_root);
-	@override late final _TranslationsPagesOfflinePaymentSq offlinePayment = _TranslationsPagesOfflinePaymentSq._(_root);
-	@override late final _TranslationsPagesPaymentStatusSq paymentStatus = _TranslationsPagesPaymentStatusSq._(_root);
-	@override late final _TranslationsPagesPropertyDetailsSq propertyDetails = _TranslationsPagesPropertyDetailsSq._(_root);
-	@override late final _TranslationsPagesSearchSq search = _TranslationsPagesSearchSq._(_root);
-	@override late final _TranslationsPagesSubscriptionPlanSq subscriptionPlan = _TranslationsPagesSubscriptionPlanSq._(_root);
-	@override late final _TranslationsPagesLandlordMaintenanceReportSq landlordMaintenanceReport = _TranslationsPagesLandlordMaintenanceReportSq._(_root);
+	@override late final _Translations$pages$language$sq language = _Translations$pages$language$sq._(_root);
+	@override late final _Translations$pages$onboard$sq onboard = _Translations$pages$onboard$sq._(_root);
+	@override late final _Translations$pages$signIn$sq signIn = _Translations$pages$signIn$sq._(_root);
+	@override late final _Translations$pages$forgotPassword$sq forgotPassword = _Translations$pages$forgotPassword$sq._(_root);
+	@override late final _Translations$pages$otpVerification$sq otpVerification = _Translations$pages$otpVerification$sq._(_root);
+	@override late final _Translations$pages$resetPassword$sq resetPassword = _Translations$pages$resetPassword$sq._(_root);
+	@override late final _Translations$pages$signUp$sq signUp = _Translations$pages$signUp$sq._(_root);
+	@override late final _Translations$pages$welcome$sq welcome = _Translations$pages$welcome$sq._(_root);
+	@override late final _Translations$pages$aboutUs$sq aboutUs = _Translations$pages$aboutUs$sq._(_root);
+	@override late final _Translations$pages$termsAndConditions$sq termsAndConditions = _Translations$pages$termsAndConditions$sq._(_root);
+	@override late final _Translations$pages$notificationList$sq notificationList = _Translations$pages$notificationList$sq._(_root);
+	@override late final _Translations$pages$contactUs$sq contactUs = _Translations$pages$contactUs$sq._(_root);
+	@override late final _Translations$pages$cancelRenting$sq cancelRenting = _Translations$pages$cancelRenting$sq._(_root);
+	@override late final _Translations$pages$invoiceDetails$sq invoiceDetails = _Translations$pages$invoiceDetails$sq._(_root);
+	@override late final _Translations$pages$offlinePayment$sq offlinePayment = _Translations$pages$offlinePayment$sq._(_root);
+	@override late final _Translations$pages$paymentStatus$sq paymentStatus = _Translations$pages$paymentStatus$sq._(_root);
+	@override late final _Translations$pages$propertyDetails$sq propertyDetails = _Translations$pages$propertyDetails$sq._(_root);
+	@override late final _Translations$pages$search$sq search = _Translations$pages$search$sq._(_root);
+	@override late final _Translations$pages$subscriptionPlan$sq subscriptionPlan = _Translations$pages$subscriptionPlan$sq._(_root);
+	@override late final _Translations$pages$landlordMaintenanceReport$sq landlordMaintenanceReport = _Translations$pages$landlordMaintenanceReport$sq._(_root);
 }
 
 // Path: enums
-class _TranslationsEnumsSq implements TranslationsEnumsEn {
-	_TranslationsEnumsSq._(this._root);
+class _Translations$enums$sq implements Translations$enums$en {
+	_Translations$enums$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsEnumsPropertyStatusSq propertyStatus = _TranslationsEnumsPropertyStatusSq._(_root);
-	@override late final _TranslationsEnumsPropertyTypeSq propertyType = _TranslationsEnumsPropertyTypeSq._(_root);
-	@override late final _TranslationsEnumsPropertyCategorySq propertyCategory = _TranslationsEnumsPropertyCategorySq._(_root);
-	@override late final _TranslationsEnumsApplicationStatusSq applicationStatus = _TranslationsEnumsApplicationStatusSq._(_root);
-	@override late final _TranslationsEnumsMyRentStatusSq myRentStatus = _TranslationsEnumsMyRentStatusSq._(_root);
-	@override late final _TranslationsEnumsMaintenanceStatusSq maintenanceStatus = _TranslationsEnumsMaintenanceStatusSq._(_root);
-	@override late final _TranslationsEnumsTenantProfileTypeSq tenantProfileType = _TranslationsEnumsTenantProfileTypeSq._(_root);
-	@override late final _TranslationsEnumsTenantTypeSq tenantType = _TranslationsEnumsTenantTypeSq._(_root);
-	@override late final _TranslationsEnumsPaymentStatusSq paymentStatus = _TranslationsEnumsPaymentStatusSq._(_root);
-	@override late final _TranslationsEnumsPaymentOptionsSq paymentOptions = _TranslationsEnumsPaymentOptionsSq._(_root);
-	@override late final _TranslationsEnumsPaymentTypeSq paymentType = _TranslationsEnumsPaymentTypeSq._(_root);
-	@override late final _TranslationsEnumsGenderSq gender = _TranslationsEnumsGenderSq._(_root);
-	@override late final _TranslationsEnumsEcRelationSq ecRelation = _TranslationsEnumsEcRelationSq._(_root);
-	@override late final _TranslationsEnumsVehicleTypeSq vehicleType = _TranslationsEnumsVehicleTypeSq._(_root);
-	@override late final _TranslationsEnumsSortBySq sortBy = _TranslationsEnumsSortBySq._(_root);
-	@override late final _TranslationsEnumsResidentialTypeSq residentialType = _TranslationsEnumsResidentialTypeSq._(_root);
-	@override late final _TranslationsEnumsFloorRangeSq floorRange = _TranslationsEnumsFloorRangeSq._(_root);
-	@override late final _TranslationsEnumsFurnishingsSq furnishings = _TranslationsEnumsFurnishingsSq._(_root);
-	@override late final _TranslationsEnumsCommercialPropertyTypeSq commercialPropertyType = _TranslationsEnumsCommercialPropertyTypeSq._(_root);
-	@override late final _TranslationsEnumsLandPropertyTypeSq landPropertyType = _TranslationsEnumsLandPropertyTypeSq._(_root);
-	@override late final _TranslationsEnumsMinimumRentalPeriodSq minimumRentalPeriod = _TranslationsEnumsMinimumRentalPeriodSq._(_root);
-	@override late final _TranslationsEnumsDropdownDateFilterSq dropdownDateFilter = _TranslationsEnumsDropdownDateFilterSq._(_root);
-	@override late final _TranslationsEnumsBungalowTypeSq bungalowType = _TranslationsEnumsBungalowTypeSq._(_root);
+	@override late final _Translations$enums$propertyStatus$sq propertyStatus = _Translations$enums$propertyStatus$sq._(_root);
+	@override late final _Translations$enums$propertyType$sq propertyType = _Translations$enums$propertyType$sq._(_root);
+	@override late final _Translations$enums$propertyCategory$sq propertyCategory = _Translations$enums$propertyCategory$sq._(_root);
+	@override late final _Translations$enums$applicationStatus$sq applicationStatus = _Translations$enums$applicationStatus$sq._(_root);
+	@override late final _Translations$enums$myRentStatus$sq myRentStatus = _Translations$enums$myRentStatus$sq._(_root);
+	@override late final _Translations$enums$maintenanceStatus$sq maintenanceStatus = _Translations$enums$maintenanceStatus$sq._(_root);
+	@override late final _Translations$enums$tenantProfileType$sq tenantProfileType = _Translations$enums$tenantProfileType$sq._(_root);
+	@override late final _Translations$enums$tenantType$sq tenantType = _Translations$enums$tenantType$sq._(_root);
+	@override late final _Translations$enums$paymentStatus$sq paymentStatus = _Translations$enums$paymentStatus$sq._(_root);
+	@override late final _Translations$enums$paymentOptions$sq paymentOptions = _Translations$enums$paymentOptions$sq._(_root);
+	@override late final _Translations$enums$paymentType$sq paymentType = _Translations$enums$paymentType$sq._(_root);
+	@override late final _Translations$enums$gender$sq gender = _Translations$enums$gender$sq._(_root);
+	@override late final _Translations$enums$ecRelation$sq ecRelation = _Translations$enums$ecRelation$sq._(_root);
+	@override late final _Translations$enums$vehicleType$sq vehicleType = _Translations$enums$vehicleType$sq._(_root);
+	@override late final _Translations$enums$sortBy$sq sortBy = _Translations$enums$sortBy$sq._(_root);
+	@override late final _Translations$enums$residentialType$sq residentialType = _Translations$enums$residentialType$sq._(_root);
+	@override late final _Translations$enums$floorRange$sq floorRange = _Translations$enums$floorRange$sq._(_root);
+	@override late final _Translations$enums$furnishings$sq furnishings = _Translations$enums$furnishings$sq._(_root);
+	@override late final _Translations$enums$commercialPropertyType$sq commercialPropertyType = _Translations$enums$commercialPropertyType$sq._(_root);
+	@override late final _Translations$enums$landPropertyType$sq landPropertyType = _Translations$enums$landPropertyType$sq._(_root);
+	@override late final _Translations$enums$minimumRentalPeriod$sq minimumRentalPeriod = _Translations$enums$minimumRentalPeriod$sq._(_root);
+	@override late final _Translations$enums$dropdownDateFilter$sq dropdownDateFilter = _Translations$enums$dropdownDateFilter$sq._(_root);
+	@override late final _Translations$enums$bungalowType$sq bungalowType = _Translations$enums$bungalowType$sq._(_root);
 }
 
 // Path: common.nomineeMobile
-class _TranslationsCommonNomineeMobileSq implements TranslationsCommonNomineeMobileEn {
-	_TranslationsCommonNomineeMobileSq._(this._root);
+class _Translations$common$nomineeMobile$sq implements Translations$common$nomineeMobile$en {
+	_Translations$common$nomineeMobile$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
@@ -663,8 +665,8 @@ class _TranslationsCommonNomineeMobileSq implements TranslationsCommonNomineeMob
 }
 
 // Path: common.vehiclesInfo
-class _TranslationsCommonVehiclesInfoSq implements TranslationsCommonVehiclesInfoEn {
-	_TranslationsCommonVehiclesInfoSq._(this._root);
+class _Translations$common$vehiclesInfo$sq implements Translations$common$vehiclesInfo$en {
+	_Translations$common$vehiclesInfo$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
@@ -674,8 +676,8 @@ class _TranslationsCommonVehiclesInfoSq implements TranslationsCommonVehiclesInf
 }
 
 // Path: common.vehicleRegistrationNo
-class _TranslationsCommonVehicleRegistrationNoSq implements TranslationsCommonVehicleRegistrationNoEn {
-	_TranslationsCommonVehicleRegistrationNoSq._(this._root);
+class _Translations$common$vehicleRegistrationNo$sq implements Translations$common$vehicleRegistrationNo$en {
+	_Translations$common$vehicleRegistrationNo$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
@@ -686,19 +688,19 @@ class _TranslationsCommonVehicleRegistrationNoSq implements TranslationsCommonVe
 }
 
 // Path: exceptions.noApplicationFoundHint
-class _TranslationsExceptionsNoApplicationFoundHintSq implements TranslationsExceptionsNoApplicationFoundHintEn {
-	_TranslationsExceptionsNoApplicationFoundHintSq._(this._root);
+class _Translations$exceptions$noApplicationFoundHint$sq implements Translations$exceptions$noApplicationFoundHint$en {
+	_Translations$exceptions$noApplicationFoundHint$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
 	// Translations
 	@override String template({required String subject}) => 'Nuk u gjet asnjë aplikim!\n${subject} do të shfaqet këtu kur të jetë në dispozicion.';
-	@override late final _TranslationsExceptionsNoApplicationFoundHintSubjectsSq subjects = _TranslationsExceptionsNoApplicationFoundHintSubjectsSq._(_root);
+	@override late final _Translations$exceptions$noApplicationFoundHint$subjects$sq subjects = _Translations$exceptions$noApplicationFoundHint$subjects$sq._(_root);
 }
 
 // Path: exceptions.noPropertyFoundHint
-class _TranslationsExceptionsNoPropertyFoundHintSq implements TranslationsExceptionsNoPropertyFoundHintEn {
-	_TranslationsExceptionsNoPropertyFoundHintSq._(this._root);
+class _Translations$exceptions$noPropertyFoundHint$sq implements Translations$exceptions$noPropertyFoundHint$en {
+	_Translations$exceptions$noPropertyFoundHint$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
@@ -709,8 +711,8 @@ class _TranslationsExceptionsNoPropertyFoundHintSq implements TranslationsExcept
 }
 
 // Path: exceptions.noStatusMaintenantFound
-class _TranslationsExceptionsNoStatusMaintenantFoundSq implements TranslationsExceptionsNoStatusMaintenantFoundEn {
-	_TranslationsExceptionsNoStatusMaintenantFoundSq._(this._root);
+class _Translations$exceptions$noStatusMaintenantFound$sq implements Translations$exceptions$noStatusMaintenantFound$en {
+	_Translations$exceptions$noStatusMaintenantFound$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
@@ -720,8 +722,8 @@ class _TranslationsExceptionsNoStatusMaintenantFoundSq implements TranslationsEx
 }
 
 // Path: exceptions.noStatusRefundReqFound
-class _TranslationsExceptionsNoStatusRefundReqFoundSq implements TranslationsExceptionsNoStatusRefundReqFoundEn {
-	_TranslationsExceptionsNoStatusRefundReqFoundSq._(this._root);
+class _Translations$exceptions$noStatusRefundReqFound$sq implements Translations$exceptions$noStatusRefundReqFound$en {
+	_Translations$exceptions$noStatusRefundReqFound$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
@@ -731,8 +733,8 @@ class _TranslationsExceptionsNoStatusRefundReqFoundSq implements TranslationsExc
 }
 
 // Path: exceptions.refundRequestHint
-class _TranslationsExceptionsRefundRequestHintSq implements TranslationsExceptionsRefundRequestHintEn {
-	_TranslationsExceptionsRefundRequestHintSq._(this._root);
+class _Translations$exceptions$refundRequestHint$sq implements Translations$exceptions$refundRequestHint$en {
+	_Translations$exceptions$refundRequestHint$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
@@ -742,8 +744,8 @@ class _TranslationsExceptionsRefundRequestHintSq implements TranslationsExceptio
 }
 
 // Path: exceptions.editProperty
-class _TranslationsExceptionsEditPropertySq implements TranslationsExceptionsEditPropertyEn {
-	_TranslationsExceptionsEditPropertySq._(this._root);
+class _Translations$exceptions$editProperty$sq implements Translations$exceptions$editProperty$en {
+	_Translations$exceptions$editProperty$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
@@ -754,8 +756,8 @@ class _TranslationsExceptionsEditPropertySq implements TranslationsExceptionsEdi
 }
 
 // Path: exceptions.rentInvitation
-class _TranslationsExceptionsRentInvitationSq implements TranslationsExceptionsRentInvitationEn {
-	_TranslationsExceptionsRentInvitationSq._(this._root);
+class _Translations$exceptions$rentInvitation$sq implements Translations$exceptions$rentInvitation$en {
+	_Translations$exceptions$rentInvitation$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
@@ -765,8 +767,8 @@ class _TranslationsExceptionsRentInvitationSq implements TranslationsExceptionsR
 }
 
 // Path: prompt.logout
-class _TranslationsPromptLogoutSq implements TranslationsPromptLogoutEn {
-	_TranslationsPromptLogoutSq._(this._root);
+class _Translations$prompt$logout$sq implements Translations$prompt$logout$en {
+	_Translations$prompt$logout$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
@@ -776,29 +778,29 @@ class _TranslationsPromptLogoutSq implements TranslationsPromptLogoutEn {
 }
 
 // Path: prompt.application
-class _TranslationsPromptApplicationSq implements TranslationsPromptApplicationEn {
-	_TranslationsPromptApplicationSq._(this._root);
+class _Translations$prompt$application$sq implements Translations$prompt$application$en {
+	_Translations$prompt$application$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
 	// Translations
 	@override String get rejectTitle => 'Pse po e refuzoni këtë aplikim?';
-	@override late final _TranslationsPromptApplicationApplicationSentSq applicationSent = _TranslationsPromptApplicationApplicationSentSq._(_root);
+	@override late final _Translations$prompt$application$applicationSent$sq applicationSent = _Translations$prompt$application$applicationSent$sq._(_root);
 }
 
 // Path: prompt.labor
-class _TranslationsPromptLaborSq implements TranslationsPromptLaborEn {
-	_TranslationsPromptLaborSq._(this._root);
+class _Translations$prompt$labor$sq implements Translations$prompt$labor$en {
+	_Translations$prompt$labor$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsPromptLaborDeleteSq delete = _TranslationsPromptLaborDeleteSq._(_root);
+	@override late final _Translations$prompt$labor$delete$sq delete = _Translations$prompt$labor$delete$sq._(_root);
 }
 
 // Path: prompt.maintenanceRequest
-class _TranslationsPromptMaintenanceRequestSq implements TranslationsPromptMaintenanceRequestEn {
-	_TranslationsPromptMaintenanceRequestSq._(this._root);
+class _Translations$prompt$maintenanceRequest$sq implements Translations$prompt$maintenanceRequest$en {
+	_Translations$prompt$maintenanceRequest$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
@@ -809,8 +811,8 @@ class _TranslationsPromptMaintenanceRequestSq implements TranslationsPromptMaint
 }
 
 // Path: prompt.withdrawMethod
-class _TranslationsPromptWithdrawMethodSq implements TranslationsPromptWithdrawMethodEn {
-	_TranslationsPromptWithdrawMethodSq._(this._root);
+class _Translations$prompt$withdrawMethod$sq implements Translations$prompt$withdrawMethod$en {
+	_Translations$prompt$withdrawMethod$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
@@ -820,8 +822,8 @@ class _TranslationsPromptWithdrawMethodSq implements TranslationsPromptWithdrawM
 }
 
 // Path: prompt.unsavedChanges
-class _TranslationsPromptUnsavedChangesSq implements TranslationsPromptUnsavedChangesEn {
-	_TranslationsPromptUnsavedChangesSq._(this._root);
+class _Translations$prompt$unsavedChanges$sq implements Translations$prompt$unsavedChanges$en {
+	_Translations$prompt$unsavedChanges$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
@@ -831,29 +833,29 @@ class _TranslationsPromptUnsavedChangesSq implements TranslationsPromptUnsavedCh
 }
 
 // Path: prompt.property
-class _TranslationsPromptPropertySq implements TranslationsPromptPropertyEn {
-	_TranslationsPromptPropertySq._(this._root);
+class _Translations$prompt$property$sq implements Translations$prompt$property$en {
+	_Translations$prompt$property$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsPromptPropertyDeleteSq delete = _TranslationsPromptPropertyDeleteSq._(_root);
+	@override late final _Translations$prompt$property$delete$sq delete = _Translations$prompt$property$delete$sq._(_root);
 }
 
 // Path: prompt.rentInvitation
-class _TranslationsPromptRentInvitationSq implements TranslationsPromptRentInvitationEn {
-	_TranslationsPromptRentInvitationSq._(this._root);
+class _Translations$prompt$rentInvitation$sq implements Translations$prompt$rentInvitation$en {
+	_Translations$prompt$rentInvitation$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsPromptRentInvitationLandlordApproveSq landlordApprove = _TranslationsPromptRentInvitationLandlordApproveSq._(_root);
-	@override late final _TranslationsPromptRentInvitationTenantAcceptSq tenantAccept = _TranslationsPromptRentInvitationTenantAcceptSq._(_root);
+	@override late final _Translations$prompt$rentInvitation$landlordApprove$sq landlordApprove = _Translations$prompt$rentInvitation$landlordApprove$sq._(_root);
+	@override late final _Translations$prompt$rentInvitation$tenantAccept$sq tenantAccept = _Translations$prompt$rentInvitation$tenantAccept$sq._(_root);
 }
 
 // Path: prompt.sessionExpired
-class _TranslationsPromptSessionExpiredSq implements TranslationsPromptSessionExpiredEn {
-	_TranslationsPromptSessionExpiredSq._(this._root);
+class _Translations$prompt$sessionExpired$sq implements Translations$prompt$sessionExpired$en {
+	_Translations$prompt$sessionExpired$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
@@ -864,8 +866,8 @@ class _TranslationsPromptSessionExpiredSq implements TranslationsPromptSessionEx
 }
 
 // Path: prompt.noInternet
-class _TranslationsPromptNoInternetSq implements TranslationsPromptNoInternetEn {
-	_TranslationsPromptNoInternetSq._(this._root);
+class _Translations$prompt$noInternet$sq implements Translations$prompt$noInternet$en {
+	_Translations$prompt$noInternet$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
@@ -876,8 +878,8 @@ class _TranslationsPromptNoInternetSq implements TranslationsPromptNoInternetEn 
 }
 
 // Path: prompt.permissionHandler
-class _TranslationsPromptPermissionHandlerSq implements TranslationsPromptPermissionHandlerEn {
-	_TranslationsPromptPermissionHandlerSq._(this._root);
+class _Translations$prompt$permissionHandler$sq implements Translations$prompt$permissionHandler$en {
+	_Translations$prompt$permissionHandler$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
@@ -887,8 +889,8 @@ class _TranslationsPromptPermissionHandlerSq implements TranslationsPromptPermis
 }
 
 // Path: prompt.imagePicker
-class _TranslationsPromptImagePickerSq implements TranslationsPromptImagePickerEn {
-	_TranslationsPromptImagePickerSq._(this._root);
+class _Translations$prompt$imagePicker$sq implements Translations$prompt$imagePicker$en {
+	_Translations$prompt$imagePicker$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
@@ -899,8 +901,8 @@ class _TranslationsPromptImagePickerSq implements TranslationsPromptImagePickerE
 }
 
 // Path: prompt.verificationDialog
-class _TranslationsPromptVerificationDialogSq implements TranslationsPromptVerificationDialogEn {
-	_TranslationsPromptVerificationDialogSq._(this._root);
+class _Translations$prompt$verificationDialog$sq implements Translations$prompt$verificationDialog$en {
+	_Translations$prompt$verificationDialog$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
@@ -911,8 +913,8 @@ class _TranslationsPromptVerificationDialogSq implements TranslationsPromptVerif
 }
 
 // Path: prompt.notification
-class _TranslationsPromptNotificationSq implements TranslationsPromptNotificationEn {
-	_TranslationsPromptNotificationSq._(this._root);
+class _Translations$prompt$notification$sq implements Translations$prompt$notification$en {
+	_Translations$prompt$notification$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
@@ -922,8 +924,8 @@ class _TranslationsPromptNotificationSq implements TranslationsPromptNotificatio
 }
 
 // Path: prompt.genericDeletePrompt
-class _TranslationsPromptGenericDeletePromptSq implements TranslationsPromptGenericDeletePromptEn {
-	_TranslationsPromptGenericDeletePromptSq._(this._root);
+class _Translations$prompt$genericDeletePrompt$sq implements Translations$prompt$genericDeletePrompt$en {
+	_Translations$prompt$genericDeletePrompt$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
@@ -932,8 +934,8 @@ class _TranslationsPromptGenericDeletePromptSq implements TranslationsPromptGene
 }
 
 // Path: prompt.subscriptionModal
-class _TranslationsPromptSubscriptionModalSq implements TranslationsPromptSubscriptionModalEn {
-	_TranslationsPromptSubscriptionModalSq._(this._root);
+class _Translations$prompt$subscriptionModal$sq implements Translations$prompt$subscriptionModal$en {
+	_Translations$prompt$subscriptionModal$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
@@ -943,258 +945,258 @@ class _TranslationsPromptSubscriptionModalSq implements TranslationsPromptSubscr
 }
 
 // Path: form.fullName
-class _TranslationsFormFullNameSq implements TranslationsFormFullNameEn {
-	_TranslationsFormFullNameSq._(this._root);
+class _Translations$form$fullName$sq implements Translations$form$fullName$en {
+	_Translations$form$fullName$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => _root.common.fullName;
 	@override String get hint => 'Vendos ${_root.common.fullName}';
-	@override late final _TranslationsFormFullNameErrorsSq errors = _TranslationsFormFullNameErrorsSq._(_root);
+	@override late final _Translations$form$fullName$errors$sq errors = _Translations$form$fullName$errors$sq._(_root);
 }
 
 // Path: form.email
-class _TranslationsFormEmailSq implements TranslationsFormEmailEn {
-	_TranslationsFormEmailSq._(this._root);
+class _Translations$form$email$sq implements Translations$form$email$en {
+	_Translations$form$email$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => _root.common.email;
 	@override String get hint => 'Vendos ${_root.common.email} tuaj';
-	@override late final _TranslationsFormEmailErrorsSq errors = _TranslationsFormEmailErrorsSq._(_root);
+	@override late final _Translations$form$email$errors$sq errors = _Translations$form$email$errors$sq._(_root);
 }
 
 // Path: form.password
-class _TranslationsFormPasswordSq implements TranslationsFormPasswordEn {
-	_TranslationsFormPasswordSq._(this._root);
+class _Translations$form$password$sq implements Translations$form$password$en {
+	_Translations$form$password$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => _root.common.password;
 	@override String get hint => '* * * * * * * *';
-	@override late final _TranslationsFormPasswordErrorsSq errors = _TranslationsFormPasswordErrorsSq._(_root);
+	@override late final _Translations$form$password$errors$sq errors = _Translations$form$password$errors$sq._(_root);
 }
 
 // Path: form.confirmPassword
-class _TranslationsFormConfirmPasswordSq implements TranslationsFormConfirmPasswordEn {
-	_TranslationsFormConfirmPasswordSq._(this._root);
+class _Translations$form$confirmPassword$sq implements Translations$form$confirmPassword$en {
+	_Translations$form$confirmPassword$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => 'Konfirmo ${_root.common.password}';
 	@override String get hint => '* * * * * * * *';
-	@override late final _TranslationsFormConfirmPasswordErrorsSq errors = _TranslationsFormConfirmPasswordErrorsSq._(_root);
+	@override late final _Translations$form$confirmPassword$errors$sq errors = _Translations$form$confirmPassword$errors$sq._(_root);
 }
 
 // Path: form.mobileNumber
-class _TranslationsFormMobileNumberSq implements TranslationsFormMobileNumberEn {
-	_TranslationsFormMobileNumberSq._(this._root);
+class _Translations$form$mobileNumber$sq implements Translations$form$mobileNumber$en {
+	_Translations$form$mobileNumber$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => _root.common.mobileNumber;
 	@override String get hint => '(+60) 555-0123';
-	@override late final _TranslationsFormMobileNumberErrorsSq errors = _TranslationsFormMobileNumberErrorsSq._(_root);
+	@override late final _Translations$form$mobileNumber$errors$sq errors = _Translations$form$mobileNumber$errors$sq._(_root);
 }
 
 // Path: form.address1
-class _TranslationsFormAddress1Sq implements TranslationsFormAddress1En {
-	_TranslationsFormAddress1Sq._(this._root);
+class _Translations$form$address1$sq implements Translations$form$address1$en {
+	_Translations$form$address1$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => '${_root.common.address} 1';
 	@override String get hint => 'Numri i shtëpisë dhe emri i rrugës';
-	@override late final _TranslationsFormAddress1ErrorsSq errors = _TranslationsFormAddress1ErrorsSq._(_root);
+	@override late final _Translations$form$address1$errors$sq errors = _Translations$form$address1$errors$sq._(_root);
 }
 
 // Path: form.address2
-class _TranslationsFormAddress2Sq implements TranslationsFormAddress2En {
-	_TranslationsFormAddress2Sq._(this._root);
+class _Translations$form$address2$sq implements Translations$form$address2$en {
+	_Translations$form$address2$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => '${_root.common.address} 2';
 	@override String get hint => 'Apartament, suitë, njësi, etj';
-	@override late final _TranslationsFormAddress2ErrorsSq errors = _TranslationsFormAddress2ErrorsSq._(_root);
+	@override late final _Translations$form$address2$errors$sq errors = _Translations$form$address2$errors$sq._(_root);
 }
 
 // Path: form.postalCode
-class _TranslationsFormPostalCodeSq implements TranslationsFormPostalCodeEn {
-	_TranslationsFormPostalCodeSq._(this._root);
+class _Translations$form$postalCode$sq implements Translations$form$postalCode$en {
+	_Translations$form$postalCode$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => _root.common.postalCode;
 	@override String get hint => 'Vendos ${_root.common.postalCode}';
-	@override late final _TranslationsFormPostalCodeErrorsSq errors = _TranslationsFormPostalCodeErrorsSq._(_root);
+	@override late final _Translations$form$postalCode$errors$sq errors = _Translations$form$postalCode$errors$sq._(_root);
 }
 
 // Path: form.city
-class _TranslationsFormCitySq implements TranslationsFormCityEn {
-	_TranslationsFormCitySq._(this._root);
+class _Translations$form$city$sq implements Translations$form$city$en {
+	_Translations$form$city$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => _root.common.city;
 	@override String get hint => 'Vendos emrin e ${_root.common.city}.';
-	@override late final _TranslationsFormCityErrorsSq errors = _TranslationsFormCityErrorsSq._(_root);
+	@override late final _Translations$form$city$errors$sq errors = _Translations$form$city$errors$sq._(_root);
 }
 
 // Path: form.state
-class _TranslationsFormStateSq implements TranslationsFormStateEn {
-	_TranslationsFormStateSq._(this._root);
+class _Translations$form$state$sq implements Translations$form$state$en {
+	_Translations$form$state$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => _root.common.state;
 	@override String get hint => 'Vendos emrin e ${_root.common.state}.';
-	@override late final _TranslationsFormStateErrorsSq errors = _TranslationsFormStateErrorsSq._(_root);
+	@override late final _Translations$form$state$errors$sq errors = _Translations$form$state$errors$sq._(_root);
 }
 
 // Path: form.country
-class _TranslationsFormCountrySq implements TranslationsFormCountryEn {
-	_TranslationsFormCountrySq._(this._root);
+class _Translations$form$country$sq implements Translations$form$country$en {
+	_Translations$form$country$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => _root.common.country;
 	@override String get hint => 'Zgjidh ${_root.common.country}.';
-	@override late final _TranslationsFormCountryErrorsSq errors = _TranslationsFormCountryErrorsSq._(_root);
+	@override late final _Translations$form$country$errors$sq errors = _Translations$form$country$errors$sq._(_root);
 }
 
 // Path: form.otp
-class _TranslationsFormOtpSq implements TranslationsFormOtpEn {
-	_TranslationsFormOtpSq._(this._root);
+class _Translations$form$otp$sq implements Translations$form$otp$en {
+	_Translations$form$otp$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsFormOtpErrorsSq errors = _TranslationsFormOtpErrorsSq._(_root);
+	@override late final _Translations$form$otp$errors$sq errors = _Translations$form$otp$errors$sq._(_root);
 }
 
 // Path: form.title
-class _TranslationsFormTitleSq implements TranslationsFormTitleEn {
-	_TranslationsFormTitleSq._(this._root);
+class _Translations$form$title$sq implements Translations$form$title$en {
+	_Translations$form$title$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => 'Titulli';
 	@override String get hint => 'Vendos titullin';
-	@override late final _TranslationsFormTitleErrorsSq errors = _TranslationsFormTitleErrorsSq._(_root);
+	@override late final _Translations$form$title$errors$sq errors = _Translations$form$title$errors$sq._(_root);
 }
 
 // Path: form.date
-class _TranslationsFormDateSq implements TranslationsFormDateEn {
-	_TranslationsFormDateSq._(this._root);
+class _Translations$form$date$sq implements Translations$form$date$en {
+	_Translations$form$date$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
 	// Translations
 	@override String label({required String label}) => '${label}';
 	@override String hint({required String label}) => 'Zgjidh ${_root.form.date.label(label: label)}';
-	@override late final _TranslationsFormDateErrorsSq errors = _TranslationsFormDateErrorsSq._(_root);
+	@override late final _Translations$form$date$errors$sq errors = _Translations$form$date$errors$sq._(_root);
 }
 
 // Path: form.reason
-class _TranslationsFormReasonSq implements TranslationsFormReasonEn {
-	_TranslationsFormReasonSq._(this._root);
+class _Translations$form$reason$sq implements Translations$form$reason$en {
+	_Translations$form$reason$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => 'Arsyeja';
 	@override String get hint => 'Vendos arsyen';
-	@override late final _TranslationsFormReasonErrorsSq errors = _TranslationsFormReasonErrorsSq._(_root);
+	@override late final _Translations$form$reason$errors$sq errors = _Translations$form$reason$errors$sq._(_root);
 }
 
 // Path: form.withdrawMethod
-class _TranslationsFormWithdrawMethodSq implements TranslationsFormWithdrawMethodEn {
-	_TranslationsFormWithdrawMethodSq._(this._root);
+class _Translations$form$withdrawMethod$sq implements Translations$form$withdrawMethod$en {
+	_Translations$form$withdrawMethod$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => _root.common.withdrawMethod;
 	@override String get hint => 'Zgjidh ${_root.common.withdrawMethod}';
-	@override late final _TranslationsFormWithdrawMethodErrorsSq errors = _TranslationsFormWithdrawMethodErrorsSq._(_root);
+	@override late final _Translations$form$withdrawMethod$errors$sq errors = _Translations$form$withdrawMethod$errors$sq._(_root);
 }
 
 // Path: form.fileField
-class _TranslationsFormFileFieldSq implements TranslationsFormFileFieldEn {
-	_TranslationsFormFileFieldSq._(this._root);
+class _Translations$form$fileField$sq implements Translations$form$fileField$en {
+	_Translations$form$fileField$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
 	// Translations
 	@override String label({required String label}) => '${label}';
 	@override String hint({required String label}) => 'Ngarko ${label}';
-	@override late final _TranslationsFormFileFieldErrorsSq errors = _TranslationsFormFileFieldErrorsSq._(_root);
+	@override late final _Translations$form$fileField$errors$sq errors = _Translations$form$fileField$errors$sq._(_root);
 }
 
 // Path: form.note
-class _TranslationsFormNoteSq implements TranslationsFormNoteEn {
-	_TranslationsFormNoteSq._(this._root);
+class _Translations$form$note$sq implements Translations$form$note$en {
+	_Translations$form$note$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
 	// Translations
 	@override String label({required String note}) => '${note}';
 	@override String hint({required String note}) => 'Vendos ${_root.form.note.label(note: note)}';
-	@override late final _TranslationsFormNoteErrorsSq errors = _TranslationsFormNoteErrorsSq._(_root);
+	@override late final _Translations$form$note$errors$sq errors = _Translations$form$note$errors$sq._(_root);
 }
 
 // Path: form.gender
-class _TranslationsFormGenderSq implements TranslationsFormGenderEn {
-	_TranslationsFormGenderSq._(this._root);
+class _Translations$form$gender$sq implements Translations$form$gender$en {
+	_Translations$form$gender$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => _root.common.gender;
 	@override String get hint => 'Zgjidh ${_root.common.gender}';
-	@override late final _TranslationsFormGenderErrorsSq errors = _TranslationsFormGenderErrorsSq._(_root);
+	@override late final _Translations$form$gender$errors$sq errors = _Translations$form$gender$errors$sq._(_root);
 }
 
 // Path: form.anyField
-class _TranslationsFormAnyFieldSq implements TranslationsFormAnyFieldEn {
-	_TranslationsFormAnyFieldSq._(this._root);
+class _Translations$form$anyField$sq implements Translations$form$anyField$en {
+	_Translations$form$anyField$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
 	// Translations
 	@override String label({required String label}) => '${label}';
 	@override String hint({required String label}) => 'Vendos ${_root.form.anyField.label(label: label)}';
-	@override late final _TranslationsFormAnyFieldErrorsSq errors = _TranslationsFormAnyFieldErrorsSq._(_root);
+	@override late final _Translations$form$anyField$errors$sq errors = _Translations$form$anyField$errors$sq._(_root);
 }
 
 // Path: form.anyDropdown
-class _TranslationsFormAnyDropdownSq implements TranslationsFormAnyDropdownEn {
-	_TranslationsFormAnyDropdownSq._(this._root);
+class _Translations$form$anyDropdown$sq implements Translations$form$anyDropdown$en {
+	_Translations$form$anyDropdown$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
 	// Translations
 	@override String label({required String label}) => '${label}';
 	@override String hint({required String label}) => 'Zgjidh ${_root.form.anyDropdown.label(label: label)}';
-	@override late final _TranslationsFormAnyDropdownErrorsSq errors = _TranslationsFormAnyDropdownErrorsSq._(_root);
+	@override late final _Translations$form$anyDropdown$errors$sq errors = _Translations$form$anyDropdown$errors$sq._(_root);
 }
 
 // Path: pages.language
-class _TranslationsPagesLanguageSq implements TranslationsPagesLanguageEn {
-	_TranslationsPagesLanguageSq._(this._root);
+class _Translations$pages$language$sq implements Translations$pages$language$en {
+	_Translations$pages$language$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
@@ -1203,30 +1205,30 @@ class _TranslationsPagesLanguageSq implements TranslationsPagesLanguageEn {
 }
 
 // Path: pages.onboard
-class _TranslationsPagesOnboardSq implements TranslationsPagesOnboardEn {
-	_TranslationsPagesOnboardSq._(this._root);
+class _Translations$pages$onboard$sq implements Translations$pages$onboard$en {
+	_Translations$pages$onboard$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsPagesOnboardOnboardDataSq onboardData = _TranslationsPagesOnboardOnboardDataSq._(_root);
+	@override late final _Translations$pages$onboard$onboardData$sq onboardData = _Translations$pages$onboard$onboardData$sq._(_root);
 }
 
 // Path: pages.signIn
-class _TranslationsPagesSignInSq implements TranslationsPagesSignInEn {
-	_TranslationsPagesSignInSq._(this._root);
+class _Translations$pages$signIn$sq implements Translations$pages$signIn$en {
+	_Translations$pages$signIn$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
 	// Translations
 	@override String get title => 'Mirë se Erdhe Përsëri';
 	@override String get subtitle => 'Kyçuni tani për të filluar një udhëtim të mrekullueshëm.';
-	@override late final _TranslationsPagesSignInExtraSq extra = _TranslationsPagesSignInExtraSq._(_root);
+	@override late final _Translations$pages$signIn$extra$sq extra = _Translations$pages$signIn$extra$sq._(_root);
 }
 
 // Path: pages.forgotPassword
-class _TranslationsPagesForgotPasswordSq implements TranslationsPagesForgotPasswordEn {
-	_TranslationsPagesForgotPasswordSq._(this._root);
+class _Translations$pages$forgotPassword$sq implements Translations$pages$forgotPassword$en {
+	_Translations$pages$forgotPassword$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
@@ -1236,56 +1238,56 @@ class _TranslationsPagesForgotPasswordSq implements TranslationsPagesForgotPassw
 }
 
 // Path: pages.otpVerification
-class _TranslationsPagesOtpVerificationSq implements TranslationsPagesOtpVerificationEn {
-	_TranslationsPagesOtpVerificationSq._(this._root);
+class _Translations$pages$otpVerification$sq implements Translations$pages$otpVerification$en {
+	_Translations$pages$otpVerification$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
 	// Translations
 	@override String get title => 'Verifikimi';
 	@override String subtitle({required String email}) => 'Një pin 6-shifror është dërguar në adresën tuaj të e-mailit. ${email}';
-	@override late final _TranslationsPagesOtpVerificationExtraSq extra = _TranslationsPagesOtpVerificationExtraSq._(_root);
+	@override late final _Translations$pages$otpVerification$extra$sq extra = _Translations$pages$otpVerification$extra$sq._(_root);
 }
 
 // Path: pages.resetPassword
-class _TranslationsPagesResetPasswordSq implements TranslationsPagesResetPasswordEn {
-	_TranslationsPagesResetPasswordSq._(this._root);
+class _Translations$pages$resetPassword$sq implements Translations$pages$resetPassword$en {
+	_Translations$pages$resetPassword$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
 	// Translations
 	@override String get title => 'Rivendos fjalëkalimin';
 	@override String get subtitle => 'Rivendosni fjalëkalimin tuaj për rikuperim dhe kyçuni në llogarinë tuaj';
-	@override late final _TranslationsPagesResetPasswordExtraSq extra = _TranslationsPagesResetPasswordExtraSq._(_root);
+	@override late final _Translations$pages$resetPassword$extra$sq extra = _Translations$pages$resetPassword$extra$sq._(_root);
 }
 
 // Path: pages.signUp
-class _TranslationsPagesSignUpSq implements TranslationsPagesSignUpEn {
-	_TranslationsPagesSignUpSq._(this._root);
+class _Translations$pages$signUp$sq implements Translations$pages$signUp$en {
+	_Translations$pages$signUp$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
 	// Translations
 	@override String get title => 'Krijo një Llogari';
 	@override String get subtitle => 'Regjistrohuni tani për të filluar një udhëtim të mrekullueshëm';
-	@override late final _TranslationsPagesSignUpExtraSq extra = _TranslationsPagesSignUpExtraSq._(_root);
+	@override late final _Translations$pages$signUp$extra$sq extra = _Translations$pages$signUp$extra$sq._(_root);
 }
 
 // Path: pages.welcome
-class _TranslationsPagesWelcomeSq implements TranslationsPagesWelcomeEn {
-	_TranslationsPagesWelcomeSq._(this._root);
+class _Translations$pages$welcome$sq implements Translations$pages$welcome$en {
+	_Translations$pages$welcome$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
 	// Translations
 	@override String get title => 'Kush jeni ju?';
 	@override String get subtitle => 'Ju lutemi zgjidhni opsionin më poshtë.';
-	@override late final _TranslationsPagesWelcomeExtraSq extra = _TranslationsPagesWelcomeExtraSq._(_root);
+	@override late final _Translations$pages$welcome$extra$sq extra = _Translations$pages$welcome$extra$sq._(_root);
 }
 
 // Path: pages.aboutUs
-class _TranslationsPagesAboutUsSq implements TranslationsPagesAboutUsEn {
-	_TranslationsPagesAboutUsSq._(this._root);
+class _Translations$pages$aboutUs$sq implements Translations$pages$aboutUs$en {
+	_Translations$pages$aboutUs$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
@@ -1294,8 +1296,8 @@ class _TranslationsPagesAboutUsSq implements TranslationsPagesAboutUsEn {
 }
 
 // Path: pages.termsAndConditions
-class _TranslationsPagesTermsAndConditionsSq implements TranslationsPagesTermsAndConditionsEn {
-	_TranslationsPagesTermsAndConditionsSq._(this._root);
+class _Translations$pages$termsAndConditions$sq implements Translations$pages$termsAndConditions$en {
+	_Translations$pages$termsAndConditions$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
@@ -1304,8 +1306,8 @@ class _TranslationsPagesTermsAndConditionsSq implements TranslationsPagesTermsAn
 }
 
 // Path: pages.notificationList
-class _TranslationsPagesNotificationListSq implements TranslationsPagesNotificationListEn {
-	_TranslationsPagesNotificationListSq._(this._root);
+class _Translations$pages$notificationList$sq implements Translations$pages$notificationList$en {
+	_Translations$pages$notificationList$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
@@ -1314,31 +1316,31 @@ class _TranslationsPagesNotificationListSq implements TranslationsPagesNotificat
 }
 
 // Path: pages.contactUs
-class _TranslationsPagesContactUsSq implements TranslationsPagesContactUsEn {
-	_TranslationsPagesContactUsSq._(this._root);
+class _Translations$pages$contactUs$sq implements Translations$pages$contactUs$en {
+	_Translations$pages$contactUs$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
 	// Translations
 	@override String get appbarTitle => _root.common.contactUs;
-	@override late final _TranslationsPagesContactUsExtraSq extra = _TranslationsPagesContactUsExtraSq._(_root);
+	@override late final _Translations$pages$contactUs$extra$sq extra = _Translations$pages$contactUs$extra$sq._(_root);
 }
 
 // Path: pages.cancelRenting
-class _TranslationsPagesCancelRentingSq implements TranslationsPagesCancelRentingEn {
-	_TranslationsPagesCancelRentingSq._(this._root);
+class _Translations$pages$cancelRenting$sq implements Translations$pages$cancelRenting$en {
+	_Translations$pages$cancelRenting$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
 	// Translations
 	@override String get appbarTitle => _root.common.cancelRenting;
 	@override String get title => 'Pse ${_root.common.cancelRenting}?';
-	@override late final _TranslationsPagesCancelRentingFormSq form = _TranslationsPagesCancelRentingFormSq._(_root);
+	@override late final _Translations$pages$cancelRenting$form$sq form = _Translations$pages$cancelRenting$form$sq._(_root);
 }
 
 // Path: pages.invoiceDetails
-class _TranslationsPagesInvoiceDetailsSq implements TranslationsPagesInvoiceDetailsEn {
-	_TranslationsPagesInvoiceDetailsSq._(this._root);
+class _Translations$pages$invoiceDetails$sq implements Translations$pages$invoiceDetails$en {
+	_Translations$pages$invoiceDetails$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
@@ -1347,63 +1349,63 @@ class _TranslationsPagesInvoiceDetailsSq implements TranslationsPagesInvoiceDeta
 }
 
 // Path: pages.offlinePayment
-class _TranslationsPagesOfflinePaymentSq implements TranslationsPagesOfflinePaymentEn {
-	_TranslationsPagesOfflinePaymentSq._(this._root);
+class _Translations$pages$offlinePayment$sq implements Translations$pages$offlinePayment$en {
+	_Translations$pages$offlinePayment$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
 	// Translations
 	@override String get appbarTitle => 'Pagesa Offline';
-	@override late final _TranslationsPagesOfflinePaymentFormSq form = _TranslationsPagesOfflinePaymentFormSq._(_root);
-	@override late final _TranslationsPagesOfflinePaymentExtraSq extra = _TranslationsPagesOfflinePaymentExtraSq._(_root);
+	@override late final _Translations$pages$offlinePayment$form$sq form = _Translations$pages$offlinePayment$form$sq._(_root);
+	@override late final _Translations$pages$offlinePayment$extra$sq extra = _Translations$pages$offlinePayment$extra$sq._(_root);
 }
 
 // Path: pages.paymentStatus
-class _TranslationsPagesPaymentStatusSq implements TranslationsPagesPaymentStatusEn {
-	_TranslationsPagesPaymentStatusSq._(this._root);
+class _Translations$pages$paymentStatus$sq implements Translations$pages$paymentStatus$en {
+	_Translations$pages$paymentStatus$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsPagesPaymentStatusSuccessSq success = _TranslationsPagesPaymentStatusSuccessSq._(_root);
-	@override late final _TranslationsPagesPaymentStatusFailSq fail = _TranslationsPagesPaymentStatusFailSq._(_root);
+	@override late final _Translations$pages$paymentStatus$success$sq success = _Translations$pages$paymentStatus$success$sq._(_root);
+	@override late final _Translations$pages$paymentStatus$fail$sq fail = _Translations$pages$paymentStatus$fail$sq._(_root);
 }
 
 // Path: pages.propertyDetails
-class _TranslationsPagesPropertyDetailsSq implements TranslationsPagesPropertyDetailsEn {
-	_TranslationsPagesPropertyDetailsSq._(this._root);
+class _Translations$pages$propertyDetails$sq implements Translations$pages$propertyDetails$en {
+	_Translations$pages$propertyDetails$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsPagesPropertyDetailsExtraSq extra = _TranslationsPagesPropertyDetailsExtraSq._(_root);
+	@override late final _Translations$pages$propertyDetails$extra$sq extra = _Translations$pages$propertyDetails$extra$sq._(_root);
 }
 
 // Path: pages.search
-class _TranslationsPagesSearchSq implements TranslationsPagesSearchEn {
-	_TranslationsPagesSearchSq._(this._root);
+class _Translations$pages$search$sq implements Translations$pages$search$en {
+	_Translations$pages$search$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
 	// Translations
 	@override String get appbarTitle => 'Kërko';
-	@override late final _TranslationsPagesSearchExtraSq extra = _TranslationsPagesSearchExtraSq._(_root);
+	@override late final _Translations$pages$search$extra$sq extra = _Translations$pages$search$extra$sq._(_root);
 }
 
 // Path: pages.subscriptionPlan
-class _TranslationsPagesSubscriptionPlanSq implements TranslationsPagesSubscriptionPlanEn {
-	_TranslationsPagesSubscriptionPlanSq._(this._root);
+class _Translations$pages$subscriptionPlan$sq implements Translations$pages$subscriptionPlan$en {
+	_Translations$pages$subscriptionPlan$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
 	// Translations
 	@override String get appbarTitle => 'Zgjidh Planin tënd';
-	@override late final _TranslationsPagesSubscriptionPlanExtraSq extra = _TranslationsPagesSubscriptionPlanExtraSq._(_root);
+	@override late final _Translations$pages$subscriptionPlan$extra$sq extra = _Translations$pages$subscriptionPlan$extra$sq._(_root);
 }
 
 // Path: pages.landlordMaintenanceReport
-class _TranslationsPagesLandlordMaintenanceReportSq implements TranslationsPagesLandlordMaintenanceReportEn {
-	_TranslationsPagesLandlordMaintenanceReportSq._(this._root);
+class _Translations$pages$landlordMaintenanceReport$sq implements Translations$pages$landlordMaintenanceReport$en {
+	_Translations$pages$landlordMaintenanceReport$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
@@ -1419,8 +1421,8 @@ class _TranslationsPagesLandlordMaintenanceReportSq implements TranslationsPages
 }
 
 // Path: enums.propertyStatus
-class _TranslationsEnumsPropertyStatusSq implements TranslationsEnumsPropertyStatusEn {
-	_TranslationsEnumsPropertyStatusSq._(this._root);
+class _Translations$enums$propertyStatus$sq implements Translations$enums$propertyStatus$en {
+	_Translations$enums$propertyStatus$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
@@ -1433,8 +1435,8 @@ class _TranslationsEnumsPropertyStatusSq implements TranslationsEnumsPropertySta
 }
 
 // Path: enums.propertyType
-class _TranslationsEnumsPropertyTypeSq implements TranslationsEnumsPropertyTypeEn {
-	_TranslationsEnumsPropertyTypeSq._(this._root);
+class _Translations$enums$propertyType$sq implements Translations$enums$propertyType$en {
+	_Translations$enums$propertyType$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
@@ -1444,8 +1446,8 @@ class _TranslationsEnumsPropertyTypeSq implements TranslationsEnumsPropertyTypeE
 }
 
 // Path: enums.propertyCategory
-class _TranslationsEnumsPropertyCategorySq implements TranslationsEnumsPropertyCategoryEn {
-	_TranslationsEnumsPropertyCategorySq._(this._root);
+class _Translations$enums$propertyCategory$sq implements Translations$enums$propertyCategory$en {
+	_Translations$enums$propertyCategory$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
@@ -1461,8 +1463,8 @@ class _TranslationsEnumsPropertyCategorySq implements TranslationsEnumsPropertyC
 }
 
 // Path: enums.applicationStatus
-class _TranslationsEnumsApplicationStatusSq implements TranslationsEnumsApplicationStatusEn {
-	_TranslationsEnumsApplicationStatusSq._(this._root);
+class _Translations$enums$applicationStatus$sq implements Translations$enums$applicationStatus$en {
+	_Translations$enums$applicationStatus$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
@@ -1475,8 +1477,8 @@ class _TranslationsEnumsApplicationStatusSq implements TranslationsEnumsApplicat
 }
 
 // Path: enums.myRentStatus
-class _TranslationsEnumsMyRentStatusSq implements TranslationsEnumsMyRentStatusEn {
-	_TranslationsEnumsMyRentStatusSq._(this._root);
+class _Translations$enums$myRentStatus$sq implements Translations$enums$myRentStatus$en {
+	_Translations$enums$myRentStatus$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
@@ -1489,8 +1491,8 @@ class _TranslationsEnumsMyRentStatusSq implements TranslationsEnumsMyRentStatusE
 }
 
 // Path: enums.maintenanceStatus
-class _TranslationsEnumsMaintenanceStatusSq implements TranslationsEnumsMaintenanceStatusEn {
-	_TranslationsEnumsMaintenanceStatusSq._(this._root);
+class _Translations$enums$maintenanceStatus$sq implements Translations$enums$maintenanceStatus$en {
+	_Translations$enums$maintenanceStatus$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
@@ -1502,8 +1504,8 @@ class _TranslationsEnumsMaintenanceStatusSq implements TranslationsEnumsMaintena
 }
 
 // Path: enums.tenantProfileType
-class _TranslationsEnumsTenantProfileTypeSq implements TranslationsEnumsTenantProfileTypeEn {
-	_TranslationsEnumsTenantProfileTypeSq._(this._root);
+class _Translations$enums$tenantProfileType$sq implements Translations$enums$tenantProfileType$en {
+	_Translations$enums$tenantProfileType$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
@@ -1513,8 +1515,8 @@ class _TranslationsEnumsTenantProfileTypeSq implements TranslationsEnumsTenantPr
 }
 
 // Path: enums.tenantType
-class _TranslationsEnumsTenantTypeSq implements TranslationsEnumsTenantTypeEn {
-	_TranslationsEnumsTenantTypeSq._(this._root);
+class _Translations$enums$tenantType$sq implements Translations$enums$tenantType$en {
+	_Translations$enums$tenantType$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
@@ -1525,8 +1527,8 @@ class _TranslationsEnumsTenantTypeSq implements TranslationsEnumsTenantTypeEn {
 }
 
 // Path: enums.paymentStatus
-class _TranslationsEnumsPaymentStatusSq implements TranslationsEnumsPaymentStatusEn {
-	_TranslationsEnumsPaymentStatusSq._(this._root);
+class _Translations$enums$paymentStatus$sq implements Translations$enums$paymentStatus$en {
+	_Translations$enums$paymentStatus$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
@@ -1540,8 +1542,8 @@ class _TranslationsEnumsPaymentStatusSq implements TranslationsEnumsPaymentStatu
 }
 
 // Path: enums.paymentOptions
-class _TranslationsEnumsPaymentOptionsSq implements TranslationsEnumsPaymentOptionsEn {
-	_TranslationsEnumsPaymentOptionsSq._(this._root);
+class _Translations$enums$paymentOptions$sq implements Translations$enums$paymentOptions$en {
+	_Translations$enums$paymentOptions$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
@@ -1551,8 +1553,8 @@ class _TranslationsEnumsPaymentOptionsSq implements TranslationsEnumsPaymentOpti
 }
 
 // Path: enums.paymentType
-class _TranslationsEnumsPaymentTypeSq implements TranslationsEnumsPaymentTypeEn {
-	_TranslationsEnumsPaymentTypeSq._(this._root);
+class _Translations$enums$paymentType$sq implements Translations$enums$paymentType$en {
+	_Translations$enums$paymentType$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
@@ -1563,8 +1565,8 @@ class _TranslationsEnumsPaymentTypeSq implements TranslationsEnumsPaymentTypeEn 
 }
 
 // Path: enums.gender
-class _TranslationsEnumsGenderSq implements TranslationsEnumsGenderEn {
-	_TranslationsEnumsGenderSq._(this._root);
+class _Translations$enums$gender$sq implements Translations$enums$gender$en {
+	_Translations$enums$gender$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
@@ -1575,8 +1577,8 @@ class _TranslationsEnumsGenderSq implements TranslationsEnumsGenderEn {
 }
 
 // Path: enums.ecRelation
-class _TranslationsEnumsEcRelationSq implements TranslationsEnumsEcRelationEn {
-	_TranslationsEnumsEcRelationSq._(this._root);
+class _Translations$enums$ecRelation$sq implements Translations$enums$ecRelation$en {
+	_Translations$enums$ecRelation$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
@@ -1590,8 +1592,8 @@ class _TranslationsEnumsEcRelationSq implements TranslationsEnumsEcRelationEn {
 }
 
 // Path: enums.vehicleType
-class _TranslationsEnumsVehicleTypeSq implements TranslationsEnumsVehicleTypeEn {
-	_TranslationsEnumsVehicleTypeSq._(this._root);
+class _Translations$enums$vehicleType$sq implements Translations$enums$vehicleType$en {
+	_Translations$enums$vehicleType$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
@@ -1602,8 +1604,8 @@ class _TranslationsEnumsVehicleTypeSq implements TranslationsEnumsVehicleTypeEn 
 }
 
 // Path: enums.sortBy
-class _TranslationsEnumsSortBySq implements TranslationsEnumsSortByEn {
-	_TranslationsEnumsSortBySq._(this._root);
+class _Translations$enums$sortBy$sq implements Translations$enums$sortBy$en {
+	_Translations$enums$sortBy$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
@@ -1613,8 +1615,8 @@ class _TranslationsEnumsSortBySq implements TranslationsEnumsSortByEn {
 }
 
 // Path: enums.residentialType
-class _TranslationsEnumsResidentialTypeSq implements TranslationsEnumsResidentialTypeEn {
-	_TranslationsEnumsResidentialTypeSq._(this._root);
+class _Translations$enums$residentialType$sq implements Translations$enums$residentialType$en {
+	_Translations$enums$residentialType$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
@@ -1634,8 +1636,8 @@ class _TranslationsEnumsResidentialTypeSq implements TranslationsEnumsResidentia
 }
 
 // Path: enums.floorRange
-class _TranslationsEnumsFloorRangeSq implements TranslationsEnumsFloorRangeEn {
-	_TranslationsEnumsFloorRangeSq._(this._root);
+class _Translations$enums$floorRange$sq implements Translations$enums$floorRange$en {
+	_Translations$enums$floorRange$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
@@ -1646,8 +1648,8 @@ class _TranslationsEnumsFloorRangeSq implements TranslationsEnumsFloorRangeEn {
 }
 
 // Path: enums.furnishings
-class _TranslationsEnumsFurnishingsSq implements TranslationsEnumsFurnishingsEn {
-	_TranslationsEnumsFurnishingsSq._(this._root);
+class _Translations$enums$furnishings$sq implements Translations$enums$furnishings$en {
+	_Translations$enums$furnishings$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
@@ -1658,8 +1660,8 @@ class _TranslationsEnumsFurnishingsSq implements TranslationsEnumsFurnishingsEn 
 }
 
 // Path: enums.commercialPropertyType
-class _TranslationsEnumsCommercialPropertyTypeSq implements TranslationsEnumsCommercialPropertyTypeEn {
-	_TranslationsEnumsCommercialPropertyTypeSq._(this._root);
+class _Translations$enums$commercialPropertyType$sq implements Translations$enums$commercialPropertyType$en {
+	_Translations$enums$commercialPropertyType$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
@@ -1676,8 +1678,8 @@ class _TranslationsEnumsCommercialPropertyTypeSq implements TranslationsEnumsCom
 }
 
 // Path: enums.landPropertyType
-class _TranslationsEnumsLandPropertyTypeSq implements TranslationsEnumsLandPropertyTypeEn {
-	_TranslationsEnumsLandPropertyTypeSq._(this._root);
+class _Translations$enums$landPropertyType$sq implements Translations$enums$landPropertyType$en {
+	_Translations$enums$landPropertyType$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
@@ -1691,8 +1693,8 @@ class _TranslationsEnumsLandPropertyTypeSq implements TranslationsEnumsLandPrope
 }
 
 // Path: enums.minimumRentalPeriod
-class _TranslationsEnumsMinimumRentalPeriodSq implements TranslationsEnumsMinimumRentalPeriodEn {
-	_TranslationsEnumsMinimumRentalPeriodSq._(this._root);
+class _Translations$enums$minimumRentalPeriod$sq implements Translations$enums$minimumRentalPeriod$en {
+	_Translations$enums$minimumRentalPeriod$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
@@ -1705,8 +1707,8 @@ class _TranslationsEnumsMinimumRentalPeriodSq implements TranslationsEnumsMinimu
 }
 
 // Path: enums.dropdownDateFilter
-class _TranslationsEnumsDropdownDateFilterSq implements TranslationsEnumsDropdownDateFilterEn {
-	_TranslationsEnumsDropdownDateFilterSq._(this._root);
+class _Translations$enums$dropdownDateFilter$sq implements Translations$enums$dropdownDateFilter$en {
+	_Translations$enums$dropdownDateFilter$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
@@ -1719,8 +1721,8 @@ class _TranslationsEnumsDropdownDateFilterSq implements TranslationsEnumsDropdow
 }
 
 // Path: enums.bungalowType
-class _TranslationsEnumsBungalowTypeSq implements TranslationsEnumsBungalowTypeEn {
-	_TranslationsEnumsBungalowTypeSq._(this._root);
+class _Translations$enums$bungalowType$sq implements Translations$enums$bungalowType$en {
+	_Translations$enums$bungalowType$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
@@ -1734,8 +1736,8 @@ class _TranslationsEnumsBungalowTypeSq implements TranslationsEnumsBungalowTypeE
 }
 
 // Path: exceptions.noApplicationFoundHint.subjects
-class _TranslationsExceptionsNoApplicationFoundHintSubjectsSq implements TranslationsExceptionsNoApplicationFoundHintSubjectsEn {
-	_TranslationsExceptionsNoApplicationFoundHintSubjectsSq._(this._root);
+class _Translations$exceptions$noApplicationFoundHint$subjects$sq implements Translations$exceptions$noApplicationFoundHint$subjects$en {
+	_Translations$exceptions$noApplicationFoundHint$subjects$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
@@ -1745,8 +1747,8 @@ class _TranslationsExceptionsNoApplicationFoundHintSubjectsSq implements Transla
 }
 
 // Path: prompt.application.applicationSent
-class _TranslationsPromptApplicationApplicationSentSq implements TranslationsPromptApplicationApplicationSentEn {
-	_TranslationsPromptApplicationApplicationSentSq._(this._root);
+class _Translations$prompt$application$applicationSent$sq implements Translations$prompt$application$applicationSent$en {
+	_Translations$prompt$application$applicationSent$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
@@ -1756,8 +1758,8 @@ class _TranslationsPromptApplicationApplicationSentSq implements TranslationsPro
 }
 
 // Path: prompt.labor.delete
-class _TranslationsPromptLaborDeleteSq implements TranslationsPromptLaborDeleteEn {
-	_TranslationsPromptLaborDeleteSq._(this._root);
+class _Translations$prompt$labor$delete$sq implements Translations$prompt$labor$delete$en {
+	_Translations$prompt$labor$delete$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
@@ -1767,8 +1769,8 @@ class _TranslationsPromptLaborDeleteSq implements TranslationsPromptLaborDeleteE
 }
 
 // Path: prompt.property.delete
-class _TranslationsPromptPropertyDeleteSq implements TranslationsPromptPropertyDeleteEn {
-	_TranslationsPromptPropertyDeleteSq._(this._root);
+class _Translations$prompt$property$delete$sq implements Translations$prompt$property$delete$en {
+	_Translations$prompt$property$delete$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
@@ -1778,8 +1780,8 @@ class _TranslationsPromptPropertyDeleteSq implements TranslationsPromptPropertyD
 }
 
 // Path: prompt.rentInvitation.landlordApprove
-class _TranslationsPromptRentInvitationLandlordApproveSq implements TranslationsPromptRentInvitationLandlordApproveEn {
-	_TranslationsPromptRentInvitationLandlordApproveSq._(this._root);
+class _Translations$prompt$rentInvitation$landlordApprove$sq implements Translations$prompt$rentInvitation$landlordApprove$en {
+	_Translations$prompt$rentInvitation$landlordApprove$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
@@ -1789,8 +1791,8 @@ class _TranslationsPromptRentInvitationLandlordApproveSq implements Translations
 }
 
 // Path: prompt.rentInvitation.tenantAccept
-class _TranslationsPromptRentInvitationTenantAcceptSq implements TranslationsPromptRentInvitationTenantAcceptEn {
-	_TranslationsPromptRentInvitationTenantAcceptSq._(this._root);
+class _Translations$prompt$rentInvitation$tenantAccept$sq implements Translations$prompt$rentInvitation$tenantAccept$en {
+	_Translations$prompt$rentInvitation$tenantAccept$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
@@ -1800,8 +1802,8 @@ class _TranslationsPromptRentInvitationTenantAcceptSq implements TranslationsPro
 }
 
 // Path: form.fullName.errors
-class _TranslationsFormFullNameErrorsSq implements TranslationsFormFullNameErrorsEn {
-	_TranslationsFormFullNameErrorsSq._(this._root);
+class _Translations$form$fullName$errors$sq implements Translations$form$fullName$errors$en {
+	_Translations$form$fullName$errors$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
@@ -1810,8 +1812,8 @@ class _TranslationsFormFullNameErrorsSq implements TranslationsFormFullNameError
 }
 
 // Path: form.email.errors
-class _TranslationsFormEmailErrorsSq implements TranslationsFormEmailErrorsEn {
-	_TranslationsFormEmailErrorsSq._(this._root);
+class _Translations$form$email$errors$sq implements Translations$form$email$errors$en {
+	_Translations$form$email$errors$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
@@ -1821,8 +1823,8 @@ class _TranslationsFormEmailErrorsSq implements TranslationsFormEmailErrorsEn {
 }
 
 // Path: form.password.errors
-class _TranslationsFormPasswordErrorsSq implements TranslationsFormPasswordErrorsEn {
-	_TranslationsFormPasswordErrorsSq._(this._root);
+class _Translations$form$password$errors$sq implements Translations$form$password$errors$en {
+	_Translations$form$password$errors$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
@@ -1832,8 +1834,8 @@ class _TranslationsFormPasswordErrorsSq implements TranslationsFormPasswordError
 }
 
 // Path: form.confirmPassword.errors
-class _TranslationsFormConfirmPasswordErrorsSq implements TranslationsFormConfirmPasswordErrorsEn {
-	_TranslationsFormConfirmPasswordErrorsSq._(this._root);
+class _Translations$form$confirmPassword$errors$sq implements Translations$form$confirmPassword$errors$en {
+	_Translations$form$confirmPassword$errors$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
@@ -1843,8 +1845,8 @@ class _TranslationsFormConfirmPasswordErrorsSq implements TranslationsFormConfir
 }
 
 // Path: form.mobileNumber.errors
-class _TranslationsFormMobileNumberErrorsSq implements TranslationsFormMobileNumberErrorsEn {
-	_TranslationsFormMobileNumberErrorsSq._(this._root);
+class _Translations$form$mobileNumber$errors$sq implements Translations$form$mobileNumber$errors$en {
+	_Translations$form$mobileNumber$errors$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
@@ -1853,8 +1855,8 @@ class _TranslationsFormMobileNumberErrorsSq implements TranslationsFormMobileNum
 }
 
 // Path: form.address1.errors
-class _TranslationsFormAddress1ErrorsSq implements TranslationsFormAddress1ErrorsEn {
-	_TranslationsFormAddress1ErrorsSq._(this._root);
+class _Translations$form$address1$errors$sq implements Translations$form$address1$errors$en {
+	_Translations$form$address1$errors$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
@@ -1863,8 +1865,8 @@ class _TranslationsFormAddress1ErrorsSq implements TranslationsFormAddress1Error
 }
 
 // Path: form.address2.errors
-class _TranslationsFormAddress2ErrorsSq implements TranslationsFormAddress2ErrorsEn {
-	_TranslationsFormAddress2ErrorsSq._(this._root);
+class _Translations$form$address2$errors$sq implements Translations$form$address2$errors$en {
+	_Translations$form$address2$errors$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
@@ -1873,8 +1875,8 @@ class _TranslationsFormAddress2ErrorsSq implements TranslationsFormAddress2Error
 }
 
 // Path: form.postalCode.errors
-class _TranslationsFormPostalCodeErrorsSq implements TranslationsFormPostalCodeErrorsEn {
-	_TranslationsFormPostalCodeErrorsSq._(this._root);
+class _Translations$form$postalCode$errors$sq implements Translations$form$postalCode$errors$en {
+	_Translations$form$postalCode$errors$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
@@ -1883,8 +1885,8 @@ class _TranslationsFormPostalCodeErrorsSq implements TranslationsFormPostalCodeE
 }
 
 // Path: form.city.errors
-class _TranslationsFormCityErrorsSq implements TranslationsFormCityErrorsEn {
-	_TranslationsFormCityErrorsSq._(this._root);
+class _Translations$form$city$errors$sq implements Translations$form$city$errors$en {
+	_Translations$form$city$errors$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
@@ -1893,8 +1895,8 @@ class _TranslationsFormCityErrorsSq implements TranslationsFormCityErrorsEn {
 }
 
 // Path: form.state.errors
-class _TranslationsFormStateErrorsSq implements TranslationsFormStateErrorsEn {
-	_TranslationsFormStateErrorsSq._(this._root);
+class _Translations$form$state$errors$sq implements Translations$form$state$errors$en {
+	_Translations$form$state$errors$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
@@ -1903,8 +1905,8 @@ class _TranslationsFormStateErrorsSq implements TranslationsFormStateErrorsEn {
 }
 
 // Path: form.country.errors
-class _TranslationsFormCountryErrorsSq implements TranslationsFormCountryErrorsEn {
-	_TranslationsFormCountryErrorsSq._(this._root);
+class _Translations$form$country$errors$sq implements Translations$form$country$errors$en {
+	_Translations$form$country$errors$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
@@ -1913,8 +1915,8 @@ class _TranslationsFormCountryErrorsSq implements TranslationsFormCountryErrorsE
 }
 
 // Path: form.otp.errors
-class _TranslationsFormOtpErrorsSq implements TranslationsFormOtpErrorsEn {
-	_TranslationsFormOtpErrorsSq._(this._root);
+class _Translations$form$otp$errors$sq implements Translations$form$otp$errors$en {
+	_Translations$form$otp$errors$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
@@ -1924,8 +1926,8 @@ class _TranslationsFormOtpErrorsSq implements TranslationsFormOtpErrorsEn {
 }
 
 // Path: form.title.errors
-class _TranslationsFormTitleErrorsSq implements TranslationsFormTitleErrorsEn {
-	_TranslationsFormTitleErrorsSq._(this._root);
+class _Translations$form$title$errors$sq implements Translations$form$title$errors$en {
+	_Translations$form$title$errors$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
@@ -1934,8 +1936,8 @@ class _TranslationsFormTitleErrorsSq implements TranslationsFormTitleErrorsEn {
 }
 
 // Path: form.date.errors
-class _TranslationsFormDateErrorsSq implements TranslationsFormDateErrorsEn {
-	_TranslationsFormDateErrorsSq._(this._root);
+class _Translations$form$date$errors$sq implements Translations$form$date$errors$en {
+	_Translations$form$date$errors$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
@@ -1944,8 +1946,8 @@ class _TranslationsFormDateErrorsSq implements TranslationsFormDateErrorsEn {
 }
 
 // Path: form.reason.errors
-class _TranslationsFormReasonErrorsSq implements TranslationsFormReasonErrorsEn {
-	_TranslationsFormReasonErrorsSq._(this._root);
+class _Translations$form$reason$errors$sq implements Translations$form$reason$errors$en {
+	_Translations$form$reason$errors$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
@@ -1954,8 +1956,8 @@ class _TranslationsFormReasonErrorsSq implements TranslationsFormReasonErrorsEn 
 }
 
 // Path: form.withdrawMethod.errors
-class _TranslationsFormWithdrawMethodErrorsSq implements TranslationsFormWithdrawMethodErrorsEn {
-	_TranslationsFormWithdrawMethodErrorsSq._(this._root);
+class _Translations$form$withdrawMethod$errors$sq implements Translations$form$withdrawMethod$errors$en {
+	_Translations$form$withdrawMethod$errors$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
@@ -1964,8 +1966,8 @@ class _TranslationsFormWithdrawMethodErrorsSq implements TranslationsFormWithdra
 }
 
 // Path: form.fileField.errors
-class _TranslationsFormFileFieldErrorsSq implements TranslationsFormFileFieldErrorsEn {
-	_TranslationsFormFileFieldErrorsSq._(this._root);
+class _Translations$form$fileField$errors$sq implements Translations$form$fileField$errors$en {
+	_Translations$form$fileField$errors$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
@@ -1974,8 +1976,8 @@ class _TranslationsFormFileFieldErrorsSq implements TranslationsFormFileFieldErr
 }
 
 // Path: form.note.errors
-class _TranslationsFormNoteErrorsSq implements TranslationsFormNoteErrorsEn {
-	_TranslationsFormNoteErrorsSq._(this._root);
+class _Translations$form$note$errors$sq implements Translations$form$note$errors$en {
+	_Translations$form$note$errors$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
@@ -1984,8 +1986,8 @@ class _TranslationsFormNoteErrorsSq implements TranslationsFormNoteErrorsEn {
 }
 
 // Path: form.gender.errors
-class _TranslationsFormGenderErrorsSq implements TranslationsFormGenderErrorsEn {
-	_TranslationsFormGenderErrorsSq._(this._root);
+class _Translations$form$gender$errors$sq implements Translations$form$gender$errors$en {
+	_Translations$form$gender$errors$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
@@ -1994,8 +1996,8 @@ class _TranslationsFormGenderErrorsSq implements TranslationsFormGenderErrorsEn 
 }
 
 // Path: form.anyField.errors
-class _TranslationsFormAnyFieldErrorsSq implements TranslationsFormAnyFieldErrorsEn {
-	_TranslationsFormAnyFieldErrorsSq._(this._root);
+class _Translations$form$anyField$errors$sq implements Translations$form$anyField$errors$en {
+	_Translations$form$anyField$errors$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
@@ -2005,8 +2007,8 @@ class _TranslationsFormAnyFieldErrorsSq implements TranslationsFormAnyFieldError
 }
 
 // Path: form.anyDropdown.errors
-class _TranslationsFormAnyDropdownErrorsSq implements TranslationsFormAnyDropdownErrorsEn {
-	_TranslationsFormAnyDropdownErrorsSq._(this._root);
+class _Translations$form$anyDropdown$errors$sq implements Translations$form$anyDropdown$errors$en {
+	_Translations$form$anyDropdown$errors$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
@@ -2016,20 +2018,20 @@ class _TranslationsFormAnyDropdownErrorsSq implements TranslationsFormAnyDropdow
 }
 
 // Path: pages.onboard.onboardData
-class _TranslationsPagesOnboardOnboardDataSq implements TranslationsPagesOnboardOnboardDataEn {
-	_TranslationsPagesOnboardOnboardDataSq._(this._root);
+class _Translations$pages$onboard$onboardData$sq implements Translations$pages$onboard$onboardData$en {
+	_Translations$pages$onboard$onboardData$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsPagesOnboardOnboardDataData1Sq data1 = _TranslationsPagesOnboardOnboardDataData1Sq._(_root);
-	@override late final _TranslationsPagesOnboardOnboardDataData2Sq data2 = _TranslationsPagesOnboardOnboardDataData2Sq._(_root);
-	@override late final _TranslationsPagesOnboardOnboardDataData3Sq data3 = _TranslationsPagesOnboardOnboardDataData3Sq._(_root);
+	@override late final _Translations$pages$onboard$onboardData$data1$sq data1 = _Translations$pages$onboard$onboardData$data1$sq._(_root);
+	@override late final _Translations$pages$onboard$onboardData$data2$sq data2 = _Translations$pages$onboard$onboardData$data2$sq._(_root);
+	@override late final _Translations$pages$onboard$onboardData$data3$sq data3 = _Translations$pages$onboard$onboardData$data3$sq._(_root);
 }
 
 // Path: pages.signIn.extra
-class _TranslationsPagesSignInExtraSq implements TranslationsPagesSignInExtraEn {
-	_TranslationsPagesSignInExtraSq._(this._root);
+class _Translations$pages$signIn$extra$sq implements Translations$pages$signIn$extra$en {
+	_Translations$pages$signIn$extra$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
@@ -2043,28 +2045,28 @@ class _TranslationsPagesSignInExtraSq implements TranslationsPagesSignInExtraEn 
 }
 
 // Path: pages.otpVerification.extra
-class _TranslationsPagesOtpVerificationExtraSq implements TranslationsPagesOtpVerificationExtraEn {
-	_TranslationsPagesOtpVerificationExtraSq._(this._root);
+class _Translations$pages$otpVerification$extra$sq implements Translations$pages$otpVerification$extra$en {
+	_Translations$pages$otpVerification$extra$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsPagesOtpVerificationExtraCodeResendSq codeResend = _TranslationsPagesOtpVerificationExtraCodeResendSq._(_root);
+	@override late final _Translations$pages$otpVerification$extra$codeResend$sq codeResend = _Translations$pages$otpVerification$extra$codeResend$sq._(_root);
 }
 
 // Path: pages.resetPassword.extra
-class _TranslationsPagesResetPasswordExtraSq implements TranslationsPagesResetPasswordExtraEn {
-	_TranslationsPagesResetPasswordExtraSq._(this._root);
+class _Translations$pages$resetPassword$extra$sq implements Translations$pages$resetPassword$extra$en {
+	_Translations$pages$resetPassword$extra$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsPagesResetPasswordExtraDialogSq dialog = _TranslationsPagesResetPasswordExtraDialogSq._(_root);
+	@override late final _Translations$pages$resetPassword$extra$dialog$sq dialog = _Translations$pages$resetPassword$extra$dialog$sq._(_root);
 }
 
 // Path: pages.signUp.extra
-class _TranslationsPagesSignUpExtraSq implements TranslationsPagesSignUpExtraEn {
-	_TranslationsPagesSignUpExtraSq._(this._root);
+class _Translations$pages$signUp$extra$sq implements Translations$pages$signUp$extra$en {
+	_Translations$pages$signUp$extra$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
@@ -2076,8 +2078,8 @@ class _TranslationsPagesSignUpExtraSq implements TranslationsPagesSignUpExtraEn 
 }
 
 // Path: pages.welcome.extra
-class _TranslationsPagesWelcomeExtraSq implements TranslationsPagesWelcomeExtraEn {
-	_TranslationsPagesWelcomeExtraSq._(this._root);
+class _Translations$pages$welcome$extra$sq implements Translations$pages$welcome$extra$en {
+	_Translations$pages$welcome$extra$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
@@ -2087,8 +2089,8 @@ class _TranslationsPagesWelcomeExtraSq implements TranslationsPagesWelcomeExtraE
 }
 
 // Path: pages.contactUs.extra
-class _TranslationsPagesContactUsExtraSq implements TranslationsPagesContactUsExtraEn {
-	_TranslationsPagesContactUsExtraSq._(this._root);
+class _Translations$pages$contactUs$extra$sq implements Translations$pages$contactUs$extra$en {
+	_Translations$pages$contactUs$extra$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
@@ -2097,28 +2099,28 @@ class _TranslationsPagesContactUsExtraSq implements TranslationsPagesContactUsEx
 }
 
 // Path: pages.cancelRenting.form
-class _TranslationsPagesCancelRentingFormSq implements TranslationsPagesCancelRentingFormEn {
-	_TranslationsPagesCancelRentingFormSq._(this._root);
+class _Translations$pages$cancelRenting$form$sq implements Translations$pages$cancelRenting$form$en {
+	_Translations$pages$cancelRenting$form$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsPagesCancelRentingFormReasonSq reason = _TranslationsPagesCancelRentingFormReasonSq._(_root);
+	@override late final _Translations$pages$cancelRenting$form$reason$sq reason = _Translations$pages$cancelRenting$form$reason$sq._(_root);
 }
 
 // Path: pages.offlinePayment.form
-class _TranslationsPagesOfflinePaymentFormSq implements TranslationsPagesOfflinePaymentFormEn {
-	_TranslationsPagesOfflinePaymentFormSq._(this._root);
+class _Translations$pages$offlinePayment$form$sq implements Translations$pages$offlinePayment$form$en {
+	_Translations$pages$offlinePayment$form$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsPagesOfflinePaymentFormPaymentNoteSq paymentNote = _TranslationsPagesOfflinePaymentFormPaymentNoteSq._(_root);
+	@override late final _Translations$pages$offlinePayment$form$paymentNote$sq paymentNote = _Translations$pages$offlinePayment$form$paymentNote$sq._(_root);
 }
 
 // Path: pages.offlinePayment.extra
-class _TranslationsPagesOfflinePaymentExtraSq implements TranslationsPagesOfflinePaymentExtraEn {
-	_TranslationsPagesOfflinePaymentExtraSq._(this._root);
+class _Translations$pages$offlinePayment$extra$sq implements Translations$pages$offlinePayment$extra$en {
+	_Translations$pages$offlinePayment$extra$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
@@ -2142,8 +2144,8 @@ class _TranslationsPagesOfflinePaymentExtraSq implements TranslationsPagesOfflin
 }
 
 // Path: pages.paymentStatus.success
-class _TranslationsPagesPaymentStatusSuccessSq implements TranslationsPagesPaymentStatusSuccessEn {
-	_TranslationsPagesPaymentStatusSuccessSq._(this._root);
+class _Translations$pages$paymentStatus$success$sq implements Translations$pages$paymentStatus$success$en {
+	_Translations$pages$paymentStatus$success$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
@@ -2154,8 +2156,8 @@ class _TranslationsPagesPaymentStatusSuccessSq implements TranslationsPagesPayme
 }
 
 // Path: pages.paymentStatus.fail
-class _TranslationsPagesPaymentStatusFailSq implements TranslationsPagesPaymentStatusFailEn {
-	_TranslationsPagesPaymentStatusFailSq._(this._root);
+class _Translations$pages$paymentStatus$fail$sq implements Translations$pages$paymentStatus$fail$en {
+	_Translations$pages$paymentStatus$fail$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
@@ -2166,8 +2168,8 @@ class _TranslationsPagesPaymentStatusFailSq implements TranslationsPagesPaymentS
 }
 
 // Path: pages.propertyDetails.extra
-class _TranslationsPagesPropertyDetailsExtraSq implements TranslationsPagesPropertyDetailsExtraEn {
-	_TranslationsPagesPropertyDetailsExtraSq._(this._root);
+class _Translations$pages$propertyDetails$extra$sq implements Translations$pages$propertyDetails$extra$en {
+	_Translations$pages$propertyDetails$extra$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
@@ -2190,8 +2192,8 @@ class _TranslationsPagesPropertyDetailsExtraSq implements TranslationsPagesPrope
 }
 
 // Path: pages.search.extra
-class _TranslationsPagesSearchExtraSq implements TranslationsPagesSearchExtraEn {
-	_TranslationsPagesSearchExtraSq._(this._root);
+class _Translations$pages$search$extra$sq implements Translations$pages$search$extra$en {
+	_Translations$pages$search$extra$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
@@ -2201,8 +2203,8 @@ class _TranslationsPagesSearchExtraSq implements TranslationsPagesSearchExtraEn 
 }
 
 // Path: pages.subscriptionPlan.extra
-class _TranslationsPagesSubscriptionPlanExtraSq implements TranslationsPagesSubscriptionPlanExtraEn {
-	_TranslationsPagesSubscriptionPlanExtraSq._(this._root);
+class _Translations$pages$subscriptionPlan$extra$sq implements Translations$pages$subscriptionPlan$extra$en {
+	_Translations$pages$subscriptionPlan$extra$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
@@ -2211,8 +2213,8 @@ class _TranslationsPagesSubscriptionPlanExtraSq implements TranslationsPagesSubs
 }
 
 // Path: pages.onboard.onboardData.data1
-class _TranslationsPagesOnboardOnboardDataData1Sq implements TranslationsPagesOnboardOnboardDataData1En {
-	_TranslationsPagesOnboardOnboardDataData1Sq._(this._root);
+class _Translations$pages$onboard$onboardData$data1$sq implements Translations$pages$onboard$onboardData$data1$en {
+	_Translations$pages$onboard$onboardData$data1$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
@@ -2222,8 +2224,8 @@ class _TranslationsPagesOnboardOnboardDataData1Sq implements TranslationsPagesOn
 }
 
 // Path: pages.onboard.onboardData.data2
-class _TranslationsPagesOnboardOnboardDataData2Sq implements TranslationsPagesOnboardOnboardDataData2En {
-	_TranslationsPagesOnboardOnboardDataData2Sq._(this._root);
+class _Translations$pages$onboard$onboardData$data2$sq implements Translations$pages$onboard$onboardData$data2$en {
+	_Translations$pages$onboard$onboardData$data2$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
@@ -2233,8 +2235,8 @@ class _TranslationsPagesOnboardOnboardDataData2Sq implements TranslationsPagesOn
 }
 
 // Path: pages.onboard.onboardData.data3
-class _TranslationsPagesOnboardOnboardDataData3Sq implements TranslationsPagesOnboardOnboardDataData3En {
-	_TranslationsPagesOnboardOnboardDataData3Sq._(this._root);
+class _Translations$pages$onboard$onboardData$data3$sq implements Translations$pages$onboard$onboardData$data3$en {
+	_Translations$pages$onboard$onboardData$data3$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
@@ -2244,8 +2246,8 @@ class _TranslationsPagesOnboardOnboardDataData3Sq implements TranslationsPagesOn
 }
 
 // Path: pages.otpVerification.extra.codeResend
-class _TranslationsPagesOtpVerificationExtraCodeResendSq implements TranslationsPagesOtpVerificationExtraCodeResendEn {
-	_TranslationsPagesOtpVerificationExtraCodeResendSq._(this._root);
+class _Translations$pages$otpVerification$extra$codeResend$sq implements Translations$pages$otpVerification$extra$codeResend$en {
+	_Translations$pages$otpVerification$extra$codeResend$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
@@ -2259,8 +2261,8 @@ class _TranslationsPagesOtpVerificationExtraCodeResendSq implements Translations
 }
 
 // Path: pages.resetPassword.extra.dialog
-class _TranslationsPagesResetPasswordExtraDialogSq implements TranslationsPagesResetPasswordExtraDialogEn {
-	_TranslationsPagesResetPasswordExtraDialogSq._(this._root);
+class _Translations$pages$resetPassword$extra$dialog$sq implements Translations$pages$resetPassword$extra$dialog$en {
+	_Translations$pages$resetPassword$extra$dialog$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
@@ -2270,19 +2272,19 @@ class _TranslationsPagesResetPasswordExtraDialogSq implements TranslationsPagesR
 }
 
 // Path: pages.cancelRenting.form.reason
-class _TranslationsPagesCancelRentingFormReasonSq implements TranslationsPagesCancelRentingFormReasonEn {
-	_TranslationsPagesCancelRentingFormReasonSq._(this._root);
+class _Translations$pages$cancelRenting$form$reason$sq implements Translations$pages$cancelRenting$form$reason$en {
+	_Translations$pages$cancelRenting$form$reason$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
 	// Translations
 	@override String get hint => 'Shkruaj arsyen';
-	@override late final _TranslationsPagesCancelRentingFormReasonErrorsSq errors = _TranslationsPagesCancelRentingFormReasonErrorsSq._(_root);
+	@override late final _Translations$pages$cancelRenting$form$reason$errors$sq errors = _Translations$pages$cancelRenting$form$reason$errors$sq._(_root);
 }
 
 // Path: pages.offlinePayment.form.paymentNote
-class _TranslationsPagesOfflinePaymentFormPaymentNoteSq implements TranslationsPagesOfflinePaymentFormPaymentNoteEn {
-	_TranslationsPagesOfflinePaymentFormPaymentNoteSq._(this._root);
+class _Translations$pages$offlinePayment$form$paymentNote$sq implements Translations$pages$offlinePayment$form$paymentNote$en {
+	_Translations$pages$offlinePayment$form$paymentNote$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
@@ -2292,8 +2294,8 @@ class _TranslationsPagesOfflinePaymentFormPaymentNoteSq implements TranslationsP
 }
 
 // Path: pages.cancelRenting.form.reason.errors
-class _TranslationsPagesCancelRentingFormReasonErrorsSq implements TranslationsPagesCancelRentingFormReasonErrorsEn {
-	_TranslationsPagesCancelRentingFormReasonErrorsSq._(this._root);
+class _Translations$pages$cancelRenting$form$reason$errors$sq implements Translations$pages$cancelRenting$form$reason$errors$en {
+	_Translations$pages$cancelRenting$form$reason$errors$sq._(this._root);
 
 	final TranslationsSq _root; // ignore: unused_field
 
@@ -2301,806 +2303,740 @@ class _TranslationsPagesCancelRentingFormReasonErrorsSq implements TranslationsP
 	@override String get required => 'Ju lutemi vendosni arsyen për anulimin e qirasë';
 }
 
-/// Flat map(s) containing all translations.
+/// The flat map containing all translations for locale <sq>.
 /// Only for edge cases! For simple maps, use the map function of this library.
+///
+/// The Dart AOT compiler has issues with very large switch statements,
+/// so the map is split into smaller functions (512 entries each).
 extension on TranslationsSq {
 	dynamic _flatMapFunction(String path) {
-		switch (path) {
-			case 'common.profile': return 'Profili';
-			case 'common.language': return 'Gjuha';
-			case 'common.subscriptionPlan': return 'Plani i Abonimit';
-			case 'common.contactUs': return 'Na Kontaktoni';
-			case 'common.termsAndConditions': return 'Termat & Kushtet';
-			case 'common.aboutUs': return 'Rreth Nesh';
-			case 'common.logout': return 'Shkyçuni';
-			case 'common.editProfile': return 'Redakto Profilin';
-			case 'common.fullName': return 'Emri i Plotë';
-			case 'common.email': return 'E-mail';
-			case 'common.mobileNumber': return 'Numri i Telefonit';
-			case 'common.address': return 'Adresa';
-			case 'common.postalCode': return 'Kodi Postar';
-			case 'common.city': return 'Qyteti';
-			case 'common.country': return 'Shteti';
-			case 'common.state': return 'Qarku';
-			case 'common.password': return 'Fjalëkalimi';
-			case 'common.forgotPassword': return 'Keni harruar fjalëkalimin';
-			case 'common.tenant': return 'Qiramarrësi';
-			case 'common.landlord': return 'Qiradhënësi';
-			case 'common.cancelRenting': return 'Anulo Marrëveshjen e Qirasë';
-			case 'common.startDate': return 'Data e Fillimit';
-			case 'common.endDate': return 'Data e Mbarimit';
-			case 'common.fromDate': return 'Nga Data';
-			case 'common.toDate': return 'Deri në Datë';
-			case 'common.online': return 'Online';
-			case 'common.bankList': return 'Lista e Bankave';
-			case 'common.withdrawMethod': return 'Metoda e Tërheqjes';
-			case 'common.uploadPaymentReceipt': return 'Ngarko Faturën e Pagesës';
-			case 'common.offlinePaymentNote': return ({required InlineSpanBuilder note, required InlineSpanBuilder duraion}) => TextSpan(children: [
-				const TextSpan(text: 'Shënim: '),
-				note('Pagesa kërkon miratim manual nga administratori brenda'),
-				const TextSpan(text: ' '),
-				duraion('24~48 orë.'),
-			]);
-			case 'common.reviews': return 'Vlerësimet';
-			case 'common.description': return 'Përshkrimi';
-			case 'common.about': return 'Rreth';
-			case 'common.propertyTypes': return 'Llojet e Pronave';
-			case 'common.features': return 'Veçoritë';
-			case 'common.floorPlans': return 'Planet e Dyshemesë';
-			case 'common.buildingDetails': return 'Detajet e Ndërtesës';
-			case 'common.buildingName': return 'Emri i Ndërtesës';
-			case 'common.propertyAddress': return 'Adresa e Pronës';
-			case 'common.completionYear': return 'Viti i Përfundimit';
-			case 'common.lotNumber': return 'Numri i Lotit';
-			case 'common.residentialType': return 'Lloji Rezidencial';
-			case 'common.furnishings': return 'Mobilimi';
-			case 'common.floorRange': return 'Gama e Katit';
-			case 'common.bedrooms': return 'Dhoma gjumi';
-			case 'common.bathrooms': return 'Banjo';
-			case 'common.propertySize': return 'Madhësia e Pronës';
-			case 'common.rentalPeriod': return 'Periudha e Qirasë';
-			case 'common.securityDeposit': return 'Depozita e Sigurimit';
-			case 'common.utilityBill': return 'Fatura e Shërbimeve';
-			case 'common.facilities': return 'Pajisjet';
-			case 'common.amenities': return 'Komoditetet';
-			case 'common.expiringReason': return 'Arsyeja e Skadimit';
-			case 'common.tenantDetails': return 'Detajet e Qiramarrësit';
-			case 'common.typeOfTenant': return 'Lloji i Qiramarrësit';
-			case 'common.tenantName': return 'Emri i Qiramarrësit';
-			case 'common.nidPassport': return 'NID/Pasaportë';
-			case 'common.nidPassportId': return '${_root.common.nidPassport} ID';
-			case 'common.tenantId': return 'ID e Qiramarrësit';
-			case 'common.dateOfBirth': return 'Data e Lindjes';
-			case 'common.gender': return 'Gjinia';
-			case 'common.nominee': return 'Nominuari';
-			case 'common.name': return 'Emri';
-			case 'common.optional': return 'Opsionale';
-			case 'common.nomineeName': return '${_root.common.nominee} ${_root.common.name}';
-			case 'common.nomineeEmail': return '${_root.common.nominee} ${_root.common.email}';
-			case 'common.nomineeMobile.short': return '${_root.common.nominee} Nr. Cel.';
-			case 'common.nomineeMobile.full': return '${_root.common.nominee} ${_root.common.mobileNumber}';
-			case 'common.emergencyContact': return 'Kontakti i Emergjencës';
-			case 'common.relation': return 'Lidhja';
-			case 'common.relationWith': return '${_root.common.relation} Me';
-			case 'common.relationWithYou': return '${_root.common.relationWith} Ju';
-			case 'common.company': return 'Kompania';
-			case 'common.companyName': return '${_root.common.company} ${_root.common.name}';
-			case 'common.companySSMNo': return '${_root.common.company} Nr. SSM';
-			case 'common.workplace': return 'Vendi i Punës';
-			case 'common.officePhoneNo': return 'Numri i Telefonit të Zyrës';
-			case 'common.officeMobileNo': return 'Zyra ${_root.common.mobileNumber}';
-			case 'common.vehicle': return 'Automjeti';
-			case 'common.vehiclesInfo.plain': return 'Informacione Automjetesh';
-			case 'common.vehiclesInfo.optional': return 'Informacione Automjetesh (${_root.common.optional})';
-			case 'common.vehiclesType': return '${_root.common.vehicle} Lloji';
-			case 'common.vehicleRegistrationNo.normal': return 'Nr. i Regjistrimit të Automjetit';
-			case 'common.vehicleRegistrationNo.short': return 'Nr. i Regjistrimit';
-			case 'common.vehicleRegistrationNo.alt': return 'Nr. i Targës';
-			case 'common.vehicleBrand': return '${_root.common.vehicle} Marka';
-			case 'common.rentProperty': return 'Jep me Qira Pronën';
-			case 'common.propertyDetails': return 'Detajet e Pronës';
-			case 'common.propertyId': return 'ID e Pronës';
-			case 'common.propertyType': return 'Lloji i Pronës';
-			case 'common.propertyName': return 'Emri i Pronës';
-			case 'common.paymentDetails': return 'Detajet e Pagesës';
-			case 'common.monthlyRent': return 'Qiraja Mujore';
-			case 'common.thisMonthPayment': return 'Pagesa e Këtij Muaji';
-			case 'common.totalPaidRent': return 'Gjithsej Qira e Paguar';
-			case 'common.dueRent': return 'Qira e Detyruar';
-			case 'common.rentStartDate': return 'Qira ${_root.common.startDate}';
-			case 'common.rentEndDate': return 'Qira ${_root.common.endDate}';
-			case 'common.status': return 'Statusi';
-			case 'common.rentAgreementPdf': return 'PDF Marrëveshja e Qirasë';
-			case 'common.noFile': return 'Asnjë Skedar';
-			case 'common.tenantImageOp': return 'Imazhi i Qiramarrësit ${_root.common.optional}';
-			case 'common.addNewVechicle': return 'Shto Automjete të Reja';
-			case 'common.uploadNidPassport': return 'Ngarko NID/Pasaportë';
-			case 'common.nidPassportUploadNote': return 'Do të pranohet vetëm skedar i tipit imazh. Limiti i skedarit deri në 2.5 MB.';
-			case 'common.search': return 'Kërko';
-			case 'common.sortBy': return 'Rendit Sipas';
-			case 'common.subscription': return 'Abonimi';
-			case 'common.downloading': return 'Duke shkarkuar...';
-			case 'common.downloadSuccess': return 'Skedari u shkarkua me sukses!';
-			case 'common.addPropertyBannerTitle': return 'Po kërkoni të jepni me Qira Pronën Tuaj?';
-			case 'common.application': return 'Aplikimi';
-			case 'common.tenantHasPaidDeposit': return 'Qiramarrësi ka paguar depozitën.';
-			case 'common.askProcessingRentApplication': return 'Jeni i sigurt që po e përpunoni këtë kërkesë për dhënie me qira të pronës?';
-			case 'common.dateAndTime': return 'Data & Ora';
-			case 'common.applicationDetails': return 'Detajet e Aplikimit';
-			case 'common.depositStatus': return 'Statusi i Depozitës';
-			case 'common.uploadRentAgreement': return 'Ngarko Marrëveshjen e Qirasë';
-			case 'common.uploadFilePDF': return 'Ngarko Skedarin (PDF)';
-			case 'common.askSelectRentAgreement': return 'Ju lutemi zgjidhni një skedar dokumenti marrëveshjeje.';
-			case 'common.landlordRentAgreementPDF': return 'PDF Marrëveshja e Qirasë së Qiradhënësit';
-			case 'common.tenantRentAgreementPDF': return 'PDF Marrëveshja e Qirasë së Qiramarrësit';
-			case 'common.landlordApplicationApproveNote': return ({required InlineSpanBuilder note}) => TextSpan(children: [
-				const TextSpan(text: 'Shënim: '),
-				note('Miratoni aplikimin vetëm pasi qiramarrësi të bëjë pagesën e depozitës.'),
-			]);
-			case 'common.reasonOfRejection': return 'Arsyeja e Refuzimit';
-			case 'common.youveRejectedThisApplication': return 'Ju e keni refuzuar këtë aplikim';
-			case 'common.landlordDetails': return 'Detajet e Qiradhënësit';
-			case 'common.landlordName': return 'Emri i Qiradhënësit';
-			case 'common.downloadRentAgreement': return 'Shkarko Marrëveshjen e Qirasë';
-			case 'common.acceptTermsConditions': return ({required InlineSpanBuilder toc}) => TextSpan(children: [
-				const TextSpan(text: 'Prano '),
-				toc('Termat & Kushtet'),
-			]);
-			case 'common.tenantAgreementSignNote1': return ({required InlineSpanBuilder note}) => TextSpan(children: [
-				const TextSpan(text: 'Shënim: '),
-				note('Ju lutemi shkarkoni dhe lexoni marrëveshjen. Ju lutemi dërgoni marrëveshjen e nënshkruar te qiradhënësi nëpërmjet WhatsApp ose email.'),
-			]);
-			case 'common.tenantAgreementSignNote2': return ({required InlineSpanBuilder note}) => TextSpan(children: [
-				const TextSpan(text: 'Shënim: '),
-				note('Qiradhënësi miraton aplikimin, kur qiramarrësi paguan pagesën e sigurisë, shërbimeve dhe një muaj qira paraprakisht.'),
-			]);
-			case 'common.completeRentAgreementPdf': return ({required InlineSpanBuilder complete}) => TextSpan(children: [
-				const TextSpan(text: 'Marrëveshja e Qirasë (PDF) '),
-				complete('Marrëveshja e Plotë'),
-			]);
-			case 'common.tenantApplicationDepositNote': return ({required InlineSpanBuilder note}) => TextSpan(children: [
-				const TextSpan(text: 'Shënim: '),
-				note('Qiradhënësi miraton aplikimin, kur qiramarrësi paguan pagesën e sigurisë, shërbimeve dhe një muaj qira paraprakisht.'),
-			]);
-			case 'common.whatsapp': return 'Whatsapp';
-			case 'common.applicationList': return 'Lista e Aplikimeve';
-			case 'common.viewDetails': return 'Shiko Detajet';
-			case 'common.searchHint': return '${_root.common.search}...';
-			case 'common.home': return 'Kreu';
-			case 'common.dashboard': return 'Paneli';
-			case 'common.tenants': return 'Qiramarrësit';
-			case 'common.maintenance': return 'Mirëmbajtja';
-			case 'common.maintenanceList': return 'Lista e Mirëmbajtjes';
-			case 'common.maintenanceReport': return 'Raporti i Mirëmbajtjes';
-			case 'common.labor': return 'Punëtori';
-			case 'common.applications': return 'Aplikimet';
-			case 'common.rentInvitation': return 'Ftesë për Qira';
-			case 'common.payment': return 'Pagesa';
-			case 'common.rentPayment': return 'Pagesa e Qirasë';
-			case 'common.depositUtilityPayment': return 'Pagesa e Depozitës & Shërbimeve';
-			case 'common.refundRequest': return 'Kërkesë për Rimbursim';
-			case 'common.withdrawRequest': return 'Kërkesë për Tërheqje';
-			case 'common.myProperty': return 'Pronat e Mia';
-			case 'common.myRent': return 'Qiraja Ime';
-			case 'common.wishlist': return 'Lista e Dëshirave';
-			case 'common.properties': return 'Pronat';
-			case 'common.allProperties': return 'Të gjitha Pronat';
-			case 'common.totalPropery': return 'Gjithsej Prona';
-			case 'common.occupied': return 'E Zënë';
-			case 'common.vacant': return 'E Lirë';
-			case 'common.accounting': return 'Kontabiliteti';
-			case 'common.totalIncome': return 'Të Ardhurat Totale';
-			case 'common.totalExpense': return 'Shpenzimet Totale';
-			case 'common.currentBalance': return 'Bilanci Aktual';
-			case 'common.totalWithdrawal': return 'Gjithsej (Tërheqje)';
-			case 'common.totalProperties': return 'Gjithsej Prona';
-			case 'common.totalTenant': return 'Gjithsej Qiramarrës';
-			case 'common.totalRentPaid': return 'Gjithsej Qira e Paguar';
-			case 'common.totalRentDue': return 'Gjithsej Qira e Detyruar';
-			case 'common.totalApplication': return 'Gjithsej Aplikime';
-			case 'common.pendingApplication': return 'Aplikime në Pritje';
-			case 'common.processingApplication': return 'Aplikime në Përpunim';
-			case 'common.approveApplication': return 'Mirato Aplikimin';
-			case 'common.rejectApplication': return 'Refuzo Aplikimin';
-			case 'common.maintenanceCost': return 'Kostoja e Mirëmbajtjes';
-			case 'common.transactionSummary': return 'Përmbledhja e Transaksionit';
-			case 'common.maintenanceRequest': return 'Kërkesë për Mirëmbajtje';
-			case 'common.notifications': return 'Njoftimet';
-			case 'common.myProperties': return 'Pronat e Mia';
-			case 'common.recommendationProperties': return 'Pronat e Rekomanduara';
-			case 'common.laborList': return 'Lista e Punëtorëve';
-			case 'common.addLabor': return 'Shto Punëtor';
-			case 'common.laborDetails': return 'Detajet e Punëtorit';
-			case 'common.laborSalary': return 'Paga e Punëtorit';
-			case 'common.editLabor': return 'Redakto Punëtorin';
-			case 'common.addNewLabor': return 'Shto Punëtor të Ri';
-			case 'common.enterAmount': return 'Vendos Sumën';
-			case 'common.maintenanceDetails': return 'Detajet e Mirëmbajtjes';
-			case 'common.laborName': return 'Emri i Punëtorit';
-			case 'common.comment': return 'Komenti';
-			case 'common.image': return 'Imazhi';
-			case 'common.complete': return 'Përfundo';
-			case 'common.details': return 'Detajet';
-			case 'common.title': return 'Titulli';
-			case 'common.date': return 'Data';
-			case 'common.reason': return 'Arsyeja';
-			case 'common.edit': return 'Redakto';
-			case 'common.property': return 'Prona';
-			case 'common.completeYourProfile': return 'Plotëso Profilin Tënd';
-			case 'common.profileImage': return 'Imazhi i Profilit';
-			case 'common.imagePickHint': return 'Vetëm Imazh JPEG & PNG me madhësi maksimale 120x120 piksela.';
-			case 'common.invoiceId': return 'ID e Faturës';
-			case 'common.depositAmount': return 'Shuma e Depozitës';
-			case 'common.landlordPhone': return 'Telefoni i Qiradhënësit';
-			case 'common.rentalAdvance': return 'Qiraja (Parapagesë)';
-			case 'common.totalAmount': return 'Shuma Totale';
-			case 'common.rentAmount': return 'Shuma e Qirasë';
-			case 'common.adminCharge': return 'Tarifa e Administrimit';
-			case 'common.editAccount': return 'Redakto Llogarinë';
-			case 'common.addNewAccount': return 'Shto Llogari të Re';
-			case 'common.transactionId': return 'ID e Transaksionit';
-			case 'common.transactionType': return 'Lloji i Transaksionit';
-			case 'common.requestDate': return 'Data e Kërkesës';
-			case 'common.amount': return 'Shuma';
-			case 'common.fee': return 'Tarifa';
-			case 'common.paymentStatus': return 'Statusi i Pagesës';
-			case 'common.generatedTime': return 'Koha e Gjenerimit';
-			case 'common.systemGeneratedReportHint': return ({required InlineSpan appName}) => TextSpan(children: [
-				const TextSpan(text: 'Ky është një raport i gjeneruar nga sistemi i '),
-				appName,
-			]);
-			case 'common.withdrawHistory': return 'Historia e Tërheqjeve';
-			case 'common.history': return 'Historia';
-			case 'common.withdrawAmount': return 'Shuma e Tërheqjes';
-			case 'common.availableBalance': return 'Bilanci i Disponueshëm';
-			case 'common.withdrawCharge': return 'Tarifa e Tërheqjes';
-			case 'common.paymentMethod': return 'Metoda e Pagesës';
-			case 'common.requestSendSuccess': return 'Kërkesa u dërgua me sukses!';
-			case 'common.paymentReceiptSubmitSuccess': return 'Fatura e pagesës u dorëzua me sukses.';
-			case 'common.refundReason': return 'Arsyeja e Rimbursimit';
-			case 'common.note': return 'Shënim';
-			case 'common.refundReceiveSuccess': return 'Rimbursimi u pranua me sukses.';
-			case 'common.downloadPaymentReceipt': return 'Shkarko Faturën e Pagesës';
-			case 'common.invoice': return 'Fatura';
-			case 'common.selectPropertyToSeeInvoice': return 'Zgjidhni pronën për të parë numrin e faturës...';
-			case 'common.bankAccName': return 'Emri i Llogarisë Bankare';
-			case 'common.bankName': return 'Emri i Bankës';
-			case 'common.bankAccNum': return 'Numri i Llogarisë Bankare';
-			case 'common.thankYou': return 'Faleminderit!';
-			case 'common.basicInfo': return 'Informacioni Bazë';
-			case 'common.descriptionPricing': return 'Përshkrimi & Çmimi';
-			case 'common.contact': return 'Kontakti';
-			case 'common.photos': return 'Fotot';
-			case 'common.successfullySubmitted': return 'U dorëzua me sukses!';
-			case 'common.editProperty': return 'Redakto Pronën';
-			case 'common.addNewProperty': return 'Shto Pronë të Re';
-			case 'common.propertyManageRequestSuccess': return 'Reklama juaj është dorëzuar për shqyrtim.';
-			case 'common.postAnotherProperty': return 'Posto një Pronë Tjetër';
-			case 'common.browseYourProperty': return 'Shfleto Pronën Tënde';
-			case 'common.stepIndicator': return ({required InlineSpan step, required InlineSpan totalSteps}) => TextSpan(children: [
-				const TextSpan(text: 'Hapi '),
-				step,
-				const TextSpan(text: ' i '),
-				totalSteps,
-			]);
-			case 'common.whatWouldYouLikeToPost': return 'Çfarë dëshironi të Postoni?';
-			case 'common.category': return 'Kategoria';
-			case 'common.invalidCategory': return 'Kategori e Pavlefshme';
-			case 'common.unitNumber': return 'Numri i Njësisë';
-			case 'common.sqft': return 'metra katrorë';
-			case 'common.propertySizeMustBeGreaterThan0': return 'Madhësia e pronës duhet të jetë më e madhe se zero';
-			case 'common.whatAreTheFacility': return 'Cilat janë pajisjet?';
-			case 'common.whatAreTheAmenity': return 'Cilat janë komoditetet?';
-			case 'common.parkingLot': return 'Vend Parkimi';
-			case 'common.houseType': return 'Lloji i shtëpisë';
-			case 'common.value': return 'Vlera';
-			case 'common.unitLotSize': return 'Madhësia e Njësisë / Lotit';
-			case 'common.landSize': return 'Madhësia e Tokës';
-			case 'common.acres': return 'akre(a)';
-			case 'common.roomSize': return 'Madhësia e dhomës';
-			case 'common.askTenantPreference': return 'Cila është preferenca juaj për qiramarrësin?';
-			case 'common.couple': return 'Çift';
-			case 'common.describeTheProperty': return ({required String propertyType}) => 'Përshkruaj ${propertyType}';
-			case 'common.adTitle': return 'Titulli i Reklamës';
-			case 'common.minimumRentalPeriod': return 'Periudha Minimale e Qirasë';
-			case 'common.whatsappNumber': return '${_root.common.whatsapp} Numri';
-			case 'common.hideOrDisplayEmail': return 'Fshih ose shfaq adresën e e-mailit';
-			case 'common.thankYouForPostingProperty': return ({required String appName}) => 'Faleminderit që postuat në ${appName}!';
-			case 'common.propertyList': return 'Lista e Pronave';
-			case 'common.newInviteRent': return 'Ftesë e Re për Qira';
-			case 'common.rentAgreement': return 'Marrëveshja e Qirasë';
-			case 'common.rentDetails': return 'Detajet e Qirasë';
-			case 'common.landlordRentInvitationPendingNote': return ({required InlineSpanBuilder note}) => TextSpan(children: [
-				const TextSpan(text: 'Shënim: '),
-				note('Ju lutemi prisni që qiramarrësi të pranojë ftesën.'),
-			]);
-			case 'common.rent': return 'Qiraja';
-			case 'common.editTenant': return 'Redakto Qiramarrësin';
-			case 'common.addNewTenant': return 'Shto Qiramarrës të Ri';
-			case 'common.shareInstallLink': return 'Ndaj Lidhjen e Instalimit';
-			case 'common.tenantList': return 'Lista e Qiramarrësve';
-			case 'common.editMaintenanceRequest': return 'Redakto Kërkesën për Mirëmbajtje';
-			case 'common.addNewMaintenance': return 'Shto Mirëmbajtje të Re';
-			case 'common.landlordId': return 'ID e Qiradhënësit';
-			case 'common.tenantAgrementUnderReviewNote': return ({required InlineSpanBuilder note}) => TextSpan(children: [
-				const TextSpan(text: 'Shënim '),
-				note('Marrëveshja juaj është në shqyrtim. Ju lutemi prisni derisa qiradhënësi të miratojë qiranë tuaj.'),
-			]);
-			case 'common.editReview': return 'Redakto Vlerësimin';
-			case 'common.writeAReview': return 'Shkruaj një vlerësim';
-			case 'common.selectRating': return 'Zgjidh Vlerësimin';
-			case 'common.enterYourOpinion': return 'Vendos Mendimin Tënd';
-			case 'common.askToEnterReviewMsg': return 'Ju lutemi vendosni një mesazh vlerësimi';
-			case 'common.pressBackAgainToExit': return 'Shtyp prapë butonin pas për të dalë.';
-			case 'common.selectPaymentMethod': return 'Zgjidh Metodën e Pagesës';
-			case 'common.filter': return 'Filtro';
-			case 'common.perMonth': return '/1 Muaj';
-			case 'common.searchHintWithAppName': return ({required String appName}) => 'Kërko çdo gjë në ${appName}...';
-			case 'common.propertyInfo': return 'Info Pronë';
-			case 'common.units': return 'Njësi';
-			case 'common.depositPeriod': return 'Periudha e Depozitës';
-			case 'common.facilitiesList': return 'Lista e Pajisjeve';
-			case 'common.facility': return 'Pajisje';
-			case 'common.amenity': return 'Komoditet';
-			case 'common.amenitiesList': return 'Lista e Komoditeteve';
-			case 'common.addNewFacility': return 'Shto Pajisje të Re';
-			case 'common.editFacility': return 'Redakto Pajisjen';
-			case 'common.facilityName': return 'Emri i Pajisjes';
-			case 'common.amenityName': return 'Emri i Komoditetit';
-			case 'common.addNewAmenity': return 'Shto Komoditet të Ri';
-			case 'common.editAmenity': return 'Redakto Komoditetin';
-			case 'common.family': return 'Familje';
-			case 'common.lateFee': return 'Tarifë Vonese';
-			case 'common.lateFeeAfterDays': return '${_root.common.lateFee} Pas (Ditë)';
-			case 'common.propertyPricing': return ({required String propertyType}) => 'Çmimi i ${propertyType}';
-			case 'common.thankYouSoMuchYouHaveJustPublishedYourProperty': return 'Shumë faleminderit që sapo publikuat pronën tuaj';
-			case 'common.titleAndDescription': return 'Titulli & Përshkrimi';
-			case 'common.rentPricing': return 'Çmimi i Qirasë';
-			case 'common.step': return 'Hapi';
-			case 'common.of': return 'I';
-			case 'common.pricing': return 'Çmimi';
-			case 'common.sameRentForAllUnit': return 'E njëjta qira për të gjitha njësitë';
-			case 'common.unit': return 'njësi';
-			case 'common.pleaseSelectAnUnitFirst': return 'Ju lutemi zgjidhni një njësi së pari.';
-			case 'common.saleAmount': return 'Shuma e Shitjes';
-			case 'common.selectCategory': return 'Zgjidh një Kategori';
-			case 'common.pleaseSelectACategory': return 'Ju lutemi zgjidhni një kategori';
-			case 'common.pleaseEnterAdTitle': return 'Ju lutemi vendosni titullin e reklamës';
-			case 'common.addCoverPhoto': return 'Shto Foto Kopertine';
-			case 'common.findAProperty': return 'Gjej një pronë';
-			case 'common.categories': return 'Kategoritë';
-			case 'common.recmmendedProperties': return 'Pronat e Rekomanduara';
-			case 'common.recentSearch': return 'Kërkimet e Fundit';
-			case 'common.pleaseEnterYourAccountNumber': return 'Ju lutemi vendosni numrin e llogarisë tuaj.';
-			case 'common.pleaseSelectALanguageToContinue': return 'Ju lutemi zgjidhni një gjuhë për të vazhduar.';
-			case 'common.subscribe': return 'Abonohu';
-			case 'common.noFacilitiesFound': return 'Nuk u gjetën pajisje!';
-			case 'common.invalidLaborDetailsPleaseTryAgain': return 'Detaje punëtori të pavlefshme, ju lutemi provoni përsëri';
-			case 'common.maintenanceWork': return 'Punë mirëmbajtjeje';
-			case 'common.selectLabor': return 'Zgjidh Punëtorin';
-			case 'common.enterMaintenanceCost': return 'Vendos koston e mirëmbajtjes';
-			case 'common.pleaseEnterMaintenanceCost': return 'Ju lutemi vendosni koston e mirëmbajtjes';
-			case 'common.writeComment': return 'Shkruaj koment';
-			case 'common.maintenancePending': return 'Mirëmbajtja në Pritje';
-			case 'common.yourEarnings': return 'Të Ardhurat Tuaja';
-			case 'common.totalPaid': return 'Gjithsej e Paguar';
-			case 'common.linkANewBankAccount': return 'Lidh një llogari bankare të re';
-			case 'common.payoutRequest': return 'Kërkesë Pagese';
-			case 'exceptions.somethingWentWrong': return 'Diçka shkoi keq, ju lutemi provoni përsëri';
-			case 'exceptions.noNidPassport': return 'Nuk është dhënë asnjë imazh NID/Pasaporte.';
-			case 'exceptions.noRentPropertyFound': return 'Nuk u gjet asnjë pronë me qira për këtë qiramarrës.';
-			case 'exceptions.noPropertyFoundWithKeyWord': return 'Nuk u gjet asnjë pronë!\nJu lutemi provoni me fjalë kyçe të ndryshme';
-			case 'exceptions.noSubscriptionFoundRefreshPage': return 'Nuk u gjet asnjë plan abonimi!\nJu lutemi rifreskoni faqen dhe provoni përsëri.';
-			case 'exceptions.invalidApiDataRefreshPage': return ({required String dataType}) => 'Informacion i pavlefshëm ${dataType}! Ju lutemi rifreskoni faqen dhe provoni përsëri.';
-			case 'exceptions.invalidDownloadUrl': return 'URL shkarkimi e pavlefshme!';
-			case 'exceptions.failedToSaveFile': return ({required String error}) => 'Dështoi ruajtja e skedarit! ${error}';
-			case 'exceptions.errorOpeningFile': return ({required String error}) => 'Gabim gjatë hapjes së skedarit! ${error}';
-			case 'exceptions.noVehicleInfoProvided': return 'Nuk është dhënë asnjë informacion automjeti.';
-			case 'exceptions.yourApplicationRejected': return 'Aplikimi juaj është refuzuar';
-			case 'exceptions.noApplicationFoundHint.template': return ({required String subject}) => 'Nuk u gjet asnjë aplikim!\n${subject} do të shfaqet këtu kur të jetë në dispozicion.';
-			case 'exceptions.noApplicationFoundHint.subjects.tenant': return 'Aplikimi juaj';
-			case 'exceptions.noApplicationFoundHint.subjects.landlord': return 'Aplikimi i qiramarrësit';
-			case 'exceptions.noPropertyFoundHint.landlordHome': return 'Nuk u gjet asnjë pronë!\nJu lutemi provoni të shtoni një pronë për ta parë këtu.';
-			case 'exceptions.noPropertyFoundHint.tenantRecommended': return 'Nuk u gjetën prona të rekomanduara\nJu lutemi provoni përsëri më vonë.';
-			case 'exceptions.noPropertyFoundHint.tenantAllProperty': return 'Pronat nuk janë të disponueshme\nJu lutemi provoni përsëri më vonë.';
-			case 'exceptions.noImageProvided': return 'Nuk është dhënë asnjë imazh';
-			case 'exceptions.noStatusMaintenantFound.landlord': return ({required Object status}) => 'Nuk u gjet asnjë mirëmbajtje ${status}.';
-			case 'exceptions.noStatusMaintenantFound.tenant': return 'Nuk u gjet asnjë mirëmbajtje! Mund të krijoni një kërkesë mirëmbajtjeje për ta parë këtu.';
-			case 'exceptions.noDepositFound': return 'Nuk u gjet asnjë depozitë sigurie!\nJu lutemi, depozitat e sigurisë mund t\'i shihni kur të jenë në dispozicion';
-			case 'exceptions.noRentPaymentFound': return 'Nuk u gjet asnjë pagesë qiraje!\nJu lutemi, pagesat e qirasë mund t\'i shihni kur të jenë në dispozicion';
-			case 'exceptions.transactionSummaryApiException': return 'Dështoi marrja e përmbledhjes së transaksionit.';
-			case 'exceptions.noWithdrawRequestFound': return 'Nuk u gjet asnjë kërkesë!\nJu lutemi provoni të krijoni një kërkesë tërheqjeje për ta parë këtu.';
-			case 'exceptions.withdrawRequestNotApproved': return 'Kjo kërkesë tërheqjeje nuk është miratuar!.';
-			case 'exceptions.nonZeroError': return 'Ju lutemi vendosni një shumë të vlefshme më të madhe se zero.';
-			case 'exceptions.minAmountError': return ({required String minValue}) => 'Shuma duhet të jetë të paktën ${minValue}.';
-			case 'exceptions.maxAmountError': return ({required String maxValue}) => 'Shuma nuk duhet të tejkalojë ${maxValue}.';
-			case 'exceptions.selectPaymentMethodHint': return 'Ju lutemi zgjidhni një metodë pagese së pari.';
-			case 'exceptions.noStatusRefundReqFound.landlord': return ({required Object status}) => 'Nuk u gjet asnjë kërkesë rimbursimi ${status}!\nKërkesën e rimbursimit mund ta shihni këtu kur të jetë në dispozicion.';
-			case 'exceptions.noStatusRefundReqFound.tenant': return 'Nuk u gjet asnjë kërkesë rimbursimi!\nMund të krijoni një kërkesë rimbursimi për ta parë këtu.';
-			case 'exceptions.refundRequestHint.inTenantList': return 'Qiramarrësi do të miratojë rimbursimin kur t\'i kthehen paratë';
-			case 'exceptions.refundRequestHint.tenantReqSuccess': return 'Ne do të shqyrtojmë kërkesën për Rimbursim dhe do ta miratojmë brenda 24 orësh.';
-			case 'exceptions.oneToTenRequiredField': return ({required String value}) => 'Ju lutemi zgjidhni numrin e ${value}';
-			case 'exceptions.invalidDateRange': return 'Gama e datës e pavlefshme.';
-			case 'exceptions.valueMustBeGreaterThanZero': return ({required String value}) => '${value} duhet të jetë më e madhe se zero.';
-			case 'exceptions.editProperty.rentalChange': return 'Prona me qira po ndryshon. Ajo duhet të jetë e vlefshme (efektive) vetëm për pagesën e qirasë të muajit të ardhshëm.';
-			case 'exceptions.editProperty.deleteOnRent': return 'Prona juaj është tashmë e dhënë me qira nga qiramarrësi. Nuk mund ta fshini derisa të largoni qiramarrësin së pari';
-			case 'exceptions.editProperty.alreayRented': return 'Kjo pronë është tashmë e dhënë me qira. Ju lutemi provoni përsëri më vonë.\nOse mund të kontaktoni qiradhënësin për më shumë informacion.';
-			case 'exceptions.rentInvitation.landlordNoRentInvitation': return 'Nuk u gjet asnjë ftesë për qira!\nJu lutemi provoni të krijoni një ftesë për qira për ta parë këtu.';
-			case 'exceptions.rentInvitation.tenantNoRentInvitation': return 'Nuk u gjet asnjë ftesë për qira!\nFtesën për qira mund ta shihni këtu kur të jetë në dispozicion.';
-			case 'exceptions.notenantFoundList': return 'Asnjë qiramarrës!\nJu lutemi provoni të shtoni një qiramarrës për ta parë këtu.';
-			case 'exceptions.noFeaturesProvided': return 'Nuk u dhanë asnjë veçori.';
-			case 'exceptions.noNotificationFound': return 'Nuk ka njoftime të disponueshme.\nNjoftimet tuaja mund t\'i shihni këtu kur të jenë në dispozicion.';
-			case 'exceptions.noFacilitiesFound': return 'Nuk u gjetën asnjë pajisje.';
-			case 'exceptions.noAmenitiesFound': return 'Nuk u gjet asnjë komoditet!';
-			case 'exceptions.noLaborFound': return 'Nuk u gjet asnjë punëtor\nJu lutemi provoni përsëri më vonë.';
-			case 'exceptions.areYouSureYouWantToRemoveThisUnit': return 'Jeni i sigurt që dëshironi ta hiqni këtë njësi?';
-			case 'prompt.logout.title': return _root.common.logout;
-			case 'prompt.logout.message': return 'Jeni i sigurt që dëshironi të shkyçeni?';
-			case 'prompt.application.rejectTitle': return 'Pse po e refuzoni këtë aplikim?';
-			case 'prompt.application.applicationSent.successfully': return 'Aplikimi u dërgua me sukses!';
-			case 'prompt.application.applicationSent.sucessDescription': return 'Këtë aplikim mund ta shihni në listën tuaj të aplikimeve';
-			case 'prompt.labor.delete.title': return 'Fshi Punëtorin?';
-			case 'prompt.labor.delete.description': return 'Jeni i sigurt që dëshironi të fshini këtë punëtor?';
-			case 'prompt.maintenanceRequest.rejectTitle': return 'Pse po refuzohet kjo kërkesë?';
-			case 'prompt.maintenanceRequest.processTitle': return 'Jeni i sigurt që po e përpunoni këtë kërkesë Mirëmbajtjeje?';
-			case 'prompt.maintenanceRequest.completeTitle': return 'Puna u përfundua?';
-			case 'prompt.withdrawMethod.deleteTitle': return 'Fshi Metodën e Tërheqjes?';
-			case 'prompt.withdrawMethod.deleteDescription': return 'Jeni i sigurt që dëshironi ta fshini këtë metodë tërheqjeje?';
-			case 'prompt.unsavedChanges.title': return 'Jeni i sigurt që dëshironi të ktheheni prapa?';
-			case 'prompt.unsavedChanges.message': return 'Fushat që janë ndryshuar nuk do të ruhen!';
-			case 'prompt.property.delete.title': return 'Fshi Pronën?';
-			case 'prompt.property.delete.message': return 'Jeni i sigurt që dëshironi ta fshini këtë pronë?';
-			case 'prompt.rentInvitation.landlordApprove.title': return 'Jeni i sigurt që dëshironi ta miratoni këtë qira?';
-			case 'prompt.rentInvitation.landlordApprove.description': return 'Sigurohuni që keni shqyrtuar marrëveshjen e nënshkruar nga qiramarrësi.';
-			case 'prompt.rentInvitation.tenantAccept.title': return 'Jeni i sigurt që dëshironi ta pranoni këtë ftesë?';
-			case 'prompt.rentInvitation.tenantAccept.description': return 'Sigurohuni që keni shkarkuar skedarin PDF të marrëveshjes!';
-			case 'prompt.sessionExpired.title': return 'Sesioni ka skaduar';
-			case 'prompt.sessionExpired.message': return 'Sesioni juaj ka skaduar. Ju lutemi, kyçuni përsëri';
-			case 'prompt.sessionExpired.action': return 'Kyçuni';
-			case 'prompt.noInternet.title': return 'Pa Lidhje Interneti';
-			case 'prompt.noInternet.message': return 'Ju lutemi kontrolloni lidhjen tuaj Wi-Fi ose të rrjetit celular dhe provoni përsëri';
-			case 'prompt.noInternet.action': return 'Provo Përsëri';
-			case 'prompt.permissionHandler.title': return 'Kërkohet leje!';
-			case 'prompt.permissionHandler.message': return 'Duhet të jepni lejet në cilësimet e aplikacionit. Dëshironi t\'i hapni cilësimet tani?';
-			case 'prompt.imagePicker.title': return 'Zgjidhni Opsionin';
-			case 'prompt.imagePicker.gallery': return 'Galeria';
-			case 'prompt.imagePicker.camera': return 'Kamera';
-			case 'prompt.verificationDialog.title': return 'Verifikoni E-mailin Tuaj';
-			case 'prompt.verificationDialog.message': return 'Kemi dërguar një e-mail me kod verifikimi';
-			case 'prompt.verificationDialog.messageWithEmail': return ({required String? email}) => '${_root.prompt.verificationDialog.message} në ${email}';
-			case 'prompt.notification.clearTitle': return 'Fshi njoftimet?';
-			case 'prompt.notification.clearMessage': return 'Jeni i sigurt që dëshironi të fshini të gjitha njoftimet?';
-			case 'prompt.genericDeletePrompt.title': return ({required String item}) => 'Dëshironi ta fshini këtë ${item}';
-			case 'prompt.subscriptionModal.title': return 'Abonimi ka Skaduar!';
-			case 'prompt.subscriptionModal.message': return 'Ju lutemi abonohuni për të vazhduar.';
-			case 'form.fullName.label': return _root.common.fullName;
-			case 'form.fullName.hint': return 'Vendos ${_root.common.fullName}';
-			case 'form.fullName.errors.required': return 'Ju lutemi vendosni ${_root.common.fullName} tuaj';
-			case 'form.email.label': return _root.common.email;
-			case 'form.email.hint': return 'Vendos ${_root.common.email} tuaj';
-			case 'form.email.errors.required': return 'Ju lutemi vendosni adresën tuaj të ${_root.common.email}';
-			case 'form.email.errors.invalid': return '⦸ E-mail i Pavlefshëm, Ju lutemi Provoni Përsëri';
-			case 'form.password.label': return _root.common.password;
-			case 'form.password.hint': return '* * * * * * * *';
-			case 'form.password.errors.required': return 'Ju lutemi vendosni ${_root.common.password} tuaj';
-			case 'form.password.errors.minLength': return ({required Object count}) => 'Fjalëkalimi duhet të jetë të paktën ${count} karaktere!';
-			case 'form.confirmPassword.label': return 'Konfirmo ${_root.common.password}';
-			case 'form.confirmPassword.hint': return '* * * * * * * *';
-			case 'form.confirmPassword.errors.required': return 'Ju lutemi vendosni ${_root.common.password} tuaj';
-			case 'form.confirmPassword.errors.notMatched': return 'Konfirmimi i fjalëkalimit nuk përputhet!';
-			case 'form.mobileNumber.label': return _root.common.mobileNumber;
-			case 'form.mobileNumber.hint': return '(+60) 555-0123';
-			case 'form.mobileNumber.errors.required': return 'Ju lutemi vendosni ${_root.common.mobileNumber} tuaj';
-			case 'form.address1.label': return '${_root.common.address} 1';
-			case 'form.address1.hint': return 'Numri i shtëpisë dhe emri i rrugës';
-			case 'form.address1.errors.required': return 'Ju lutemi vendosni ${_root.form.address1.label} tuaj';
-			case 'form.address2.label': return '${_root.common.address} 2';
-			case 'form.address2.hint': return 'Apartament, suitë, njësi, etj';
-			case 'form.address2.errors.required': return 'Ju lutemi vendosni ${_root.form.address2.label} tuaj';
-			case 'form.postalCode.label': return _root.common.postalCode;
-			case 'form.postalCode.hint': return 'Vendos ${_root.common.postalCode}';
-			case 'form.postalCode.errors.required': return 'Ju lutemi vendosni ${_root.common.postalCode} tuaj';
-			case 'form.city.label': return _root.common.city;
-			case 'form.city.hint': return 'Vendos emrin e ${_root.common.city}.';
-			case 'form.city.errors.required': return 'Ju lutemi vendosni emrin e ${_root.common.city} tuaj.';
-			case 'form.state.label': return _root.common.state;
-			case 'form.state.hint': return 'Vendos emrin e ${_root.common.state}.';
-			case 'form.state.errors.required': return 'Ju lutemi vendosni emrin e ${_root.common.state} tuaj.';
-			case 'form.country.label': return _root.common.country;
-			case 'form.country.hint': return 'Zgjidh ${_root.common.country}.';
-			case 'form.country.errors.required': return 'Ju lutemi zgjidhni ${_root.common.country} tuaj';
-			case 'form.otp.errors.required': return 'Ju lutemi vendosni otp-në.';
-			case 'form.otp.errors.invalid': return 'Ju lutemi vendosni otp-në e saktë.';
-			case 'form.title.label': return 'Titulli';
-			case 'form.title.hint': return 'Vendos titullin';
-			case 'form.title.errors.required': return 'Ju lutemi vendosni titullin';
-			case 'form.date.label': return ({required String label}) => '${label}';
-			case 'form.date.hint': return ({required String label}) => 'Zgjidh ${_root.form.date.label(label: label)}';
-			case 'form.date.errors.required': return ({required String label}) => 'Ju lutemi zgjidhni ${_root.form.date.label(label: label)}';
-			case 'form.reason.label': return 'Arsyeja';
-			case 'form.reason.hint': return 'Vendos arsyen';
-			case 'form.reason.errors.required': return 'Ju lutemi vendosni arsyen';
-			case 'form.withdrawMethod.label': return _root.common.withdrawMethod;
-			case 'form.withdrawMethod.hint': return 'Zgjidh ${_root.common.withdrawMethod}';
-			case 'form.withdrawMethod.errors.required': return 'Ju lutemi zgjidhni ${_root.common.withdrawMethod}';
-			case 'form.fileField.label': return ({required String label}) => '${label}';
-			case 'form.fileField.hint': return ({required String label}) => 'Ngarko ${label}';
-			case 'form.fileField.errors.required': return ({required String label}) => 'Ju lutemi zgjidhni ${label}';
-			case 'form.note.label': return ({required String note}) => '${note}';
-			case 'form.note.hint': return ({required String note}) => 'Vendos ${_root.form.note.label(note: note)}';
-			case 'form.note.errors.required': return ({required String note}) => 'Ju lutemi vendosni ${_root.form.note.label(note: note)}';
-			case 'form.gender.label': return _root.common.gender;
-			case 'form.gender.hint': return 'Zgjidh ${_root.common.gender}';
-			case 'form.gender.errors.required': return 'Ju lutemi zgjidhni ${_root.common.gender}';
-			case 'form.anyField.label': return ({required String label}) => '${label}';
-			case 'form.anyField.hint': return ({required String label}) => 'Vendos ${_root.form.anyField.label(label: label)}';
-			case 'form.anyField.errors.required': return ({required String label}) => 'Ju lutemi vendosni ${_root.form.anyField.label(label: label)}';
-			case 'form.anyField.errors.invalid': return ({required String label}) => 'Ju lutemi vendosni ${_root.form.anyField.label(label: label)} të vlefshëm';
-			case 'form.anyDropdown.label': return ({required String label}) => '${label}';
-			case 'form.anyDropdown.hint': return ({required String label}) => 'Zgjidh ${_root.form.anyDropdown.label(label: label)}';
-			case 'form.anyDropdown.errors.required': return ({required String label}) => 'Ju lutemi zgjidhni ${_root.form.anyDropdown.label(label: label)}';
-			case 'form.anyDropdown.errors.invalid': return ({required String label}) => 'Ju lutemi zgjidhni ${_root.form.anyDropdown.label(label: label)} të vlefshëm';
-			case 'action.next': return 'Tjetra';
-			case 'action.getStarted': return 'Fillo';
-			case 'action.skip': return 'Kalo';
-			case 'action.select': return 'Zgjidh';
-			case 'action.save': return 'Ruaj';
-			case 'action.signIn': return 'Kyçuni';
-			case 'action.signUp': return 'Regjistrohuni';
-			case 'action.kContinue': return 'Vazhdo';
-			case 'action.clearAll': return 'Pastro Të Gjitha';
-			case 'action.cancelRenting': return _root.common.cancelRenting;
-			case 'action.send': return 'Dërgo';
-			case 'action.pay': return 'Paguaj';
-			case 'action.remove': return 'Hiq';
-			case 'action.goBack': return 'Kthehu Mbrapa';
-			case 'action.buyNow': return 'Blej Tani';
-			case 'action.no': return 'Jo';
-			case 'action.open': return 'Hap';
-			case 'action.addProperty': return 'Shto Pronë';
-			case 'action.process': return 'Përpuno';
-			case 'action.approve': return 'Mirato';
-			case 'action.reject': return 'Refuzo';
-			case 'action.viewRent': return 'Shiko Qiranë';
-			case 'action.openNavigationMenu': return 'Hap menunë e navigimit';
-			case 'action.seeAll': return 'Shiko Të Gjitha';
-			case 'action.update': return 'Përditëso';
-			case 'action.printTransaction': return 'Printo Transaksionin';
-			case 'action.payoutRequest': return 'Kërkesë Pagese';
-			case 'action.addNew': return '+ Shto Të Re';
-			case 'action.sendRequest': return 'Dërgo Kërkesë';
-			case 'action.print': return 'Printo';
-			case 'action.requestForRefund': return 'Kërkesë për Rimbursim';
-			case 'action.previous': return 'Paraprake';
-			case 'action.delete': return 'Fshi';
-			case 'action.applyProperty': return 'Apliko për Pronën';
-			case 'action.viewApplication': return 'Shiko Aplikimin';
-			case 'action.inviteTenant': return 'Fto Qiramarrës';
-			case 'action.inviteRent': return 'Fto për Qira';
-			case 'action.cancel': return 'Anulo';
-			case 'action.accept': return 'Prano';
-			case 'action.submit': return 'Dërgo';
-			case 'action.yes': return 'Po';
-			case 'action.okay': return 'Në rregull';
-			case 'action.confirm': return 'Konfirmo';
-			case 'action.apply': return 'Apliko';
-			case 'action.reset': return 'Rivendos';
-			case 'action.retry': return 'Provo Përsëri';
-			case 'action.viewAll': return 'Shiko Të Gjitha';
-			case 'action.addMore': return 'Shto Më Shumë';
-			case 'action.done': return 'Bërë';
-			case 'pages.language.appbarTitle': return '${_root.action.select} ${_root.common.language}';
-			case 'pages.onboard.onboardData.data1.title': return 'Gjej Pronën Tënde';
-			case 'pages.onboard.onboardData.data1.description': return 'E kemi bërë shumë të lehtë gjetjen e një vendi që i përshtatet jetës tënde — qoftë një dhomë, një apartament apo një shtëpi.';
-			case 'pages.onboard.onboardData.data2.title': return 'Apartament në Qytet';
-			case 'pages.onboard.onboardData.data2.description': return 'Ne ju kursejmë kohë duke ju përshtatur shpejt me pronën e përsosur para se të zhduket, kështu që ju mund të shijoni shtëpinë tuaj të re, ose të listoni tuajën falas.';
-			case 'pages.onboard.onboardData.data3.title': return 'Shtëpia Juaj e Komfortit';
-			case 'pages.onboard.onboardData.data3.description': return 'Nëse po kërkoni një vend për të jetuar, atëherë shikoni shtëpitë tona me qira. Kemi një gamë të gjerë shtëpish për të zgjedhur nga e gjithë Shqipëria.';
-			case 'pages.signIn.title': return 'Mirë se Erdhe Përsëri';
-			case 'pages.signIn.subtitle': return 'Kyçuni tani për të filluar një udhëtim të mrekullueshëm.';
-			case 'pages.signIn.extra.rememberMe': return 'Më Mbaj Mend';
-			case 'pages.signIn.extra.signUpNavigator': return ({required InlineSpanBuilder getStarted}) => TextSpan(children: [
-				const TextSpan(text: 'Nuk keni llogari? '),
-				getStarted(_root.action.getStarted),
-			]);
-			case 'pages.signIn.extra.forgotPassword': return '${_root.common.forgotPassword}?';
-			case 'pages.forgotPassword.title': return 'Keni harruar fjalëkalimin';
-			case 'pages.forgotPassword.subtitle': return 'Vendosni adresën tuaj të e-mailit për të rikuperuar fjalëkalimin tuaj.';
-			case 'pages.otpVerification.title': return 'Verifikimi';
-			case 'pages.otpVerification.subtitle': return ({required String email}) => 'Një pin 6-shifror është dërguar në adresën tuaj të e-mailit. ${email}';
-			case 'pages.otpVerification.extra.codeResend.codeSendIn': return ({required Object minutes, required Object seconds}) => 'Kodi dërgohet në ${minutes}:${seconds}';
-			case 'pages.otpVerification.extra.codeResend.resendCode': return ({required InlineSpanBuilder resendCode}) => TextSpan(children: [
-				const TextSpan(text: ' '),
-				resendCode('Ridërgo kodin'),
-				const TextSpan(text: ' '),
-			]);
-			case 'pages.resetPassword.title': return 'Rivendos fjalëkalimin';
-			case 'pages.resetPassword.subtitle': return 'Rivendosni fjalëkalimin tuaj për rikuperim dhe kyçuni në llogarinë tuaj';
-			case 'pages.resetPassword.extra.dialog.title': return 'U ndryshua me sukses!';
-			case 'pages.resetPassword.extra.dialog.subtitle': return 'Kyçuni me fjalëkalimin tuaj të ri.\n Duke ju ridrejtuar te Kyçuni...';
-			case 'pages.signUp.title': return 'Krijo një Llogari';
-			case 'pages.signUp.subtitle': return 'Regjistrohuni tani për të filluar një udhëtim të mrekullueshëm';
-			case 'pages.signUp.extra.signInNavigator': return ({required InlineSpanBuilder signIn}) => TextSpan(children: [
-				const TextSpan(text: 'Keni llogari? '),
-				signIn(_root.action.signIn),
-			]);
-			case 'pages.welcome.title': return 'Kush jeni ju?';
-			case 'pages.welcome.subtitle': return 'Ju lutemi zgjidhni opsionin më poshtë.';
-			case 'pages.welcome.extra.landlordTag': return 'Menaxho pronat e tua';
-			case 'pages.welcome.extra.tenantTag': return 'Kyçuni në llogarinë tuaj të qirasë';
-			case 'pages.aboutUs.appbarTitle': return _root.common.aboutUs;
-			case 'pages.termsAndConditions.appbarTitle': return _root.common.termsAndConditions;
-			case 'pages.notificationList.appbarTitle': return 'Njoftimet';
-			case 'pages.contactUs.appbarTitle': return _root.common.contactUs;
-			case 'pages.contactUs.extra.messageHint': return 'Mesazhi...';
-			case 'pages.cancelRenting.appbarTitle': return _root.common.cancelRenting;
-			case 'pages.cancelRenting.title': return 'Pse ${_root.common.cancelRenting}?';
-			case 'pages.cancelRenting.form.reason.hint': return 'Shkruaj arsyen';
-			case 'pages.cancelRenting.form.reason.errors.required': return 'Ju lutemi vendosni arsyen për anulimin e qirasë';
-			case 'pages.invoiceDetails.appbarTitle': return _root.common.viewDetails;
-			case 'pages.offlinePayment.appbarTitle': return 'Pagesa Offline';
-			case 'pages.offlinePayment.form.paymentNote.label': return 'Shënim Pagese (${_root.common.optional})';
-			case 'pages.offlinePayment.form.paymentNote.hint': return 'Vendosni një tekst...';
-			case 'pages.offlinePayment.extra.payAmount': return ({required InlineSpan amount}) => TextSpan(children: [
-				const TextSpan(text: 'Shuma e Pagesës: '),
-				amount,
-			]);
-			case 'pages.offlinePayment.extra.accountHolderName': return 'Emri i Mbajtësit të Llogarisë';
-			case 'pages.offlinePayment.extra.accountNumber': return 'Numri i Llogarisë';
-			case 'pages.offlinePayment.extra.swiftCode': return 'Kodi Swift';
-			case 'pages.offlinePayment.extra.branch': return 'Dega';
-			case 'pages.offlinePayment.extra.fileTypeHint': return ({required InlineSpanBuilder fileType, required InlineSpanBuilder fileSize}) => TextSpan(children: [
-				const TextSpan(text: 'Zgjidhni vetëm skedarë të formatit '),
-				fileType('JPG, PNG,PDF'),
-				const TextSpan(text: ' Ose '),
-				fileType('DOC'),
-				const TextSpan(text: '. Madhësia e skedarit '),
-				fileSize('2000 KB'),
-			]);
-			case 'pages.paymentStatus.success.actionButton': return 'Shiko Faturën';
-			case 'pages.paymentStatus.success.title': return _root.common.thankYou;
-			case 'pages.paymentStatus.success.description': return 'Ne do të shqyrtojmë pagesën dhe do ta miratojmë brenda 24 orësh.';
-			case 'pages.paymentStatus.fail.actionButton': return 'Provo Përsëri';
-			case 'pages.paymentStatus.fail.title': return 'Ups! Pagesa Dështoi';
-			case 'pages.paymentStatus.fail.description': return 'Transaksioni juaj dështoi për shkak të një gabimi teknik.';
-			case 'pages.propertyDetails.extra.landlord': return ({required InlineSpan landlordName}) => TextSpan(children: [
-				TextSpan(text: '${_root.common.landlord}: '),
-				landlordName,
-			]);
-			case 'pages.propertyDetails.extra.ratingReviews': return ({required InlineSpan rating, required InlineSpanBuilder reviews}) => TextSpan(children: [
-				rating,
-				const TextSpan(text: ' '),
-				reviews(_root.common.reviews),
-			]);
-			case 'pages.propertyDetails.extra.features': return ({required InlineSpanBuilder fa}) => TextSpan(children: [
-				const TextSpan(text: 'Veçoritë '),
-				fa('(Pajisjet & Komoditetet)'),
-			]);
-			case 'pages.propertyDetails.extra.selectRentalPeriod': return 'Zgjidh Periudhën e Qirasë';
-			case 'pages.propertyDetails.extra.writeAReview': return '+ Shkruaj një vlerësim';
-			case 'pages.search.appbarTitle': return 'Kërko';
-			case 'pages.search.extra.hint': return 'Kërko për parcela, apartamente, dhoma...';
-			case 'pages.search.extra.noRecentSearch': return 'Nuk keni kërkime të fundit.';
-			case 'pages.subscriptionPlan.appbarTitle': return 'Zgjidh Planin tënd';
-			case 'pages.subscriptionPlan.extra.subscriptionPaymentSuccess': return 'Pagesa e abonimit u krye me sukses.\nTani mund të hyni në funksionet e abonimit.';
-			case 'pages.landlordMaintenanceReport.totalMaintenanceCost': return ({required InlineSpan amount}) => TextSpan(children: [
-				const TextSpan(text: 'Kostoja Totale e Mirëmbajtjes: '),
-				amount,
-			]);
-			case 'pages.landlordMaintenanceReport.maintenancePending': return '${_root.common.maintenance} ${_root.enums.maintenanceStatus.pending}';
-			case 'pages.landlordMaintenanceReport.maintenanceProcessing': return '${_root.common.maintenance} ${_root.enums.maintenanceStatus.processing}';
-			case 'pages.landlordMaintenanceReport.maintenanceCompleted': return '${_root.common.maintenance} ${_root.enums.maintenanceStatus.completed}';
-			case 'pages.landlordMaintenanceReport.maintenanceRejected': return '${_root.common.maintenance} ${_root.enums.maintenanceStatus.rejected}';
-			case 'enums.propertyStatus.allProperty': return 'Të gjitha Pronat';
-			case 'enums.propertyStatus.pending': return 'Në Pritje';
-			case 'enums.propertyStatus.active': return 'Aktiv';
-			case 'enums.propertyStatus.inactive': return 'Joaktiv';
-			case 'enums.propertyStatus.rejected': return 'Refuzuar';
-			case 'enums.propertyType.rent': return 'Me Qira';
-			case 'enums.propertyType.sale': return 'Për Shitje';
-			case 'enums.propertyCategory.apartment': return 'Apartament';
-			case 'enums.propertyCategory.house': return 'Shtëpi';
-			case 'enums.propertyCategory.commercial': return 'Komersiale';
-			case 'enums.propertyCategory.land': return 'Tokë';
-			case 'enums.propertyCategory.room': return 'Dhomë';
-			case 'enums.propertyCategory.unitOrFlat': return 'Njësi / Apartament';
-			case 'enums.propertyCategory.bungalow': return 'Bungalov';
-			case 'enums.propertyCategory.plot': return 'Parcelë';
-			case 'enums.applicationStatus.all': return 'Të Gjitha';
-			case 'enums.applicationStatus.pending': return 'Në Pritje';
-			case 'enums.applicationStatus.processing': return 'Në Përpunim';
-			case 'enums.applicationStatus.approved': return 'Miratuar';
-			case 'enums.applicationStatus.rejected': return 'Refuzuar';
-			case 'enums.myRentStatus.pending': return 'Në Pritje';
-			case 'enums.myRentStatus.processing': return 'Në Përpunim';
-			case 'enums.myRentStatus.active': return 'Aktiv';
-			case 'enums.myRentStatus.expired': return 'I Skaduar';
-			case 'enums.myRentStatus.cancelled': return 'Anuluar';
-			case 'enums.maintenanceStatus.pending': return 'Në Pritje';
-			case 'enums.maintenanceStatus.processing': return 'Në Përpunim';
-			case 'enums.maintenanceStatus.rejected': return 'Refuzuar';
-			case 'enums.maintenanceStatus.completed': return 'Përfunduar';
-			case 'enums.tenantProfileType.privateIndividual': return 'Privat (Individual)';
-			case 'enums.tenantProfileType.company': return 'Kompani';
-			case 'enums.tenantType.newTenant': return 'Qiramarrës i Ri';
-			case 'enums.tenantType.activeTenant': return 'Qiramarrës Aktiv';
-			case 'enums.tenantType.expiredTenant': return 'Qiramarrës me Kontratë të Skaduar';
-			case 'enums.paymentStatus.all': return 'Të Gjitha';
-			case 'enums.paymentStatus.pending': return 'Në Pritje';
-			case 'enums.paymentStatus.paid': return 'Paguar';
-			case 'enums.paymentStatus.unpaid': return 'E Papaguar';
-			case 'enums.paymentStatus.rejected': return 'Refuzuar';
-			case 'enums.paymentStatus.refund': return 'Rimbursim';
-			case 'enums.paymentOptions.onlinePayment': return 'Pagesë Online';
-			case 'enums.paymentOptions.offlinePayment': return 'Pagesë Offline';
-			case 'enums.paymentType.securityDeposit': return 'Depozitë Sigurie';
-			case 'enums.paymentType.rentPayment': return 'Pagesa e Qirasë';
-			case 'enums.paymentType.subscription': return 'Abonim';
-			case 'enums.gender.male': return 'Mashkull';
-			case 'enums.gender.female': return 'Femër';
-			case 'enums.gender.other': return 'Tjetër';
-			case 'enums.ecRelation.wife': return 'Bashkëshortja';
-			case 'enums.ecRelation.parent': return 'Prindi';
-			case 'enums.ecRelation.friend': return 'Miku';
-			case 'enums.ecRelation.brother': return 'Vëllai';
-			case 'enums.ecRelation.sister': return 'Motra';
-			case 'enums.ecRelation.child': return 'Fëmija';
-			case 'enums.vehicleType.car': return 'Vetura';
-			case 'enums.vehicleType.motorcycles': return 'Motorrë';
-			case 'enums.vehicleType.lorry': return 'Kamion';
-			case 'enums.sortBy.lowToHigh': return 'Nga e Ulëta te e Larta';
-			case 'enums.sortBy.highToLow': return 'Nga e Larta te e Ulëta';
-			case 'enums.residentialType.flat': return 'Apartament';
-			case 'enums.residentialType.apartment': return 'Apartament';
-			case 'enums.residentialType.condominium': return 'Kondominium';
-			case 'enums.residentialType.serviceResidence': return 'Rezidence me Shërbim';
-			case 'enums.residentialType.studio': return 'Studio';
-			case 'enums.residentialType.duplex': return 'Dupleks';
-			case 'enums.residentialType.townhouseCondo': return 'Shtëpi në Rresht (Kondominium)';
-			case 'enums.residentialType.condo': return 'Kondominium / Rezidencë me Shërbim / Penthauz';
-			case 'enums.residentialType.house': return 'Shtëpi';
-			case 'enums.residentialType.shoplot': return 'Hapësirë Tregtare';
-			case 'enums.residentialType.sharing': return 'Ndarje shtëpie / Apartamenti';
-			case 'enums.residentialType.others': return 'Të tjera';
-			case 'enums.floorRange.high': return 'Lartë';
-			case 'enums.floorRange.medium': return 'Mesatare';
-			case 'enums.floorRange.low': return 'Ulët';
-			case 'enums.furnishings.fullyFurnished': return 'Plotësisht i Mobiluar';
-			case 'enums.furnishings.partiallyFurnished': return 'Pjesërisht i Mobiluar';
-			case 'enums.furnishings.notFurnished': return 'I Pamobiluar';
-			case 'enums.commercialPropertyType.officeSpace': return 'Hapësirë Zyrash';
-			case 'enums.commercialPropertyType.retailSpace': return 'Hapësirë Tregtare';
-			case 'enums.commercialPropertyType.shopLot': return 'Hapësirë Tregtare';
-			case 'enums.commercialPropertyType.warehouseFactory': return 'Magazinë / Fabrikë';
-			case 'enums.commercialPropertyType.hotelResort': return 'Hotel / Rezort';
-			case 'enums.commercialPropertyType.sofo': return 'Sofo';
-			case 'enums.commercialPropertyType.soho': return 'Soho';
-			case 'enums.commercialPropertyType.sovo': return 'Sovo';
-			case 'enums.commercialPropertyType.others': return 'Të tjera';
-			case 'enums.landPropertyType.residential': return 'Rezidenciale';
-			case 'enums.landPropertyType.industrial': return 'Industriale';
-			case 'enums.landPropertyType.agricultural': return 'Bujqësore';
-			case 'enums.landPropertyType.commercial': return 'Komersiale';
-			case 'enums.landPropertyType.mixedDevelopment': return 'Zhvillim i Përzier';
-			case 'enums.landPropertyType.others': return 'Të tjera';
-			case 'enums.minimumRentalPeriod.sixMonths': return '6 Muaj';
-			case 'enums.minimumRentalPeriod.oneYear': return '1 Vit';
-			case 'enums.minimumRentalPeriod.oneAndHalfYears': return '1.5 Vjet';
-			case 'enums.minimumRentalPeriod.twoYears': return '2 Vjet';
-			case 'enums.minimumRentalPeriod.twoAndHalfYears': return '2.5 Vjet';
-			case 'enums.dropdownDateFilter.daily': return 'Ditore';
-			case 'enums.dropdownDateFilter.weekly': return 'Javore';
-			case 'enums.dropdownDateFilter.monthly': return 'Mujore';
-			case 'enums.dropdownDateFilter.yearly': return 'Vjetore';
-			case 'enums.dropdownDateFilter.custom': return 'Personalizuar';
-			case 'enums.bungalowType.modern': return 'Modern';
-			case 'enums.bungalowType.cottage': return 'Vila';
-			case 'enums.bungalowType.luxury': return 'Luks';
-			case 'enums.bungalowType.ecoSmart': return 'Eko / Smart';
-			case 'enums.bungalowType.beachSide': return 'Pranë Plazhit';
-			case 'enums.bungalowType.others': return 'Të tjera';
-			default: return null;
-		}
+		return switch (path) {
+			'common.profile' => 'Profili',
+			'common.language' => 'Gjuha',
+			'common.subscriptionPlan' => 'Plani i Abonimit',
+			'common.contactUs' => 'Na Kontaktoni',
+			'common.termsAndConditions' => 'Termat & Kushtet',
+			'common.aboutUs' => 'Rreth Nesh',
+			'common.logout' => 'Shkyçuni',
+			'common.editProfile' => 'Redakto Profilin',
+			'common.fullName' => 'Emri i Plotë',
+			'common.email' => 'E-mail',
+			'common.mobileNumber' => 'Numri i Telefonit',
+			'common.address' => 'Adresa',
+			'common.postalCode' => 'Kodi Postar',
+			'common.city' => 'Qyteti',
+			'common.country' => 'Shteti',
+			'common.state' => 'Qarku',
+			'common.password' => 'Fjalëkalimi',
+			'common.forgotPassword' => 'Keni harruar fjalëkalimin',
+			'common.tenant' => 'Qiramarrësi',
+			'common.landlord' => 'Qiradhënësi',
+			'common.cancelRenting' => 'Anulo Marrëveshjen e Qirasë',
+			'common.startDate' => 'Data e Fillimit',
+			'common.endDate' => 'Data e Mbarimit',
+			'common.fromDate' => 'Nga Data',
+			'common.toDate' => 'Deri në Datë',
+			'common.online' => 'Online',
+			'common.bankList' => 'Lista e Bankave',
+			'common.withdrawMethod' => 'Metoda e Tërheqjes',
+			'common.uploadPaymentReceipt' => 'Ngarko Faturën e Pagesës',
+			'common.offlinePaymentNote' => ({required InlineSpanBuilder note, required InlineSpanBuilder duraion}) => TextSpan(children: [ const TextSpan(text: 'Shënim: '), note('Pagesa kërkon miratim manual nga administratori brenda'), const TextSpan(text: ' '), duraion('24~48 orë.'), ]), 
+			'common.reviews' => 'Vlerësimet',
+			'common.description' => 'Përshkrimi',
+			'common.about' => 'Rreth',
+			'common.propertyTypes' => 'Llojet e Pronave',
+			'common.features' => 'Veçoritë',
+			'common.floorPlans' => 'Planet e Dyshemesë',
+			'common.buildingDetails' => 'Detajet e Ndërtesës',
+			'common.buildingName' => 'Emri i Ndërtesës',
+			'common.propertyAddress' => 'Adresa e Pronës',
+			'common.completionYear' => 'Viti i Përfundimit',
+			'common.lotNumber' => 'Numri i Lotit',
+			'common.residentialType' => 'Lloji Rezidencial',
+			'common.furnishings' => 'Mobilimi',
+			'common.floorRange' => 'Gama e Katit',
+			'common.bedrooms' => 'Dhoma gjumi',
+			'common.bathrooms' => 'Banjo',
+			'common.propertySize' => 'Madhësia e Pronës',
+			'common.rentalPeriod' => 'Periudha e Qirasë',
+			'common.securityDeposit' => 'Depozita e Sigurimit',
+			'common.utilityBill' => 'Fatura e Shërbimeve',
+			'common.facilities' => 'Pajisjet',
+			'common.amenities' => 'Komoditetet',
+			'common.expiringReason' => 'Arsyeja e Skadimit',
+			'common.tenantDetails' => 'Detajet e Qiramarrësit',
+			'common.typeOfTenant' => 'Lloji i Qiramarrësit',
+			'common.tenantName' => 'Emri i Qiramarrësit',
+			'common.nidPassport' => 'NID/Pasaportë',
+			'common.nidPassportId' => '${_root.common.nidPassport} ID',
+			'common.tenantId' => 'ID e Qiramarrësit',
+			'common.dateOfBirth' => 'Data e Lindjes',
+			'common.gender' => 'Gjinia',
+			'common.nominee' => 'Nominuari',
+			'common.name' => 'Emri',
+			'common.optional' => 'Opsionale',
+			'common.nomineeName' => '${_root.common.nominee} ${_root.common.name}',
+			'common.nomineeEmail' => '${_root.common.nominee} ${_root.common.email}',
+			'common.nomineeMobile.short' => '${_root.common.nominee} Nr. Cel.',
+			'common.nomineeMobile.full' => '${_root.common.nominee} ${_root.common.mobileNumber}',
+			'common.emergencyContact' => 'Kontakti i Emergjencës',
+			'common.relation' => 'Lidhja',
+			'common.relationWith' => '${_root.common.relation} Me',
+			'common.relationWithYou' => '${_root.common.relationWith} Ju',
+			'common.company' => 'Kompania',
+			'common.companyName' => '${_root.common.company} ${_root.common.name}',
+			'common.companySSMNo' => '${_root.common.company} Nr. SSM',
+			'common.workplace' => 'Vendi i Punës',
+			'common.officePhoneNo' => 'Numri i Telefonit të Zyrës',
+			'common.officeMobileNo' => 'Zyra ${_root.common.mobileNumber}',
+			'common.vehicle' => 'Automjeti',
+			'common.vehiclesInfo.plain' => 'Informacione Automjetesh',
+			'common.vehiclesInfo.optional' => 'Informacione Automjetesh (${_root.common.optional})',
+			'common.vehiclesType' => '${_root.common.vehicle} Lloji',
+			'common.vehicleRegistrationNo.normal' => 'Nr. i Regjistrimit të Automjetit',
+			'common.vehicleRegistrationNo.short' => 'Nr. i Regjistrimit',
+			'common.vehicleRegistrationNo.alt' => 'Nr. i Targës',
+			'common.vehicleBrand' => '${_root.common.vehicle} Marka',
+			'common.rentProperty' => 'Jep me Qira Pronën',
+			'common.propertyDetails' => 'Detajet e Pronës',
+			'common.propertyId' => 'ID e Pronës',
+			'common.propertyType' => 'Lloji i Pronës',
+			'common.propertyName' => 'Emri i Pronës',
+			'common.paymentDetails' => 'Detajet e Pagesës',
+			'common.monthlyRent' => 'Qiraja Mujore',
+			'common.thisMonthPayment' => 'Pagesa e Këtij Muaji',
+			'common.totalPaidRent' => 'Gjithsej Qira e Paguar',
+			'common.dueRent' => 'Qira e Detyruar',
+			'common.rentStartDate' => 'Qira ${_root.common.startDate}',
+			'common.rentEndDate' => 'Qira ${_root.common.endDate}',
+			'common.status' => 'Statusi',
+			'common.rentAgreementPdf' => 'PDF Marrëveshja e Qirasë',
+			'common.noFile' => 'Asnjë Skedar',
+			'common.tenantImageOp' => 'Imazhi i Qiramarrësit ${_root.common.optional}',
+			'common.addNewVechicle' => 'Shto Automjete të Reja',
+			'common.uploadNidPassport' => 'Ngarko NID/Pasaportë',
+			'common.nidPassportUploadNote' => 'Do të pranohet vetëm skedar i tipit imazh. Limiti i skedarit deri në 2.5 MB.',
+			'common.search' => 'Kërko',
+			'common.sortBy' => 'Rendit Sipas',
+			'common.subscription' => 'Abonimi',
+			'common.downloading' => 'Duke shkarkuar...',
+			'common.downloadSuccess' => 'Skedari u shkarkua me sukses!',
+			'common.addPropertyBannerTitle' => 'Po kërkoni të jepni me Qira Pronën Tuaj?',
+			'common.application' => 'Aplikimi',
+			'common.tenantHasPaidDeposit' => 'Qiramarrësi ka paguar depozitën.',
+			'common.askProcessingRentApplication' => 'Jeni i sigurt që po e përpunoni këtë kërkesë për dhënie me qira të pronës?',
+			'common.dateAndTime' => 'Data & Ora',
+			'common.applicationDetails' => 'Detajet e Aplikimit',
+			'common.depositStatus' => 'Statusi i Depozitës',
+			'common.uploadRentAgreement' => 'Ngarko Marrëveshjen e Qirasë',
+			'common.uploadFilePDF' => 'Ngarko Skedarin (PDF)',
+			'common.askSelectRentAgreement' => 'Ju lutemi zgjidhni një skedar dokumenti marrëveshjeje.',
+			'common.landlordRentAgreementPDF' => 'PDF Marrëveshja e Qirasë së Qiradhënësit',
+			'common.tenantRentAgreementPDF' => 'PDF Marrëveshja e Qirasë së Qiramarrësit',
+			'common.landlordApplicationApproveNote' => ({required InlineSpanBuilder note}) => TextSpan(children: [ const TextSpan(text: 'Shënim: '), note('Miratoni aplikimin vetëm pasi qiramarrësi të bëjë pagesën e depozitës.'), ]), 
+			'common.reasonOfRejection' => 'Arsyeja e Refuzimit',
+			'common.youveRejectedThisApplication' => 'Ju e keni refuzuar këtë aplikim',
+			'common.landlordDetails' => 'Detajet e Qiradhënësit',
+			'common.landlordName' => 'Emri i Qiradhënësit',
+			'common.downloadRentAgreement' => 'Shkarko Marrëveshjen e Qirasë',
+			'common.acceptTermsConditions' => ({required InlineSpanBuilder toc}) => TextSpan(children: [ const TextSpan(text: 'Prano '), toc('Termat & Kushtet'), ]), 
+			'common.tenantAgreementSignNote1' => ({required InlineSpanBuilder note}) => TextSpan(children: [ const TextSpan(text: 'Shënim: '), note('Ju lutemi shkarkoni dhe lexoni marrëveshjen. Ju lutemi dërgoni marrëveshjen e nënshkruar te qiradhënësi nëpërmjet WhatsApp ose email.'), ]), 
+			'common.tenantAgreementSignNote2' => ({required InlineSpanBuilder note}) => TextSpan(children: [ const TextSpan(text: 'Shënim: '), note('Qiradhënësi miraton aplikimin, kur qiramarrësi paguan pagesën e sigurisë, shërbimeve dhe një muaj qira paraprakisht.'), ]), 
+			'common.completeRentAgreementPdf' => ({required InlineSpanBuilder complete}) => TextSpan(children: [ const TextSpan(text: 'Marrëveshja e Qirasë (PDF) '), complete('Marrëveshja e Plotë'), ]), 
+			'common.tenantApplicationDepositNote' => ({required InlineSpanBuilder note}) => TextSpan(children: [ const TextSpan(text: 'Shënim: '), note('Qiradhënësi miraton aplikimin, kur qiramarrësi paguan pagesën e sigurisë, shërbimeve dhe një muaj qira paraprakisht.'), ]), 
+			'common.whatsapp' => 'Whatsapp',
+			'common.applicationList' => 'Lista e Aplikimeve',
+			'common.viewDetails' => 'Shiko Detajet',
+			'common.searchHint' => '${_root.common.search}...',
+			'common.home' => 'Kreu',
+			'common.dashboard' => 'Paneli',
+			'common.tenants' => 'Qiramarrësit',
+			'common.maintenance' => 'Mirëmbajtja',
+			'common.maintenanceList' => 'Lista e Mirëmbajtjes',
+			'common.maintenanceReport' => 'Raporti i Mirëmbajtjes',
+			'common.labor' => 'Punëtori',
+			'common.applications' => 'Aplikimet',
+			'common.rentInvitation' => 'Ftesë për Qira',
+			'common.payment' => 'Pagesa',
+			'common.rentPayment' => 'Pagesa e Qirasë',
+			'common.depositUtilityPayment' => 'Pagesa e Depozitës & Shërbimeve',
+			'common.refundRequest' => 'Kërkesë për Rimbursim',
+			'common.withdrawRequest' => 'Kërkesë për Tërheqje',
+			'common.myProperty' => 'Pronat e Mia',
+			'common.myRent' => 'Qiraja Ime',
+			'common.wishlist' => 'Lista e Dëshirave',
+			'common.properties' => 'Pronat',
+			'common.allProperties' => 'Të gjitha Pronat',
+			'common.totalPropery' => 'Gjithsej Prona',
+			'common.occupied' => 'E Zënë',
+			'common.vacant' => 'E Lirë',
+			'common.accounting' => 'Kontabiliteti',
+			'common.totalIncome' => 'Të Ardhurat Totale',
+			'common.totalExpense' => 'Shpenzimet Totale',
+			'common.currentBalance' => 'Bilanci Aktual',
+			'common.totalWithdrawal' => 'Gjithsej (Tërheqje)',
+			'common.totalProperties' => 'Gjithsej Prona',
+			'common.totalTenant' => 'Gjithsej Qiramarrës',
+			'common.totalRentPaid' => 'Gjithsej Qira e Paguar',
+			'common.totalRentDue' => 'Gjithsej Qira e Detyruar',
+			'common.totalApplication' => 'Gjithsej Aplikime',
+			'common.pendingApplication' => 'Aplikime në Pritje',
+			'common.processingApplication' => 'Aplikime në Përpunim',
+			'common.approveApplication' => 'Mirato Aplikimin',
+			'common.rejectApplication' => 'Refuzo Aplikimin',
+			'common.maintenanceCost' => 'Kostoja e Mirëmbajtjes',
+			'common.transactionSummary' => 'Përmbledhja e Transaksionit',
+			'common.maintenanceRequest' => 'Kërkesë për Mirëmbajtje',
+			'common.notifications' => 'Njoftimet',
+			'common.myProperties' => 'Pronat e Mia',
+			'common.recommendationProperties' => 'Pronat e Rekomanduara',
+			'common.laborList' => 'Lista e Punëtorëve',
+			'common.addLabor' => 'Shto Punëtor',
+			'common.laborDetails' => 'Detajet e Punëtorit',
+			'common.laborSalary' => 'Paga e Punëtorit',
+			'common.editLabor' => 'Redakto Punëtorin',
+			'common.addNewLabor' => 'Shto Punëtor të Ri',
+			'common.enterAmount' => 'Vendos Sumën',
+			'common.maintenanceDetails' => 'Detajet e Mirëmbajtjes',
+			'common.laborName' => 'Emri i Punëtorit',
+			'common.comment' => 'Komenti',
+			'common.image' => 'Imazhi',
+			'common.complete' => 'Përfundo',
+			'common.details' => 'Detajet',
+			'common.title' => 'Titulli',
+			'common.date' => 'Data',
+			'common.reason' => 'Arsyeja',
+			'common.edit' => 'Redakto',
+			'common.property' => 'Prona',
+			'common.completeYourProfile' => 'Plotëso Profilin Tënd',
+			'common.profileImage' => 'Imazhi i Profilit',
+			'common.imagePickHint' => 'Vetëm Imazh JPEG & PNG me madhësi maksimale 120x120 piksela.',
+			'common.invoiceId' => 'ID e Faturës',
+			'common.depositAmount' => 'Shuma e Depozitës',
+			'common.landlordPhone' => 'Telefoni i Qiradhënësit',
+			'common.rentalAdvance' => 'Qiraja (Parapagesë)',
+			'common.totalAmount' => 'Shuma Totale',
+			'common.rentAmount' => 'Shuma e Qirasë',
+			'common.adminCharge' => 'Tarifa e Administrimit',
+			'common.editAccount' => 'Redakto Llogarinë',
+			'common.addNewAccount' => 'Shto Llogari të Re',
+			'common.transactionId' => 'ID e Transaksionit',
+			'common.transactionType' => 'Lloji i Transaksionit',
+			'common.requestDate' => 'Data e Kërkesës',
+			'common.amount' => 'Shuma',
+			'common.fee' => 'Tarifa',
+			'common.paymentStatus' => 'Statusi i Pagesës',
+			'common.generatedTime' => 'Koha e Gjenerimit',
+			'common.systemGeneratedReportHint' => ({required InlineSpan appName}) => TextSpan(children: [ const TextSpan(text: 'Ky është një raport i gjeneruar nga sistemi i '), appName, ]), 
+			'common.withdrawHistory' => 'Historia e Tërheqjeve',
+			'common.history' => 'Historia',
+			'common.withdrawAmount' => 'Shuma e Tërheqjes',
+			'common.availableBalance' => 'Bilanci i Disponueshëm',
+			'common.withdrawCharge' => 'Tarifa e Tërheqjes',
+			'common.paymentMethod' => 'Metoda e Pagesës',
+			'common.requestSendSuccess' => 'Kërkesa u dërgua me sukses!',
+			'common.paymentReceiptSubmitSuccess' => 'Fatura e pagesës u dorëzua me sukses.',
+			'common.refundReason' => 'Arsyeja e Rimbursimit',
+			'common.note' => 'Shënim',
+			'common.refundReceiveSuccess' => 'Rimbursimi u pranua me sukses.',
+			'common.downloadPaymentReceipt' => 'Shkarko Faturën e Pagesës',
+			'common.invoice' => 'Fatura',
+			'common.selectPropertyToSeeInvoice' => 'Zgjidhni pronën për të parë numrin e faturës...',
+			'common.bankAccName' => 'Emri i Llogarisë Bankare',
+			'common.bankName' => 'Emri i Bankës',
+			'common.bankAccNum' => 'Numri i Llogarisë Bankare',
+			'common.thankYou' => 'Faleminderit!',
+			'common.basicInfo' => 'Informacioni Bazë',
+			'common.descriptionPricing' => 'Përshkrimi & Çmimi',
+			'common.contact' => 'Kontakti',
+			'common.photos' => 'Fotot',
+			'common.successfullySubmitted' => 'U dorëzua me sukses!',
+			'common.editProperty' => 'Redakto Pronën',
+			'common.addNewProperty' => 'Shto Pronë të Re',
+			'common.propertyManageRequestSuccess' => 'Reklama juaj është dorëzuar për shqyrtim.',
+			'common.postAnotherProperty' => 'Posto një Pronë Tjetër',
+			'common.browseYourProperty' => 'Shfleto Pronën Tënde',
+			'common.stepIndicator' => ({required InlineSpan step, required InlineSpan totalSteps}) => TextSpan(children: [ const TextSpan(text: 'Hapi '), step, const TextSpan(text: ' i '), totalSteps, ]), 
+			'common.whatWouldYouLikeToPost' => 'Çfarë dëshironi të Postoni?',
+			'common.category' => 'Kategoria',
+			'common.invalidCategory' => 'Kategori e Pavlefshme',
+			'common.unitNumber' => 'Numri i Njësisë',
+			'common.sqft' => 'metra katrorë',
+			'common.propertySizeMustBeGreaterThan0' => 'Madhësia e pronës duhet të jetë më e madhe se zero',
+			'common.whatAreTheFacility' => 'Cilat janë pajisjet?',
+			'common.whatAreTheAmenity' => 'Cilat janë komoditetet?',
+			'common.parkingLot' => 'Vend Parkimi',
+			'common.houseType' => 'Lloji i shtëpisë',
+			'common.value' => 'Vlera',
+			'common.unitLotSize' => 'Madhësia e Njësisë / Lotit',
+			'common.landSize' => 'Madhësia e Tokës',
+			'common.acres' => 'akre(a)',
+			'common.roomSize' => 'Madhësia e dhomës',
+			'common.askTenantPreference' => 'Cila është preferenca juaj për qiramarrësin?',
+			'common.couple' => 'Çift',
+			'common.describeTheProperty' => ({required String propertyType}) => 'Përshkruaj ${propertyType}',
+			'common.adTitle' => 'Titulli i Reklamës',
+			'common.minimumRentalPeriod' => 'Periudha Minimale e Qirasë',
+			'common.whatsappNumber' => '${_root.common.whatsapp} Numri',
+			'common.hideOrDisplayEmail' => 'Fshih ose shfaq adresën e e-mailit',
+			'common.thankYouForPostingProperty' => ({required String appName}) => 'Faleminderit që postuat në ${appName}!',
+			'common.propertyList' => 'Lista e Pronave',
+			'common.newInviteRent' => 'Ftesë e Re për Qira',
+			'common.rentAgreement' => 'Marrëveshja e Qirasë',
+			'common.rentDetails' => 'Detajet e Qirasë',
+			'common.landlordRentInvitationPendingNote' => ({required InlineSpanBuilder note}) => TextSpan(children: [ const TextSpan(text: 'Shënim: '), note('Ju lutemi prisni që qiramarrësi të pranojë ftesën.'), ]), 
+			'common.rent' => 'Qiraja',
+			'common.editTenant' => 'Redakto Qiramarrësin',
+			'common.addNewTenant' => 'Shto Qiramarrës të Ri',
+			'common.shareInstallLink' => 'Ndaj Lidhjen e Instalimit',
+			'common.tenantList' => 'Lista e Qiramarrësve',
+			'common.editMaintenanceRequest' => 'Redakto Kërkesën për Mirëmbajtje',
+			'common.addNewMaintenance' => 'Shto Mirëmbajtje të Re',
+			'common.landlordId' => 'ID e Qiradhënësit',
+			'common.tenantAgrementUnderReviewNote' => ({required InlineSpanBuilder note}) => TextSpan(children: [ const TextSpan(text: 'Shënim '), note('Marrëveshja juaj është në shqyrtim. Ju lutemi prisni derisa qiradhënësi të miratojë qiranë tuaj.'), ]), 
+			'common.editReview' => 'Redakto Vlerësimin',
+			'common.writeAReview' => 'Shkruaj një vlerësim',
+			'common.selectRating' => 'Zgjidh Vlerësimin',
+			'common.enterYourOpinion' => 'Vendos Mendimin Tënd',
+			'common.askToEnterReviewMsg' => 'Ju lutemi vendosni një mesazh vlerësimi',
+			'common.pressBackAgainToExit' => 'Shtyp prapë butonin pas për të dalë.',
+			'common.selectPaymentMethod' => 'Zgjidh Metodën e Pagesës',
+			'common.filter' => 'Filtro',
+			'common.perMonth' => '/1 Muaj',
+			'common.searchHintWithAppName' => ({required String appName}) => 'Kërko çdo gjë në ${appName}...',
+			'common.propertyInfo' => 'Info Pronë',
+			'common.units' => 'Njësi',
+			'common.depositPeriod' => 'Periudha e Depozitës',
+			'common.facilitiesList' => 'Lista e Pajisjeve',
+			'common.facility' => 'Pajisje',
+			'common.amenity' => 'Komoditet',
+			'common.amenitiesList' => 'Lista e Komoditeteve',
+			'common.addNewFacility' => 'Shto Pajisje të Re',
+			'common.editFacility' => 'Redakto Pajisjen',
+			'common.facilityName' => 'Emri i Pajisjes',
+			'common.amenityName' => 'Emri i Komoditetit',
+			'common.addNewAmenity' => 'Shto Komoditet të Ri',
+			'common.editAmenity' => 'Redakto Komoditetin',
+			'common.family' => 'Familje',
+			'common.lateFee' => 'Tarifë Vonese',
+			'common.lateFeeAfterDays' => '${_root.common.lateFee} Pas (Ditë)',
+			'common.propertyPricing' => ({required String propertyType}) => 'Çmimi i ${propertyType}',
+			'common.thankYouSoMuchYouHaveJustPublishedYourProperty' => 'Shumë faleminderit që sapo publikuat pronën tuaj',
+			'common.titleAndDescription' => 'Titulli & Përshkrimi',
+			'common.rentPricing' => 'Çmimi i Qirasë',
+			'common.step' => 'Hapi',
+			'common.of' => 'I',
+			'common.pricing' => 'Çmimi',
+			'common.sameRentForAllUnit' => 'E njëjta qira për të gjitha njësitë',
+			'common.unit' => 'njësi',
+			'common.pleaseSelectAnUnitFirst' => 'Ju lutemi zgjidhni një njësi së pari.',
+			'common.saleAmount' => 'Shuma e Shitjes',
+			'common.selectCategory' => 'Zgjidh një Kategori',
+			'common.pleaseSelectACategory' => 'Ju lutemi zgjidhni një kategori',
+			'common.pleaseEnterAdTitle' => 'Ju lutemi vendosni titullin e reklamës',
+			'common.addCoverPhoto' => 'Shto Foto Kopertine',
+			'common.findAProperty' => 'Gjej një pronë',
+			'common.categories' => 'Kategoritë',
+			'common.recmmendedProperties' => 'Pronat e Rekomanduara',
+			'common.recentSearch' => 'Kërkimet e Fundit',
+			'common.pleaseEnterYourAccountNumber' => 'Ju lutemi vendosni numrin e llogarisë tuaj.',
+			'common.pleaseSelectALanguageToContinue' => 'Ju lutemi zgjidhni një gjuhë për të vazhduar.',
+			'common.subscribe' => 'Abonohu',
+			'common.noFacilitiesFound' => 'Nuk u gjetën pajisje!',
+			'common.invalidLaborDetailsPleaseTryAgain' => 'Detaje punëtori të pavlefshme, ju lutemi provoni përsëri',
+			'common.maintenanceWork' => 'Punë mirëmbajtjeje',
+			'common.selectLabor' => 'Zgjidh Punëtorin',
+			'common.enterMaintenanceCost' => 'Vendos koston e mirëmbajtjes',
+			'common.pleaseEnterMaintenanceCost' => 'Ju lutemi vendosni koston e mirëmbajtjes',
+			'common.writeComment' => 'Shkruaj koment',
+			'common.maintenancePending' => 'Mirëmbajtja në Pritje',
+			'common.yourEarnings' => 'Të Ardhurat Tuaja',
+			'common.totalPaid' => 'Gjithsej e Paguar',
+			'common.linkANewBankAccount' => 'Lidh një llogari bankare të re',
+			'common.payoutRequest' => 'Kërkesë Pagese',
+			'exceptions.somethingWentWrong' => 'Diçka shkoi keq, ju lutemi provoni përsëri',
+			'exceptions.noNidPassport' => 'Nuk është dhënë asnjë imazh NID/Pasaporte.',
+			'exceptions.noRentPropertyFound' => 'Nuk u gjet asnjë pronë me qira për këtë qiramarrës.',
+			'exceptions.noPropertyFoundWithKeyWord' => 'Nuk u gjet asnjë pronë!\nJu lutemi provoni me fjalë kyçe të ndryshme',
+			'exceptions.noSubscriptionFoundRefreshPage' => 'Nuk u gjet asnjë plan abonimi!\nJu lutemi rifreskoni faqen dhe provoni përsëri.',
+			'exceptions.invalidApiDataRefreshPage' => ({required String dataType}) => 'Informacion i pavlefshëm ${dataType}! Ju lutemi rifreskoni faqen dhe provoni përsëri.',
+			'exceptions.invalidDownloadUrl' => 'URL shkarkimi e pavlefshme!',
+			'exceptions.failedToSaveFile' => ({required String error}) => 'Dështoi ruajtja e skedarit! ${error}',
+			'exceptions.errorOpeningFile' => ({required String error}) => 'Gabim gjatë hapjes së skedarit! ${error}',
+			'exceptions.noVehicleInfoProvided' => 'Nuk është dhënë asnjë informacion automjeti.',
+			'exceptions.yourApplicationRejected' => 'Aplikimi juaj është refuzuar',
+			'exceptions.noApplicationFoundHint.template' => ({required String subject}) => 'Nuk u gjet asnjë aplikim!\n${subject} do të shfaqet këtu kur të jetë në dispozicion.',
+			'exceptions.noApplicationFoundHint.subjects.tenant' => 'Aplikimi juaj',
+			'exceptions.noApplicationFoundHint.subjects.landlord' => 'Aplikimi i qiramarrësit',
+			'exceptions.noPropertyFoundHint.landlordHome' => 'Nuk u gjet asnjë pronë!\nJu lutemi provoni të shtoni një pronë për ta parë këtu.',
+			'exceptions.noPropertyFoundHint.tenantRecommended' => 'Nuk u gjetën prona të rekomanduara\nJu lutemi provoni përsëri më vonë.',
+			'exceptions.noPropertyFoundHint.tenantAllProperty' => 'Pronat nuk janë të disponueshme\nJu lutemi provoni përsëri më vonë.',
+			'exceptions.noImageProvided' => 'Nuk është dhënë asnjë imazh',
+			'exceptions.noStatusMaintenantFound.landlord' => ({required Object status}) => 'Nuk u gjet asnjë mirëmbajtje ${status}.',
+			'exceptions.noStatusMaintenantFound.tenant' => 'Nuk u gjet asnjë mirëmbajtje! Mund të krijoni një kërkesë mirëmbajtjeje për ta parë këtu.',
+			'exceptions.noDepositFound' => 'Nuk u gjet asnjë depozitë sigurie!\nJu lutemi, depozitat e sigurisë mund t\'i shihni kur të jenë në dispozicion',
+			'exceptions.noRentPaymentFound' => 'Nuk u gjet asnjë pagesë qiraje!\nJu lutemi, pagesat e qirasë mund t\'i shihni kur të jenë në dispozicion',
+			'exceptions.transactionSummaryApiException' => 'Dështoi marrja e përmbledhjes së transaksionit.',
+			'exceptions.noWithdrawRequestFound' => 'Nuk u gjet asnjë kërkesë!\nJu lutemi provoni të krijoni një kërkesë tërheqjeje për ta parë këtu.',
+			'exceptions.withdrawRequestNotApproved' => 'Kjo kërkesë tërheqjeje nuk është miratuar!.',
+			'exceptions.nonZeroError' => 'Ju lutemi vendosni një shumë të vlefshme më të madhe se zero.',
+			'exceptions.minAmountError' => ({required String minValue}) => 'Shuma duhet të jetë të paktën ${minValue}.',
+			'exceptions.maxAmountError' => ({required String maxValue}) => 'Shuma nuk duhet të tejkalojë ${maxValue}.',
+			'exceptions.selectPaymentMethodHint' => 'Ju lutemi zgjidhni një metodë pagese së pari.',
+			'exceptions.noStatusRefundReqFound.landlord' => ({required Object status}) => 'Nuk u gjet asnjë kërkesë rimbursimi ${status}!\nKërkesën e rimbursimit mund ta shihni këtu kur të jetë në dispozicion.',
+			'exceptions.noStatusRefundReqFound.tenant' => 'Nuk u gjet asnjë kërkesë rimbursimi!\nMund të krijoni një kërkesë rimbursimi për ta parë këtu.',
+			'exceptions.refundRequestHint.inTenantList' => 'Qiramarrësi do të miratojë rimbursimin kur t\'i kthehen paratë',
+			'exceptions.refundRequestHint.tenantReqSuccess' => 'Ne do të shqyrtojmë kërkesën për Rimbursim dhe do ta miratojmë brenda 24 orësh.',
+			'exceptions.oneToTenRequiredField' => ({required String value}) => 'Ju lutemi zgjidhni numrin e ${value}',
+			'exceptions.invalidDateRange' => 'Gama e datës e pavlefshme.',
+			'exceptions.valueMustBeGreaterThanZero' => ({required String value}) => '${value} duhet të jetë më e madhe se zero.',
+			'exceptions.editProperty.rentalChange' => 'Prona me qira po ndryshon. Ajo duhet të jetë e vlefshme (efektive) vetëm për pagesën e qirasë të muajit të ardhshëm.',
+			'exceptions.editProperty.deleteOnRent' => 'Prona juaj është tashmë e dhënë me qira nga qiramarrësi. Nuk mund ta fshini derisa të largoni qiramarrësin së pari',
+			'exceptions.editProperty.alreayRented' => 'Kjo pronë është tashmë e dhënë me qira. Ju lutemi provoni përsëri më vonë.\nOse mund të kontaktoni qiradhënësin për më shumë informacion.',
+			'exceptions.rentInvitation.landlordNoRentInvitation' => 'Nuk u gjet asnjë ftesë për qira!\nJu lutemi provoni të krijoni një ftesë për qira për ta parë këtu.',
+			'exceptions.rentInvitation.tenantNoRentInvitation' => 'Nuk u gjet asnjë ftesë për qira!\nFtesën për qira mund ta shihni këtu kur të jetë në dispozicion.',
+			'exceptions.notenantFoundList' => 'Asnjë qiramarrës!\nJu lutemi provoni të shtoni një qiramarrës për ta parë këtu.',
+			'exceptions.noFeaturesProvided' => 'Nuk u dhanë asnjë veçori.',
+			'exceptions.noNotificationFound' => 'Nuk ka njoftime të disponueshme.\nNjoftimet tuaja mund t\'i shihni këtu kur të jenë në dispozicion.',
+			'exceptions.noFacilitiesFound' => 'Nuk u gjetën asnjë pajisje.',
+			'exceptions.noAmenitiesFound' => 'Nuk u gjet asnjë komoditet!',
+			'exceptions.noLaborFound' => 'Nuk u gjet asnjë punëtor\nJu lutemi provoni përsëri më vonë.',
+			'exceptions.areYouSureYouWantToRemoveThisUnit' => 'Jeni i sigurt që dëshironi ta hiqni këtë njësi?',
+			'prompt.logout.title' => _root.common.logout,
+			'prompt.logout.message' => 'Jeni i sigurt që dëshironi të shkyçeni?',
+			'prompt.application.rejectTitle' => 'Pse po e refuzoni këtë aplikim?',
+			'prompt.application.applicationSent.successfully' => 'Aplikimi u dërgua me sukses!',
+			'prompt.application.applicationSent.sucessDescription' => 'Këtë aplikim mund ta shihni në listën tuaj të aplikimeve',
+			'prompt.labor.delete.title' => 'Fshi Punëtorin?',
+			'prompt.labor.delete.description' => 'Jeni i sigurt që dëshironi të fshini këtë punëtor?',
+			'prompt.maintenanceRequest.rejectTitle' => 'Pse po refuzohet kjo kërkesë?',
+			'prompt.maintenanceRequest.processTitle' => 'Jeni i sigurt që po e përpunoni këtë kërkesë Mirëmbajtjeje?',
+			'prompt.maintenanceRequest.completeTitle' => 'Puna u përfundua?',
+			'prompt.withdrawMethod.deleteTitle' => 'Fshi Metodën e Tërheqjes?',
+			'prompt.withdrawMethod.deleteDescription' => 'Jeni i sigurt që dëshironi ta fshini këtë metodë tërheqjeje?',
+			'prompt.unsavedChanges.title' => 'Jeni i sigurt që dëshironi të ktheheni prapa?',
+			'prompt.unsavedChanges.message' => 'Fushat që janë ndryshuar nuk do të ruhen!',
+			'prompt.property.delete.title' => 'Fshi Pronën?',
+			'prompt.property.delete.message' => 'Jeni i sigurt që dëshironi ta fshini këtë pronë?',
+			'prompt.rentInvitation.landlordApprove.title' => 'Jeni i sigurt që dëshironi ta miratoni këtë qira?',
+			'prompt.rentInvitation.landlordApprove.description' => 'Sigurohuni që keni shqyrtuar marrëveshjen e nënshkruar nga qiramarrësi.',
+			'prompt.rentInvitation.tenantAccept.title' => 'Jeni i sigurt që dëshironi ta pranoni këtë ftesë?',
+			'prompt.rentInvitation.tenantAccept.description' => 'Sigurohuni që keni shkarkuar skedarin PDF të marrëveshjes!',
+			'prompt.sessionExpired.title' => 'Sesioni ka skaduar',
+			'prompt.sessionExpired.message' => 'Sesioni juaj ka skaduar. Ju lutemi, kyçuni përsëri',
+			'prompt.sessionExpired.action' => 'Kyçuni',
+			'prompt.noInternet.title' => 'Pa Lidhje Interneti',
+			'prompt.noInternet.message' => 'Ju lutemi kontrolloni lidhjen tuaj Wi-Fi ose të rrjetit celular dhe provoni përsëri',
+			'prompt.noInternet.action' => 'Provo Përsëri',
+			'prompt.permissionHandler.title' => 'Kërkohet leje!',
+			'prompt.permissionHandler.message' => 'Duhet të jepni lejet në cilësimet e aplikacionit. Dëshironi t\'i hapni cilësimet tani?',
+			'prompt.imagePicker.title' => 'Zgjidhni Opsionin',
+			'prompt.imagePicker.gallery' => 'Galeria',
+			'prompt.imagePicker.camera' => 'Kamera',
+			'prompt.verificationDialog.title' => 'Verifikoni E-mailin Tuaj',
+			'prompt.verificationDialog.message' => 'Kemi dërguar një e-mail me kod verifikimi',
+			'prompt.verificationDialog.messageWithEmail' => ({required String? email}) => '${_root.prompt.verificationDialog.message} në ${email}',
+			'prompt.notification.clearTitle' => 'Fshi njoftimet?',
+			'prompt.notification.clearMessage' => 'Jeni i sigurt që dëshironi të fshini të gjitha njoftimet?',
+			'prompt.genericDeletePrompt.title' => ({required String item}) => 'Dëshironi ta fshini këtë ${item}',
+			'prompt.subscriptionModal.title' => 'Abonimi ka Skaduar!',
+			'prompt.subscriptionModal.message' => 'Ju lutemi abonohuni për të vazhduar.',
+			'form.fullName.label' => _root.common.fullName,
+			'form.fullName.hint' => 'Vendos ${_root.common.fullName}',
+			'form.fullName.errors.required' => 'Ju lutemi vendosni ${_root.common.fullName} tuaj',
+			'form.email.label' => _root.common.email,
+			'form.email.hint' => 'Vendos ${_root.common.email} tuaj',
+			'form.email.errors.required' => 'Ju lutemi vendosni adresën tuaj të ${_root.common.email}',
+			'form.email.errors.invalid' => '⦸ E-mail i Pavlefshëm, Ju lutemi Provoni Përsëri',
+			'form.password.label' => _root.common.password,
+			'form.password.hint' => '* * * * * * * *',
+			'form.password.errors.required' => 'Ju lutemi vendosni ${_root.common.password} tuaj',
+			'form.password.errors.minLength' => ({required Object count}) => 'Fjalëkalimi duhet të jetë të paktën ${count} karaktere!',
+			'form.confirmPassword.label' => 'Konfirmo ${_root.common.password}',
+			'form.confirmPassword.hint' => '* * * * * * * *',
+			'form.confirmPassword.errors.required' => 'Ju lutemi vendosni ${_root.common.password} tuaj',
+			'form.confirmPassword.errors.notMatched' => 'Konfirmimi i fjalëkalimit nuk përputhet!',
+			'form.mobileNumber.label' => _root.common.mobileNumber,
+			'form.mobileNumber.hint' => '(+60) 555-0123',
+			'form.mobileNumber.errors.required' => 'Ju lutemi vendosni ${_root.common.mobileNumber} tuaj',
+			'form.address1.label' => '${_root.common.address} 1',
+			'form.address1.hint' => 'Numri i shtëpisë dhe emri i rrugës',
+			'form.address1.errors.required' => 'Ju lutemi vendosni ${_root.form.address1.label} tuaj',
+			'form.address2.label' => '${_root.common.address} 2',
+			'form.address2.hint' => 'Apartament, suitë, njësi, etj',
+			'form.address2.errors.required' => 'Ju lutemi vendosni ${_root.form.address2.label} tuaj',
+			'form.postalCode.label' => _root.common.postalCode,
+			'form.postalCode.hint' => 'Vendos ${_root.common.postalCode}',
+			'form.postalCode.errors.required' => 'Ju lutemi vendosni ${_root.common.postalCode} tuaj',
+			'form.city.label' => _root.common.city,
+			'form.city.hint' => 'Vendos emrin e ${_root.common.city}.',
+			'form.city.errors.required' => 'Ju lutemi vendosni emrin e ${_root.common.city} tuaj.',
+			'form.state.label' => _root.common.state,
+			'form.state.hint' => 'Vendos emrin e ${_root.common.state}.',
+			'form.state.errors.required' => 'Ju lutemi vendosni emrin e ${_root.common.state} tuaj.',
+			'form.country.label' => _root.common.country,
+			'form.country.hint' => 'Zgjidh ${_root.common.country}.',
+			'form.country.errors.required' => 'Ju lutemi zgjidhni ${_root.common.country} tuaj',
+			'form.otp.errors.required' => 'Ju lutemi vendosni otp-në.',
+			'form.otp.errors.invalid' => 'Ju lutemi vendosni otp-në e saktë.',
+			'form.title.label' => 'Titulli',
+			'form.title.hint' => 'Vendos titullin',
+			'form.title.errors.required' => 'Ju lutemi vendosni titullin',
+			'form.date.label' => ({required String label}) => '${label}',
+			'form.date.hint' => ({required String label}) => 'Zgjidh ${_root.form.date.label(label: label)}',
+			'form.date.errors.required' => ({required String label}) => 'Ju lutemi zgjidhni ${_root.form.date.label(label: label)}',
+			'form.reason.label' => 'Arsyeja',
+			'form.reason.hint' => 'Vendos arsyen',
+			'form.reason.errors.required' => 'Ju lutemi vendosni arsyen',
+			'form.withdrawMethod.label' => _root.common.withdrawMethod,
+			'form.withdrawMethod.hint' => 'Zgjidh ${_root.common.withdrawMethod}',
+			'form.withdrawMethod.errors.required' => 'Ju lutemi zgjidhni ${_root.common.withdrawMethod}',
+			'form.fileField.label' => ({required String label}) => '${label}',
+			'form.fileField.hint' => ({required String label}) => 'Ngarko ${label}',
+			'form.fileField.errors.required' => ({required String label}) => 'Ju lutemi zgjidhni ${label}',
+			'form.note.label' => ({required String note}) => '${note}',
+			'form.note.hint' => ({required String note}) => 'Vendos ${_root.form.note.label(note: note)}',
+			'form.note.errors.required' => ({required String note}) => 'Ju lutemi vendosni ${_root.form.note.label(note: note)}',
+			'form.gender.label' => _root.common.gender,
+			'form.gender.hint' => 'Zgjidh ${_root.common.gender}',
+			'form.gender.errors.required' => 'Ju lutemi zgjidhni ${_root.common.gender}',
+			'form.anyField.label' => ({required String label}) => '${label}',
+			'form.anyField.hint' => ({required String label}) => 'Vendos ${_root.form.anyField.label(label: label)}',
+			'form.anyField.errors.required' => ({required String label}) => 'Ju lutemi vendosni ${_root.form.anyField.label(label: label)}',
+			'form.anyField.errors.invalid' => ({required String label}) => 'Ju lutemi vendosni ${_root.form.anyField.label(label: label)} të vlefshëm',
+			'form.anyDropdown.label' => ({required String label}) => '${label}',
+			'form.anyDropdown.hint' => ({required String label}) => 'Zgjidh ${_root.form.anyDropdown.label(label: label)}',
+			'form.anyDropdown.errors.required' => ({required String label}) => 'Ju lutemi zgjidhni ${_root.form.anyDropdown.label(label: label)}',
+			'form.anyDropdown.errors.invalid' => ({required String label}) => 'Ju lutemi zgjidhni ${_root.form.anyDropdown.label(label: label)} të vlefshëm',
+			'action.next' => 'Tjetra',
+			'action.getStarted' => 'Fillo',
+			'action.skip' => 'Kalo',
+			'action.select' => 'Zgjidh',
+			'action.save' => 'Ruaj',
+			'action.signIn' => 'Kyçuni',
+			'action.signUp' => 'Regjistrohuni',
+			'action.kContinue' => 'Vazhdo',
+			'action.clearAll' => 'Pastro Të Gjitha',
+			'action.cancelRenting' => _root.common.cancelRenting,
+			'action.send' => 'Dërgo',
+			'action.pay' => 'Paguaj',
+			'action.remove' => 'Hiq',
+			'action.goBack' => 'Kthehu Mbrapa',
+			'action.buyNow' => 'Blej Tani',
+			_ => null,
+		} ?? switch (path) {
+			'action.no' => 'Jo',
+			'action.open' => 'Hap',
+			'action.addProperty' => 'Shto Pronë',
+			'action.process' => 'Përpuno',
+			'action.approve' => 'Mirato',
+			'action.reject' => 'Refuzo',
+			'action.viewRent' => 'Shiko Qiranë',
+			'action.openNavigationMenu' => 'Hap menunë e navigimit',
+			'action.seeAll' => 'Shiko Të Gjitha',
+			'action.update' => 'Përditëso',
+			'action.printTransaction' => 'Printo Transaksionin',
+			'action.payoutRequest' => 'Kërkesë Pagese',
+			'action.addNew' => '+ Shto Të Re',
+			'action.sendRequest' => 'Dërgo Kërkesë',
+			'action.print' => 'Printo',
+			'action.requestForRefund' => 'Kërkesë për Rimbursim',
+			'action.previous' => 'Paraprake',
+			'action.delete' => 'Fshi',
+			'action.applyProperty' => 'Apliko për Pronën',
+			'action.viewApplication' => 'Shiko Aplikimin',
+			'action.inviteTenant' => 'Fto Qiramarrës',
+			'action.inviteRent' => 'Fto për Qira',
+			'action.cancel' => 'Anulo',
+			'action.accept' => 'Prano',
+			'action.submit' => 'Dërgo',
+			'action.yes' => 'Po',
+			'action.okay' => 'Në rregull',
+			'action.confirm' => 'Konfirmo',
+			'action.apply' => 'Apliko',
+			'action.reset' => 'Rivendos',
+			'action.retry' => 'Provo Përsëri',
+			'action.viewAll' => 'Shiko Të Gjitha',
+			'action.addMore' => 'Shto Më Shumë',
+			'action.done' => 'Bërë',
+			'pages.language.appbarTitle' => '${_root.action.select} ${_root.common.language}',
+			'pages.onboard.onboardData.data1.title' => 'Gjej Pronën Tënde',
+			'pages.onboard.onboardData.data1.description' => 'E kemi bërë shumë të lehtë gjetjen e një vendi që i përshtatet jetës tënde — qoftë një dhomë, një apartament apo një shtëpi.',
+			'pages.onboard.onboardData.data2.title' => 'Apartament në Qytet',
+			'pages.onboard.onboardData.data2.description' => 'Ne ju kursejmë kohë duke ju përshtatur shpejt me pronën e përsosur para se të zhduket, kështu që ju mund të shijoni shtëpinë tuaj të re, ose të listoni tuajën falas.',
+			'pages.onboard.onboardData.data3.title' => 'Shtëpia Juaj e Komfortit',
+			'pages.onboard.onboardData.data3.description' => 'Nëse po kërkoni një vend për të jetuar, atëherë shikoni shtëpitë tona me qira. Kemi një gamë të gjerë shtëpish për të zgjedhur nga e gjithë Shqipëria.',
+			'pages.signIn.title' => 'Mirë se Erdhe Përsëri',
+			'pages.signIn.subtitle' => 'Kyçuni tani për të filluar një udhëtim të mrekullueshëm.',
+			'pages.signIn.extra.rememberMe' => 'Më Mbaj Mend',
+			'pages.signIn.extra.signUpNavigator' => ({required InlineSpanBuilder getStarted}) => TextSpan(children: [ const TextSpan(text: 'Nuk keni llogari? '), getStarted(_root.action.getStarted), ]), 
+			'pages.signIn.extra.forgotPassword' => '${_root.common.forgotPassword}?',
+			'pages.forgotPassword.title' => 'Keni harruar fjalëkalimin',
+			'pages.forgotPassword.subtitle' => 'Vendosni adresën tuaj të e-mailit për të rikuperuar fjalëkalimin tuaj.',
+			'pages.otpVerification.title' => 'Verifikimi',
+			'pages.otpVerification.subtitle' => ({required String email}) => 'Një pin 6-shifror është dërguar në adresën tuaj të e-mailit. ${email}',
+			'pages.otpVerification.extra.codeResend.codeSendIn' => ({required Object minutes, required Object seconds}) => 'Kodi dërgohet në ${minutes}:${seconds}',
+			'pages.otpVerification.extra.codeResend.resendCode' => ({required InlineSpanBuilder resendCode}) => TextSpan(children: [ const TextSpan(text: ' '), resendCode('Ridërgo kodin'), const TextSpan(text: ' '), ]), 
+			'pages.resetPassword.title' => 'Rivendos fjalëkalimin',
+			'pages.resetPassword.subtitle' => 'Rivendosni fjalëkalimin tuaj për rikuperim dhe kyçuni në llogarinë tuaj',
+			'pages.resetPassword.extra.dialog.title' => 'U ndryshua me sukses!',
+			'pages.resetPassword.extra.dialog.subtitle' => 'Kyçuni me fjalëkalimin tuaj të ri.\n Duke ju ridrejtuar te Kyçuni...',
+			'pages.signUp.title' => 'Krijo një Llogari',
+			'pages.signUp.subtitle' => 'Regjistrohuni tani për të filluar një udhëtim të mrekullueshëm',
+			'pages.signUp.extra.signInNavigator' => ({required InlineSpanBuilder signIn}) => TextSpan(children: [ const TextSpan(text: 'Keni llogari? '), signIn(_root.action.signIn), ]), 
+			'pages.welcome.title' => 'Kush jeni ju?',
+			'pages.welcome.subtitle' => 'Ju lutemi zgjidhni opsionin më poshtë.',
+			'pages.welcome.extra.landlordTag' => 'Menaxho pronat e tua',
+			'pages.welcome.extra.tenantTag' => 'Kyçuni në llogarinë tuaj të qirasë',
+			'pages.aboutUs.appbarTitle' => _root.common.aboutUs,
+			'pages.termsAndConditions.appbarTitle' => _root.common.termsAndConditions,
+			'pages.notificationList.appbarTitle' => 'Njoftimet',
+			'pages.contactUs.appbarTitle' => _root.common.contactUs,
+			'pages.contactUs.extra.messageHint' => 'Mesazhi...',
+			'pages.cancelRenting.appbarTitle' => _root.common.cancelRenting,
+			'pages.cancelRenting.title' => 'Pse ${_root.common.cancelRenting}?',
+			'pages.cancelRenting.form.reason.hint' => 'Shkruaj arsyen',
+			'pages.cancelRenting.form.reason.errors.required' => 'Ju lutemi vendosni arsyen për anulimin e qirasë',
+			'pages.invoiceDetails.appbarTitle' => _root.common.viewDetails,
+			'pages.offlinePayment.appbarTitle' => 'Pagesa Offline',
+			'pages.offlinePayment.form.paymentNote.label' => 'Shënim Pagese (${_root.common.optional})',
+			'pages.offlinePayment.form.paymentNote.hint' => 'Vendosni një tekst...',
+			'pages.offlinePayment.extra.payAmount' => ({required InlineSpan amount}) => TextSpan(children: [ const TextSpan(text: 'Shuma e Pagesës: '), amount, ]), 
+			'pages.offlinePayment.extra.accountHolderName' => 'Emri i Mbajtësit të Llogarisë',
+			'pages.offlinePayment.extra.accountNumber' => 'Numri i Llogarisë',
+			'pages.offlinePayment.extra.swiftCode' => 'Kodi Swift',
+			'pages.offlinePayment.extra.branch' => 'Dega',
+			'pages.offlinePayment.extra.fileTypeHint' => ({required InlineSpanBuilder fileType, required InlineSpanBuilder fileSize}) => TextSpan(children: [ const TextSpan(text: 'Zgjidhni vetëm skedarë të formatit '), fileType('JPG, PNG,PDF'), const TextSpan(text: ' Ose '), fileType('DOC'), const TextSpan(text: '. Madhësia e skedarit '), fileSize('2000 KB'), ]), 
+			'pages.paymentStatus.success.actionButton' => 'Shiko Faturën',
+			'pages.paymentStatus.success.title' => _root.common.thankYou,
+			'pages.paymentStatus.success.description' => 'Ne do të shqyrtojmë pagesën dhe do ta miratojmë brenda 24 orësh.',
+			'pages.paymentStatus.fail.actionButton' => 'Provo Përsëri',
+			'pages.paymentStatus.fail.title' => 'Ups! Pagesa Dështoi',
+			'pages.paymentStatus.fail.description' => 'Transaksioni juaj dështoi për shkak të një gabimi teknik.',
+			'pages.propertyDetails.extra.landlord' => ({required InlineSpan landlordName}) => TextSpan(children: [ TextSpan(text: '${_root.common.landlord}: '), landlordName, ]), 
+			'pages.propertyDetails.extra.ratingReviews' => ({required InlineSpan rating, required InlineSpanBuilder reviews}) => TextSpan(children: [ rating, const TextSpan(text: ' '), reviews(_root.common.reviews), ]), 
+			'pages.propertyDetails.extra.features' => ({required InlineSpanBuilder fa}) => TextSpan(children: [ const TextSpan(text: 'Veçoritë '), fa('(Pajisjet & Komoditetet)'), ]), 
+			'pages.propertyDetails.extra.selectRentalPeriod' => 'Zgjidh Periudhën e Qirasë',
+			'pages.propertyDetails.extra.writeAReview' => '+ Shkruaj një vlerësim',
+			'pages.search.appbarTitle' => 'Kërko',
+			'pages.search.extra.hint' => 'Kërko për parcela, apartamente, dhoma...',
+			'pages.search.extra.noRecentSearch' => 'Nuk keni kërkime të fundit.',
+			'pages.subscriptionPlan.appbarTitle' => 'Zgjidh Planin tënd',
+			'pages.subscriptionPlan.extra.subscriptionPaymentSuccess' => 'Pagesa e abonimit u krye me sukses.\nTani mund të hyni në funksionet e abonimit.',
+			'pages.landlordMaintenanceReport.totalMaintenanceCost' => ({required InlineSpan amount}) => TextSpan(children: [ const TextSpan(text: 'Kostoja Totale e Mirëmbajtjes: '), amount, ]), 
+			'pages.landlordMaintenanceReport.maintenancePending' => '${_root.common.maintenance} ${_root.enums.maintenanceStatus.pending}',
+			'pages.landlordMaintenanceReport.maintenanceProcessing' => '${_root.common.maintenance} ${_root.enums.maintenanceStatus.processing}',
+			'pages.landlordMaintenanceReport.maintenanceCompleted' => '${_root.common.maintenance} ${_root.enums.maintenanceStatus.completed}',
+			'pages.landlordMaintenanceReport.maintenanceRejected' => '${_root.common.maintenance} ${_root.enums.maintenanceStatus.rejected}',
+			'enums.propertyStatus.allProperty' => 'Të gjitha Pronat',
+			'enums.propertyStatus.pending' => 'Në Pritje',
+			'enums.propertyStatus.active' => 'Aktiv',
+			'enums.propertyStatus.inactive' => 'Joaktiv',
+			'enums.propertyStatus.rejected' => 'Refuzuar',
+			'enums.propertyType.rent' => 'Me Qira',
+			'enums.propertyType.sale' => 'Për Shitje',
+			'enums.propertyCategory.apartment' => 'Apartament',
+			'enums.propertyCategory.house' => 'Shtëpi',
+			'enums.propertyCategory.commercial' => 'Komersiale',
+			'enums.propertyCategory.land' => 'Tokë',
+			'enums.propertyCategory.room' => 'Dhomë',
+			'enums.propertyCategory.unitOrFlat' => 'Njësi / Apartament',
+			'enums.propertyCategory.bungalow' => 'Bungalov',
+			'enums.propertyCategory.plot' => 'Parcelë',
+			'enums.applicationStatus.all' => 'Të Gjitha',
+			'enums.applicationStatus.pending' => 'Në Pritje',
+			'enums.applicationStatus.processing' => 'Në Përpunim',
+			'enums.applicationStatus.approved' => 'Miratuar',
+			'enums.applicationStatus.rejected' => 'Refuzuar',
+			'enums.myRentStatus.pending' => 'Në Pritje',
+			'enums.myRentStatus.processing' => 'Në Përpunim',
+			'enums.myRentStatus.active' => 'Aktiv',
+			'enums.myRentStatus.expired' => 'I Skaduar',
+			'enums.myRentStatus.cancelled' => 'Anuluar',
+			'enums.maintenanceStatus.pending' => 'Në Pritje',
+			'enums.maintenanceStatus.processing' => 'Në Përpunim',
+			'enums.maintenanceStatus.rejected' => 'Refuzuar',
+			'enums.maintenanceStatus.completed' => 'Përfunduar',
+			'enums.tenantProfileType.privateIndividual' => 'Privat (Individual)',
+			'enums.tenantProfileType.company' => 'Kompani',
+			'enums.tenantType.newTenant' => 'Qiramarrës i Ri',
+			'enums.tenantType.activeTenant' => 'Qiramarrës Aktiv',
+			'enums.tenantType.expiredTenant' => 'Qiramarrës me Kontratë të Skaduar',
+			'enums.paymentStatus.all' => 'Të Gjitha',
+			'enums.paymentStatus.pending' => 'Në Pritje',
+			'enums.paymentStatus.paid' => 'Paguar',
+			'enums.paymentStatus.unpaid' => 'E Papaguar',
+			'enums.paymentStatus.rejected' => 'Refuzuar',
+			'enums.paymentStatus.refund' => 'Rimbursim',
+			'enums.paymentOptions.onlinePayment' => 'Pagesë Online',
+			'enums.paymentOptions.offlinePayment' => 'Pagesë Offline',
+			'enums.paymentType.securityDeposit' => 'Depozitë Sigurie',
+			'enums.paymentType.rentPayment' => 'Pagesa e Qirasë',
+			'enums.paymentType.subscription' => 'Abonim',
+			'enums.gender.male' => 'Mashkull',
+			'enums.gender.female' => 'Femër',
+			'enums.gender.other' => 'Tjetër',
+			'enums.ecRelation.wife' => 'Bashkëshortja',
+			'enums.ecRelation.parent' => 'Prindi',
+			'enums.ecRelation.friend' => 'Miku',
+			'enums.ecRelation.brother' => 'Vëllai',
+			'enums.ecRelation.sister' => 'Motra',
+			'enums.ecRelation.child' => 'Fëmija',
+			'enums.vehicleType.car' => 'Vetura',
+			'enums.vehicleType.motorcycles' => 'Motorrë',
+			'enums.vehicleType.lorry' => 'Kamion',
+			'enums.sortBy.lowToHigh' => 'Nga e Ulëta te e Larta',
+			'enums.sortBy.highToLow' => 'Nga e Larta te e Ulëta',
+			'enums.residentialType.flat' => 'Apartament',
+			'enums.residentialType.apartment' => 'Apartament',
+			'enums.residentialType.condominium' => 'Kondominium',
+			'enums.residentialType.serviceResidence' => 'Rezidence me Shërbim',
+			'enums.residentialType.studio' => 'Studio',
+			'enums.residentialType.duplex' => 'Dupleks',
+			'enums.residentialType.townhouseCondo' => 'Shtëpi në Rresht (Kondominium)',
+			'enums.residentialType.condo' => 'Kondominium / Rezidencë me Shërbim / Penthauz',
+			'enums.residentialType.house' => 'Shtëpi',
+			'enums.residentialType.shoplot' => 'Hapësirë Tregtare',
+			'enums.residentialType.sharing' => 'Ndarje shtëpie / Apartamenti',
+			'enums.residentialType.others' => 'Të tjera',
+			'enums.floorRange.high' => 'Lartë',
+			'enums.floorRange.medium' => 'Mesatare',
+			'enums.floorRange.low' => 'Ulët',
+			'enums.furnishings.fullyFurnished' => 'Plotësisht i Mobiluar',
+			'enums.furnishings.partiallyFurnished' => 'Pjesërisht i Mobiluar',
+			'enums.furnishings.notFurnished' => 'I Pamobiluar',
+			'enums.commercialPropertyType.officeSpace' => 'Hapësirë Zyrash',
+			'enums.commercialPropertyType.retailSpace' => 'Hapësirë Tregtare',
+			'enums.commercialPropertyType.shopLot' => 'Hapësirë Tregtare',
+			'enums.commercialPropertyType.warehouseFactory' => 'Magazinë / Fabrikë',
+			'enums.commercialPropertyType.hotelResort' => 'Hotel / Rezort',
+			'enums.commercialPropertyType.sofo' => 'Sofo',
+			'enums.commercialPropertyType.soho' => 'Soho',
+			'enums.commercialPropertyType.sovo' => 'Sovo',
+			'enums.commercialPropertyType.others' => 'Të tjera',
+			'enums.landPropertyType.residential' => 'Rezidenciale',
+			'enums.landPropertyType.industrial' => 'Industriale',
+			'enums.landPropertyType.agricultural' => 'Bujqësore',
+			'enums.landPropertyType.commercial' => 'Komersiale',
+			'enums.landPropertyType.mixedDevelopment' => 'Zhvillim i Përzier',
+			'enums.landPropertyType.others' => 'Të tjera',
+			'enums.minimumRentalPeriod.sixMonths' => '6 Muaj',
+			'enums.minimumRentalPeriod.oneYear' => '1 Vit',
+			'enums.minimumRentalPeriod.oneAndHalfYears' => '1.5 Vjet',
+			'enums.minimumRentalPeriod.twoYears' => '2 Vjet',
+			'enums.minimumRentalPeriod.twoAndHalfYears' => '2.5 Vjet',
+			'enums.dropdownDateFilter.daily' => 'Ditore',
+			'enums.dropdownDateFilter.weekly' => 'Javore',
+			'enums.dropdownDateFilter.monthly' => 'Mujore',
+			'enums.dropdownDateFilter.yearly' => 'Vjetore',
+			'enums.dropdownDateFilter.custom' => 'Personalizuar',
+			'enums.bungalowType.modern' => 'Modern',
+			'enums.bungalowType.cottage' => 'Vila',
+			'enums.bungalowType.luxury' => 'Luks',
+			'enums.bungalowType.ecoSmart' => 'Eko / Smart',
+			'enums.bungalowType.beachSide' => 'Pranë Plazhit',
+			'enums.bungalowType.others' => 'Të tjera',
+			_ => null,
+		};
 	}
 }
-

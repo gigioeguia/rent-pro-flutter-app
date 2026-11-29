@@ -5,29 +5,30 @@ Complementa `pubspec.yaml` y `pubspec_overrides.yaml`; debe mantenerse sincroniz
 
 ## 1. Precedencia importante
 
-`pubspec_overrides.yaml`, cuando existe, tiene precedencia sobre la sección `dependency_overrides` de `pubspec.yaml`.
-En este proyecto ambos archivos coexisten, por lo que los overrides declarados solo en `pubspec.yaml` (`intl`, `collection`) pueden estar **inactivos** mientras exista `pubspec_overrides.yaml`. Este hallazgo se documenta y se valida en P0-11.
+`pubspec_overrides.yaml`, cuando existe, tiene precedencia sobre la sección `dependency_overrides` de `pubspec.yaml`. Validado empíricamente en P5-1: con el archivo presente, `intl` resuelve a 0.20.2 (dependencia directa); al removerlo, resuelve a 0.18.1 (override). Tras P5-1, `pubspec.yaml` ya no declara `dependency_overrides` (eliminados `intl` y `collection`), por lo que no hay overrides inactivos que mantener. Solo `pubspec_overrides.yaml` mantiene los overrides activos de git (`searchfield`, `country_code_picker`).
 
 ## 2. Overrides documentados
 
 | Paquete | Archivo | Override actual | Motivo | Plan de salida | Fase |
 |---------|---------|-----------------|--------|----------------|------|
-| `intl` | `pubspec.yaml` | `^0.18.1` (vs dependencia `^0.20.2`) | Posible compatibilidad con dependencias que requieren intl <0.20 (a confirmar). Posiblemente inactivo por `pubspec_overrides.yaml`. | Verificar si se puede eliminar; si no, documentar razón real y alinear versión. | P0-11 / P5 |
-| `collection` | `pubspec.yaml` | `^1.19.1` (igual a la dependencia) | Override redundante, posiblemente residual. Posiblemente inactivo por `pubspec_overrides.yaml`. | Eliminar si no aporta; validar con `flutter pub get`. | P0-11 |
-| `searchfield` | `pubspec_overrides.yaml` | git `iamtoricool/searchfield` @ `fix-issue-248` | Fix no publicado en pub.dev. | Volver a pub.dev cuando se publique el fix; pin a commit/tag. | P5 |
-| `country_code_picker` | `pubspec_overrides.yaml` | git `mdshakilmia22/CountryCodePicker` @ `main` | Fork con cambios no publicados. | Pin a commit/tag; evaluar volver a pub.dev. | P5 |
+| `intl` | `pubspec.yaml` (eliminado en P5-1) | — (override eliminado) | Estaba inactivo por precedencia de `pubspec_overrides.yaml` (validado empíricamente en P5-1: con el archivo presente resuelve 0.20.2; al removerlo resuelve 0.18.1). La dependencia directa `^0.20.2` rige. | Eliminado. Sin plan de salida adicional. | P5-1 (cerrado) |
+| `collection` | `pubspec.yaml` (eliminado en P5-1) | — (override eliminado) | Override redundante (igual a la dependencia `^1.19.1`), inactivo por precedencia. | Eliminado. Sin plan de salida adicional. | P5-1 (cerrado) |
+| `searchfield` | `pubspec_overrides.yaml` | git `iamtoricool/searchfield` @ `80038fd…` (pinneado en P5-1) | Fix no publicado en pub.dev. | Mantener fork pinneado; volver a pub.dev cuando se publique el fix (P5-1p). | P5-1 (pinning cerrado) |
+| `country_code_picker` | `pubspec_overrides.yaml` | git `mdshakilmia22/CountryCodePicker` @ `6855a73…` (pinneado en P5-1) | Fork con cambios no publicados. | Mantener fork pinneado; evaluar volver a pub.dev (P5-1). | P5-1 (pinning cerrado) |
 
 ## 3. Dependencias git (no overrides)
 
 Referencia detallada (reproducibilidad, refs mutables, precedencia): ver `specs/00-p0-11-reproducibility-risk.md`.
 
-- `stylish_bottom_bar`: git `iamtoricool/stylish_bottom_bar` @ `master`.
+- `stylish_bottom_bar`: git `iamtoricool/stylish_bottom_bar` @ `6561f21…` (pinneado en P5-1).
 
 ## 4. Riesgo de reproducibilidad (P0-11)
 
 Las dependencias git usan refs mutables y los overrides de `pubspec.yaml` pueden estar inactivos por la precedencia de `pubspec_overrides.yaml`. Esto rompe la reproducibilidad y la trazabilidad.
 
 ### 4.1 Dependencias git con refs mutables
+
+Refs pinneados en P5-1 (2026-11-29): `stylish_bottom_bar` → `6561f21…`, `searchfield` → `80038fd…`, `country_code_picker` → `6855a73…`. Los resolved-ref no cambiaron; solo el campo `ref` del lockfile pasó de branch a commit.
 
 | Paquete | Repositorio | Ref mutable | resolved-ref actual | Riesgo | Mitigación | Fase |
 |---------|-------------|-------------|---------------------|--------|------------|------|
@@ -37,12 +38,7 @@ Las dependencias git usan refs mutables y los overrides de `pubspec.yaml` pueden
 
 ### 4.2 Precedencia de overrides
 
-`pubspec_overrides.yaml` tiene precedencia sobre toda la sección `dependency_overrides` de `pubspec.yaml`. Por eso los overrides de `intl` y `collection` (declarados solo en `pubspec.yaml`) pueden estar inactivos mientras exista `pubspec_overrides.yaml`.
-
-| Override declarado en `pubspec.yaml` | Activo hoy | Motivo |
-|-------------------------------------|-----------|--------|
-| `intl: ^0.18.1` | Posiblemente inactivo | `pubspec_overrides.yaml` tiene precedencia sobre toda la sección `dependency_overrides` |
-| `collection: ^1.19.1` | Posiblemente inactivo | Idem |
+`pubspec_overrides.yaml` tiene precedencia sobre toda la sección `dependency_overrides` de `pubspec.yaml`. Validado empíricamente en P5-1 (2026-11-29): al remover temporalmente `pubspec_overrides.yaml`, `intl` pasó de 0.20.2 a 0.18.1 (el override de `pubspec.yaml` se activó) y `collection` permaneció en 1.19.1. Con el archivo presente, ambos quedan gobernados por la dependencia directa (`intl ^0.20.2`, `collection ^1.19.1`). El bloque `dependency_overrides` fue eliminado de `pubspec.yaml` en P5-1, por lo que ya no hay overrides inactivos que mantener.
 
 ### 4.3 Plan de mitigación (P5, no implementado en P0-11)
 - Pinnear los refs git a commits/tags específicos.

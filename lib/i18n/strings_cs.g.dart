@@ -3,6 +3,7 @@
 ///
 // coverage:ignore-file
 // ignore_for_file: type=lint, unused_import
+// dart format off
 
 import 'package:flutter/widgets.dart';
 import 'package:intl/intl.dart';
@@ -10,25 +11,26 @@ import 'package:slang/generated.dart';
 import 'strings.g.dart';
 
 // Path: <root>
-class TranslationsCs implements Translations {
+class TranslationsCs with BaseTranslations<AppLocale, Translations> implements Translations {
 	/// You can call this constructor and build your own translation instance of this locale.
 	/// Constructing via the enum [AppLocale.build] is preferred.
 	TranslationsCs({Map<String, Node>? overrides, PluralResolver? cardinalResolver, PluralResolver? ordinalResolver, TranslationMetadata<AppLocale, Translations>? meta})
 		: assert(overrides == null, 'Set "translation_overrides: true" in order to enable this feature.'),
-		  $meta = meta ?? TranslationMetadata(
+		  _meta = meta ?? TranslationMetadata(
 		    locale: AppLocale.cs,
 		    overrides: overrides ?? {},
 		    cardinalResolver: cardinalResolver,
 		    ordinalResolver: ordinalResolver,
 		  ) {
-		$meta.setFlatMapFunction(_flatMapFunction);
+		_meta.setFlatMapFunction(_flatMapFunction);
 	}
 
 	/// Metadata for the translations of <cs>.
-	@override final TranslationMetadata<AppLocale, Translations> $meta;
+	final TranslationMetadata<AppLocale, Translations> _meta;
+	@override TranslationMetadata<AppLocale, Translations> get $meta => _meta;
 
 	/// Access flat map
-	@override dynamic operator[](String key) => $meta.getTranslation(key);
+	@override dynamic operator[](String key) => _meta.getTranslation(key);
 
 	late final TranslationsCs _root = this; // ignore: unused_field
 
@@ -36,18 +38,18 @@ class TranslationsCs implements Translations {
 	TranslationsCs $copyWith({TranslationMetadata<AppLocale, Translations>? meta}) => TranslationsCs(meta: meta ?? this.$meta);
 
 	// Translations
-	@override late final _TranslationsCommonCs common = _TranslationsCommonCs._(_root);
-	@override late final _TranslationsExceptionsCs exceptions = _TranslationsExceptionsCs._(_root);
-	@override late final _TranslationsPromptCs prompt = _TranslationsPromptCs._(_root);
-	@override late final _TranslationsFormCs form = _TranslationsFormCs._(_root);
-	@override late final _TranslationsActionCs action = _TranslationsActionCs._(_root);
-	@override late final _TranslationsPagesCs pages = _TranslationsPagesCs._(_root);
-	@override late final _TranslationsEnumsCs enums = _TranslationsEnumsCs._(_root);
+	@override late final _Translations$common$cs common = _Translations$common$cs._(_root);
+	@override late final _Translations$exceptions$cs exceptions = _Translations$exceptions$cs._(_root);
+	@override late final _Translations$prompt$cs prompt = _Translations$prompt$cs._(_root);
+	@override late final _Translations$form$cs form = _Translations$form$cs._(_root);
+	@override late final _Translations$action$cs action = _Translations$action$cs._(_root);
+	@override late final _Translations$pages$cs pages = _Translations$pages$cs._(_root);
+	@override late final _Translations$enums$cs enums = _Translations$enums$cs._(_root);
 }
 
 // Path: common
-class _TranslationsCommonCs implements TranslationsCommonEn {
-	_TranslationsCommonCs._(this._root);
+class _Translations$common$cs implements Translations$common$en {
+	_Translations$common$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
@@ -123,7 +125,7 @@ class _TranslationsCommonCs implements TranslationsCommonEn {
 	@override String get optional => 'Volitelné';
 	@override String get nomineeName => '${_root.common.nominee} ${_root.common.name}';
 	@override String get nomineeEmail => 'E-mail ${_root.common.nominee}';
-	@override late final _TranslationsCommonNomineeMobileCs nomineeMobile = _TranslationsCommonNomineeMobileCs._(_root);
+	@override late final _Translations$common$nomineeMobile$cs nomineeMobile = _Translations$common$nomineeMobile$cs._(_root);
 	@override String get emergencyContact => 'Nouzový kontakt';
 	@override String get relation => 'Vztah';
 	@override String get relationWith => '${_root.common.relation} s';
@@ -135,9 +137,9 @@ class _TranslationsCommonCs implements TranslationsCommonEn {
 	@override String get officePhoneNo => 'Telefonní číslo do kanceláře';
 	@override String get officeMobileNo => 'Kancelářské ${_root.common.mobileNumber}';
 	@override String get vehicle => 'Vozidlo';
-	@override late final _TranslationsCommonVehiclesInfoCs vehiclesInfo = _TranslationsCommonVehiclesInfoCs._(_root);
+	@override late final _Translations$common$vehiclesInfo$cs vehiclesInfo = _Translations$common$vehiclesInfo$cs._(_root);
 	@override String get vehiclesType => 'Typ ${_root.common.vehicle}';
-	@override late final _TranslationsCommonVehicleRegistrationNoCs vehicleRegistrationNo = _TranslationsCommonVehicleRegistrationNoCs._(_root);
+	@override late final _Translations$common$vehicleRegistrationNo$cs vehicleRegistrationNo = _Translations$common$vehicleRegistrationNo$cs._(_root);
 	@override String get vehicleBrand => 'Značka ${_root.common.vehicle}';
 	@override String get rentProperty => 'Pronajmout nemovitost';
 	@override String get propertyDetails => 'Detaily nemovitosti';
@@ -431,8 +433,8 @@ class _TranslationsCommonCs implements TranslationsCommonEn {
 }
 
 // Path: exceptions
-class _TranslationsExceptionsCs implements TranslationsExceptionsEn {
-	_TranslationsExceptionsCs._(this._root);
+class _Translations$exceptions$cs implements Translations$exceptions$en {
+	_Translations$exceptions$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
@@ -448,10 +450,10 @@ class _TranslationsExceptionsCs implements TranslationsExceptionsEn {
 	@override String errorOpeningFile({required String error}) => 'Chyba při otevírání souboru! ${error}';
 	@override String get noVehicleInfoProvided => 'Nebyly poskytnuty žádné informace o vozidle.';
 	@override String get yourApplicationRejected => 'Vaše žádost byla zamítnuta';
-	@override late final _TranslationsExceptionsNoApplicationFoundHintCs noApplicationFoundHint = _TranslationsExceptionsNoApplicationFoundHintCs._(_root);
-	@override late final _TranslationsExceptionsNoPropertyFoundHintCs noPropertyFoundHint = _TranslationsExceptionsNoPropertyFoundHintCs._(_root);
+	@override late final _Translations$exceptions$noApplicationFoundHint$cs noApplicationFoundHint = _Translations$exceptions$noApplicationFoundHint$cs._(_root);
+	@override late final _Translations$exceptions$noPropertyFoundHint$cs noPropertyFoundHint = _Translations$exceptions$noPropertyFoundHint$cs._(_root);
 	@override String get noImageProvided => 'Nebyl poskytnut žádný obrázek';
-	@override late final _TranslationsExceptionsNoStatusMaintenantFoundCs noStatusMaintenantFound = _TranslationsExceptionsNoStatusMaintenantFoundCs._(_root);
+	@override late final _Translations$exceptions$noStatusMaintenantFound$cs noStatusMaintenantFound = _Translations$exceptions$noStatusMaintenantFound$cs._(_root);
 	@override String get noDepositFound => 'Nebyly nalezeny žádné kauce!\nZde se zobrazí kauce, až budou k dispozici';
 	@override String get noRentPaymentFound => 'Nebyly nalezeny žádné platby nájemného!\nZde se zobrazí platby nájemného, až budou k dispozici';
 	@override String get transactionSummaryApiException => 'Nepodařilo se získat shrnutí transakcí.';
@@ -461,13 +463,13 @@ class _TranslationsExceptionsCs implements TranslationsExceptionsEn {
 	@override String minAmountError({required String minValue}) => 'Částka musí být alespoň ${minValue}.';
 	@override String maxAmountError({required String maxValue}) => 'Částka nesmí přesáhnout ${maxValue}.';
 	@override String get selectPaymentMethodHint => 'Prosím vyberte nejprve způsob platby.';
-	@override late final _TranslationsExceptionsNoStatusRefundReqFoundCs noStatusRefundReqFound = _TranslationsExceptionsNoStatusRefundReqFoundCs._(_root);
-	@override late final _TranslationsExceptionsRefundRequestHintCs refundRequestHint = _TranslationsExceptionsRefundRequestHintCs._(_root);
+	@override late final _Translations$exceptions$noStatusRefundReqFound$cs noStatusRefundReqFound = _Translations$exceptions$noStatusRefundReqFound$cs._(_root);
+	@override late final _Translations$exceptions$refundRequestHint$cs refundRequestHint = _Translations$exceptions$refundRequestHint$cs._(_root);
 	@override String oneToTenRequiredField({required String value}) => 'Prosím vyberte počet ${value}';
 	@override String get invalidDateRange => 'Neplatný rozsah dat.';
 	@override String valueMustBeGreaterThanZero({required String value}) => '${value} musí být větší než nula.';
-	@override late final _TranslationsExceptionsEditPropertyCs editProperty = _TranslationsExceptionsEditPropertyCs._(_root);
-	@override late final _TranslationsExceptionsRentInvitationCs rentInvitation = _TranslationsExceptionsRentInvitationCs._(_root);
+	@override late final _Translations$exceptions$editProperty$cs editProperty = _Translations$exceptions$editProperty$cs._(_root);
+	@override late final _Translations$exceptions$rentInvitation$cs rentInvitation = _Translations$exceptions$rentInvitation$cs._(_root);
 	@override String get notenantFoundList => 'Žádní nájemci!\nZkuste prosím přidat nájemce, abyste ho zde viděli.';
 	@override String get noFeaturesProvided => 'Nebyly poskytnuty žádné vlastnosti.';
 	@override String get noNotificationFound => 'Nejsou k dispozici žádná oznámení.\nZde uvidíte svá oznámení, až budou k dispozici.';
@@ -478,63 +480,63 @@ class _TranslationsExceptionsCs implements TranslationsExceptionsEn {
 }
 
 // Path: prompt
-class _TranslationsPromptCs implements TranslationsPromptEn {
-	_TranslationsPromptCs._(this._root);
+class _Translations$prompt$cs implements Translations$prompt$en {
+	_Translations$prompt$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsPromptLogoutCs logout = _TranslationsPromptLogoutCs._(_root);
-	@override late final _TranslationsPromptApplicationCs application = _TranslationsPromptApplicationCs._(_root);
-	@override late final _TranslationsPromptLaborCs labor = _TranslationsPromptLaborCs._(_root);
-	@override late final _TranslationsPromptMaintenanceRequestCs maintenanceRequest = _TranslationsPromptMaintenanceRequestCs._(_root);
-	@override late final _TranslationsPromptWithdrawMethodCs withdrawMethod = _TranslationsPromptWithdrawMethodCs._(_root);
-	@override late final _TranslationsPromptUnsavedChangesCs unsavedChanges = _TranslationsPromptUnsavedChangesCs._(_root);
-	@override late final _TranslationsPromptPropertyCs property = _TranslationsPromptPropertyCs._(_root);
-	@override late final _TranslationsPromptRentInvitationCs rentInvitation = _TranslationsPromptRentInvitationCs._(_root);
-	@override late final _TranslationsPromptSessionExpiredCs sessionExpired = _TranslationsPromptSessionExpiredCs._(_root);
-	@override late final _TranslationsPromptNoInternetCs noInternet = _TranslationsPromptNoInternetCs._(_root);
-	@override late final _TranslationsPromptPermissionHandlerCs permissionHandler = _TranslationsPromptPermissionHandlerCs._(_root);
-	@override late final _TranslationsPromptImagePickerCs imagePicker = _TranslationsPromptImagePickerCs._(_root);
-	@override late final _TranslationsPromptVerificationDialogCs verificationDialog = _TranslationsPromptVerificationDialogCs._(_root);
-	@override late final _TranslationsPromptNotificationCs notification = _TranslationsPromptNotificationCs._(_root);
-	@override late final _TranslationsPromptGenericDeletePromptCs genericDeletePrompt = _TranslationsPromptGenericDeletePromptCs._(_root);
-	@override late final _TranslationsPromptSubscriptionModalCs subscriptionModal = _TranslationsPromptSubscriptionModalCs._(_root);
+	@override late final _Translations$prompt$logout$cs logout = _Translations$prompt$logout$cs._(_root);
+	@override late final _Translations$prompt$application$cs application = _Translations$prompt$application$cs._(_root);
+	@override late final _Translations$prompt$labor$cs labor = _Translations$prompt$labor$cs._(_root);
+	@override late final _Translations$prompt$maintenanceRequest$cs maintenanceRequest = _Translations$prompt$maintenanceRequest$cs._(_root);
+	@override late final _Translations$prompt$withdrawMethod$cs withdrawMethod = _Translations$prompt$withdrawMethod$cs._(_root);
+	@override late final _Translations$prompt$unsavedChanges$cs unsavedChanges = _Translations$prompt$unsavedChanges$cs._(_root);
+	@override late final _Translations$prompt$property$cs property = _Translations$prompt$property$cs._(_root);
+	@override late final _Translations$prompt$rentInvitation$cs rentInvitation = _Translations$prompt$rentInvitation$cs._(_root);
+	@override late final _Translations$prompt$sessionExpired$cs sessionExpired = _Translations$prompt$sessionExpired$cs._(_root);
+	@override late final _Translations$prompt$noInternet$cs noInternet = _Translations$prompt$noInternet$cs._(_root);
+	@override late final _Translations$prompt$permissionHandler$cs permissionHandler = _Translations$prompt$permissionHandler$cs._(_root);
+	@override late final _Translations$prompt$imagePicker$cs imagePicker = _Translations$prompt$imagePicker$cs._(_root);
+	@override late final _Translations$prompt$verificationDialog$cs verificationDialog = _Translations$prompt$verificationDialog$cs._(_root);
+	@override late final _Translations$prompt$notification$cs notification = _Translations$prompt$notification$cs._(_root);
+	@override late final _Translations$prompt$genericDeletePrompt$cs genericDeletePrompt = _Translations$prompt$genericDeletePrompt$cs._(_root);
+	@override late final _Translations$prompt$subscriptionModal$cs subscriptionModal = _Translations$prompt$subscriptionModal$cs._(_root);
 }
 
 // Path: form
-class _TranslationsFormCs implements TranslationsFormEn {
-	_TranslationsFormCs._(this._root);
+class _Translations$form$cs implements Translations$form$en {
+	_Translations$form$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsFormFullNameCs fullName = _TranslationsFormFullNameCs._(_root);
-	@override late final _TranslationsFormEmailCs email = _TranslationsFormEmailCs._(_root);
-	@override late final _TranslationsFormPasswordCs password = _TranslationsFormPasswordCs._(_root);
-	@override late final _TranslationsFormConfirmPasswordCs confirmPassword = _TranslationsFormConfirmPasswordCs._(_root);
-	@override late final _TranslationsFormMobileNumberCs mobileNumber = _TranslationsFormMobileNumberCs._(_root);
-	@override late final _TranslationsFormAddress1Cs address1 = _TranslationsFormAddress1Cs._(_root);
-	@override late final _TranslationsFormAddress2Cs address2 = _TranslationsFormAddress2Cs._(_root);
-	@override late final _TranslationsFormPostalCodeCs postalCode = _TranslationsFormPostalCodeCs._(_root);
-	@override late final _TranslationsFormCityCs city = _TranslationsFormCityCs._(_root);
-	@override late final _TranslationsFormStateCs state = _TranslationsFormStateCs._(_root);
-	@override late final _TranslationsFormCountryCs country = _TranslationsFormCountryCs._(_root);
-	@override late final _TranslationsFormOtpCs otp = _TranslationsFormOtpCs._(_root);
-	@override late final _TranslationsFormTitleCs title = _TranslationsFormTitleCs._(_root);
-	@override late final _TranslationsFormDateCs date = _TranslationsFormDateCs._(_root);
-	@override late final _TranslationsFormReasonCs reason = _TranslationsFormReasonCs._(_root);
-	@override late final _TranslationsFormWithdrawMethodCs withdrawMethod = _TranslationsFormWithdrawMethodCs._(_root);
-	@override late final _TranslationsFormFileFieldCs fileField = _TranslationsFormFileFieldCs._(_root);
-	@override late final _TranslationsFormNoteCs note = _TranslationsFormNoteCs._(_root);
-	@override late final _TranslationsFormGenderCs gender = _TranslationsFormGenderCs._(_root);
-	@override late final _TranslationsFormAnyFieldCs anyField = _TranslationsFormAnyFieldCs._(_root);
-	@override late final _TranslationsFormAnyDropdownCs anyDropdown = _TranslationsFormAnyDropdownCs._(_root);
+	@override late final _Translations$form$fullName$cs fullName = _Translations$form$fullName$cs._(_root);
+	@override late final _Translations$form$email$cs email = _Translations$form$email$cs._(_root);
+	@override late final _Translations$form$password$cs password = _Translations$form$password$cs._(_root);
+	@override late final _Translations$form$confirmPassword$cs confirmPassword = _Translations$form$confirmPassword$cs._(_root);
+	@override late final _Translations$form$mobileNumber$cs mobileNumber = _Translations$form$mobileNumber$cs._(_root);
+	@override late final _Translations$form$address1$cs address1 = _Translations$form$address1$cs._(_root);
+	@override late final _Translations$form$address2$cs address2 = _Translations$form$address2$cs._(_root);
+	@override late final _Translations$form$postalCode$cs postalCode = _Translations$form$postalCode$cs._(_root);
+	@override late final _Translations$form$city$cs city = _Translations$form$city$cs._(_root);
+	@override late final _Translations$form$state$cs state = _Translations$form$state$cs._(_root);
+	@override late final _Translations$form$country$cs country = _Translations$form$country$cs._(_root);
+	@override late final _Translations$form$otp$cs otp = _Translations$form$otp$cs._(_root);
+	@override late final _Translations$form$title$cs title = _Translations$form$title$cs._(_root);
+	@override late final _Translations$form$date$cs date = _Translations$form$date$cs._(_root);
+	@override late final _Translations$form$reason$cs reason = _Translations$form$reason$cs._(_root);
+	@override late final _Translations$form$withdrawMethod$cs withdrawMethod = _Translations$form$withdrawMethod$cs._(_root);
+	@override late final _Translations$form$fileField$cs fileField = _Translations$form$fileField$cs._(_root);
+	@override late final _Translations$form$note$cs note = _Translations$form$note$cs._(_root);
+	@override late final _Translations$form$gender$cs gender = _Translations$form$gender$cs._(_root);
+	@override late final _Translations$form$anyField$cs anyField = _Translations$form$anyField$cs._(_root);
+	@override late final _Translations$form$anyDropdown$cs anyDropdown = _Translations$form$anyDropdown$cs._(_root);
 }
 
 // Path: action
-class _TranslationsActionCs implements TranslationsActionEn {
-	_TranslationsActionCs._(this._root);
+class _Translations$action$cs implements Translations$action$en {
+	_Translations$action$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
@@ -591,69 +593,69 @@ class _TranslationsActionCs implements TranslationsActionEn {
 }
 
 // Path: pages
-class _TranslationsPagesCs implements TranslationsPagesEn {
-	_TranslationsPagesCs._(this._root);
+class _Translations$pages$cs implements Translations$pages$en {
+	_Translations$pages$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsPagesLanguageCs language = _TranslationsPagesLanguageCs._(_root);
-	@override late final _TranslationsPagesOnboardCs onboard = _TranslationsPagesOnboardCs._(_root);
-	@override late final _TranslationsPagesSignInCs signIn = _TranslationsPagesSignInCs._(_root);
-	@override late final _TranslationsPagesForgotPasswordCs forgotPassword = _TranslationsPagesForgotPasswordCs._(_root);
-	@override late final _TranslationsPagesOtpVerificationCs otpVerification = _TranslationsPagesOtpVerificationCs._(_root);
-	@override late final _TranslationsPagesResetPasswordCs resetPassword = _TranslationsPagesResetPasswordCs._(_root);
-	@override late final _TranslationsPagesSignUpCs signUp = _TranslationsPagesSignUpCs._(_root);
-	@override late final _TranslationsPagesWelcomeCs welcome = _TranslationsPagesWelcomeCs._(_root);
-	@override late final _TranslationsPagesAboutUsCs aboutUs = _TranslationsPagesAboutUsCs._(_root);
-	@override late final _TranslationsPagesTermsAndConditionsCs termsAndConditions = _TranslationsPagesTermsAndConditionsCs._(_root);
-	@override late final _TranslationsPagesNotificationListCs notificationList = _TranslationsPagesNotificationListCs._(_root);
-	@override late final _TranslationsPagesContactUsCs contactUs = _TranslationsPagesContactUsCs._(_root);
-	@override late final _TranslationsPagesCancelRentingCs cancelRenting = _TranslationsPagesCancelRentingCs._(_root);
-	@override late final _TranslationsPagesInvoiceDetailsCs invoiceDetails = _TranslationsPagesInvoiceDetailsCs._(_root);
-	@override late final _TranslationsPagesOfflinePaymentCs offlinePayment = _TranslationsPagesOfflinePaymentCs._(_root);
-	@override late final _TranslationsPagesPaymentStatusCs paymentStatus = _TranslationsPagesPaymentStatusCs._(_root);
-	@override late final _TranslationsPagesPropertyDetailsCs propertyDetails = _TranslationsPagesPropertyDetailsCs._(_root);
-	@override late final _TranslationsPagesSearchCs search = _TranslationsPagesSearchCs._(_root);
-	@override late final _TranslationsPagesSubscriptionPlanCs subscriptionPlan = _TranslationsPagesSubscriptionPlanCs._(_root);
-	@override late final _TranslationsPagesLandlordMaintenanceReportCs landlordMaintenanceReport = _TranslationsPagesLandlordMaintenanceReportCs._(_root);
+	@override late final _Translations$pages$language$cs language = _Translations$pages$language$cs._(_root);
+	@override late final _Translations$pages$onboard$cs onboard = _Translations$pages$onboard$cs._(_root);
+	@override late final _Translations$pages$signIn$cs signIn = _Translations$pages$signIn$cs._(_root);
+	@override late final _Translations$pages$forgotPassword$cs forgotPassword = _Translations$pages$forgotPassword$cs._(_root);
+	@override late final _Translations$pages$otpVerification$cs otpVerification = _Translations$pages$otpVerification$cs._(_root);
+	@override late final _Translations$pages$resetPassword$cs resetPassword = _Translations$pages$resetPassword$cs._(_root);
+	@override late final _Translations$pages$signUp$cs signUp = _Translations$pages$signUp$cs._(_root);
+	@override late final _Translations$pages$welcome$cs welcome = _Translations$pages$welcome$cs._(_root);
+	@override late final _Translations$pages$aboutUs$cs aboutUs = _Translations$pages$aboutUs$cs._(_root);
+	@override late final _Translations$pages$termsAndConditions$cs termsAndConditions = _Translations$pages$termsAndConditions$cs._(_root);
+	@override late final _Translations$pages$notificationList$cs notificationList = _Translations$pages$notificationList$cs._(_root);
+	@override late final _Translations$pages$contactUs$cs contactUs = _Translations$pages$contactUs$cs._(_root);
+	@override late final _Translations$pages$cancelRenting$cs cancelRenting = _Translations$pages$cancelRenting$cs._(_root);
+	@override late final _Translations$pages$invoiceDetails$cs invoiceDetails = _Translations$pages$invoiceDetails$cs._(_root);
+	@override late final _Translations$pages$offlinePayment$cs offlinePayment = _Translations$pages$offlinePayment$cs._(_root);
+	@override late final _Translations$pages$paymentStatus$cs paymentStatus = _Translations$pages$paymentStatus$cs._(_root);
+	@override late final _Translations$pages$propertyDetails$cs propertyDetails = _Translations$pages$propertyDetails$cs._(_root);
+	@override late final _Translations$pages$search$cs search = _Translations$pages$search$cs._(_root);
+	@override late final _Translations$pages$subscriptionPlan$cs subscriptionPlan = _Translations$pages$subscriptionPlan$cs._(_root);
+	@override late final _Translations$pages$landlordMaintenanceReport$cs landlordMaintenanceReport = _Translations$pages$landlordMaintenanceReport$cs._(_root);
 }
 
 // Path: enums
-class _TranslationsEnumsCs implements TranslationsEnumsEn {
-	_TranslationsEnumsCs._(this._root);
+class _Translations$enums$cs implements Translations$enums$en {
+	_Translations$enums$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsEnumsPropertyStatusCs propertyStatus = _TranslationsEnumsPropertyStatusCs._(_root);
-	@override late final _TranslationsEnumsPropertyTypeCs propertyType = _TranslationsEnumsPropertyTypeCs._(_root);
-	@override late final _TranslationsEnumsPropertyCategoryCs propertyCategory = _TranslationsEnumsPropertyCategoryCs._(_root);
-	@override late final _TranslationsEnumsApplicationStatusCs applicationStatus = _TranslationsEnumsApplicationStatusCs._(_root);
-	@override late final _TranslationsEnumsMyRentStatusCs myRentStatus = _TranslationsEnumsMyRentStatusCs._(_root);
-	@override late final _TranslationsEnumsMaintenanceStatusCs maintenanceStatus = _TranslationsEnumsMaintenanceStatusCs._(_root);
-	@override late final _TranslationsEnumsTenantProfileTypeCs tenantProfileType = _TranslationsEnumsTenantProfileTypeCs._(_root);
-	@override late final _TranslationsEnumsTenantTypeCs tenantType = _TranslationsEnumsTenantTypeCs._(_root);
-	@override late final _TranslationsEnumsPaymentStatusCs paymentStatus = _TranslationsEnumsPaymentStatusCs._(_root);
-	@override late final _TranslationsEnumsPaymentOptionsCs paymentOptions = _TranslationsEnumsPaymentOptionsCs._(_root);
-	@override late final _TranslationsEnumsPaymentTypeCs paymentType = _TranslationsEnumsPaymentTypeCs._(_root);
-	@override late final _TranslationsEnumsGenderCs gender = _TranslationsEnumsGenderCs._(_root);
-	@override late final _TranslationsEnumsEcRelationCs ecRelation = _TranslationsEnumsEcRelationCs._(_root);
-	@override late final _TranslationsEnumsVehicleTypeCs vehicleType = _TranslationsEnumsVehicleTypeCs._(_root);
-	@override late final _TranslationsEnumsSortByCs sortBy = _TranslationsEnumsSortByCs._(_root);
-	@override late final _TranslationsEnumsResidentialTypeCs residentialType = _TranslationsEnumsResidentialTypeCs._(_root);
-	@override late final _TranslationsEnumsFloorRangeCs floorRange = _TranslationsEnumsFloorRangeCs._(_root);
-	@override late final _TranslationsEnumsFurnishingsCs furnishings = _TranslationsEnumsFurnishingsCs._(_root);
-	@override late final _TranslationsEnumsCommercialPropertyTypeCs commercialPropertyType = _TranslationsEnumsCommercialPropertyTypeCs._(_root);
-	@override late final _TranslationsEnumsLandPropertyTypeCs landPropertyType = _TranslationsEnumsLandPropertyTypeCs._(_root);
-	@override late final _TranslationsEnumsMinimumRentalPeriodCs minimumRentalPeriod = _TranslationsEnumsMinimumRentalPeriodCs._(_root);
-	@override late final _TranslationsEnumsDropdownDateFilterCs dropdownDateFilter = _TranslationsEnumsDropdownDateFilterCs._(_root);
-	@override late final _TranslationsEnumsBungalowTypeCs bungalowType = _TranslationsEnumsBungalowTypeCs._(_root);
+	@override late final _Translations$enums$propertyStatus$cs propertyStatus = _Translations$enums$propertyStatus$cs._(_root);
+	@override late final _Translations$enums$propertyType$cs propertyType = _Translations$enums$propertyType$cs._(_root);
+	@override late final _Translations$enums$propertyCategory$cs propertyCategory = _Translations$enums$propertyCategory$cs._(_root);
+	@override late final _Translations$enums$applicationStatus$cs applicationStatus = _Translations$enums$applicationStatus$cs._(_root);
+	@override late final _Translations$enums$myRentStatus$cs myRentStatus = _Translations$enums$myRentStatus$cs._(_root);
+	@override late final _Translations$enums$maintenanceStatus$cs maintenanceStatus = _Translations$enums$maintenanceStatus$cs._(_root);
+	@override late final _Translations$enums$tenantProfileType$cs tenantProfileType = _Translations$enums$tenantProfileType$cs._(_root);
+	@override late final _Translations$enums$tenantType$cs tenantType = _Translations$enums$tenantType$cs._(_root);
+	@override late final _Translations$enums$paymentStatus$cs paymentStatus = _Translations$enums$paymentStatus$cs._(_root);
+	@override late final _Translations$enums$paymentOptions$cs paymentOptions = _Translations$enums$paymentOptions$cs._(_root);
+	@override late final _Translations$enums$paymentType$cs paymentType = _Translations$enums$paymentType$cs._(_root);
+	@override late final _Translations$enums$gender$cs gender = _Translations$enums$gender$cs._(_root);
+	@override late final _Translations$enums$ecRelation$cs ecRelation = _Translations$enums$ecRelation$cs._(_root);
+	@override late final _Translations$enums$vehicleType$cs vehicleType = _Translations$enums$vehicleType$cs._(_root);
+	@override late final _Translations$enums$sortBy$cs sortBy = _Translations$enums$sortBy$cs._(_root);
+	@override late final _Translations$enums$residentialType$cs residentialType = _Translations$enums$residentialType$cs._(_root);
+	@override late final _Translations$enums$floorRange$cs floorRange = _Translations$enums$floorRange$cs._(_root);
+	@override late final _Translations$enums$furnishings$cs furnishings = _Translations$enums$furnishings$cs._(_root);
+	@override late final _Translations$enums$commercialPropertyType$cs commercialPropertyType = _Translations$enums$commercialPropertyType$cs._(_root);
+	@override late final _Translations$enums$landPropertyType$cs landPropertyType = _Translations$enums$landPropertyType$cs._(_root);
+	@override late final _Translations$enums$minimumRentalPeriod$cs minimumRentalPeriod = _Translations$enums$minimumRentalPeriod$cs._(_root);
+	@override late final _Translations$enums$dropdownDateFilter$cs dropdownDateFilter = _Translations$enums$dropdownDateFilter$cs._(_root);
+	@override late final _Translations$enums$bungalowType$cs bungalowType = _Translations$enums$bungalowType$cs._(_root);
 }
 
 // Path: common.nomineeMobile
-class _TranslationsCommonNomineeMobileCs implements TranslationsCommonNomineeMobileEn {
-	_TranslationsCommonNomineeMobileCs._(this._root);
+class _Translations$common$nomineeMobile$cs implements Translations$common$nomineeMobile$en {
+	_Translations$common$nomineeMobile$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
@@ -663,8 +665,8 @@ class _TranslationsCommonNomineeMobileCs implements TranslationsCommonNomineeMob
 }
 
 // Path: common.vehiclesInfo
-class _TranslationsCommonVehiclesInfoCs implements TranslationsCommonVehiclesInfoEn {
-	_TranslationsCommonVehiclesInfoCs._(this._root);
+class _Translations$common$vehiclesInfo$cs implements Translations$common$vehiclesInfo$en {
+	_Translations$common$vehiclesInfo$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
@@ -674,8 +676,8 @@ class _TranslationsCommonVehiclesInfoCs implements TranslationsCommonVehiclesInf
 }
 
 // Path: common.vehicleRegistrationNo
-class _TranslationsCommonVehicleRegistrationNoCs implements TranslationsCommonVehicleRegistrationNoEn {
-	_TranslationsCommonVehicleRegistrationNoCs._(this._root);
+class _Translations$common$vehicleRegistrationNo$cs implements Translations$common$vehicleRegistrationNo$en {
+	_Translations$common$vehicleRegistrationNo$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
@@ -686,19 +688,19 @@ class _TranslationsCommonVehicleRegistrationNoCs implements TranslationsCommonVe
 }
 
 // Path: exceptions.noApplicationFoundHint
-class _TranslationsExceptionsNoApplicationFoundHintCs implements TranslationsExceptionsNoApplicationFoundHintEn {
-	_TranslationsExceptionsNoApplicationFoundHintCs._(this._root);
+class _Translations$exceptions$noApplicationFoundHint$cs implements Translations$exceptions$noApplicationFoundHint$en {
+	_Translations$exceptions$noApplicationFoundHint$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
 	// Translations
 	@override String template({required String subject}) => 'Nebyla nalezena žádná žádost!\n${subject} se zde zobrazí, až bude k dispozici.';
-	@override late final _TranslationsExceptionsNoApplicationFoundHintSubjectsCs subjects = _TranslationsExceptionsNoApplicationFoundHintSubjectsCs._(_root);
+	@override late final _Translations$exceptions$noApplicationFoundHint$subjects$cs subjects = _Translations$exceptions$noApplicationFoundHint$subjects$cs._(_root);
 }
 
 // Path: exceptions.noPropertyFoundHint
-class _TranslationsExceptionsNoPropertyFoundHintCs implements TranslationsExceptionsNoPropertyFoundHintEn {
-	_TranslationsExceptionsNoPropertyFoundHintCs._(this._root);
+class _Translations$exceptions$noPropertyFoundHint$cs implements Translations$exceptions$noPropertyFoundHint$en {
+	_Translations$exceptions$noPropertyFoundHint$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
@@ -709,8 +711,8 @@ class _TranslationsExceptionsNoPropertyFoundHintCs implements TranslationsExcept
 }
 
 // Path: exceptions.noStatusMaintenantFound
-class _TranslationsExceptionsNoStatusMaintenantFoundCs implements TranslationsExceptionsNoStatusMaintenantFoundEn {
-	_TranslationsExceptionsNoStatusMaintenantFoundCs._(this._root);
+class _Translations$exceptions$noStatusMaintenantFound$cs implements Translations$exceptions$noStatusMaintenantFound$en {
+	_Translations$exceptions$noStatusMaintenantFound$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
@@ -720,8 +722,8 @@ class _TranslationsExceptionsNoStatusMaintenantFoundCs implements TranslationsEx
 }
 
 // Path: exceptions.noStatusRefundReqFound
-class _TranslationsExceptionsNoStatusRefundReqFoundCs implements TranslationsExceptionsNoStatusRefundReqFoundEn {
-	_TranslationsExceptionsNoStatusRefundReqFoundCs._(this._root);
+class _Translations$exceptions$noStatusRefundReqFound$cs implements Translations$exceptions$noStatusRefundReqFound$en {
+	_Translations$exceptions$noStatusRefundReqFound$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
@@ -731,8 +733,8 @@ class _TranslationsExceptionsNoStatusRefundReqFoundCs implements TranslationsExc
 }
 
 // Path: exceptions.refundRequestHint
-class _TranslationsExceptionsRefundRequestHintCs implements TranslationsExceptionsRefundRequestHintEn {
-	_TranslationsExceptionsRefundRequestHintCs._(this._root);
+class _Translations$exceptions$refundRequestHint$cs implements Translations$exceptions$refundRequestHint$en {
+	_Translations$exceptions$refundRequestHint$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
@@ -742,8 +744,8 @@ class _TranslationsExceptionsRefundRequestHintCs implements TranslationsExceptio
 }
 
 // Path: exceptions.editProperty
-class _TranslationsExceptionsEditPropertyCs implements TranslationsExceptionsEditPropertyEn {
-	_TranslationsExceptionsEditPropertyCs._(this._root);
+class _Translations$exceptions$editProperty$cs implements Translations$exceptions$editProperty$en {
+	_Translations$exceptions$editProperty$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
@@ -754,8 +756,8 @@ class _TranslationsExceptionsEditPropertyCs implements TranslationsExceptionsEdi
 }
 
 // Path: exceptions.rentInvitation
-class _TranslationsExceptionsRentInvitationCs implements TranslationsExceptionsRentInvitationEn {
-	_TranslationsExceptionsRentInvitationCs._(this._root);
+class _Translations$exceptions$rentInvitation$cs implements Translations$exceptions$rentInvitation$en {
+	_Translations$exceptions$rentInvitation$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
@@ -765,8 +767,8 @@ class _TranslationsExceptionsRentInvitationCs implements TranslationsExceptionsR
 }
 
 // Path: prompt.logout
-class _TranslationsPromptLogoutCs implements TranslationsPromptLogoutEn {
-	_TranslationsPromptLogoutCs._(this._root);
+class _Translations$prompt$logout$cs implements Translations$prompt$logout$en {
+	_Translations$prompt$logout$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
@@ -776,29 +778,29 @@ class _TranslationsPromptLogoutCs implements TranslationsPromptLogoutEn {
 }
 
 // Path: prompt.application
-class _TranslationsPromptApplicationCs implements TranslationsPromptApplicationEn {
-	_TranslationsPromptApplicationCs._(this._root);
+class _Translations$prompt$application$cs implements Translations$prompt$application$en {
+	_Translations$prompt$application$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
 	// Translations
 	@override String get rejectTitle => 'Proč tuto žádost zamítáte?';
-	@override late final _TranslationsPromptApplicationApplicationSentCs applicationSent = _TranslationsPromptApplicationApplicationSentCs._(_root);
+	@override late final _Translations$prompt$application$applicationSent$cs applicationSent = _Translations$prompt$application$applicationSent$cs._(_root);
 }
 
 // Path: prompt.labor
-class _TranslationsPromptLaborCs implements TranslationsPromptLaborEn {
-	_TranslationsPromptLaborCs._(this._root);
+class _Translations$prompt$labor$cs implements Translations$prompt$labor$en {
+	_Translations$prompt$labor$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsPromptLaborDeleteCs delete = _TranslationsPromptLaborDeleteCs._(_root);
+	@override late final _Translations$prompt$labor$delete$cs delete = _Translations$prompt$labor$delete$cs._(_root);
 }
 
 // Path: prompt.maintenanceRequest
-class _TranslationsPromptMaintenanceRequestCs implements TranslationsPromptMaintenanceRequestEn {
-	_TranslationsPromptMaintenanceRequestCs._(this._root);
+class _Translations$prompt$maintenanceRequest$cs implements Translations$prompt$maintenanceRequest$en {
+	_Translations$prompt$maintenanceRequest$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
@@ -809,8 +811,8 @@ class _TranslationsPromptMaintenanceRequestCs implements TranslationsPromptMaint
 }
 
 // Path: prompt.withdrawMethod
-class _TranslationsPromptWithdrawMethodCs implements TranslationsPromptWithdrawMethodEn {
-	_TranslationsPromptWithdrawMethodCs._(this._root);
+class _Translations$prompt$withdrawMethod$cs implements Translations$prompt$withdrawMethod$en {
+	_Translations$prompt$withdrawMethod$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
@@ -820,8 +822,8 @@ class _TranslationsPromptWithdrawMethodCs implements TranslationsPromptWithdrawM
 }
 
 // Path: prompt.unsavedChanges
-class _TranslationsPromptUnsavedChangesCs implements TranslationsPromptUnsavedChangesEn {
-	_TranslationsPromptUnsavedChangesCs._(this._root);
+class _Translations$prompt$unsavedChanges$cs implements Translations$prompt$unsavedChanges$en {
+	_Translations$prompt$unsavedChanges$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
@@ -831,29 +833,29 @@ class _TranslationsPromptUnsavedChangesCs implements TranslationsPromptUnsavedCh
 }
 
 // Path: prompt.property
-class _TranslationsPromptPropertyCs implements TranslationsPromptPropertyEn {
-	_TranslationsPromptPropertyCs._(this._root);
+class _Translations$prompt$property$cs implements Translations$prompt$property$en {
+	_Translations$prompt$property$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsPromptPropertyDeleteCs delete = _TranslationsPromptPropertyDeleteCs._(_root);
+	@override late final _Translations$prompt$property$delete$cs delete = _Translations$prompt$property$delete$cs._(_root);
 }
 
 // Path: prompt.rentInvitation
-class _TranslationsPromptRentInvitationCs implements TranslationsPromptRentInvitationEn {
-	_TranslationsPromptRentInvitationCs._(this._root);
+class _Translations$prompt$rentInvitation$cs implements Translations$prompt$rentInvitation$en {
+	_Translations$prompt$rentInvitation$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsPromptRentInvitationLandlordApproveCs landlordApprove = _TranslationsPromptRentInvitationLandlordApproveCs._(_root);
-	@override late final _TranslationsPromptRentInvitationTenantAcceptCs tenantAccept = _TranslationsPromptRentInvitationTenantAcceptCs._(_root);
+	@override late final _Translations$prompt$rentInvitation$landlordApprove$cs landlordApprove = _Translations$prompt$rentInvitation$landlordApprove$cs._(_root);
+	@override late final _Translations$prompt$rentInvitation$tenantAccept$cs tenantAccept = _Translations$prompt$rentInvitation$tenantAccept$cs._(_root);
 }
 
 // Path: prompt.sessionExpired
-class _TranslationsPromptSessionExpiredCs implements TranslationsPromptSessionExpiredEn {
-	_TranslationsPromptSessionExpiredCs._(this._root);
+class _Translations$prompt$sessionExpired$cs implements Translations$prompt$sessionExpired$en {
+	_Translations$prompt$sessionExpired$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
@@ -864,8 +866,8 @@ class _TranslationsPromptSessionExpiredCs implements TranslationsPromptSessionEx
 }
 
 // Path: prompt.noInternet
-class _TranslationsPromptNoInternetCs implements TranslationsPromptNoInternetEn {
-	_TranslationsPromptNoInternetCs._(this._root);
+class _Translations$prompt$noInternet$cs implements Translations$prompt$noInternet$en {
+	_Translations$prompt$noInternet$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
@@ -876,8 +878,8 @@ class _TranslationsPromptNoInternetCs implements TranslationsPromptNoInternetEn 
 }
 
 // Path: prompt.permissionHandler
-class _TranslationsPromptPermissionHandlerCs implements TranslationsPromptPermissionHandlerEn {
-	_TranslationsPromptPermissionHandlerCs._(this._root);
+class _Translations$prompt$permissionHandler$cs implements Translations$prompt$permissionHandler$en {
+	_Translations$prompt$permissionHandler$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
@@ -887,8 +889,8 @@ class _TranslationsPromptPermissionHandlerCs implements TranslationsPromptPermis
 }
 
 // Path: prompt.imagePicker
-class _TranslationsPromptImagePickerCs implements TranslationsPromptImagePickerEn {
-	_TranslationsPromptImagePickerCs._(this._root);
+class _Translations$prompt$imagePicker$cs implements Translations$prompt$imagePicker$en {
+	_Translations$prompt$imagePicker$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
@@ -899,8 +901,8 @@ class _TranslationsPromptImagePickerCs implements TranslationsPromptImagePickerE
 }
 
 // Path: prompt.verificationDialog
-class _TranslationsPromptVerificationDialogCs implements TranslationsPromptVerificationDialogEn {
-	_TranslationsPromptVerificationDialogCs._(this._root);
+class _Translations$prompt$verificationDialog$cs implements Translations$prompt$verificationDialog$en {
+	_Translations$prompt$verificationDialog$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
@@ -911,8 +913,8 @@ class _TranslationsPromptVerificationDialogCs implements TranslationsPromptVerif
 }
 
 // Path: prompt.notification
-class _TranslationsPromptNotificationCs implements TranslationsPromptNotificationEn {
-	_TranslationsPromptNotificationCs._(this._root);
+class _Translations$prompt$notification$cs implements Translations$prompt$notification$en {
+	_Translations$prompt$notification$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
@@ -922,8 +924,8 @@ class _TranslationsPromptNotificationCs implements TranslationsPromptNotificatio
 }
 
 // Path: prompt.genericDeletePrompt
-class _TranslationsPromptGenericDeletePromptCs implements TranslationsPromptGenericDeletePromptEn {
-	_TranslationsPromptGenericDeletePromptCs._(this._root);
+class _Translations$prompt$genericDeletePrompt$cs implements Translations$prompt$genericDeletePrompt$en {
+	_Translations$prompt$genericDeletePrompt$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
@@ -932,8 +934,8 @@ class _TranslationsPromptGenericDeletePromptCs implements TranslationsPromptGene
 }
 
 // Path: prompt.subscriptionModal
-class _TranslationsPromptSubscriptionModalCs implements TranslationsPromptSubscriptionModalEn {
-	_TranslationsPromptSubscriptionModalCs._(this._root);
+class _Translations$prompt$subscriptionModal$cs implements Translations$prompt$subscriptionModal$en {
+	_Translations$prompt$subscriptionModal$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
@@ -943,258 +945,258 @@ class _TranslationsPromptSubscriptionModalCs implements TranslationsPromptSubscr
 }
 
 // Path: form.fullName
-class _TranslationsFormFullNameCs implements TranslationsFormFullNameEn {
-	_TranslationsFormFullNameCs._(this._root);
+class _Translations$form$fullName$cs implements Translations$form$fullName$en {
+	_Translations$form$fullName$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => _root.common.fullName;
 	@override String get hint => 'Zadejte ${_root.common.fullName}';
-	@override late final _TranslationsFormFullNameErrorsCs errors = _TranslationsFormFullNameErrorsCs._(_root);
+	@override late final _Translations$form$fullName$errors$cs errors = _Translations$form$fullName$errors$cs._(_root);
 }
 
 // Path: form.email
-class _TranslationsFormEmailCs implements TranslationsFormEmailEn {
-	_TranslationsFormEmailCs._(this._root);
+class _Translations$form$email$cs implements Translations$form$email$en {
+	_Translations$form$email$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => _root.common.email;
 	@override String get hint => 'Zadejte svůj ${_root.common.email}';
-	@override late final _TranslationsFormEmailErrorsCs errors = _TranslationsFormEmailErrorsCs._(_root);
+	@override late final _Translations$form$email$errors$cs errors = _Translations$form$email$errors$cs._(_root);
 }
 
 // Path: form.password
-class _TranslationsFormPasswordCs implements TranslationsFormPasswordEn {
-	_TranslationsFormPasswordCs._(this._root);
+class _Translations$form$password$cs implements Translations$form$password$en {
+	_Translations$form$password$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => _root.common.password;
 	@override String get hint => '* * * * * * * *';
-	@override late final _TranslationsFormPasswordErrorsCs errors = _TranslationsFormPasswordErrorsCs._(_root);
+	@override late final _Translations$form$password$errors$cs errors = _Translations$form$password$errors$cs._(_root);
 }
 
 // Path: form.confirmPassword
-class _TranslationsFormConfirmPasswordCs implements TranslationsFormConfirmPasswordEn {
-	_TranslationsFormConfirmPasswordCs._(this._root);
+class _Translations$form$confirmPassword$cs implements Translations$form$confirmPassword$en {
+	_Translations$form$confirmPassword$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => 'Potvrdit ${_root.common.password}';
 	@override String get hint => '* * * * * * * *';
-	@override late final _TranslationsFormConfirmPasswordErrorsCs errors = _TranslationsFormConfirmPasswordErrorsCs._(_root);
+	@override late final _Translations$form$confirmPassword$errors$cs errors = _Translations$form$confirmPassword$errors$cs._(_root);
 }
 
 // Path: form.mobileNumber
-class _TranslationsFormMobileNumberCs implements TranslationsFormMobileNumberEn {
-	_TranslationsFormMobileNumberCs._(this._root);
+class _Translations$form$mobileNumber$cs implements Translations$form$mobileNumber$en {
+	_Translations$form$mobileNumber$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => _root.common.mobileNumber;
 	@override String get hint => '(+60) 555-0123';
-	@override late final _TranslationsFormMobileNumberErrorsCs errors = _TranslationsFormMobileNumberErrorsCs._(_root);
+	@override late final _Translations$form$mobileNumber$errors$cs errors = _Translations$form$mobileNumber$errors$cs._(_root);
 }
 
 // Path: form.address1
-class _TranslationsFormAddress1Cs implements TranslationsFormAddress1En {
-	_TranslationsFormAddress1Cs._(this._root);
+class _Translations$form$address1$cs implements Translations$form$address1$en {
+	_Translations$form$address1$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => 'Adresa 1';
 	@override String get hint => 'Číslo domu a název ulice';
-	@override late final _TranslationsFormAddress1ErrorsCs errors = _TranslationsFormAddress1ErrorsCs._(_root);
+	@override late final _Translations$form$address1$errors$cs errors = _Translations$form$address1$errors$cs._(_root);
 }
 
 // Path: form.address2
-class _TranslationsFormAddress2Cs implements TranslationsFormAddress2En {
-	_TranslationsFormAddress2Cs._(this._root);
+class _Translations$form$address2$cs implements Translations$form$address2$en {
+	_Translations$form$address2$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => 'Adresa 2';
 	@override String get hint => 'Byt, apartmán, jednotka, atd.';
-	@override late final _TranslationsFormAddress2ErrorsCs errors = _TranslationsFormAddress2ErrorsCs._(_root);
+	@override late final _Translations$form$address2$errors$cs errors = _Translations$form$address2$errors$cs._(_root);
 }
 
 // Path: form.postalCode
-class _TranslationsFormPostalCodeCs implements TranslationsFormPostalCodeEn {
-	_TranslationsFormPostalCodeCs._(this._root);
+class _Translations$form$postalCode$cs implements Translations$form$postalCode$en {
+	_Translations$form$postalCode$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => _root.common.postalCode;
 	@override String get hint => 'Zadejte ${_root.common.postalCode}';
-	@override late final _TranslationsFormPostalCodeErrorsCs errors = _TranslationsFormPostalCodeErrorsCs._(_root);
+	@override late final _Translations$form$postalCode$errors$cs errors = _Translations$form$postalCode$errors$cs._(_root);
 }
 
 // Path: form.city
-class _TranslationsFormCityCs implements TranslationsFormCityEn {
-	_TranslationsFormCityCs._(this._root);
+class _Translations$form$city$cs implements Translations$form$city$en {
+	_Translations$form$city$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => _root.common.city;
 	@override String get hint => 'Zadejte název ${_root.common.city}.';
-	@override late final _TranslationsFormCityErrorsCs errors = _TranslationsFormCityErrorsCs._(_root);
+	@override late final _Translations$form$city$errors$cs errors = _Translations$form$city$errors$cs._(_root);
 }
 
 // Path: form.state
-class _TranslationsFormStateCs implements TranslationsFormStateEn {
-	_TranslationsFormStateCs._(this._root);
+class _Translations$form$state$cs implements Translations$form$state$en {
+	_Translations$form$state$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => _root.common.state;
 	@override String get hint => 'Zadejte název ${_root.common.state}.';
-	@override late final _TranslationsFormStateErrorsCs errors = _TranslationsFormStateErrorsCs._(_root);
+	@override late final _Translations$form$state$errors$cs errors = _Translations$form$state$errors$cs._(_root);
 }
 
 // Path: form.country
-class _TranslationsFormCountryCs implements TranslationsFormCountryEn {
-	_TranslationsFormCountryCs._(this._root);
+class _Translations$form$country$cs implements Translations$form$country$en {
+	_Translations$form$country$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => _root.common.country;
 	@override String get hint => 'Vyberte ${_root.common.country}.';
-	@override late final _TranslationsFormCountryErrorsCs errors = _TranslationsFormCountryErrorsCs._(_root);
+	@override late final _Translations$form$country$errors$cs errors = _Translations$form$country$errors$cs._(_root);
 }
 
 // Path: form.otp
-class _TranslationsFormOtpCs implements TranslationsFormOtpEn {
-	_TranslationsFormOtpCs._(this._root);
+class _Translations$form$otp$cs implements Translations$form$otp$en {
+	_Translations$form$otp$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsFormOtpErrorsCs errors = _TranslationsFormOtpErrorsCs._(_root);
+	@override late final _Translations$form$otp$errors$cs errors = _Translations$form$otp$errors$cs._(_root);
 }
 
 // Path: form.title
-class _TranslationsFormTitleCs implements TranslationsFormTitleEn {
-	_TranslationsFormTitleCs._(this._root);
+class _Translations$form$title$cs implements Translations$form$title$en {
+	_Translations$form$title$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => 'Název';
 	@override String get hint => 'Zadejte název';
-	@override late final _TranslationsFormTitleErrorsCs errors = _TranslationsFormTitleErrorsCs._(_root);
+	@override late final _Translations$form$title$errors$cs errors = _Translations$form$title$errors$cs._(_root);
 }
 
 // Path: form.date
-class _TranslationsFormDateCs implements TranslationsFormDateEn {
-	_TranslationsFormDateCs._(this._root);
+class _Translations$form$date$cs implements Translations$form$date$en {
+	_Translations$form$date$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
 	// Translations
 	@override String label({required String label}) => '${label}';
 	@override String hint({required String label}) => 'Vyberte ${_root.form.date.label(label: label)}';
-	@override late final _TranslationsFormDateErrorsCs errors = _TranslationsFormDateErrorsCs._(_root);
+	@override late final _Translations$form$date$errors$cs errors = _Translations$form$date$errors$cs._(_root);
 }
 
 // Path: form.reason
-class _TranslationsFormReasonCs implements TranslationsFormReasonEn {
-	_TranslationsFormReasonCs._(this._root);
+class _Translations$form$reason$cs implements Translations$form$reason$en {
+	_Translations$form$reason$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => 'Důvod';
 	@override String get hint => 'Zadejte důvod';
-	@override late final _TranslationsFormReasonErrorsCs errors = _TranslationsFormReasonErrorsCs._(_root);
+	@override late final _Translations$form$reason$errors$cs errors = _Translations$form$reason$errors$cs._(_root);
 }
 
 // Path: form.withdrawMethod
-class _TranslationsFormWithdrawMethodCs implements TranslationsFormWithdrawMethodEn {
-	_TranslationsFormWithdrawMethodCs._(this._root);
+class _Translations$form$withdrawMethod$cs implements Translations$form$withdrawMethod$en {
+	_Translations$form$withdrawMethod$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => _root.common.withdrawMethod;
 	@override String get hint => 'Vyberte ${_root.common.withdrawMethod}';
-	@override late final _TranslationsFormWithdrawMethodErrorsCs errors = _TranslationsFormWithdrawMethodErrorsCs._(_root);
+	@override late final _Translations$form$withdrawMethod$errors$cs errors = _Translations$form$withdrawMethod$errors$cs._(_root);
 }
 
 // Path: form.fileField
-class _TranslationsFormFileFieldCs implements TranslationsFormFileFieldEn {
-	_TranslationsFormFileFieldCs._(this._root);
+class _Translations$form$fileField$cs implements Translations$form$fileField$en {
+	_Translations$form$fileField$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
 	// Translations
 	@override String label({required String label}) => '${label}';
 	@override String hint({required String label}) => 'Nahrát ${label}';
-	@override late final _TranslationsFormFileFieldErrorsCs errors = _TranslationsFormFileFieldErrorsCs._(_root);
+	@override late final _Translations$form$fileField$errors$cs errors = _Translations$form$fileField$errors$cs._(_root);
 }
 
 // Path: form.note
-class _TranslationsFormNoteCs implements TranslationsFormNoteEn {
-	_TranslationsFormNoteCs._(this._root);
+class _Translations$form$note$cs implements Translations$form$note$en {
+	_Translations$form$note$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
 	// Translations
 	@override String label({required String note}) => '${note}';
 	@override String hint({required String note}) => 'Zadejte ${_root.form.note.label(note: note)}';
-	@override late final _TranslationsFormNoteErrorsCs errors = _TranslationsFormNoteErrorsCs._(_root);
+	@override late final _Translations$form$note$errors$cs errors = _Translations$form$note$errors$cs._(_root);
 }
 
 // Path: form.gender
-class _TranslationsFormGenderCs implements TranslationsFormGenderEn {
-	_TranslationsFormGenderCs._(this._root);
+class _Translations$form$gender$cs implements Translations$form$gender$en {
+	_Translations$form$gender$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => _root.common.gender;
 	@override String get hint => 'Vyberte ${_root.common.gender}';
-	@override late final _TranslationsFormGenderErrorsCs errors = _TranslationsFormGenderErrorsCs._(_root);
+	@override late final _Translations$form$gender$errors$cs errors = _Translations$form$gender$errors$cs._(_root);
 }
 
 // Path: form.anyField
-class _TranslationsFormAnyFieldCs implements TranslationsFormAnyFieldEn {
-	_TranslationsFormAnyFieldCs._(this._root);
+class _Translations$form$anyField$cs implements Translations$form$anyField$en {
+	_Translations$form$anyField$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
 	// Translations
 	@override String label({required String label}) => '${label}';
 	@override String hint({required String label}) => 'Zadejte ${_root.form.anyField.label(label: label)}';
-	@override late final _TranslationsFormAnyFieldErrorsCs errors = _TranslationsFormAnyFieldErrorsCs._(_root);
+	@override late final _Translations$form$anyField$errors$cs errors = _Translations$form$anyField$errors$cs._(_root);
 }
 
 // Path: form.anyDropdown
-class _TranslationsFormAnyDropdownCs implements TranslationsFormAnyDropdownEn {
-	_TranslationsFormAnyDropdownCs._(this._root);
+class _Translations$form$anyDropdown$cs implements Translations$form$anyDropdown$en {
+	_Translations$form$anyDropdown$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
 	// Translations
 	@override String label({required String label}) => '${label}';
 	@override String hint({required String label}) => 'Vyberte ${_root.form.anyDropdown.label(label: label)}';
-	@override late final _TranslationsFormAnyDropdownErrorsCs errors = _TranslationsFormAnyDropdownErrorsCs._(_root);
+	@override late final _Translations$form$anyDropdown$errors$cs errors = _Translations$form$anyDropdown$errors$cs._(_root);
 }
 
 // Path: pages.language
-class _TranslationsPagesLanguageCs implements TranslationsPagesLanguageEn {
-	_TranslationsPagesLanguageCs._(this._root);
+class _Translations$pages$language$cs implements Translations$pages$language$en {
+	_Translations$pages$language$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
@@ -1203,30 +1205,30 @@ class _TranslationsPagesLanguageCs implements TranslationsPagesLanguageEn {
 }
 
 // Path: pages.onboard
-class _TranslationsPagesOnboardCs implements TranslationsPagesOnboardEn {
-	_TranslationsPagesOnboardCs._(this._root);
+class _Translations$pages$onboard$cs implements Translations$pages$onboard$en {
+	_Translations$pages$onboard$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsPagesOnboardOnboardDataCs onboardData = _TranslationsPagesOnboardOnboardDataCs._(_root);
+	@override late final _Translations$pages$onboard$onboardData$cs onboardData = _Translations$pages$onboard$onboardData$cs._(_root);
 }
 
 // Path: pages.signIn
-class _TranslationsPagesSignInCs implements TranslationsPagesSignInEn {
-	_TranslationsPagesSignInCs._(this._root);
+class _Translations$pages$signIn$cs implements Translations$pages$signIn$en {
+	_Translations$pages$signIn$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
 	// Translations
 	@override String get title => 'Vítejte zpět';
 	@override String get subtitle => 'Přihlaste se nyní a začněte úžasnou cestu.';
-	@override late final _TranslationsPagesSignInExtraCs extra = _TranslationsPagesSignInExtraCs._(_root);
+	@override late final _Translations$pages$signIn$extra$cs extra = _Translations$pages$signIn$extra$cs._(_root);
 }
 
 // Path: pages.forgotPassword
-class _TranslationsPagesForgotPasswordCs implements TranslationsPagesForgotPasswordEn {
-	_TranslationsPagesForgotPasswordCs._(this._root);
+class _Translations$pages$forgotPassword$cs implements Translations$pages$forgotPassword$en {
+	_Translations$pages$forgotPassword$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
@@ -1236,56 +1238,56 @@ class _TranslationsPagesForgotPasswordCs implements TranslationsPagesForgotPassw
 }
 
 // Path: pages.otpVerification
-class _TranslationsPagesOtpVerificationCs implements TranslationsPagesOtpVerificationEn {
-	_TranslationsPagesOtpVerificationCs._(this._root);
+class _Translations$pages$otpVerification$cs implements Translations$pages$otpVerification$en {
+	_Translations$pages$otpVerification$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
 	// Translations
 	@override String get title => 'Ověření';
 	@override String subtitle({required String email}) => '6místný PIN byl odeslán na vaši e-mailovou adresu. ${email}';
-	@override late final _TranslationsPagesOtpVerificationExtraCs extra = _TranslationsPagesOtpVerificationExtraCs._(_root);
+	@override late final _Translations$pages$otpVerification$extra$cs extra = _Translations$pages$otpVerification$extra$cs._(_root);
 }
 
 // Path: pages.resetPassword
-class _TranslationsPagesResetPasswordCs implements TranslationsPagesResetPasswordEn {
-	_TranslationsPagesResetPasswordCs._(this._root);
+class _Translations$pages$resetPassword$cs implements Translations$pages$resetPassword$en {
+	_Translations$pages$resetPassword$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
 	// Translations
 	@override String get title => 'Obnovit heslo';
 	@override String get subtitle => 'Obnovte své heslo pro zotavení a přihlášení do vašeho účtu';
-	@override late final _TranslationsPagesResetPasswordExtraCs extra = _TranslationsPagesResetPasswordExtraCs._(_root);
+	@override late final _Translations$pages$resetPassword$extra$cs extra = _Translations$pages$resetPassword$extra$cs._(_root);
 }
 
 // Path: pages.signUp
-class _TranslationsPagesSignUpCs implements TranslationsPagesSignUpEn {
-	_TranslationsPagesSignUpCs._(this._root);
+class _Translations$pages$signUp$cs implements Translations$pages$signUp$en {
+	_Translations$pages$signUp$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
 	// Translations
 	@override String get title => 'Vytvořit účet';
 	@override String get subtitle => 'Zaregistrujte se nyní a začněte úžasnou cestu';
-	@override late final _TranslationsPagesSignUpExtraCs extra = _TranslationsPagesSignUpExtraCs._(_root);
+	@override late final _Translations$pages$signUp$extra$cs extra = _Translations$pages$signUp$extra$cs._(_root);
 }
 
 // Path: pages.welcome
-class _TranslationsPagesWelcomeCs implements TranslationsPagesWelcomeEn {
-	_TranslationsPagesWelcomeCs._(this._root);
+class _Translations$pages$welcome$cs implements Translations$pages$welcome$en {
+	_Translations$pages$welcome$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
 	// Translations
 	@override String get title => 'Kdo jste?';
 	@override String get subtitle => 'Vyberte prosím jednu z možností níže.';
-	@override late final _TranslationsPagesWelcomeExtraCs extra = _TranslationsPagesWelcomeExtraCs._(_root);
+	@override late final _Translations$pages$welcome$extra$cs extra = _Translations$pages$welcome$extra$cs._(_root);
 }
 
 // Path: pages.aboutUs
-class _TranslationsPagesAboutUsCs implements TranslationsPagesAboutUsEn {
-	_TranslationsPagesAboutUsCs._(this._root);
+class _Translations$pages$aboutUs$cs implements Translations$pages$aboutUs$en {
+	_Translations$pages$aboutUs$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
@@ -1294,8 +1296,8 @@ class _TranslationsPagesAboutUsCs implements TranslationsPagesAboutUsEn {
 }
 
 // Path: pages.termsAndConditions
-class _TranslationsPagesTermsAndConditionsCs implements TranslationsPagesTermsAndConditionsEn {
-	_TranslationsPagesTermsAndConditionsCs._(this._root);
+class _Translations$pages$termsAndConditions$cs implements Translations$pages$termsAndConditions$en {
+	_Translations$pages$termsAndConditions$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
@@ -1304,8 +1306,8 @@ class _TranslationsPagesTermsAndConditionsCs implements TranslationsPagesTermsAn
 }
 
 // Path: pages.notificationList
-class _TranslationsPagesNotificationListCs implements TranslationsPagesNotificationListEn {
-	_TranslationsPagesNotificationListCs._(this._root);
+class _Translations$pages$notificationList$cs implements Translations$pages$notificationList$en {
+	_Translations$pages$notificationList$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
@@ -1314,31 +1316,31 @@ class _TranslationsPagesNotificationListCs implements TranslationsPagesNotificat
 }
 
 // Path: pages.contactUs
-class _TranslationsPagesContactUsCs implements TranslationsPagesContactUsEn {
-	_TranslationsPagesContactUsCs._(this._root);
+class _Translations$pages$contactUs$cs implements Translations$pages$contactUs$en {
+	_Translations$pages$contactUs$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
 	// Translations
 	@override String get appbarTitle => _root.common.contactUs;
-	@override late final _TranslationsPagesContactUsExtraCs extra = _TranslationsPagesContactUsExtraCs._(_root);
+	@override late final _Translations$pages$contactUs$extra$cs extra = _Translations$pages$contactUs$extra$cs._(_root);
 }
 
 // Path: pages.cancelRenting
-class _TranslationsPagesCancelRentingCs implements TranslationsPagesCancelRentingEn {
-	_TranslationsPagesCancelRentingCs._(this._root);
+class _Translations$pages$cancelRenting$cs implements Translations$pages$cancelRenting$en {
+	_Translations$pages$cancelRenting$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
 	// Translations
 	@override String get appbarTitle => _root.common.cancelRenting;
 	@override String get title => 'Proč ${_root.common.cancelRenting}?';
-	@override late final _TranslationsPagesCancelRentingFormCs form = _TranslationsPagesCancelRentingFormCs._(_root);
+	@override late final _Translations$pages$cancelRenting$form$cs form = _Translations$pages$cancelRenting$form$cs._(_root);
 }
 
 // Path: pages.invoiceDetails
-class _TranslationsPagesInvoiceDetailsCs implements TranslationsPagesInvoiceDetailsEn {
-	_TranslationsPagesInvoiceDetailsCs._(this._root);
+class _Translations$pages$invoiceDetails$cs implements Translations$pages$invoiceDetails$en {
+	_Translations$pages$invoiceDetails$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
@@ -1347,63 +1349,63 @@ class _TranslationsPagesInvoiceDetailsCs implements TranslationsPagesInvoiceDeta
 }
 
 // Path: pages.offlinePayment
-class _TranslationsPagesOfflinePaymentCs implements TranslationsPagesOfflinePaymentEn {
-	_TranslationsPagesOfflinePaymentCs._(this._root);
+class _Translations$pages$offlinePayment$cs implements Translations$pages$offlinePayment$en {
+	_Translations$pages$offlinePayment$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
 	// Translations
 	@override String get appbarTitle => 'Platba offline';
-	@override late final _TranslationsPagesOfflinePaymentFormCs form = _TranslationsPagesOfflinePaymentFormCs._(_root);
-	@override late final _TranslationsPagesOfflinePaymentExtraCs extra = _TranslationsPagesOfflinePaymentExtraCs._(_root);
+	@override late final _Translations$pages$offlinePayment$form$cs form = _Translations$pages$offlinePayment$form$cs._(_root);
+	@override late final _Translations$pages$offlinePayment$extra$cs extra = _Translations$pages$offlinePayment$extra$cs._(_root);
 }
 
 // Path: pages.paymentStatus
-class _TranslationsPagesPaymentStatusCs implements TranslationsPagesPaymentStatusEn {
-	_TranslationsPagesPaymentStatusCs._(this._root);
+class _Translations$pages$paymentStatus$cs implements Translations$pages$paymentStatus$en {
+	_Translations$pages$paymentStatus$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsPagesPaymentStatusSuccessCs success = _TranslationsPagesPaymentStatusSuccessCs._(_root);
-	@override late final _TranslationsPagesPaymentStatusFailCs fail = _TranslationsPagesPaymentStatusFailCs._(_root);
+	@override late final _Translations$pages$paymentStatus$success$cs success = _Translations$pages$paymentStatus$success$cs._(_root);
+	@override late final _Translations$pages$paymentStatus$fail$cs fail = _Translations$pages$paymentStatus$fail$cs._(_root);
 }
 
 // Path: pages.propertyDetails
-class _TranslationsPagesPropertyDetailsCs implements TranslationsPagesPropertyDetailsEn {
-	_TranslationsPagesPropertyDetailsCs._(this._root);
+class _Translations$pages$propertyDetails$cs implements Translations$pages$propertyDetails$en {
+	_Translations$pages$propertyDetails$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsPagesPropertyDetailsExtraCs extra = _TranslationsPagesPropertyDetailsExtraCs._(_root);
+	@override late final _Translations$pages$propertyDetails$extra$cs extra = _Translations$pages$propertyDetails$extra$cs._(_root);
 }
 
 // Path: pages.search
-class _TranslationsPagesSearchCs implements TranslationsPagesSearchEn {
-	_TranslationsPagesSearchCs._(this._root);
+class _Translations$pages$search$cs implements Translations$pages$search$en {
+	_Translations$pages$search$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
 	// Translations
 	@override String get appbarTitle => 'Hledat';
-	@override late final _TranslationsPagesSearchExtraCs extra = _TranslationsPagesSearchExtraCs._(_root);
+	@override late final _Translations$pages$search$extra$cs extra = _Translations$pages$search$extra$cs._(_root);
 }
 
 // Path: pages.subscriptionPlan
-class _TranslationsPagesSubscriptionPlanCs implements TranslationsPagesSubscriptionPlanEn {
-	_TranslationsPagesSubscriptionPlanCs._(this._root);
+class _Translations$pages$subscriptionPlan$cs implements Translations$pages$subscriptionPlan$en {
+	_Translations$pages$subscriptionPlan$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
 	// Translations
 	@override String get appbarTitle => 'Vyberte si svůj plán';
-	@override late final _TranslationsPagesSubscriptionPlanExtraCs extra = _TranslationsPagesSubscriptionPlanExtraCs._(_root);
+	@override late final _Translations$pages$subscriptionPlan$extra$cs extra = _Translations$pages$subscriptionPlan$extra$cs._(_root);
 }
 
 // Path: pages.landlordMaintenanceReport
-class _TranslationsPagesLandlordMaintenanceReportCs implements TranslationsPagesLandlordMaintenanceReportEn {
-	_TranslationsPagesLandlordMaintenanceReportCs._(this._root);
+class _Translations$pages$landlordMaintenanceReport$cs implements Translations$pages$landlordMaintenanceReport$en {
+	_Translations$pages$landlordMaintenanceReport$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
@@ -1419,8 +1421,8 @@ class _TranslationsPagesLandlordMaintenanceReportCs implements TranslationsPages
 }
 
 // Path: enums.propertyStatus
-class _TranslationsEnumsPropertyStatusCs implements TranslationsEnumsPropertyStatusEn {
-	_TranslationsEnumsPropertyStatusCs._(this._root);
+class _Translations$enums$propertyStatus$cs implements Translations$enums$propertyStatus$en {
+	_Translations$enums$propertyStatus$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
@@ -1433,8 +1435,8 @@ class _TranslationsEnumsPropertyStatusCs implements TranslationsEnumsPropertySta
 }
 
 // Path: enums.propertyType
-class _TranslationsEnumsPropertyTypeCs implements TranslationsEnumsPropertyTypeEn {
-	_TranslationsEnumsPropertyTypeCs._(this._root);
+class _Translations$enums$propertyType$cs implements Translations$enums$propertyType$en {
+	_Translations$enums$propertyType$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
@@ -1444,8 +1446,8 @@ class _TranslationsEnumsPropertyTypeCs implements TranslationsEnumsPropertyTypeE
 }
 
 // Path: enums.propertyCategory
-class _TranslationsEnumsPropertyCategoryCs implements TranslationsEnumsPropertyCategoryEn {
-	_TranslationsEnumsPropertyCategoryCs._(this._root);
+class _Translations$enums$propertyCategory$cs implements Translations$enums$propertyCategory$en {
+	_Translations$enums$propertyCategory$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
@@ -1461,8 +1463,8 @@ class _TranslationsEnumsPropertyCategoryCs implements TranslationsEnumsPropertyC
 }
 
 // Path: enums.applicationStatus
-class _TranslationsEnumsApplicationStatusCs implements TranslationsEnumsApplicationStatusEn {
-	_TranslationsEnumsApplicationStatusCs._(this._root);
+class _Translations$enums$applicationStatus$cs implements Translations$enums$applicationStatus$en {
+	_Translations$enums$applicationStatus$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
@@ -1475,8 +1477,8 @@ class _TranslationsEnumsApplicationStatusCs implements TranslationsEnumsApplicat
 }
 
 // Path: enums.myRentStatus
-class _TranslationsEnumsMyRentStatusCs implements TranslationsEnumsMyRentStatusEn {
-	_TranslationsEnumsMyRentStatusCs._(this._root);
+class _Translations$enums$myRentStatus$cs implements Translations$enums$myRentStatus$en {
+	_Translations$enums$myRentStatus$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
@@ -1489,8 +1491,8 @@ class _TranslationsEnumsMyRentStatusCs implements TranslationsEnumsMyRentStatusE
 }
 
 // Path: enums.maintenanceStatus
-class _TranslationsEnumsMaintenanceStatusCs implements TranslationsEnumsMaintenanceStatusEn {
-	_TranslationsEnumsMaintenanceStatusCs._(this._root);
+class _Translations$enums$maintenanceStatus$cs implements Translations$enums$maintenanceStatus$en {
+	_Translations$enums$maintenanceStatus$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
@@ -1502,8 +1504,8 @@ class _TranslationsEnumsMaintenanceStatusCs implements TranslationsEnumsMaintena
 }
 
 // Path: enums.tenantProfileType
-class _TranslationsEnumsTenantProfileTypeCs implements TranslationsEnumsTenantProfileTypeEn {
-	_TranslationsEnumsTenantProfileTypeCs._(this._root);
+class _Translations$enums$tenantProfileType$cs implements Translations$enums$tenantProfileType$en {
+	_Translations$enums$tenantProfileType$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
@@ -1513,8 +1515,8 @@ class _TranslationsEnumsTenantProfileTypeCs implements TranslationsEnumsTenantPr
 }
 
 // Path: enums.tenantType
-class _TranslationsEnumsTenantTypeCs implements TranslationsEnumsTenantTypeEn {
-	_TranslationsEnumsTenantTypeCs._(this._root);
+class _Translations$enums$tenantType$cs implements Translations$enums$tenantType$en {
+	_Translations$enums$tenantType$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
@@ -1525,8 +1527,8 @@ class _TranslationsEnumsTenantTypeCs implements TranslationsEnumsTenantTypeEn {
 }
 
 // Path: enums.paymentStatus
-class _TranslationsEnumsPaymentStatusCs implements TranslationsEnumsPaymentStatusEn {
-	_TranslationsEnumsPaymentStatusCs._(this._root);
+class _Translations$enums$paymentStatus$cs implements Translations$enums$paymentStatus$en {
+	_Translations$enums$paymentStatus$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
@@ -1540,8 +1542,8 @@ class _TranslationsEnumsPaymentStatusCs implements TranslationsEnumsPaymentStatu
 }
 
 // Path: enums.paymentOptions
-class _TranslationsEnumsPaymentOptionsCs implements TranslationsEnumsPaymentOptionsEn {
-	_TranslationsEnumsPaymentOptionsCs._(this._root);
+class _Translations$enums$paymentOptions$cs implements Translations$enums$paymentOptions$en {
+	_Translations$enums$paymentOptions$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
@@ -1551,8 +1553,8 @@ class _TranslationsEnumsPaymentOptionsCs implements TranslationsEnumsPaymentOpti
 }
 
 // Path: enums.paymentType
-class _TranslationsEnumsPaymentTypeCs implements TranslationsEnumsPaymentTypeEn {
-	_TranslationsEnumsPaymentTypeCs._(this._root);
+class _Translations$enums$paymentType$cs implements Translations$enums$paymentType$en {
+	_Translations$enums$paymentType$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
@@ -1563,8 +1565,8 @@ class _TranslationsEnumsPaymentTypeCs implements TranslationsEnumsPaymentTypeEn 
 }
 
 // Path: enums.gender
-class _TranslationsEnumsGenderCs implements TranslationsEnumsGenderEn {
-	_TranslationsEnumsGenderCs._(this._root);
+class _Translations$enums$gender$cs implements Translations$enums$gender$en {
+	_Translations$enums$gender$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
@@ -1575,8 +1577,8 @@ class _TranslationsEnumsGenderCs implements TranslationsEnumsGenderEn {
 }
 
 // Path: enums.ecRelation
-class _TranslationsEnumsEcRelationCs implements TranslationsEnumsEcRelationEn {
-	_TranslationsEnumsEcRelationCs._(this._root);
+class _Translations$enums$ecRelation$cs implements Translations$enums$ecRelation$en {
+	_Translations$enums$ecRelation$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
@@ -1590,8 +1592,8 @@ class _TranslationsEnumsEcRelationCs implements TranslationsEnumsEcRelationEn {
 }
 
 // Path: enums.vehicleType
-class _TranslationsEnumsVehicleTypeCs implements TranslationsEnumsVehicleTypeEn {
-	_TranslationsEnumsVehicleTypeCs._(this._root);
+class _Translations$enums$vehicleType$cs implements Translations$enums$vehicleType$en {
+	_Translations$enums$vehicleType$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
@@ -1602,8 +1604,8 @@ class _TranslationsEnumsVehicleTypeCs implements TranslationsEnumsVehicleTypeEn 
 }
 
 // Path: enums.sortBy
-class _TranslationsEnumsSortByCs implements TranslationsEnumsSortByEn {
-	_TranslationsEnumsSortByCs._(this._root);
+class _Translations$enums$sortBy$cs implements Translations$enums$sortBy$en {
+	_Translations$enums$sortBy$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
@@ -1613,8 +1615,8 @@ class _TranslationsEnumsSortByCs implements TranslationsEnumsSortByEn {
 }
 
 // Path: enums.residentialType
-class _TranslationsEnumsResidentialTypeCs implements TranslationsEnumsResidentialTypeEn {
-	_TranslationsEnumsResidentialTypeCs._(this._root);
+class _Translations$enums$residentialType$cs implements Translations$enums$residentialType$en {
+	_Translations$enums$residentialType$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
@@ -1634,8 +1636,8 @@ class _TranslationsEnumsResidentialTypeCs implements TranslationsEnumsResidentia
 }
 
 // Path: enums.floorRange
-class _TranslationsEnumsFloorRangeCs implements TranslationsEnumsFloorRangeEn {
-	_TranslationsEnumsFloorRangeCs._(this._root);
+class _Translations$enums$floorRange$cs implements Translations$enums$floorRange$en {
+	_Translations$enums$floorRange$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
@@ -1646,8 +1648,8 @@ class _TranslationsEnumsFloorRangeCs implements TranslationsEnumsFloorRangeEn {
 }
 
 // Path: enums.furnishings
-class _TranslationsEnumsFurnishingsCs implements TranslationsEnumsFurnishingsEn {
-	_TranslationsEnumsFurnishingsCs._(this._root);
+class _Translations$enums$furnishings$cs implements Translations$enums$furnishings$en {
+	_Translations$enums$furnishings$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
@@ -1658,8 +1660,8 @@ class _TranslationsEnumsFurnishingsCs implements TranslationsEnumsFurnishingsEn 
 }
 
 // Path: enums.commercialPropertyType
-class _TranslationsEnumsCommercialPropertyTypeCs implements TranslationsEnumsCommercialPropertyTypeEn {
-	_TranslationsEnumsCommercialPropertyTypeCs._(this._root);
+class _Translations$enums$commercialPropertyType$cs implements Translations$enums$commercialPropertyType$en {
+	_Translations$enums$commercialPropertyType$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
@@ -1676,8 +1678,8 @@ class _TranslationsEnumsCommercialPropertyTypeCs implements TranslationsEnumsCom
 }
 
 // Path: enums.landPropertyType
-class _TranslationsEnumsLandPropertyTypeCs implements TranslationsEnumsLandPropertyTypeEn {
-	_TranslationsEnumsLandPropertyTypeCs._(this._root);
+class _Translations$enums$landPropertyType$cs implements Translations$enums$landPropertyType$en {
+	_Translations$enums$landPropertyType$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
@@ -1691,8 +1693,8 @@ class _TranslationsEnumsLandPropertyTypeCs implements TranslationsEnumsLandPrope
 }
 
 // Path: enums.minimumRentalPeriod
-class _TranslationsEnumsMinimumRentalPeriodCs implements TranslationsEnumsMinimumRentalPeriodEn {
-	_TranslationsEnumsMinimumRentalPeriodCs._(this._root);
+class _Translations$enums$minimumRentalPeriod$cs implements Translations$enums$minimumRentalPeriod$en {
+	_Translations$enums$minimumRentalPeriod$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
@@ -1705,8 +1707,8 @@ class _TranslationsEnumsMinimumRentalPeriodCs implements TranslationsEnumsMinimu
 }
 
 // Path: enums.dropdownDateFilter
-class _TranslationsEnumsDropdownDateFilterCs implements TranslationsEnumsDropdownDateFilterEn {
-	_TranslationsEnumsDropdownDateFilterCs._(this._root);
+class _Translations$enums$dropdownDateFilter$cs implements Translations$enums$dropdownDateFilter$en {
+	_Translations$enums$dropdownDateFilter$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
@@ -1719,8 +1721,8 @@ class _TranslationsEnumsDropdownDateFilterCs implements TranslationsEnumsDropdow
 }
 
 // Path: enums.bungalowType
-class _TranslationsEnumsBungalowTypeCs implements TranslationsEnumsBungalowTypeEn {
-	_TranslationsEnumsBungalowTypeCs._(this._root);
+class _Translations$enums$bungalowType$cs implements Translations$enums$bungalowType$en {
+	_Translations$enums$bungalowType$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
@@ -1734,8 +1736,8 @@ class _TranslationsEnumsBungalowTypeCs implements TranslationsEnumsBungalowTypeE
 }
 
 // Path: exceptions.noApplicationFoundHint.subjects
-class _TranslationsExceptionsNoApplicationFoundHintSubjectsCs implements TranslationsExceptionsNoApplicationFoundHintSubjectsEn {
-	_TranslationsExceptionsNoApplicationFoundHintSubjectsCs._(this._root);
+class _Translations$exceptions$noApplicationFoundHint$subjects$cs implements Translations$exceptions$noApplicationFoundHint$subjects$en {
+	_Translations$exceptions$noApplicationFoundHint$subjects$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
@@ -1745,8 +1747,8 @@ class _TranslationsExceptionsNoApplicationFoundHintSubjectsCs implements Transla
 }
 
 // Path: prompt.application.applicationSent
-class _TranslationsPromptApplicationApplicationSentCs implements TranslationsPromptApplicationApplicationSentEn {
-	_TranslationsPromptApplicationApplicationSentCs._(this._root);
+class _Translations$prompt$application$applicationSent$cs implements Translations$prompt$application$applicationSent$en {
+	_Translations$prompt$application$applicationSent$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
@@ -1756,8 +1758,8 @@ class _TranslationsPromptApplicationApplicationSentCs implements TranslationsPro
 }
 
 // Path: prompt.labor.delete
-class _TranslationsPromptLaborDeleteCs implements TranslationsPromptLaborDeleteEn {
-	_TranslationsPromptLaborDeleteCs._(this._root);
+class _Translations$prompt$labor$delete$cs implements Translations$prompt$labor$delete$en {
+	_Translations$prompt$labor$delete$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
@@ -1767,8 +1769,8 @@ class _TranslationsPromptLaborDeleteCs implements TranslationsPromptLaborDeleteE
 }
 
 // Path: prompt.property.delete
-class _TranslationsPromptPropertyDeleteCs implements TranslationsPromptPropertyDeleteEn {
-	_TranslationsPromptPropertyDeleteCs._(this._root);
+class _Translations$prompt$property$delete$cs implements Translations$prompt$property$delete$en {
+	_Translations$prompt$property$delete$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
@@ -1778,8 +1780,8 @@ class _TranslationsPromptPropertyDeleteCs implements TranslationsPromptPropertyD
 }
 
 // Path: prompt.rentInvitation.landlordApprove
-class _TranslationsPromptRentInvitationLandlordApproveCs implements TranslationsPromptRentInvitationLandlordApproveEn {
-	_TranslationsPromptRentInvitationLandlordApproveCs._(this._root);
+class _Translations$prompt$rentInvitation$landlordApprove$cs implements Translations$prompt$rentInvitation$landlordApprove$en {
+	_Translations$prompt$rentInvitation$landlordApprove$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
@@ -1789,8 +1791,8 @@ class _TranslationsPromptRentInvitationLandlordApproveCs implements Translations
 }
 
 // Path: prompt.rentInvitation.tenantAccept
-class _TranslationsPromptRentInvitationTenantAcceptCs implements TranslationsPromptRentInvitationTenantAcceptEn {
-	_TranslationsPromptRentInvitationTenantAcceptCs._(this._root);
+class _Translations$prompt$rentInvitation$tenantAccept$cs implements Translations$prompt$rentInvitation$tenantAccept$en {
+	_Translations$prompt$rentInvitation$tenantAccept$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
@@ -1800,8 +1802,8 @@ class _TranslationsPromptRentInvitationTenantAcceptCs implements TranslationsPro
 }
 
 // Path: form.fullName.errors
-class _TranslationsFormFullNameErrorsCs implements TranslationsFormFullNameErrorsEn {
-	_TranslationsFormFullNameErrorsCs._(this._root);
+class _Translations$form$fullName$errors$cs implements Translations$form$fullName$errors$en {
+	_Translations$form$fullName$errors$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
@@ -1810,8 +1812,8 @@ class _TranslationsFormFullNameErrorsCs implements TranslationsFormFullNameError
 }
 
 // Path: form.email.errors
-class _TranslationsFormEmailErrorsCs implements TranslationsFormEmailErrorsEn {
-	_TranslationsFormEmailErrorsCs._(this._root);
+class _Translations$form$email$errors$cs implements Translations$form$email$errors$en {
+	_Translations$form$email$errors$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
@@ -1821,8 +1823,8 @@ class _TranslationsFormEmailErrorsCs implements TranslationsFormEmailErrorsEn {
 }
 
 // Path: form.password.errors
-class _TranslationsFormPasswordErrorsCs implements TranslationsFormPasswordErrorsEn {
-	_TranslationsFormPasswordErrorsCs._(this._root);
+class _Translations$form$password$errors$cs implements Translations$form$password$errors$en {
+	_Translations$form$password$errors$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
@@ -1832,8 +1834,8 @@ class _TranslationsFormPasswordErrorsCs implements TranslationsFormPasswordError
 }
 
 // Path: form.confirmPassword.errors
-class _TranslationsFormConfirmPasswordErrorsCs implements TranslationsFormConfirmPasswordErrorsEn {
-	_TranslationsFormConfirmPasswordErrorsCs._(this._root);
+class _Translations$form$confirmPassword$errors$cs implements Translations$form$confirmPassword$errors$en {
+	_Translations$form$confirmPassword$errors$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
@@ -1843,8 +1845,8 @@ class _TranslationsFormConfirmPasswordErrorsCs implements TranslationsFormConfir
 }
 
 // Path: form.mobileNumber.errors
-class _TranslationsFormMobileNumberErrorsCs implements TranslationsFormMobileNumberErrorsEn {
-	_TranslationsFormMobileNumberErrorsCs._(this._root);
+class _Translations$form$mobileNumber$errors$cs implements Translations$form$mobileNumber$errors$en {
+	_Translations$form$mobileNumber$errors$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
@@ -1853,8 +1855,8 @@ class _TranslationsFormMobileNumberErrorsCs implements TranslationsFormMobileNum
 }
 
 // Path: form.address1.errors
-class _TranslationsFormAddress1ErrorsCs implements TranslationsFormAddress1ErrorsEn {
-	_TranslationsFormAddress1ErrorsCs._(this._root);
+class _Translations$form$address1$errors$cs implements Translations$form$address1$errors$en {
+	_Translations$form$address1$errors$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
@@ -1863,8 +1865,8 @@ class _TranslationsFormAddress1ErrorsCs implements TranslationsFormAddress1Error
 }
 
 // Path: form.address2.errors
-class _TranslationsFormAddress2ErrorsCs implements TranslationsFormAddress2ErrorsEn {
-	_TranslationsFormAddress2ErrorsCs._(this._root);
+class _Translations$form$address2$errors$cs implements Translations$form$address2$errors$en {
+	_Translations$form$address2$errors$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
@@ -1873,8 +1875,8 @@ class _TranslationsFormAddress2ErrorsCs implements TranslationsFormAddress2Error
 }
 
 // Path: form.postalCode.errors
-class _TranslationsFormPostalCodeErrorsCs implements TranslationsFormPostalCodeErrorsEn {
-	_TranslationsFormPostalCodeErrorsCs._(this._root);
+class _Translations$form$postalCode$errors$cs implements Translations$form$postalCode$errors$en {
+	_Translations$form$postalCode$errors$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
@@ -1883,8 +1885,8 @@ class _TranslationsFormPostalCodeErrorsCs implements TranslationsFormPostalCodeE
 }
 
 // Path: form.city.errors
-class _TranslationsFormCityErrorsCs implements TranslationsFormCityErrorsEn {
-	_TranslationsFormCityErrorsCs._(this._root);
+class _Translations$form$city$errors$cs implements Translations$form$city$errors$en {
+	_Translations$form$city$errors$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
@@ -1893,8 +1895,8 @@ class _TranslationsFormCityErrorsCs implements TranslationsFormCityErrorsEn {
 }
 
 // Path: form.state.errors
-class _TranslationsFormStateErrorsCs implements TranslationsFormStateErrorsEn {
-	_TranslationsFormStateErrorsCs._(this._root);
+class _Translations$form$state$errors$cs implements Translations$form$state$errors$en {
+	_Translations$form$state$errors$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
@@ -1903,8 +1905,8 @@ class _TranslationsFormStateErrorsCs implements TranslationsFormStateErrorsEn {
 }
 
 // Path: form.country.errors
-class _TranslationsFormCountryErrorsCs implements TranslationsFormCountryErrorsEn {
-	_TranslationsFormCountryErrorsCs._(this._root);
+class _Translations$form$country$errors$cs implements Translations$form$country$errors$en {
+	_Translations$form$country$errors$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
@@ -1913,8 +1915,8 @@ class _TranslationsFormCountryErrorsCs implements TranslationsFormCountryErrorsE
 }
 
 // Path: form.otp.errors
-class _TranslationsFormOtpErrorsCs implements TranslationsFormOtpErrorsEn {
-	_TranslationsFormOtpErrorsCs._(this._root);
+class _Translations$form$otp$errors$cs implements Translations$form$otp$errors$en {
+	_Translations$form$otp$errors$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
@@ -1924,8 +1926,8 @@ class _TranslationsFormOtpErrorsCs implements TranslationsFormOtpErrorsEn {
 }
 
 // Path: form.title.errors
-class _TranslationsFormTitleErrorsCs implements TranslationsFormTitleErrorsEn {
-	_TranslationsFormTitleErrorsCs._(this._root);
+class _Translations$form$title$errors$cs implements Translations$form$title$errors$en {
+	_Translations$form$title$errors$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
@@ -1934,8 +1936,8 @@ class _TranslationsFormTitleErrorsCs implements TranslationsFormTitleErrorsEn {
 }
 
 // Path: form.date.errors
-class _TranslationsFormDateErrorsCs implements TranslationsFormDateErrorsEn {
-	_TranslationsFormDateErrorsCs._(this._root);
+class _Translations$form$date$errors$cs implements Translations$form$date$errors$en {
+	_Translations$form$date$errors$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
@@ -1944,8 +1946,8 @@ class _TranslationsFormDateErrorsCs implements TranslationsFormDateErrorsEn {
 }
 
 // Path: form.reason.errors
-class _TranslationsFormReasonErrorsCs implements TranslationsFormReasonErrorsEn {
-	_TranslationsFormReasonErrorsCs._(this._root);
+class _Translations$form$reason$errors$cs implements Translations$form$reason$errors$en {
+	_Translations$form$reason$errors$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
@@ -1954,8 +1956,8 @@ class _TranslationsFormReasonErrorsCs implements TranslationsFormReasonErrorsEn 
 }
 
 // Path: form.withdrawMethod.errors
-class _TranslationsFormWithdrawMethodErrorsCs implements TranslationsFormWithdrawMethodErrorsEn {
-	_TranslationsFormWithdrawMethodErrorsCs._(this._root);
+class _Translations$form$withdrawMethod$errors$cs implements Translations$form$withdrawMethod$errors$en {
+	_Translations$form$withdrawMethod$errors$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
@@ -1964,8 +1966,8 @@ class _TranslationsFormWithdrawMethodErrorsCs implements TranslationsFormWithdra
 }
 
 // Path: form.fileField.errors
-class _TranslationsFormFileFieldErrorsCs implements TranslationsFormFileFieldErrorsEn {
-	_TranslationsFormFileFieldErrorsCs._(this._root);
+class _Translations$form$fileField$errors$cs implements Translations$form$fileField$errors$en {
+	_Translations$form$fileField$errors$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
@@ -1974,8 +1976,8 @@ class _TranslationsFormFileFieldErrorsCs implements TranslationsFormFileFieldErr
 }
 
 // Path: form.note.errors
-class _TranslationsFormNoteErrorsCs implements TranslationsFormNoteErrorsEn {
-	_TranslationsFormNoteErrorsCs._(this._root);
+class _Translations$form$note$errors$cs implements Translations$form$note$errors$en {
+	_Translations$form$note$errors$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
@@ -1984,8 +1986,8 @@ class _TranslationsFormNoteErrorsCs implements TranslationsFormNoteErrorsEn {
 }
 
 // Path: form.gender.errors
-class _TranslationsFormGenderErrorsCs implements TranslationsFormGenderErrorsEn {
-	_TranslationsFormGenderErrorsCs._(this._root);
+class _Translations$form$gender$errors$cs implements Translations$form$gender$errors$en {
+	_Translations$form$gender$errors$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
@@ -1994,8 +1996,8 @@ class _TranslationsFormGenderErrorsCs implements TranslationsFormGenderErrorsEn 
 }
 
 // Path: form.anyField.errors
-class _TranslationsFormAnyFieldErrorsCs implements TranslationsFormAnyFieldErrorsEn {
-	_TranslationsFormAnyFieldErrorsCs._(this._root);
+class _Translations$form$anyField$errors$cs implements Translations$form$anyField$errors$en {
+	_Translations$form$anyField$errors$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
@@ -2005,8 +2007,8 @@ class _TranslationsFormAnyFieldErrorsCs implements TranslationsFormAnyFieldError
 }
 
 // Path: form.anyDropdown.errors
-class _TranslationsFormAnyDropdownErrorsCs implements TranslationsFormAnyDropdownErrorsEn {
-	_TranslationsFormAnyDropdownErrorsCs._(this._root);
+class _Translations$form$anyDropdown$errors$cs implements Translations$form$anyDropdown$errors$en {
+	_Translations$form$anyDropdown$errors$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
@@ -2016,20 +2018,20 @@ class _TranslationsFormAnyDropdownErrorsCs implements TranslationsFormAnyDropdow
 }
 
 // Path: pages.onboard.onboardData
-class _TranslationsPagesOnboardOnboardDataCs implements TranslationsPagesOnboardOnboardDataEn {
-	_TranslationsPagesOnboardOnboardDataCs._(this._root);
+class _Translations$pages$onboard$onboardData$cs implements Translations$pages$onboard$onboardData$en {
+	_Translations$pages$onboard$onboardData$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsPagesOnboardOnboardDataData1Cs data1 = _TranslationsPagesOnboardOnboardDataData1Cs._(_root);
-	@override late final _TranslationsPagesOnboardOnboardDataData2Cs data2 = _TranslationsPagesOnboardOnboardDataData2Cs._(_root);
-	@override late final _TranslationsPagesOnboardOnboardDataData3Cs data3 = _TranslationsPagesOnboardOnboardDataData3Cs._(_root);
+	@override late final _Translations$pages$onboard$onboardData$data1$cs data1 = _Translations$pages$onboard$onboardData$data1$cs._(_root);
+	@override late final _Translations$pages$onboard$onboardData$data2$cs data2 = _Translations$pages$onboard$onboardData$data2$cs._(_root);
+	@override late final _Translations$pages$onboard$onboardData$data3$cs data3 = _Translations$pages$onboard$onboardData$data3$cs._(_root);
 }
 
 // Path: pages.signIn.extra
-class _TranslationsPagesSignInExtraCs implements TranslationsPagesSignInExtraEn {
-	_TranslationsPagesSignInExtraCs._(this._root);
+class _Translations$pages$signIn$extra$cs implements Translations$pages$signIn$extra$en {
+	_Translations$pages$signIn$extra$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
@@ -2043,28 +2045,28 @@ class _TranslationsPagesSignInExtraCs implements TranslationsPagesSignInExtraEn 
 }
 
 // Path: pages.otpVerification.extra
-class _TranslationsPagesOtpVerificationExtraCs implements TranslationsPagesOtpVerificationExtraEn {
-	_TranslationsPagesOtpVerificationExtraCs._(this._root);
+class _Translations$pages$otpVerification$extra$cs implements Translations$pages$otpVerification$extra$en {
+	_Translations$pages$otpVerification$extra$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsPagesOtpVerificationExtraCodeResendCs codeResend = _TranslationsPagesOtpVerificationExtraCodeResendCs._(_root);
+	@override late final _Translations$pages$otpVerification$extra$codeResend$cs codeResend = _Translations$pages$otpVerification$extra$codeResend$cs._(_root);
 }
 
 // Path: pages.resetPassword.extra
-class _TranslationsPagesResetPasswordExtraCs implements TranslationsPagesResetPasswordExtraEn {
-	_TranslationsPagesResetPasswordExtraCs._(this._root);
+class _Translations$pages$resetPassword$extra$cs implements Translations$pages$resetPassword$extra$en {
+	_Translations$pages$resetPassword$extra$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsPagesResetPasswordExtraDialogCs dialog = _TranslationsPagesResetPasswordExtraDialogCs._(_root);
+	@override late final _Translations$pages$resetPassword$extra$dialog$cs dialog = _Translations$pages$resetPassword$extra$dialog$cs._(_root);
 }
 
 // Path: pages.signUp.extra
-class _TranslationsPagesSignUpExtraCs implements TranslationsPagesSignUpExtraEn {
-	_TranslationsPagesSignUpExtraCs._(this._root);
+class _Translations$pages$signUp$extra$cs implements Translations$pages$signUp$extra$en {
+	_Translations$pages$signUp$extra$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
@@ -2076,8 +2078,8 @@ class _TranslationsPagesSignUpExtraCs implements TranslationsPagesSignUpExtraEn 
 }
 
 // Path: pages.welcome.extra
-class _TranslationsPagesWelcomeExtraCs implements TranslationsPagesWelcomeExtraEn {
-	_TranslationsPagesWelcomeExtraCs._(this._root);
+class _Translations$pages$welcome$extra$cs implements Translations$pages$welcome$extra$en {
+	_Translations$pages$welcome$extra$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
@@ -2087,8 +2089,8 @@ class _TranslationsPagesWelcomeExtraCs implements TranslationsPagesWelcomeExtraE
 }
 
 // Path: pages.contactUs.extra
-class _TranslationsPagesContactUsExtraCs implements TranslationsPagesContactUsExtraEn {
-	_TranslationsPagesContactUsExtraCs._(this._root);
+class _Translations$pages$contactUs$extra$cs implements Translations$pages$contactUs$extra$en {
+	_Translations$pages$contactUs$extra$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
@@ -2097,28 +2099,28 @@ class _TranslationsPagesContactUsExtraCs implements TranslationsPagesContactUsEx
 }
 
 // Path: pages.cancelRenting.form
-class _TranslationsPagesCancelRentingFormCs implements TranslationsPagesCancelRentingFormEn {
-	_TranslationsPagesCancelRentingFormCs._(this._root);
+class _Translations$pages$cancelRenting$form$cs implements Translations$pages$cancelRenting$form$en {
+	_Translations$pages$cancelRenting$form$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsPagesCancelRentingFormReasonCs reason = _TranslationsPagesCancelRentingFormReasonCs._(_root);
+	@override late final _Translations$pages$cancelRenting$form$reason$cs reason = _Translations$pages$cancelRenting$form$reason$cs._(_root);
 }
 
 // Path: pages.offlinePayment.form
-class _TranslationsPagesOfflinePaymentFormCs implements TranslationsPagesOfflinePaymentFormEn {
-	_TranslationsPagesOfflinePaymentFormCs._(this._root);
+class _Translations$pages$offlinePayment$form$cs implements Translations$pages$offlinePayment$form$en {
+	_Translations$pages$offlinePayment$form$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsPagesOfflinePaymentFormPaymentNoteCs paymentNote = _TranslationsPagesOfflinePaymentFormPaymentNoteCs._(_root);
+	@override late final _Translations$pages$offlinePayment$form$paymentNote$cs paymentNote = _Translations$pages$offlinePayment$form$paymentNote$cs._(_root);
 }
 
 // Path: pages.offlinePayment.extra
-class _TranslationsPagesOfflinePaymentExtraCs implements TranslationsPagesOfflinePaymentExtraEn {
-	_TranslationsPagesOfflinePaymentExtraCs._(this._root);
+class _Translations$pages$offlinePayment$extra$cs implements Translations$pages$offlinePayment$extra$en {
+	_Translations$pages$offlinePayment$extra$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
@@ -2142,8 +2144,8 @@ class _TranslationsPagesOfflinePaymentExtraCs implements TranslationsPagesOfflin
 }
 
 // Path: pages.paymentStatus.success
-class _TranslationsPagesPaymentStatusSuccessCs implements TranslationsPagesPaymentStatusSuccessEn {
-	_TranslationsPagesPaymentStatusSuccessCs._(this._root);
+class _Translations$pages$paymentStatus$success$cs implements Translations$pages$paymentStatus$success$en {
+	_Translations$pages$paymentStatus$success$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
@@ -2154,8 +2156,8 @@ class _TranslationsPagesPaymentStatusSuccessCs implements TranslationsPagesPayme
 }
 
 // Path: pages.paymentStatus.fail
-class _TranslationsPagesPaymentStatusFailCs implements TranslationsPagesPaymentStatusFailEn {
-	_TranslationsPagesPaymentStatusFailCs._(this._root);
+class _Translations$pages$paymentStatus$fail$cs implements Translations$pages$paymentStatus$fail$en {
+	_Translations$pages$paymentStatus$fail$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
@@ -2166,8 +2168,8 @@ class _TranslationsPagesPaymentStatusFailCs implements TranslationsPagesPaymentS
 }
 
 // Path: pages.propertyDetails.extra
-class _TranslationsPagesPropertyDetailsExtraCs implements TranslationsPagesPropertyDetailsExtraEn {
-	_TranslationsPagesPropertyDetailsExtraCs._(this._root);
+class _Translations$pages$propertyDetails$extra$cs implements Translations$pages$propertyDetails$extra$en {
+	_Translations$pages$propertyDetails$extra$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
@@ -2190,8 +2192,8 @@ class _TranslationsPagesPropertyDetailsExtraCs implements TranslationsPagesPrope
 }
 
 // Path: pages.search.extra
-class _TranslationsPagesSearchExtraCs implements TranslationsPagesSearchExtraEn {
-	_TranslationsPagesSearchExtraCs._(this._root);
+class _Translations$pages$search$extra$cs implements Translations$pages$search$extra$en {
+	_Translations$pages$search$extra$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
@@ -2201,8 +2203,8 @@ class _TranslationsPagesSearchExtraCs implements TranslationsPagesSearchExtraEn 
 }
 
 // Path: pages.subscriptionPlan.extra
-class _TranslationsPagesSubscriptionPlanExtraCs implements TranslationsPagesSubscriptionPlanExtraEn {
-	_TranslationsPagesSubscriptionPlanExtraCs._(this._root);
+class _Translations$pages$subscriptionPlan$extra$cs implements Translations$pages$subscriptionPlan$extra$en {
+	_Translations$pages$subscriptionPlan$extra$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
@@ -2211,8 +2213,8 @@ class _TranslationsPagesSubscriptionPlanExtraCs implements TranslationsPagesSubs
 }
 
 // Path: pages.onboard.onboardData.data1
-class _TranslationsPagesOnboardOnboardDataData1Cs implements TranslationsPagesOnboardOnboardDataData1En {
-	_TranslationsPagesOnboardOnboardDataData1Cs._(this._root);
+class _Translations$pages$onboard$onboardData$data1$cs implements Translations$pages$onboard$onboardData$data1$en {
+	_Translations$pages$onboard$onboardData$data1$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
@@ -2222,8 +2224,8 @@ class _TranslationsPagesOnboardOnboardDataData1Cs implements TranslationsPagesOn
 }
 
 // Path: pages.onboard.onboardData.data2
-class _TranslationsPagesOnboardOnboardDataData2Cs implements TranslationsPagesOnboardOnboardDataData2En {
-	_TranslationsPagesOnboardOnboardDataData2Cs._(this._root);
+class _Translations$pages$onboard$onboardData$data2$cs implements Translations$pages$onboard$onboardData$data2$en {
+	_Translations$pages$onboard$onboardData$data2$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
@@ -2233,8 +2235,8 @@ class _TranslationsPagesOnboardOnboardDataData2Cs implements TranslationsPagesOn
 }
 
 // Path: pages.onboard.onboardData.data3
-class _TranslationsPagesOnboardOnboardDataData3Cs implements TranslationsPagesOnboardOnboardDataData3En {
-	_TranslationsPagesOnboardOnboardDataData3Cs._(this._root);
+class _Translations$pages$onboard$onboardData$data3$cs implements Translations$pages$onboard$onboardData$data3$en {
+	_Translations$pages$onboard$onboardData$data3$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
@@ -2244,8 +2246,8 @@ class _TranslationsPagesOnboardOnboardDataData3Cs implements TranslationsPagesOn
 }
 
 // Path: pages.otpVerification.extra.codeResend
-class _TranslationsPagesOtpVerificationExtraCodeResendCs implements TranslationsPagesOtpVerificationExtraCodeResendEn {
-	_TranslationsPagesOtpVerificationExtraCodeResendCs._(this._root);
+class _Translations$pages$otpVerification$extra$codeResend$cs implements Translations$pages$otpVerification$extra$codeResend$en {
+	_Translations$pages$otpVerification$extra$codeResend$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
@@ -2259,8 +2261,8 @@ class _TranslationsPagesOtpVerificationExtraCodeResendCs implements Translations
 }
 
 // Path: pages.resetPassword.extra.dialog
-class _TranslationsPagesResetPasswordExtraDialogCs implements TranslationsPagesResetPasswordExtraDialogEn {
-	_TranslationsPagesResetPasswordExtraDialogCs._(this._root);
+class _Translations$pages$resetPassword$extra$dialog$cs implements Translations$pages$resetPassword$extra$dialog$en {
+	_Translations$pages$resetPassword$extra$dialog$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
@@ -2270,19 +2272,19 @@ class _TranslationsPagesResetPasswordExtraDialogCs implements TranslationsPagesR
 }
 
 // Path: pages.cancelRenting.form.reason
-class _TranslationsPagesCancelRentingFormReasonCs implements TranslationsPagesCancelRentingFormReasonEn {
-	_TranslationsPagesCancelRentingFormReasonCs._(this._root);
+class _Translations$pages$cancelRenting$form$reason$cs implements Translations$pages$cancelRenting$form$reason$en {
+	_Translations$pages$cancelRenting$form$reason$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
 	// Translations
 	@override String get hint => 'Napište důvod';
-	@override late final _TranslationsPagesCancelRentingFormReasonErrorsCs errors = _TranslationsPagesCancelRentingFormReasonErrorsCs._(_root);
+	@override late final _Translations$pages$cancelRenting$form$reason$errors$cs errors = _Translations$pages$cancelRenting$form$reason$errors$cs._(_root);
 }
 
 // Path: pages.offlinePayment.form.paymentNote
-class _TranslationsPagesOfflinePaymentFormPaymentNoteCs implements TranslationsPagesOfflinePaymentFormPaymentNoteEn {
-	_TranslationsPagesOfflinePaymentFormPaymentNoteCs._(this._root);
+class _Translations$pages$offlinePayment$form$paymentNote$cs implements Translations$pages$offlinePayment$form$paymentNote$en {
+	_Translations$pages$offlinePayment$form$paymentNote$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
@@ -2292,8 +2294,8 @@ class _TranslationsPagesOfflinePaymentFormPaymentNoteCs implements TranslationsP
 }
 
 // Path: pages.cancelRenting.form.reason.errors
-class _TranslationsPagesCancelRentingFormReasonErrorsCs implements TranslationsPagesCancelRentingFormReasonErrorsEn {
-	_TranslationsPagesCancelRentingFormReasonErrorsCs._(this._root);
+class _Translations$pages$cancelRenting$form$reason$errors$cs implements Translations$pages$cancelRenting$form$reason$errors$en {
+	_Translations$pages$cancelRenting$form$reason$errors$cs._(this._root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
@@ -2301,806 +2303,740 @@ class _TranslationsPagesCancelRentingFormReasonErrorsCs implements TranslationsP
 	@override String get required => 'Prosím zadejte důvod zrušení nájmu';
 }
 
-/// Flat map(s) containing all translations.
+/// The flat map containing all translations for locale <cs>.
 /// Only for edge cases! For simple maps, use the map function of this library.
+///
+/// The Dart AOT compiler has issues with very large switch statements,
+/// so the map is split into smaller functions (512 entries each).
 extension on TranslationsCs {
 	dynamic _flatMapFunction(String path) {
-		switch (path) {
-			case 'common.profile': return 'Profil';
-			case 'common.language': return 'Jazyk';
-			case 'common.subscriptionPlan': return 'Předplatné';
-			case 'common.contactUs': return 'Kontaktujte nás';
-			case 'common.termsAndConditions': return 'Podmínky a ujednání';
-			case 'common.aboutUs': return 'O nás';
-			case 'common.logout': return 'Odhlásit se';
-			case 'common.editProfile': return 'Upravit profil';
-			case 'common.fullName': return 'Celé jméno';
-			case 'common.email': return 'E-mail';
-			case 'common.mobileNumber': return 'Mobilní číslo';
-			case 'common.address': return 'Adresa';
-			case 'common.postalCode': return 'PSČ';
-			case 'common.city': return 'Město';
-			case 'common.country': return 'Země';
-			case 'common.state': return 'Kraj/Stát';
-			case 'common.password': return 'Heslo';
-			case 'common.forgotPassword': return 'Zapomenuté heslo';
-			case 'common.tenant': return 'Nájemce';
-			case 'common.landlord': return 'Pronajímatel';
-			case 'common.cancelRenting': return 'Zrušit pronájem';
-			case 'common.startDate': return 'Datum zahájení';
-			case 'common.endDate': return 'Datum ukončení';
-			case 'common.fromDate': return 'Od data';
-			case 'common.toDate': return 'Do data';
-			case 'common.online': return 'Online';
-			case 'common.bankList': return 'Seznam bank';
-			case 'common.withdrawMethod': return 'Způsob výběru';
-			case 'common.uploadPaymentReceipt': return 'Nahrát doklad o platbě';
-			case 'common.offlinePaymentNote': return ({required InlineSpanBuilder note, required InlineSpanBuilder duraion}) => TextSpan(children: [
-				const TextSpan(text: 'Poznámka: '),
-				note('Platba vyžaduje ruční schválení administrátorem do'),
-				const TextSpan(text: ' '),
-				duraion('24~48 hodin.'),
-			]);
-			case 'common.reviews': return 'Recenze';
-			case 'common.description': return 'Popis';
-			case 'common.about': return 'O aplikaci';
-			case 'common.propertyTypes': return 'Typy nemovitostí';
-			case 'common.features': return 'Vlastnosti';
-			case 'common.floorPlans': return 'Půdorysy';
-			case 'common.buildingDetails': return 'Detaily budovy';
-			case 'common.buildingName': return 'Název budovy';
-			case 'common.propertyAddress': return 'Adresa nemovitosti';
-			case 'common.completionYear': return 'Rok dokončení';
-			case 'common.lotNumber': return 'Číslo parcely';
-			case 'common.residentialType': return 'Typ bydlení';
-			case 'common.furnishings': return 'Vybavení';
-			case 'common.floorRange': return 'Rozsah pater';
-			case 'common.bedrooms': return 'Ložnice';
-			case 'common.bathrooms': return 'Koupelny';
-			case 'common.propertySize': return 'Velikost nemovitosti';
-			case 'common.rentalPeriod': return 'Doba pronájmu';
-			case 'common.securityDeposit': return 'Kauce/Jistota';
-			case 'common.utilityBill': return 'Poplatky za služby';
-			case 'common.facilities': return 'Vybavení (budovy)';
-			case 'common.amenities': return 'Vybavení (okolí)';
-			case 'common.expiringReason': return 'Důvod vypršení';
-			case 'common.tenantDetails': return 'Detaily nájemce';
-			case 'common.typeOfTenant': return 'Typ nájemce';
-			case 'common.tenantName': return 'Jméno nájemce';
-			case 'common.nidPassport': return 'Občanský průkaz/Pas';
-			case 'common.nidPassportId': return 'ID ${_root.common.nidPassport}';
-			case 'common.tenantId': return 'ID nájemce';
-			case 'common.dateOfBirth': return 'Datum narození';
-			case 'common.gender': return 'Pohlaví';
-			case 'common.nominee': return 'Zástupce/Osoba';
-			case 'common.name': return 'Jméno';
-			case 'common.optional': return 'Volitelné';
-			case 'common.nomineeName': return '${_root.common.nominee} ${_root.common.name}';
-			case 'common.nomineeEmail': return 'E-mail ${_root.common.nominee}';
-			case 'common.nomineeMobile.short': return 'Mob. č. ${_root.common.nominee}';
-			case 'common.nomineeMobile.full': return '${_root.common.nominee} ${_root.common.mobileNumber}';
-			case 'common.emergencyContact': return 'Nouzový kontakt';
-			case 'common.relation': return 'Vztah';
-			case 'common.relationWith': return '${_root.common.relation} s';
-			case 'common.relationWithYou': return '${_root.common.relationWith} Vámi';
-			case 'common.company': return 'Společnost';
-			case 'common.companyName': return '${_root.common.company} ${_root.common.name}';
-			case 'common.companySSMNo': return 'Číslo IČO ${_root.common.company}';
-			case 'common.workplace': return 'Pracoviště';
-			case 'common.officePhoneNo': return 'Telefonní číslo do kanceláře';
-			case 'common.officeMobileNo': return 'Kancelářské ${_root.common.mobileNumber}';
-			case 'common.vehicle': return 'Vozidlo';
-			case 'common.vehiclesInfo.plain': return 'Informace o vozidlech';
-			case 'common.vehiclesInfo.optional': return 'Informace o vozidlech (${_root.common.optional})';
-			case 'common.vehiclesType': return 'Typ ${_root.common.vehicle}';
-			case 'common.vehicleRegistrationNo.normal': return 'Registrační číslo vozidla';
-			case 'common.vehicleRegistrationNo.short': return 'Registrační číslo';
-			case 'common.vehicleRegistrationNo.alt': return 'SPZ';
-			case 'common.vehicleBrand': return 'Značka ${_root.common.vehicle}';
-			case 'common.rentProperty': return 'Pronajmout nemovitost';
-			case 'common.propertyDetails': return 'Detaily nemovitosti';
-			case 'common.propertyId': return 'ID nemovitosti';
-			case 'common.propertyType': return 'Typ nemovitosti';
-			case 'common.propertyName': return 'Název nemovitosti';
-			case 'common.paymentDetails': return 'Detaily platby';
-			case 'common.monthlyRent': return 'Měsíční nájem';
-			case 'common.thisMonthPayment': return 'Platba za tento měsíc';
-			case 'common.totalPaidRent': return 'Celkem zaplacené nájemné';
-			case 'common.dueRent': return 'Nájemné k úhradě';
-			case 'common.rentStartDate': return 'Zahájení pronájmu ${_root.common.startDate}';
-			case 'common.rentEndDate': return 'Ukončení pronájmu ${_root.common.endDate}';
-			case 'common.status': return 'Stav';
-			case 'common.rentAgreementPdf': return 'PDF nájemní smlouvy';
-			case 'common.noFile': return 'Žádný soubor';
-			case 'common.tenantImageOp': return 'Obrázek nájemce ${_root.common.optional}';
-			case 'common.addNewVechicle': return 'Přidat nové vozidlo';
-			case 'common.uploadNidPassport': return 'Nahrát OP/Pas';
-			case 'common.nidPassportUploadNote': return 'Budou přijaty pouze soubory typu obrázek. Limit velikosti souboru je do 2.5 MB.';
-			case 'common.search': return 'Hledat';
-			case 'common.sortBy': return 'Seřadit podle';
-			case 'common.subscription': return 'Předplatné';
-			case 'common.downloading': return 'Stahování...';
-			case 'common.downloadSuccess': return 'Soubor byl úspěšně stažen!';
-			case 'common.addPropertyBannerTitle': return 'Chcete pronajmout svou nemovitost?';
-			case 'common.application': return 'Žádost';
-			case 'common.tenantHasPaidDeposit': return 'Nájemce zaplatil kauci.';
-			case 'common.askProcessingRentApplication': return 'Jste si jisti, že chcete zpracovat tuto žádost o pronájem nemovitosti?';
-			case 'common.dateAndTime': return 'Datum a čas';
-			case 'common.applicationDetails': return 'Detaily žádosti';
-			case 'common.depositStatus': return 'Stav kauce';
-			case 'common.uploadRentAgreement': return 'Nahrát nájemní smlouvu';
-			case 'common.uploadFilePDF': return 'Nahrát soubor (PDF)';
-			case 'common.askSelectRentAgreement': return 'Prosím vyberte soubor s dokumentem smlouvy.';
-			case 'common.landlordRentAgreementPDF': return 'PDF nájemní smlouvy pronajímatele';
-			case 'common.tenantRentAgreementPDF': return 'PDF nájemní smlouvy nájemce';
-			case 'common.landlordApplicationApproveNote': return ({required InlineSpanBuilder note}) => TextSpan(children: [
-				const TextSpan(text: 'Poznámka: '),
-				note('Schvalte žádost pouze poté, co nájemce provede platbu kauce.'),
-			]);
-			case 'common.reasonOfRejection': return 'Důvod zamítnutí';
-			case 'common.youveRejectedThisApplication': return 'Tuto žádost jste zamítli';
-			case 'common.landlordDetails': return 'Detaily pronajímatele';
-			case 'common.landlordName': return 'Jméno pronajímatele';
-			case 'common.downloadRentAgreement': return 'Stáhnout nájemní smlouvu';
-			case 'common.acceptTermsConditions': return ({required InlineSpanBuilder toc}) => TextSpan(children: [
-				const TextSpan(text: 'Přijmout '),
-				toc('Podmínky a ujednání'),
-			]);
-			case 'common.tenantAgreementSignNote1': return ({required InlineSpanBuilder note}) => TextSpan(children: [
-				const TextSpan(text: 'Poznámka: '),
-				note('Prosím stáhněte a přečtěte si smlouvu. Podepsanou smlouvu zašlete pronajímateli přes WhatsApp nebo e-mailem.'),
-			]);
-			case 'common.tenantAgreementSignNote2': return ({required InlineSpanBuilder note}) => TextSpan(children: [
-				const TextSpan(text: 'Poznámka: '),
-				note('Pronajímatel schválí žádost, když nájemce zaplatí kauci, poplatky za služby a zálohu na nájem na jeden měsíc.'),
-			]);
-			case 'common.completeRentAgreementPdf': return ({required InlineSpanBuilder complete}) => TextSpan(children: [
-				const TextSpan(text: 'Nájemní smlouva (PDF) '),
-				complete('Kompletní smlouva'),
-			]);
-			case 'common.tenantApplicationDepositNote': return ({required InlineSpanBuilder note}) => TextSpan(children: [
-				const TextSpan(text: 'Poznámka : '),
-				note('Pronajímatel schválí žádost, když nájemce zaplatí kauci, poplatky za služby a zálohu na nájem na jeden měsíc.'),
-			]);
-			case 'common.whatsapp': return 'Whatsapp';
-			case 'common.applicationList': return 'Seznam žádostí';
-			case 'common.viewDetails': return 'Zobrazit detaily';
-			case 'common.searchHint': return '${_root.common.search}...';
-			case 'common.home': return 'Domů';
-			case 'common.dashboard': return 'Přehled';
-			case 'common.tenants': return 'Nájemci';
-			case 'common.maintenance': return 'Údržba';
-			case 'common.maintenanceList': return 'Seznam údržby';
-			case 'common.maintenanceReport': return 'Zpráva o údržbě';
-			case 'common.labor': return 'Práce';
-			case 'common.applications': return 'Žádosti';
-			case 'common.rentInvitation': return 'Pozvánka k pronájmu';
-			case 'common.payment': return 'Platba';
-			case 'common.rentPayment': return 'Platba nájmu';
-			case 'common.depositUtilityPayment': return 'Platba kauce a služeb';
-			case 'common.refundRequest': return 'Žádost o vrácení peněz';
-			case 'common.withdrawRequest': return 'Žádost o výběr';
-			case 'common.myProperty': return 'Moje nemovitost';
-			case 'common.myRent': return 'Můj pronájem';
-			case 'common.wishlist': return 'Seznam přání';
-			case 'common.properties': return 'Nemovitosti';
-			case 'common.allProperties': return 'Všechny nemovitosti';
-			case 'common.totalPropery': return 'Celkem nemovitostí';
-			case 'common.occupied': return 'Obsazeno';
-			case 'common.vacant': return 'Volné';
-			case 'common.accounting': return 'Účetnictví';
-			case 'common.totalIncome': return 'Celkový příjem';
-			case 'common.totalExpense': return 'Celkové výdaje';
-			case 'common.currentBalance': return 'Aktuální zůstatek';
-			case 'common.totalWithdrawal': return 'Celkem (výběry)';
-			case 'common.totalProperties': return 'Celkem nemovitostí';
-			case 'common.totalTenant': return 'Celkem nájemců';
-			case 'common.totalRentPaid': return 'Celkem zaplacené nájemné';
-			case 'common.totalRentDue': return 'Celkem dlužné nájemné';
-			case 'common.totalApplication': return 'Celkem žádostí';
-			case 'common.pendingApplication': return 'Čekající žádost';
-			case 'common.processingApplication': return 'Zpracovávaná žádost';
-			case 'common.approveApplication': return 'Schválená žádost';
-			case 'common.rejectApplication': return 'Zamítnutá žádost';
-			case 'common.maintenanceCost': return 'Náklady na údržbu';
-			case 'common.transactionSummary': return 'Shrnutí transakcí';
-			case 'common.maintenanceRequest': return 'Žádost o údržbu';
-			case 'common.notifications': return 'Oznámení';
-			case 'common.myProperties': return 'Moje nemovitosti';
-			case 'common.recommendationProperties': return 'Doporučené nemovitosti';
-			case 'common.laborList': return 'Seznam pracovníků';
-			case 'common.addLabor': return 'Přidat pracovníka';
-			case 'common.laborDetails': return 'Detaily pracovníka';
-			case 'common.laborSalary': return 'Mzda pracovníka';
-			case 'common.editLabor': return 'Upravit pracovníka';
-			case 'common.addNewLabor': return 'Přidat nového pracovníka';
-			case 'common.enterAmount': return 'Zadejte částku';
-			case 'common.maintenanceDetails': return 'Detaily údržby';
-			case 'common.laborName': return 'Jméno pracovníka';
-			case 'common.comment': return 'Komentář';
-			case 'common.image': return 'Obrázek';
-			case 'common.complete': return 'Dokončit';
-			case 'common.details': return 'Detaily';
-			case 'common.title': return 'Název';
-			case 'common.date': return 'Datum';
-			case 'common.reason': return 'Důvod';
-			case 'common.edit': return 'Upravit';
-			case 'common.property': return 'Nemovitost';
-			case 'common.completeYourProfile': return 'Dokončete svůj profil';
-			case 'common.profileImage': return 'Obrázek profilu';
-			case 'common.imagePickHint': return 'Pouze obrázky JPEG a PNG s maximální velikostí 120x120 pixelů.';
-			case 'common.invoiceId': return 'ID faktury';
-			case 'common.depositAmount': return 'Částka kauce';
-			case 'common.landlordPhone': return 'Telefon pronajímatele';
-			case 'common.rentalAdvance': return 'Nájemné (záloha)';
-			case 'common.totalAmount': return 'Celková částka';
-			case 'common.rentAmount': return 'Částka nájemného';
-			case 'common.adminCharge': return 'Administrativní poplatek';
-			case 'common.editAccount': return 'Upravit účet';
-			case 'common.addNewAccount': return 'Přidat nový účet';
-			case 'common.transactionId': return 'ID transakce';
-			case 'common.transactionType': return 'Typ transakce';
-			case 'common.requestDate': return 'Datum žádosti';
-			case 'common.amount': return 'Částka';
-			case 'common.fee': return 'Poplatek';
-			case 'common.paymentStatus': return 'Stav platby';
-			case 'common.generatedTime': return 'Vygenerováno v čase';
-			case 'common.systemGeneratedReportHint': return ({required InlineSpan appName}) => TextSpan(children: [
-				const TextSpan(text: 'Toto je systémově generovaná zpráva pro '),
-				appName,
-			]);
-			case 'common.withdrawHistory': return 'Historie výběrů';
-			case 'common.history': return 'Historie';
-			case 'common.withdrawAmount': return 'Částka výběru';
-			case 'common.availableBalance': return 'Dostupný zůstatek';
-			case 'common.withdrawCharge': return 'Poplatek za výběr';
-			case 'common.paymentMethod': return 'Způsob platby';
-			case 'common.requestSendSuccess': return 'Žádost byla úspěšně odeslána!';
-			case 'common.paymentReceiptSubmitSuccess': return 'Doklad o platbě byl úspěšně odeslán.';
-			case 'common.refundReason': return 'Důvod vrácení peněz';
-			case 'common.note': return 'Poznámka';
-			case 'common.refundReceiveSuccess': return 'Vrácení peněz bylo úspěšně přijato.';
-			case 'common.downloadPaymentReceipt': return 'Stáhnout doklad o platbě';
-			case 'common.invoice': return 'Faktura';
-			case 'common.selectPropertyToSeeInvoice': return 'Vyberte nemovitost pro zobrazení čísla faktury...';
-			case 'common.bankAccName': return 'Jméno majitele bankovního účtu';
-			case 'common.bankName': return 'Název banky';
-			case 'common.bankAccNum': return 'Číslo bankovního účtu';
-			case 'common.thankYou': return 'Děkujeme!';
-			case 'common.basicInfo': return 'Základní informace';
-			case 'common.descriptionPricing': return 'Popis a ceny';
-			case 'common.contact': return 'Kontakt';
-			case 'common.photos': return 'Fotografie';
-			case 'common.successfullySubmitted': return 'Úspěšně odesláno!';
-			case 'common.editProperty': return 'Upravit nemovitost';
-			case 'common.addNewProperty': return 'Přidat novou nemovitost';
-			case 'common.propertyManageRequestSuccess': return 'Váš inzerát byl odeslán ke kontrole.';
-			case 'common.postAnotherProperty': return 'Zveřejnit další nemovitost';
-			case 'common.browseYourProperty': return 'Procházet své nemovitosti';
-			case 'common.stepIndicator': return ({required InlineSpan step, required InlineSpan totalSteps}) => TextSpan(children: [
-				const TextSpan(text: 'Krok '),
-				step,
-				const TextSpan(text: ' z '),
-				totalSteps,
-			]);
-			case 'common.whatWouldYouLikeToPost': return 'Co chcete zveřejnit?';
-			case 'common.category': return 'Kategorie';
-			case 'common.invalidCategory': return 'Neplatná kategorie';
-			case 'common.unitNumber': return 'Číslo jednotky';
-			case 'common.sqft': return 'čt. stop';
-			case 'common.propertySizeMustBeGreaterThan0': return 'Velikost nemovitosti musí být větší než nula';
-			case 'common.whatAreTheFacility': return 'Jaké jsou možnosti vybavení (budovy)?';
-			case 'common.whatAreTheAmenity': return 'Jaké jsou možnosti vybavení (okolí)?';
-			case 'common.parkingLot': return 'Parkovací místo';
-			case 'common.houseType': return 'Typ domu';
-			case 'common.value': return 'Hodnota';
-			case 'common.unitLotSize': return 'Velikost jednotky / parcely';
-			case 'common.landSize': return 'Velikost pozemku';
-			case 'common.acres': return 'akr(y)';
-			case 'common.roomSize': return 'Velikost pokoje';
-			case 'common.askTenantPreference': return 'Jaké jsou preference nájemce?';
-			case 'common.couple': return 'Pár';
-			case 'common.describeTheProperty': return ({required String propertyType}) => 'Popište ${propertyType}';
-			case 'common.adTitle': return 'Název inzerátu';
-			case 'common.minimumRentalPeriod': return 'Minimální doba pronájmu';
-			case 'common.whatsappNumber': return 'Číslo ${_root.common.whatsapp}';
-			case 'common.hideOrDisplayEmail': return 'Skrýt nebo zobrazit e-mailovou adresu';
-			case 'common.thankYouForPostingProperty': return ({required String appName}) => 'Děkujeme za inzerování na ${appName}!';
-			case 'common.propertyList': return 'Seznam nemovitostí';
-			case 'common.newInviteRent': return 'Nová pozvánka k pronájmu';
-			case 'common.rentAgreement': return 'Nájemní smlouva';
-			case 'common.rentDetails': return 'Detaily pronájmu';
-			case 'common.landlordRentInvitationPendingNote': return ({required InlineSpanBuilder note}) => TextSpan(children: [
-				const TextSpan(text: 'Poznámka: '),
-				note('Prosím počkejte, než nájemce přijme pozvánku.'),
-			]);
-			case 'common.rent': return 'Nájem';
-			case 'common.editTenant': return 'Upravit nájemce';
-			case 'common.addNewTenant': return 'Přidat nového nájemce';
-			case 'common.shareInstallLink': return 'Sdílet odkaz pro instalaci';
-			case 'common.tenantList': return 'Seznam nájemců';
-			case 'common.editMaintenanceRequest': return 'Upravit žádost o údržbu';
-			case 'common.addNewMaintenance': return 'Přidat novou údržbu';
-			case 'common.landlordId': return 'ID pronajímatele';
-			case 'common.tenantAgrementUnderReviewNote': return ({required InlineSpanBuilder note}) => TextSpan(children: [
-				const TextSpan(text: 'Poznámka '),
-				note('Vaše smlouva je v procesu kontroly. Prosím počkejte, než pronajímatel schválí váš pronájem.'),
-			]);
-			case 'common.editReview': return 'Upravit recenzi';
-			case 'common.writeAReview': return 'Napsat recenzi';
-			case 'common.selectRating': return 'Vybrat hodnocení';
-			case 'common.enterYourOpinion': return 'Zadejte svůj názor';
-			case 'common.askToEnterReviewMsg': return 'Prosím zadejte text recenze';
-			case 'common.pressBackAgainToExit': return 'Stiskněte znovu zpět pro ukončení.';
-			case 'common.selectPaymentMethod': return 'Vyberte způsob platby';
-			case 'common.filter': return 'Filtr';
-			case 'common.perMonth': return '/1 měsíc';
-			case 'common.searchHintWithAppName': return ({required String appName}) => 'Hledat cokoli v ${appName}...';
-			case 'common.propertyInfo': return 'Informace o nemovitosti';
-			case 'common.units': return 'Jednotky';
-			case 'common.depositPeriod': return 'Doba kauce';
-			case 'common.facilitiesList': return 'Seznam vybavení (budovy)';
-			case 'common.facility': return 'Vybavení (budovy)';
-			case 'common.amenity': return 'Vybavení (okolí)';
-			case 'common.amenitiesList': return 'Seznam vybavení (okolí)';
-			case 'common.addNewFacility': return 'Přidat nové vybavení (budovy)';
-			case 'common.editFacility': return 'Upravit vybavení (budovy)';
-			case 'common.facilityName': return 'Název vybavení (budovy)';
-			case 'common.amenityName': return 'Název vybavení (okolí)';
-			case 'common.addNewAmenity': return 'Přidat nové vybavení (okolí)';
-			case 'common.editAmenity': return 'Upravit vybavení (okolí)';
-			case 'common.family': return 'Rodina';
-			case 'common.lateFee': return 'Poplatek z prodlení';
-			case 'common.lateFeeAfterDays': return '${_root.common.lateFee} po (dnech)';
-			case 'common.propertyPricing': return ({required String propertyType}) => 'Cena ${propertyType}';
-			case 'common.thankYouSoMuchYouHaveJustPublishedYourProperty': return 'Mockrát děkujeme, právě jste zveřejnili svou nemovitost';
-			case 'common.titleAndDescription': return 'Název a popis';
-			case 'common.rentPricing': return 'Cena nájmu';
-			case 'common.step': return 'Krok';
-			case 'common.of': return 'Z';
-			case 'common.pricing': return 'Ceny';
-			case 'common.sameRentForAllUnit': return 'Stejné nájemné pro všechny jednotky';
-			case 'common.unit': return 'jednotka';
-			case 'common.pleaseSelectAnUnitFirst': return 'Prosím vyberte nejprve jednotku.';
-			case 'common.saleAmount': return 'Částka prodeje';
-			case 'common.selectCategory': return 'Vyberte kategorii';
-			case 'common.pleaseSelectACategory': return 'Prosím vyberte kategorii';
-			case 'common.pleaseEnterAdTitle': return 'Prosím zadejte název inzerátu';
-			case 'common.addCoverPhoto': return 'Přidat úvodní fotografii';
-			case 'common.findAProperty': return 'Najít nemovitost';
-			case 'common.categories': return 'Kategorie';
-			case 'common.recmmendedProperties': return 'Doporučené nemovitosti';
-			case 'common.recentSearch': return 'Poslední hledání';
-			case 'common.pleaseEnterYourAccountNumber': return 'Prosím zadejte číslo svého účtu.';
-			case 'common.pleaseSelectALanguageToContinue': return 'Prosím vyberte jazyk pro pokračování.';
-			case 'common.subscribe': return 'Předplatit';
-			case 'common.noFacilitiesFound': return 'Nebylo nalezeno žádné vybavení!';
-			case 'common.invalidLaborDetailsPleaseTryAgain': return 'Neplatné detaily pracovníka, zkuste to prosím znovu';
-			case 'common.maintenanceWork': return 'Údržbové práce';
-			case 'common.selectLabor': return 'Vybrat pracovníka';
-			case 'common.enterMaintenanceCost': return 'Zadejte náklady na údržbu';
-			case 'common.pleaseEnterMaintenanceCost': return 'Prosím zadejte náklady na údržbu';
-			case 'common.writeComment': return 'Napsat komentář';
-			case 'common.maintenancePending': return 'Čekající údržba';
-			case 'common.yourEarnings': return 'Vaše výdělky';
-			case 'common.totalPaid': return 'Celkem zaplaceno';
-			case 'common.linkANewBankAccount': return 'Připojit nový bankovní účet';
-			case 'common.payoutRequest': return 'Žádost o výplatu';
-			case 'exceptions.somethingWentWrong': return 'Něco se pokazilo, zkuste to prosím znovu';
-			case 'exceptions.noNidPassport': return 'Nebyl poskytnut žádný obrázek OP/Pasu.';
-			case 'exceptions.noRentPropertyFound': return 'Nebyla nalezena žádná pronajímaná nemovitost pro tohoto nájemce.';
-			case 'exceptions.noPropertyFoundWithKeyWord': return 'Nebyla nalezena žádná nemovitost!\nZkuste prosím jiné klíčové slovo';
-			case 'exceptions.noSubscriptionFoundRefreshPage': return 'Nebylo nalezeno žádné předplatné!\nProsím obnovte stránku a zkuste to znovu.';
-			case 'exceptions.invalidApiDataRefreshPage': return ({required String dataType}) => 'Neplatné informace ${dataType}! Prosím obnovte stránku a zkuste to znovu.';
-			case 'exceptions.invalidDownloadUrl': return 'Neplatná URL pro stažení!';
-			case 'exceptions.failedToSaveFile': return ({required String error}) => 'Nepodařilo se uložit soubor! ${error}';
-			case 'exceptions.errorOpeningFile': return ({required String error}) => 'Chyba při otevírání souboru! ${error}';
-			case 'exceptions.noVehicleInfoProvided': return 'Nebyly poskytnuty žádné informace o vozidle.';
-			case 'exceptions.yourApplicationRejected': return 'Vaše žádost byla zamítnuta';
-			case 'exceptions.noApplicationFoundHint.template': return ({required String subject}) => 'Nebyla nalezena žádná žádost!\n${subject} se zde zobrazí, až bude k dispozici.';
-			case 'exceptions.noApplicationFoundHint.subjects.tenant': return 'Vaše žádost';
-			case 'exceptions.noApplicationFoundHint.subjects.landlord': return 'Žádost nájemce';
-			case 'exceptions.noPropertyFoundHint.landlordHome': return 'Nebyla nalezena žádná nemovitost!\nZkuste prosím přidat nemovitost, abyste ji zde viděli.';
-			case 'exceptions.noPropertyFoundHint.tenantRecommended': return 'Nebyly nalezeny žádné doporučené nemovitosti\nZkuste to prosím později.';
-			case 'exceptions.noPropertyFoundHint.tenantAllProperty': return 'Nemovitosti nejsou k dispozici\nZkuste to prosím později.';
-			case 'exceptions.noImageProvided': return 'Nebyl poskytnut žádný obrázek';
-			case 'exceptions.noStatusMaintenantFound.landlord': return ({required Object status}) => 'Nebyla nalezena žádná údržba se stavem ${status}.';
-			case 'exceptions.noStatusMaintenantFound.tenant': return 'Nebyla nalezena žádná údržba! Zde můžete vidět žádosti o údržbu, které vytvoříte.';
-			case 'exceptions.noDepositFound': return 'Nebyly nalezeny žádné kauce!\nZde se zobrazí kauce, až budou k dispozici';
-			case 'exceptions.noRentPaymentFound': return 'Nebyly nalezeny žádné platby nájemného!\nZde se zobrazí platby nájemného, až budou k dispozici';
-			case 'exceptions.transactionSummaryApiException': return 'Nepodařilo se získat shrnutí transakcí.';
-			case 'exceptions.noWithdrawRequestFound': return 'Nebyla nalezena žádná žádost!\nZkuste prosím vytvořit žádost o výběr, abyste ji zde viděli.';
-			case 'exceptions.withdrawRequestNotApproved': return 'Tato žádost o výběr nebyla schválena!.';
-			case 'exceptions.nonZeroError': return 'Prosím zadejte platnou částku větší než nula.';
-			case 'exceptions.minAmountError': return ({required String minValue}) => 'Částka musí být alespoň ${minValue}.';
-			case 'exceptions.maxAmountError': return ({required String maxValue}) => 'Částka nesmí přesáhnout ${maxValue}.';
-			case 'exceptions.selectPaymentMethodHint': return 'Prosím vyberte nejprve způsob platby.';
-			case 'exceptions.noStatusRefundReqFound.landlord': return ({required Object status}) => 'Nebyla nalezena žádná žádost o vrácení peněz se stavem ${status}!\nZde uvidíte žádosti o vrácení peněz, až budou k dispozici.';
-			case 'exceptions.noStatusRefundReqFound.tenant': return 'Nebyla nalezena žádná žádost o vrácení peněz!\nZde můžete vytvořit žádost o vrácení peněz, abyste ji zde viděli.';
-			case 'exceptions.refundRequestHint.inTenantList': return 'Nájemce schválí vrácení peněz, až dostane peníze zpět';
-			case 'exceptions.refundRequestHint.tenantReqSuccess': return 'Žádost o vrácení peněz zkontrolujeme a schválíme do 24 hodin.';
-			case 'exceptions.oneToTenRequiredField': return ({required String value}) => 'Prosím vyberte počet ${value}';
-			case 'exceptions.invalidDateRange': return 'Neplatný rozsah dat.';
-			case 'exceptions.valueMustBeGreaterThanZero': return ({required String value}) => '${value} musí být větší než nula.';
-			case 'exceptions.editProperty.rentalChange': return 'Nemovitost k pronájmu se mění. Změna musí být platná (účinná) pouze pro platbu nájmu v příštím měsíci.';
-			case 'exceptions.editProperty.deleteOnRent': return 'Vaše nemovitost je již pronajata nájemci. Nelze ji smazat, dokud nejprve neodstraníte nájemce';
-			case 'exceptions.editProperty.alreayRented': return 'Tato nemovitost je již pronajata. Zkuste to prosím později.\nNebo můžete kontaktovat pronajímatele pro více informací.';
-			case 'exceptions.rentInvitation.landlordNoRentInvitation': return 'Nebyly nalezeny žádné pozvánky k pronájmu!\nZkuste prosím vytvořit pozvánku k pronájmu, abyste ji zde viděli.';
-			case 'exceptions.rentInvitation.tenantNoRentInvitation': return 'Nebyly nalezeny žádné pozvánky k pronájmu!\nZde se zobrazí pozvánky k pronájmu, až budou k dispozici.';
-			case 'exceptions.notenantFoundList': return 'Žádní nájemci!\nZkuste prosím přidat nájemce, abyste ho zde viděli.';
-			case 'exceptions.noFeaturesProvided': return 'Nebyly poskytnuty žádné vlastnosti.';
-			case 'exceptions.noNotificationFound': return 'Nejsou k dispozici žádná oznámení.\nZde uvidíte svá oznámení, až budou k dispozici.';
-			case 'exceptions.noFacilitiesFound': return 'Nebylo nalezeno žádné vybavení (budovy).';
-			case 'exceptions.noAmenitiesFound': return 'Nebylo nalezeno žádné vybavení (okolí)!';
-			case 'exceptions.noLaborFound': return 'Nebyl nalezen žádný pracovník\nZkuste to prosím později.';
-			case 'exceptions.areYouSureYouWantToRemoveThisUnit': return 'Jste si jisti, že chcete odebrat tuto jednotku?';
-			case 'prompt.logout.title': return _root.common.logout;
-			case 'prompt.logout.message': return 'Jste si jisti, že se chcete odhlásit?';
-			case 'prompt.application.rejectTitle': return 'Proč tuto žádost zamítáte?';
-			case 'prompt.application.applicationSent.successfully': return 'Žádost byla úspěšně odeslána!';
-			case 'prompt.application.applicationSent.sucessDescription': return 'Tuto žádost můžete vidět ve svém seznamu žádostí';
-			case 'prompt.labor.delete.title': return 'Smazat pracovníka?';
-			case 'prompt.labor.delete.description': return 'Jste si jisti, že chcete smazat tohoto pracovníka?';
-			case 'prompt.maintenanceRequest.rejectTitle': return 'Proč je tato žádost zamítána?';
-			case 'prompt.maintenanceRequest.processTitle': return 'Jste si jisti, že zpracováváte tuto žádost o údržbu?';
-			case 'prompt.maintenanceRequest.completeTitle': return 'Práce dokončena?';
-			case 'prompt.withdrawMethod.deleteTitle': return 'Smazat způsob výběru?';
-			case 'prompt.withdrawMethod.deleteDescription': return 'Jste si jisti, že chcete smazat tento způsob výběru?';
-			case 'prompt.unsavedChanges.title': return 'Jste si jisti, že se chcete vrátit?';
-			case 'prompt.unsavedChanges.message': return 'Změněná pole nebudou uložena!';
-			case 'prompt.property.delete.title': return 'Smazat nemovitost?';
-			case 'prompt.property.delete.message': return 'Jste si jisti, že chcete smazat tuto nemovitost?';
-			case 'prompt.rentInvitation.landlordApprove.title': return 'Jste si jisti, že chcete schválit tento pronájem?';
-			case 'prompt.rentInvitation.landlordApprove.description': return 'Ujistěte se, že jste zkontrolovali smlouvu podepsanou nájemcem.';
-			case 'prompt.rentInvitation.tenantAccept.title': return 'Jste si jisti, že chcete přijmout tuto pozvánku?';
-			case 'prompt.rentInvitation.tenantAccept.description': return 'Ujistěte se, že jste si stáhli soubor pdf se smlouvou!';
-			case 'prompt.sessionExpired.title': return 'Relace vypršela';
-			case 'prompt.sessionExpired.message': return 'Vaše relace vypršela. Prosím přihlaste se znovu';
-			case 'prompt.sessionExpired.action': return 'Přihlásit se';
-			case 'prompt.noInternet.title': return 'Žádné připojení k internetu';
-			case 'prompt.noInternet.message': return 'Prosím zkontrolujte své Wi-Fi nebo mobilní připojení a zkuste to znovu';
-			case 'prompt.noInternet.action': return 'Zkusit znovu';
-			case 'prompt.permissionHandler.title': return 'Vyžadováno povolení!';
-			case 'prompt.permissionHandler.message': return 'Musíte udělit povolení v nastavení aplikace. Chcete nyní otevřít nastavení?';
-			case 'prompt.imagePicker.title': return 'Vyberte možnost';
-			case 'prompt.imagePicker.gallery': return 'Galerie';
-			case 'prompt.imagePicker.camera': return 'Fotoaparát';
-			case 'prompt.verificationDialog.title': return 'Ověřte svůj e-mail';
-			case 'prompt.verificationDialog.message': return 'Odeslali jsme ověřovací kód na e-mail';
-			case 'prompt.verificationDialog.messageWithEmail': return ({required String? email}) => '${_root.prompt.verificationDialog.message} na ${email}';
-			case 'prompt.notification.clearTitle': return 'Vymazat oznámení?';
-			case 'prompt.notification.clearMessage': return 'Jste si jisti, že chcete vymazat všechna oznámení?';
-			case 'prompt.genericDeletePrompt.title': return ({required String item}) => 'Chcete smazat tuto položku ${item}';
-			case 'prompt.subscriptionModal.title': return 'Předplatné vypršelo!';
-			case 'prompt.subscriptionModal.message': return 'Prosím předplaťte si pro pokračování.';
-			case 'form.fullName.label': return _root.common.fullName;
-			case 'form.fullName.hint': return 'Zadejte ${_root.common.fullName}';
-			case 'form.fullName.errors.required': return 'Prosím zadejte své ${_root.common.fullName}';
-			case 'form.email.label': return _root.common.email;
-			case 'form.email.hint': return 'Zadejte svůj ${_root.common.email}';
-			case 'form.email.errors.required': return 'Prosím zadejte svou ${_root.common.email} adresu';
-			case 'form.email.errors.invalid': return '⦸ Neplatný e-mail, zkuste to prosím znovu';
-			case 'form.password.label': return _root.common.password;
-			case 'form.password.hint': return '* * * * * * * *';
-			case 'form.password.errors.required': return 'Prosím zadejte své ${_root.common.password}';
-			case 'form.password.errors.minLength': return ({required Object count}) => 'Heslo musí mít alespoň ${count} znaků!';
-			case 'form.confirmPassword.label': return 'Potvrdit ${_root.common.password}';
-			case 'form.confirmPassword.hint': return '* * * * * * * *';
-			case 'form.confirmPassword.errors.required': return 'Prosím zadejte své ${_root.common.password}';
-			case 'form.confirmPassword.errors.notMatched': return 'Potvrzovací heslo se neshoduje!';
-			case 'form.mobileNumber.label': return _root.common.mobileNumber;
-			case 'form.mobileNumber.hint': return '(+60) 555-0123';
-			case 'form.mobileNumber.errors.required': return 'Prosím zadejte své ${_root.common.mobileNumber}';
-			case 'form.address1.label': return 'Adresa 1';
-			case 'form.address1.hint': return 'Číslo domu a název ulice';
-			case 'form.address1.errors.required': return 'Prosím zadejte svou ${_root.form.address1.label}';
-			case 'form.address2.label': return 'Adresa 2';
-			case 'form.address2.hint': return 'Byt, apartmán, jednotka, atd.';
-			case 'form.address2.errors.required': return 'Prosím zadejte svou ${_root.form.address2.label}';
-			case 'form.postalCode.label': return _root.common.postalCode;
-			case 'form.postalCode.hint': return 'Zadejte ${_root.common.postalCode}';
-			case 'form.postalCode.errors.required': return 'Prosím zadejte své ${_root.common.postalCode}';
-			case 'form.city.label': return _root.common.city;
-			case 'form.city.hint': return 'Zadejte název ${_root.common.city}.';
-			case 'form.city.errors.required': return 'Prosím zadejte název svého ${_root.common.city}.';
-			case 'form.state.label': return _root.common.state;
-			case 'form.state.hint': return 'Zadejte název ${_root.common.state}.';
-			case 'form.state.errors.required': return 'Prosím zadejte název svého ${_root.common.state}.';
-			case 'form.country.label': return _root.common.country;
-			case 'form.country.hint': return 'Vyberte ${_root.common.country}.';
-			case 'form.country.errors.required': return 'Prosím vyberte svou ${_root.common.country}';
-			case 'form.otp.errors.required': return 'Prosím zadejte ověřovací kód (OTP).';
-			case 'form.otp.errors.invalid': return 'Prosím zadejte správný ověřovací kód (OTP).';
-			case 'form.title.label': return 'Název';
-			case 'form.title.hint': return 'Zadejte název';
-			case 'form.title.errors.required': return 'Prosím zadejte název';
-			case 'form.date.label': return ({required String label}) => '${label}';
-			case 'form.date.hint': return ({required String label}) => 'Vyberte ${_root.form.date.label(label: label)}';
-			case 'form.date.errors.required': return ({required String label}) => 'Prosím vyberte ${_root.form.date.label(label: label)}';
-			case 'form.reason.label': return 'Důvod';
-			case 'form.reason.hint': return 'Zadejte důvod';
-			case 'form.reason.errors.required': return 'Prosím zadejte důvod';
-			case 'form.withdrawMethod.label': return _root.common.withdrawMethod;
-			case 'form.withdrawMethod.hint': return 'Vyberte ${_root.common.withdrawMethod}';
-			case 'form.withdrawMethod.errors.required': return 'Prosím vyberte ${_root.common.withdrawMethod}';
-			case 'form.fileField.label': return ({required String label}) => '${label}';
-			case 'form.fileField.hint': return ({required String label}) => 'Nahrát ${label}';
-			case 'form.fileField.errors.required': return ({required String label}) => 'Prosím vyberte ${label}';
-			case 'form.note.label': return ({required String note}) => '${note}';
-			case 'form.note.hint': return ({required String note}) => 'Zadejte ${_root.form.note.label(note: note)}';
-			case 'form.note.errors.required': return ({required String note}) => 'Prosím zadejte ${_root.form.note.label(note: note)}';
-			case 'form.gender.label': return _root.common.gender;
-			case 'form.gender.hint': return 'Vyberte ${_root.common.gender}';
-			case 'form.gender.errors.required': return 'Prosím vyberte ${_root.common.gender}';
-			case 'form.anyField.label': return ({required String label}) => '${label}';
-			case 'form.anyField.hint': return ({required String label}) => 'Zadejte ${_root.form.anyField.label(label: label)}';
-			case 'form.anyField.errors.required': return ({required String label}) => 'Prosím zadejte ${_root.form.anyField.label(label: label)}';
-			case 'form.anyField.errors.invalid': return ({required String label}) => 'Prosím zadejte platné ${_root.form.anyField.label(label: label)}';
-			case 'form.anyDropdown.label': return ({required String label}) => '${label}';
-			case 'form.anyDropdown.hint': return ({required String label}) => 'Vyberte ${_root.form.anyDropdown.label(label: label)}';
-			case 'form.anyDropdown.errors.required': return ({required String label}) => 'Prosím vyberte ${_root.form.anyDropdown.label(label: label)}';
-			case 'form.anyDropdown.errors.invalid': return ({required String label}) => 'Prosím vyberte platné ${_root.form.anyDropdown.label(label: label)}';
-			case 'action.next': return 'Další';
-			case 'action.getStarted': return 'Začít';
-			case 'action.skip': return 'Přeskočit';
-			case 'action.select': return 'Vybrat';
-			case 'action.save': return 'Uložit';
-			case 'action.signIn': return 'Přihlásit se';
-			case 'action.signUp': return 'Zaregistrovat se';
-			case 'action.kContinue': return 'Pokračovat';
-			case 'action.clearAll': return 'Vymazat vše';
-			case 'action.cancelRenting': return _root.common.cancelRenting;
-			case 'action.send': return 'Odeslat';
-			case 'action.pay': return 'Zaplatit';
-			case 'action.remove': return 'Odebrat';
-			case 'action.goBack': return 'Zpět';
-			case 'action.buyNow': return 'Koupit nyní';
-			case 'action.no': return 'Ne';
-			case 'action.open': return 'Otevřít';
-			case 'action.addProperty': return 'Přidat nemovitost';
-			case 'action.process': return 'Zpracovat';
-			case 'action.approve': return 'Schválit';
-			case 'action.reject': return 'Zamítnout';
-			case 'action.viewRent': return 'Zobrazit pronájem';
-			case 'action.openNavigationMenu': return 'Otevřít navigační menu';
-			case 'action.seeAll': return 'Zobrazit vše';
-			case 'action.update': return 'Aktualizovat';
-			case 'action.printTransaction': return 'Vytisknout transakci';
-			case 'action.payoutRequest': return 'Žádost o výplatu';
-			case 'action.addNew': return '+ Přidat nové';
-			case 'action.sendRequest': return 'Odeslat žádost';
-			case 'action.print': return 'Tisk';
-			case 'action.requestForRefund': return 'Žádost o vrácení peněz';
-			case 'action.previous': return 'Předchozí';
-			case 'action.delete': return 'Smazat';
-			case 'action.applyProperty': return 'Požádat o nemovitost';
-			case 'action.viewApplication': return 'Zobrazit žádost';
-			case 'action.inviteTenant': return 'Pozvat nájemce';
-			case 'action.inviteRent': return 'Pozvat k pronájmu';
-			case 'action.cancel': return 'Zrušit';
-			case 'action.accept': return 'Přijmout';
-			case 'action.submit': return 'Odeslat';
-			case 'action.yes': return 'Ano';
-			case 'action.okay': return 'Dobře';
-			case 'action.confirm': return 'Potvrdit';
-			case 'action.apply': return 'Použít';
-			case 'action.reset': return 'Resetovat';
-			case 'action.retry': return 'Zkusit znovu';
-			case 'action.viewAll': return 'Zobrazit vše';
-			case 'action.addMore': return 'Přidat další';
-			case 'action.done': return 'Hotovo';
-			case 'pages.language.appbarTitle': return '${_root.action.select} ${_root.common.language}';
-			case 'pages.onboard.onboardData.data1.title': return 'Najděte svou nemovitost';
-			case 'pages.onboard.onboardData.data1.description': return 'Zjednodušili jsme nalezení místa, které vyhovuje vašemu životu — ať už jde o pokoj, byt nebo dům.';
-			case 'pages.onboard.onboardData.data2.title': return 'Byt ve městě';
-			case 'pages.onboard.onboardData.data2.description': return 'Šetříme váš čas tím, že vás rychle spojíme s perfektní nemovitostí, než bude pryč, abyste si mohli užít svůj nový domov, nebo zdarma zveřejněte svou vlastní.';
-			case 'pages.onboard.onboardData.data3.title': return 'Váš dům pohody';
-			case 'pages.onboard.onboardData.data3.description': return 'Pokud hledáte místo k bydlení, podívejte se na naše domy k pronájmu. Máme širokou nabídku domů, ze kterých si můžete vybrat po celé zemi.';
-			case 'pages.signIn.title': return 'Vítejte zpět';
-			case 'pages.signIn.subtitle': return 'Přihlaste se nyní a začněte úžasnou cestu.';
-			case 'pages.signIn.extra.rememberMe': return 'Zapamatovat si mě';
-			case 'pages.signIn.extra.signUpNavigator': return ({required InlineSpanBuilder getStarted}) => TextSpan(children: [
-				const TextSpan(text: 'Nemáte účet? '),
-				getStarted(_root.action.getStarted),
-			]);
-			case 'pages.signIn.extra.forgotPassword': return '${_root.common.forgotPassword}?';
-			case 'pages.forgotPassword.title': return 'Zapomenuté heslo';
-			case 'pages.forgotPassword.subtitle': return 'Zadejte svou e-mailovou adresu pro obnovení hesla.';
-			case 'pages.otpVerification.title': return 'Ověření';
-			case 'pages.otpVerification.subtitle': return ({required String email}) => '6místný PIN byl odeslán na vaši e-mailovou adresu. ${email}';
-			case 'pages.otpVerification.extra.codeResend.codeSendIn': return ({required Object minutes, required Object seconds}) => 'Kód odeslán za ${minutes}:${seconds}';
-			case 'pages.otpVerification.extra.codeResend.resendCode': return ({required InlineSpanBuilder resendCode}) => TextSpan(children: [
-				const TextSpan(text: ' '),
-				resendCode('Znovu odeslat kód'),
-				const TextSpan(text: ' '),
-			]);
-			case 'pages.resetPassword.title': return 'Obnovit heslo';
-			case 'pages.resetPassword.subtitle': return 'Obnovte své heslo pro zotavení a přihlášení do vašeho účtu';
-			case 'pages.resetPassword.extra.dialog.title': return 'Úspěšně změněno!';
-			case 'pages.resetPassword.extra.dialog.subtitle': return 'Přihlaste se svým novým heslem.\n Přesměrování na Přihlášení...';
-			case 'pages.signUp.title': return 'Vytvořit účet';
-			case 'pages.signUp.subtitle': return 'Zaregistrujte se nyní a začněte úžasnou cestu';
-			case 'pages.signUp.extra.signInNavigator': return ({required InlineSpanBuilder signIn}) => TextSpan(children: [
-				const TextSpan(text: 'Máte účet? '),
-				signIn(_root.action.signIn),
-			]);
-			case 'pages.welcome.title': return 'Kdo jste?';
-			case 'pages.welcome.subtitle': return 'Vyberte prosím jednu z možností níže.';
-			case 'pages.welcome.extra.landlordTag': return 'Spravovat své vlastní nemovitosti';
-			case 'pages.welcome.extra.tenantTag': return 'Přihlásit se ke svému nájemnímu účtu';
-			case 'pages.aboutUs.appbarTitle': return _root.common.aboutUs;
-			case 'pages.termsAndConditions.appbarTitle': return _root.common.termsAndConditions;
-			case 'pages.notificationList.appbarTitle': return 'Oznámení';
-			case 'pages.contactUs.appbarTitle': return _root.common.contactUs;
-			case 'pages.contactUs.extra.messageHint': return 'Zpráva...';
-			case 'pages.cancelRenting.appbarTitle': return _root.common.cancelRenting;
-			case 'pages.cancelRenting.title': return 'Proč ${_root.common.cancelRenting}?';
-			case 'pages.cancelRenting.form.reason.hint': return 'Napište důvod';
-			case 'pages.cancelRenting.form.reason.errors.required': return 'Prosím zadejte důvod zrušení nájmu';
-			case 'pages.invoiceDetails.appbarTitle': return _root.common.viewDetails;
-			case 'pages.offlinePayment.appbarTitle': return 'Platba offline';
-			case 'pages.offlinePayment.form.paymentNote.label': return 'Poznámka k platbě (${_root.common.optional})';
-			case 'pages.offlinePayment.form.paymentNote.hint': return 'Zadejte nějaký text...';
-			case 'pages.offlinePayment.extra.payAmount': return ({required InlineSpan amount}) => TextSpan(children: [
-				const TextSpan(text: 'Částka k úhradě: '),
-				amount,
-			]);
-			case 'pages.offlinePayment.extra.accountHolderName': return 'Jméno majitele účtu';
-			case 'pages.offlinePayment.extra.accountNumber': return 'Číslo účtu';
-			case 'pages.offlinePayment.extra.swiftCode': return 'SWIFT kód';
-			case 'pages.offlinePayment.extra.branch': return 'Pobočka';
-			case 'pages.offlinePayment.extra.fileTypeHint': return ({required InlineSpanBuilder fileType, required InlineSpanBuilder fileSize}) => TextSpan(children: [
-				const TextSpan(text: 'Vyberte pouze soubory ve formátu '),
-				fileType('JPG, PNG,PDF'),
-				const TextSpan(text: ' nebo '),
-				fileType('DOC'),
-				const TextSpan(text: '. Velikost souboru '),
-				fileSize('2000 KB'),
-			]);
-			case 'pages.paymentStatus.success.actionButton': return 'Zobrazit fakturu';
-			case 'pages.paymentStatus.success.title': return _root.common.thankYou;
-			case 'pages.paymentStatus.success.description': return 'Platbu zkontrolujeme a schválíme do 24 hodin.';
-			case 'pages.paymentStatus.fail.actionButton': return 'Zkusit znovu';
-			case 'pages.paymentStatus.fail.title': return 'Jejda! Platba selhala';
-			case 'pages.paymentStatus.fail.description': return 'Vaše transakce selhala kvůli technické chybě.';
-			case 'pages.propertyDetails.extra.landlord': return ({required InlineSpan landlordName}) => TextSpan(children: [
-				TextSpan(text: '${_root.common.landlord}: '),
-				landlordName,
-			]);
-			case 'pages.propertyDetails.extra.ratingReviews': return ({required InlineSpan rating, required InlineSpanBuilder reviews}) => TextSpan(children: [
-				rating,
-				const TextSpan(text: ' '),
-				reviews(_root.common.reviews),
-			]);
-			case 'pages.propertyDetails.extra.features': return ({required InlineSpanBuilder fa}) => TextSpan(children: [
-				const TextSpan(text: 'Vlastnosti '),
-				fa('(Vybavení & Příslušenství)'),
-			]);
-			case 'pages.propertyDetails.extra.selectRentalPeriod': return 'Vyberte dobu pronájmu';
-			case 'pages.propertyDetails.extra.writeAReview': return '+ Napsat recenzi';
-			case 'pages.search.appbarTitle': return 'Hledat';
-			case 'pages.search.extra.hint': return 'Hledat pozemky, byty, pokoje...';
-			case 'pages.search.extra.noRecentSearch': return 'Nemáte žádné nedávné vyhledávání.';
-			case 'pages.subscriptionPlan.appbarTitle': return 'Vyberte si svůj plán';
-			case 'pages.subscriptionPlan.extra.subscriptionPaymentSuccess': return 'Platba předplatného proběhla úspěšně.\nNyní můžete přistupovat k předplaceným funkcím.';
-			case 'pages.landlordMaintenanceReport.totalMaintenanceCost': return ({required InlineSpan amount}) => TextSpan(children: [
-				const TextSpan(text: 'Celkové náklady na údržbu: '),
-				amount,
-			]);
-			case 'pages.landlordMaintenanceReport.maintenancePending': return '${_root.common.maintenance} ${_root.enums.maintenanceStatus.pending}';
-			case 'pages.landlordMaintenanceReport.maintenanceProcessing': return '${_root.common.maintenance} ${_root.enums.maintenanceStatus.processing}';
-			case 'pages.landlordMaintenanceReport.maintenanceCompleted': return '${_root.common.maintenance} ${_root.enums.maintenanceStatus.completed}';
-			case 'pages.landlordMaintenanceReport.maintenanceRejected': return '${_root.common.maintenance} ${_root.enums.maintenanceStatus.rejected}';
-			case 'enums.propertyStatus.allProperty': return 'Všechny nemovitosti';
-			case 'enums.propertyStatus.pending': return 'Čekající';
-			case 'enums.propertyStatus.active': return 'Aktivní';
-			case 'enums.propertyStatus.inactive': return 'Neaktivní';
-			case 'enums.propertyStatus.rejected': return 'Zamítnuto';
-			case 'enums.propertyType.rent': return 'Pronájem';
-			case 'enums.propertyType.sale': return 'Prodej';
-			case 'enums.propertyCategory.apartment': return 'Byt (Apartment)';
-			case 'enums.propertyCategory.house': return 'Dům';
-			case 'enums.propertyCategory.commercial': return 'Komerční';
-			case 'enums.propertyCategory.land': return 'Pozemek';
-			case 'enums.propertyCategory.room': return 'Pokoj';
-			case 'enums.propertyCategory.unitOrFlat': return 'Jednotka / Byt (Flat)';
-			case 'enums.propertyCategory.bungalow': return 'Bungalov';
-			case 'enums.propertyCategory.plot': return 'Pozemek (Plot)';
-			case 'enums.applicationStatus.all': return 'Vše';
-			case 'enums.applicationStatus.pending': return 'Čekající';
-			case 'enums.applicationStatus.processing': return 'Zpracovává se';
-			case 'enums.applicationStatus.approved': return 'Schváleno';
-			case 'enums.applicationStatus.rejected': return 'Zamítnuto';
-			case 'enums.myRentStatus.pending': return 'Čekající';
-			case 'enums.myRentStatus.processing': return 'Zpracovává se';
-			case 'enums.myRentStatus.active': return 'Aktivní';
-			case 'enums.myRentStatus.expired': return 'Vypršelo';
-			case 'enums.myRentStatus.cancelled': return 'Zrušeno';
-			case 'enums.maintenanceStatus.pending': return 'Čekající';
-			case 'enums.maintenanceStatus.processing': return 'Zpracovává se';
-			case 'enums.maintenanceStatus.rejected': return 'Zamítnuto';
-			case 'enums.maintenanceStatus.completed': return 'Dokončeno';
-			case 'enums.tenantProfileType.privateIndividual': return 'Soukromá osoba (jednotlivec)';
-			case 'enums.tenantProfileType.company': return 'Společnost';
-			case 'enums.tenantType.newTenant': return 'Nový nájemce';
-			case 'enums.tenantType.activeTenant': return 'Aktivní nájemce';
-			case 'enums.tenantType.expiredTenant': return 'Nájemce po vypršení smlouvy';
-			case 'enums.paymentStatus.all': return 'Vše';
-			case 'enums.paymentStatus.pending': return 'Čekající';
-			case 'enums.paymentStatus.paid': return 'Zaplaceno';
-			case 'enums.paymentStatus.unpaid': return 'Nezaplaceno';
-			case 'enums.paymentStatus.rejected': return 'Zamítnuto';
-			case 'enums.paymentStatus.refund': return 'Vrácení peněz';
-			case 'enums.paymentOptions.onlinePayment': return 'Online platba';
-			case 'enums.paymentOptions.offlinePayment': return 'Offline platba';
-			case 'enums.paymentType.securityDeposit': return 'Kauce/Jistota';
-			case 'enums.paymentType.rentPayment': return 'Platba nájemného';
-			case 'enums.paymentType.subscription': return 'Předplatné';
-			case 'enums.gender.male': return 'Muž';
-			case 'enums.gender.female': return 'Žena';
-			case 'enums.gender.other': return 'Jiné';
-			case 'enums.ecRelation.wife': return 'Manželka';
-			case 'enums.ecRelation.parent': return 'Rodič';
-			case 'enums.ecRelation.friend': return 'Přítel';
-			case 'enums.ecRelation.brother': return 'Bratr';
-			case 'enums.ecRelation.sister': return 'Sestra';
-			case 'enums.ecRelation.child': return 'Dítě';
-			case 'enums.vehicleType.car': return 'Auto';
-			case 'enums.vehicleType.motorcycles': return 'Motocykly';
-			case 'enums.vehicleType.lorry': return 'Nákladní automobil';
-			case 'enums.sortBy.lowToHigh': return 'Od nejnižší po nejvyšší';
-			case 'enums.sortBy.highToLow': return 'Od nejvyšší po nejnižší';
-			case 'enums.residentialType.flat': return 'Byt (Flat)';
-			case 'enums.residentialType.apartment': return 'Byt (Apartment)';
-			case 'enums.residentialType.condominium': return 'Kondominium';
-			case 'enums.residentialType.serviceResidence': return 'Servisovaná rezidence';
-			case 'enums.residentialType.studio': return 'Studio';
-			case 'enums.residentialType.duplex': return 'Mezonet (Duplex)';
-			case 'enums.residentialType.townhouseCondo': return 'Řadový dům (Townhouse) / Kondominium';
-			case 'enums.residentialType.condo': return 'Kondominium / Servisovaná rezidence / Penthouse';
-			case 'enums.residentialType.house': return 'Domy';
-			case 'enums.residentialType.shoplot': return 'Obchodní prostor';
-			case 'enums.residentialType.sharing': return 'Sdílení domu / bytu (Flat)';
-			case 'enums.residentialType.others': return 'Ostatní';
-			case 'enums.floorRange.high': return 'Vysoké patro';
-			case 'enums.floorRange.medium': return 'Střední patro';
-			case 'enums.floorRange.low': return 'Nízké patro';
-			case 'enums.furnishings.fullyFurnished': return 'Kompletně zařízeno';
-			case 'enums.furnishings.partiallyFurnished': return 'Částečně zařízeno';
-			case 'enums.furnishings.notFurnished': return 'Není zařízeno';
-			case 'enums.commercialPropertyType.officeSpace': return 'Kancelářské prostory';
-			case 'enums.commercialPropertyType.retailSpace': return 'Maloobchodní prostory';
-			case 'enums.commercialPropertyType.shopLot': return 'Obchodní prostor';
-			case 'enums.commercialPropertyType.warehouseFactory': return 'Sklad / Továrna';
-			case 'enums.commercialPropertyType.hotelResort': return 'Hotel / Resort';
-			case 'enums.commercialPropertyType.sofo': return 'Sofo';
-			case 'enums.commercialPropertyType.soho': return 'Soho';
-			case 'enums.commercialPropertyType.sovo': return 'Sovo';
-			case 'enums.commercialPropertyType.others': return 'Ostatní';
-			case 'enums.landPropertyType.residential': return 'Obytný';
-			case 'enums.landPropertyType.industrial': return 'Průmyslový';
-			case 'enums.landPropertyType.agricultural': return 'Zemědělský';
-			case 'enums.landPropertyType.commercial': return 'Komerční';
-			case 'enums.landPropertyType.mixedDevelopment': return 'Smíšená zástavba';
-			case 'enums.landPropertyType.others': return 'Ostatní';
-			case 'enums.minimumRentalPeriod.sixMonths': return '6 měsíců';
-			case 'enums.minimumRentalPeriod.oneYear': return '1 rok';
-			case 'enums.minimumRentalPeriod.oneAndHalfYears': return '1,5 roku';
-			case 'enums.minimumRentalPeriod.twoYears': return '2 roky';
-			case 'enums.minimumRentalPeriod.twoAndHalfYears': return '2,5 roku';
-			case 'enums.dropdownDateFilter.daily': return 'Denně';
-			case 'enums.dropdownDateFilter.weekly': return 'Týdně';
-			case 'enums.dropdownDateFilter.monthly': return 'Měsíčně';
-			case 'enums.dropdownDateFilter.yearly': return 'Ročně';
-			case 'enums.dropdownDateFilter.custom': return 'Vlastní';
-			case 'enums.bungalowType.modern': return 'Moderní';
-			case 'enums.bungalowType.cottage': return 'Chata';
-			case 'enums.bungalowType.luxury': return 'Luxusní';
-			case 'enums.bungalowType.ecoSmart': return 'Eko / Chytrý';
-			case 'enums.bungalowType.beachSide': return 'U pláže';
-			case 'enums.bungalowType.others': return 'Ostatní';
-			default: return null;
-		}
+		return switch (path) {
+			'common.profile' => 'Profil',
+			'common.language' => 'Jazyk',
+			'common.subscriptionPlan' => 'Předplatné',
+			'common.contactUs' => 'Kontaktujte nás',
+			'common.termsAndConditions' => 'Podmínky a ujednání',
+			'common.aboutUs' => 'O nás',
+			'common.logout' => 'Odhlásit se',
+			'common.editProfile' => 'Upravit profil',
+			'common.fullName' => 'Celé jméno',
+			'common.email' => 'E-mail',
+			'common.mobileNumber' => 'Mobilní číslo',
+			'common.address' => 'Adresa',
+			'common.postalCode' => 'PSČ',
+			'common.city' => 'Město',
+			'common.country' => 'Země',
+			'common.state' => 'Kraj/Stát',
+			'common.password' => 'Heslo',
+			'common.forgotPassword' => 'Zapomenuté heslo',
+			'common.tenant' => 'Nájemce',
+			'common.landlord' => 'Pronajímatel',
+			'common.cancelRenting' => 'Zrušit pronájem',
+			'common.startDate' => 'Datum zahájení',
+			'common.endDate' => 'Datum ukončení',
+			'common.fromDate' => 'Od data',
+			'common.toDate' => 'Do data',
+			'common.online' => 'Online',
+			'common.bankList' => 'Seznam bank',
+			'common.withdrawMethod' => 'Způsob výběru',
+			'common.uploadPaymentReceipt' => 'Nahrát doklad o platbě',
+			'common.offlinePaymentNote' => ({required InlineSpanBuilder note, required InlineSpanBuilder duraion}) => TextSpan(children: [ const TextSpan(text: 'Poznámka: '), note('Platba vyžaduje ruční schválení administrátorem do'), const TextSpan(text: ' '), duraion('24~48 hodin.'), ]), 
+			'common.reviews' => 'Recenze',
+			'common.description' => 'Popis',
+			'common.about' => 'O aplikaci',
+			'common.propertyTypes' => 'Typy nemovitostí',
+			'common.features' => 'Vlastnosti',
+			'common.floorPlans' => 'Půdorysy',
+			'common.buildingDetails' => 'Detaily budovy',
+			'common.buildingName' => 'Název budovy',
+			'common.propertyAddress' => 'Adresa nemovitosti',
+			'common.completionYear' => 'Rok dokončení',
+			'common.lotNumber' => 'Číslo parcely',
+			'common.residentialType' => 'Typ bydlení',
+			'common.furnishings' => 'Vybavení',
+			'common.floorRange' => 'Rozsah pater',
+			'common.bedrooms' => 'Ložnice',
+			'common.bathrooms' => 'Koupelny',
+			'common.propertySize' => 'Velikost nemovitosti',
+			'common.rentalPeriod' => 'Doba pronájmu',
+			'common.securityDeposit' => 'Kauce/Jistota',
+			'common.utilityBill' => 'Poplatky za služby',
+			'common.facilities' => 'Vybavení (budovy)',
+			'common.amenities' => 'Vybavení (okolí)',
+			'common.expiringReason' => 'Důvod vypršení',
+			'common.tenantDetails' => 'Detaily nájemce',
+			'common.typeOfTenant' => 'Typ nájemce',
+			'common.tenantName' => 'Jméno nájemce',
+			'common.nidPassport' => 'Občanský průkaz/Pas',
+			'common.nidPassportId' => 'ID ${_root.common.nidPassport}',
+			'common.tenantId' => 'ID nájemce',
+			'common.dateOfBirth' => 'Datum narození',
+			'common.gender' => 'Pohlaví',
+			'common.nominee' => 'Zástupce/Osoba',
+			'common.name' => 'Jméno',
+			'common.optional' => 'Volitelné',
+			'common.nomineeName' => '${_root.common.nominee} ${_root.common.name}',
+			'common.nomineeEmail' => 'E-mail ${_root.common.nominee}',
+			'common.nomineeMobile.short' => 'Mob. č. ${_root.common.nominee}',
+			'common.nomineeMobile.full' => '${_root.common.nominee} ${_root.common.mobileNumber}',
+			'common.emergencyContact' => 'Nouzový kontakt',
+			'common.relation' => 'Vztah',
+			'common.relationWith' => '${_root.common.relation} s',
+			'common.relationWithYou' => '${_root.common.relationWith} Vámi',
+			'common.company' => 'Společnost',
+			'common.companyName' => '${_root.common.company} ${_root.common.name}',
+			'common.companySSMNo' => 'Číslo IČO ${_root.common.company}',
+			'common.workplace' => 'Pracoviště',
+			'common.officePhoneNo' => 'Telefonní číslo do kanceláře',
+			'common.officeMobileNo' => 'Kancelářské ${_root.common.mobileNumber}',
+			'common.vehicle' => 'Vozidlo',
+			'common.vehiclesInfo.plain' => 'Informace o vozidlech',
+			'common.vehiclesInfo.optional' => 'Informace o vozidlech (${_root.common.optional})',
+			'common.vehiclesType' => 'Typ ${_root.common.vehicle}',
+			'common.vehicleRegistrationNo.normal' => 'Registrační číslo vozidla',
+			'common.vehicleRegistrationNo.short' => 'Registrační číslo',
+			'common.vehicleRegistrationNo.alt' => 'SPZ',
+			'common.vehicleBrand' => 'Značka ${_root.common.vehicle}',
+			'common.rentProperty' => 'Pronajmout nemovitost',
+			'common.propertyDetails' => 'Detaily nemovitosti',
+			'common.propertyId' => 'ID nemovitosti',
+			'common.propertyType' => 'Typ nemovitosti',
+			'common.propertyName' => 'Název nemovitosti',
+			'common.paymentDetails' => 'Detaily platby',
+			'common.monthlyRent' => 'Měsíční nájem',
+			'common.thisMonthPayment' => 'Platba za tento měsíc',
+			'common.totalPaidRent' => 'Celkem zaplacené nájemné',
+			'common.dueRent' => 'Nájemné k úhradě',
+			'common.rentStartDate' => 'Zahájení pronájmu ${_root.common.startDate}',
+			'common.rentEndDate' => 'Ukončení pronájmu ${_root.common.endDate}',
+			'common.status' => 'Stav',
+			'common.rentAgreementPdf' => 'PDF nájemní smlouvy',
+			'common.noFile' => 'Žádný soubor',
+			'common.tenantImageOp' => 'Obrázek nájemce ${_root.common.optional}',
+			'common.addNewVechicle' => 'Přidat nové vozidlo',
+			'common.uploadNidPassport' => 'Nahrát OP/Pas',
+			'common.nidPassportUploadNote' => 'Budou přijaty pouze soubory typu obrázek. Limit velikosti souboru je do 2.5 MB.',
+			'common.search' => 'Hledat',
+			'common.sortBy' => 'Seřadit podle',
+			'common.subscription' => 'Předplatné',
+			'common.downloading' => 'Stahování...',
+			'common.downloadSuccess' => 'Soubor byl úspěšně stažen!',
+			'common.addPropertyBannerTitle' => 'Chcete pronajmout svou nemovitost?',
+			'common.application' => 'Žádost',
+			'common.tenantHasPaidDeposit' => 'Nájemce zaplatil kauci.',
+			'common.askProcessingRentApplication' => 'Jste si jisti, že chcete zpracovat tuto žádost o pronájem nemovitosti?',
+			'common.dateAndTime' => 'Datum a čas',
+			'common.applicationDetails' => 'Detaily žádosti',
+			'common.depositStatus' => 'Stav kauce',
+			'common.uploadRentAgreement' => 'Nahrát nájemní smlouvu',
+			'common.uploadFilePDF' => 'Nahrát soubor (PDF)',
+			'common.askSelectRentAgreement' => 'Prosím vyberte soubor s dokumentem smlouvy.',
+			'common.landlordRentAgreementPDF' => 'PDF nájemní smlouvy pronajímatele',
+			'common.tenantRentAgreementPDF' => 'PDF nájemní smlouvy nájemce',
+			'common.landlordApplicationApproveNote' => ({required InlineSpanBuilder note}) => TextSpan(children: [ const TextSpan(text: 'Poznámka: '), note('Schvalte žádost pouze poté, co nájemce provede platbu kauce.'), ]), 
+			'common.reasonOfRejection' => 'Důvod zamítnutí',
+			'common.youveRejectedThisApplication' => 'Tuto žádost jste zamítli',
+			'common.landlordDetails' => 'Detaily pronajímatele',
+			'common.landlordName' => 'Jméno pronajímatele',
+			'common.downloadRentAgreement' => 'Stáhnout nájemní smlouvu',
+			'common.acceptTermsConditions' => ({required InlineSpanBuilder toc}) => TextSpan(children: [ const TextSpan(text: 'Přijmout '), toc('Podmínky a ujednání'), ]), 
+			'common.tenantAgreementSignNote1' => ({required InlineSpanBuilder note}) => TextSpan(children: [ const TextSpan(text: 'Poznámka: '), note('Prosím stáhněte a přečtěte si smlouvu. Podepsanou smlouvu zašlete pronajímateli přes WhatsApp nebo e-mailem.'), ]), 
+			'common.tenantAgreementSignNote2' => ({required InlineSpanBuilder note}) => TextSpan(children: [ const TextSpan(text: 'Poznámka: '), note('Pronajímatel schválí žádost, když nájemce zaplatí kauci, poplatky za služby a zálohu na nájem na jeden měsíc.'), ]), 
+			'common.completeRentAgreementPdf' => ({required InlineSpanBuilder complete}) => TextSpan(children: [ const TextSpan(text: 'Nájemní smlouva (PDF) '), complete('Kompletní smlouva'), ]), 
+			'common.tenantApplicationDepositNote' => ({required InlineSpanBuilder note}) => TextSpan(children: [ const TextSpan(text: 'Poznámka : '), note('Pronajímatel schválí žádost, když nájemce zaplatí kauci, poplatky za služby a zálohu na nájem na jeden měsíc.'), ]), 
+			'common.whatsapp' => 'Whatsapp',
+			'common.applicationList' => 'Seznam žádostí',
+			'common.viewDetails' => 'Zobrazit detaily',
+			'common.searchHint' => '${_root.common.search}...',
+			'common.home' => 'Domů',
+			'common.dashboard' => 'Přehled',
+			'common.tenants' => 'Nájemci',
+			'common.maintenance' => 'Údržba',
+			'common.maintenanceList' => 'Seznam údržby',
+			'common.maintenanceReport' => 'Zpráva o údržbě',
+			'common.labor' => 'Práce',
+			'common.applications' => 'Žádosti',
+			'common.rentInvitation' => 'Pozvánka k pronájmu',
+			'common.payment' => 'Platba',
+			'common.rentPayment' => 'Platba nájmu',
+			'common.depositUtilityPayment' => 'Platba kauce a služeb',
+			'common.refundRequest' => 'Žádost o vrácení peněz',
+			'common.withdrawRequest' => 'Žádost o výběr',
+			'common.myProperty' => 'Moje nemovitost',
+			'common.myRent' => 'Můj pronájem',
+			'common.wishlist' => 'Seznam přání',
+			'common.properties' => 'Nemovitosti',
+			'common.allProperties' => 'Všechny nemovitosti',
+			'common.totalPropery' => 'Celkem nemovitostí',
+			'common.occupied' => 'Obsazeno',
+			'common.vacant' => 'Volné',
+			'common.accounting' => 'Účetnictví',
+			'common.totalIncome' => 'Celkový příjem',
+			'common.totalExpense' => 'Celkové výdaje',
+			'common.currentBalance' => 'Aktuální zůstatek',
+			'common.totalWithdrawal' => 'Celkem (výběry)',
+			'common.totalProperties' => 'Celkem nemovitostí',
+			'common.totalTenant' => 'Celkem nájemců',
+			'common.totalRentPaid' => 'Celkem zaplacené nájemné',
+			'common.totalRentDue' => 'Celkem dlužné nájemné',
+			'common.totalApplication' => 'Celkem žádostí',
+			'common.pendingApplication' => 'Čekající žádost',
+			'common.processingApplication' => 'Zpracovávaná žádost',
+			'common.approveApplication' => 'Schválená žádost',
+			'common.rejectApplication' => 'Zamítnutá žádost',
+			'common.maintenanceCost' => 'Náklady na údržbu',
+			'common.transactionSummary' => 'Shrnutí transakcí',
+			'common.maintenanceRequest' => 'Žádost o údržbu',
+			'common.notifications' => 'Oznámení',
+			'common.myProperties' => 'Moje nemovitosti',
+			'common.recommendationProperties' => 'Doporučené nemovitosti',
+			'common.laborList' => 'Seznam pracovníků',
+			'common.addLabor' => 'Přidat pracovníka',
+			'common.laborDetails' => 'Detaily pracovníka',
+			'common.laborSalary' => 'Mzda pracovníka',
+			'common.editLabor' => 'Upravit pracovníka',
+			'common.addNewLabor' => 'Přidat nového pracovníka',
+			'common.enterAmount' => 'Zadejte částku',
+			'common.maintenanceDetails' => 'Detaily údržby',
+			'common.laborName' => 'Jméno pracovníka',
+			'common.comment' => 'Komentář',
+			'common.image' => 'Obrázek',
+			'common.complete' => 'Dokončit',
+			'common.details' => 'Detaily',
+			'common.title' => 'Název',
+			'common.date' => 'Datum',
+			'common.reason' => 'Důvod',
+			'common.edit' => 'Upravit',
+			'common.property' => 'Nemovitost',
+			'common.completeYourProfile' => 'Dokončete svůj profil',
+			'common.profileImage' => 'Obrázek profilu',
+			'common.imagePickHint' => 'Pouze obrázky JPEG a PNG s maximální velikostí 120x120 pixelů.',
+			'common.invoiceId' => 'ID faktury',
+			'common.depositAmount' => 'Částka kauce',
+			'common.landlordPhone' => 'Telefon pronajímatele',
+			'common.rentalAdvance' => 'Nájemné (záloha)',
+			'common.totalAmount' => 'Celková částka',
+			'common.rentAmount' => 'Částka nájemného',
+			'common.adminCharge' => 'Administrativní poplatek',
+			'common.editAccount' => 'Upravit účet',
+			'common.addNewAccount' => 'Přidat nový účet',
+			'common.transactionId' => 'ID transakce',
+			'common.transactionType' => 'Typ transakce',
+			'common.requestDate' => 'Datum žádosti',
+			'common.amount' => 'Částka',
+			'common.fee' => 'Poplatek',
+			'common.paymentStatus' => 'Stav platby',
+			'common.generatedTime' => 'Vygenerováno v čase',
+			'common.systemGeneratedReportHint' => ({required InlineSpan appName}) => TextSpan(children: [ const TextSpan(text: 'Toto je systémově generovaná zpráva pro '), appName, ]), 
+			'common.withdrawHistory' => 'Historie výběrů',
+			'common.history' => 'Historie',
+			'common.withdrawAmount' => 'Částka výběru',
+			'common.availableBalance' => 'Dostupný zůstatek',
+			'common.withdrawCharge' => 'Poplatek za výběr',
+			'common.paymentMethod' => 'Způsob platby',
+			'common.requestSendSuccess' => 'Žádost byla úspěšně odeslána!',
+			'common.paymentReceiptSubmitSuccess' => 'Doklad o platbě byl úspěšně odeslán.',
+			'common.refundReason' => 'Důvod vrácení peněz',
+			'common.note' => 'Poznámka',
+			'common.refundReceiveSuccess' => 'Vrácení peněz bylo úspěšně přijato.',
+			'common.downloadPaymentReceipt' => 'Stáhnout doklad o platbě',
+			'common.invoice' => 'Faktura',
+			'common.selectPropertyToSeeInvoice' => 'Vyberte nemovitost pro zobrazení čísla faktury...',
+			'common.bankAccName' => 'Jméno majitele bankovního účtu',
+			'common.bankName' => 'Název banky',
+			'common.bankAccNum' => 'Číslo bankovního účtu',
+			'common.thankYou' => 'Děkujeme!',
+			'common.basicInfo' => 'Základní informace',
+			'common.descriptionPricing' => 'Popis a ceny',
+			'common.contact' => 'Kontakt',
+			'common.photos' => 'Fotografie',
+			'common.successfullySubmitted' => 'Úspěšně odesláno!',
+			'common.editProperty' => 'Upravit nemovitost',
+			'common.addNewProperty' => 'Přidat novou nemovitost',
+			'common.propertyManageRequestSuccess' => 'Váš inzerát byl odeslán ke kontrole.',
+			'common.postAnotherProperty' => 'Zveřejnit další nemovitost',
+			'common.browseYourProperty' => 'Procházet své nemovitosti',
+			'common.stepIndicator' => ({required InlineSpan step, required InlineSpan totalSteps}) => TextSpan(children: [ const TextSpan(text: 'Krok '), step, const TextSpan(text: ' z '), totalSteps, ]), 
+			'common.whatWouldYouLikeToPost' => 'Co chcete zveřejnit?',
+			'common.category' => 'Kategorie',
+			'common.invalidCategory' => 'Neplatná kategorie',
+			'common.unitNumber' => 'Číslo jednotky',
+			'common.sqft' => 'čt. stop',
+			'common.propertySizeMustBeGreaterThan0' => 'Velikost nemovitosti musí být větší než nula',
+			'common.whatAreTheFacility' => 'Jaké jsou možnosti vybavení (budovy)?',
+			'common.whatAreTheAmenity' => 'Jaké jsou možnosti vybavení (okolí)?',
+			'common.parkingLot' => 'Parkovací místo',
+			'common.houseType' => 'Typ domu',
+			'common.value' => 'Hodnota',
+			'common.unitLotSize' => 'Velikost jednotky / parcely',
+			'common.landSize' => 'Velikost pozemku',
+			'common.acres' => 'akr(y)',
+			'common.roomSize' => 'Velikost pokoje',
+			'common.askTenantPreference' => 'Jaké jsou preference nájemce?',
+			'common.couple' => 'Pár',
+			'common.describeTheProperty' => ({required String propertyType}) => 'Popište ${propertyType}',
+			'common.adTitle' => 'Název inzerátu',
+			'common.minimumRentalPeriod' => 'Minimální doba pronájmu',
+			'common.whatsappNumber' => 'Číslo ${_root.common.whatsapp}',
+			'common.hideOrDisplayEmail' => 'Skrýt nebo zobrazit e-mailovou adresu',
+			'common.thankYouForPostingProperty' => ({required String appName}) => 'Děkujeme za inzerování na ${appName}!',
+			'common.propertyList' => 'Seznam nemovitostí',
+			'common.newInviteRent' => 'Nová pozvánka k pronájmu',
+			'common.rentAgreement' => 'Nájemní smlouva',
+			'common.rentDetails' => 'Detaily pronájmu',
+			'common.landlordRentInvitationPendingNote' => ({required InlineSpanBuilder note}) => TextSpan(children: [ const TextSpan(text: 'Poznámka: '), note('Prosím počkejte, než nájemce přijme pozvánku.'), ]), 
+			'common.rent' => 'Nájem',
+			'common.editTenant' => 'Upravit nájemce',
+			'common.addNewTenant' => 'Přidat nového nájemce',
+			'common.shareInstallLink' => 'Sdílet odkaz pro instalaci',
+			'common.tenantList' => 'Seznam nájemců',
+			'common.editMaintenanceRequest' => 'Upravit žádost o údržbu',
+			'common.addNewMaintenance' => 'Přidat novou údržbu',
+			'common.landlordId' => 'ID pronajímatele',
+			'common.tenantAgrementUnderReviewNote' => ({required InlineSpanBuilder note}) => TextSpan(children: [ const TextSpan(text: 'Poznámka '), note('Vaše smlouva je v procesu kontroly. Prosím počkejte, než pronajímatel schválí váš pronájem.'), ]), 
+			'common.editReview' => 'Upravit recenzi',
+			'common.writeAReview' => 'Napsat recenzi',
+			'common.selectRating' => 'Vybrat hodnocení',
+			'common.enterYourOpinion' => 'Zadejte svůj názor',
+			'common.askToEnterReviewMsg' => 'Prosím zadejte text recenze',
+			'common.pressBackAgainToExit' => 'Stiskněte znovu zpět pro ukončení.',
+			'common.selectPaymentMethod' => 'Vyberte způsob platby',
+			'common.filter' => 'Filtr',
+			'common.perMonth' => '/1 měsíc',
+			'common.searchHintWithAppName' => ({required String appName}) => 'Hledat cokoli v ${appName}...',
+			'common.propertyInfo' => 'Informace o nemovitosti',
+			'common.units' => 'Jednotky',
+			'common.depositPeriod' => 'Doba kauce',
+			'common.facilitiesList' => 'Seznam vybavení (budovy)',
+			'common.facility' => 'Vybavení (budovy)',
+			'common.amenity' => 'Vybavení (okolí)',
+			'common.amenitiesList' => 'Seznam vybavení (okolí)',
+			'common.addNewFacility' => 'Přidat nové vybavení (budovy)',
+			'common.editFacility' => 'Upravit vybavení (budovy)',
+			'common.facilityName' => 'Název vybavení (budovy)',
+			'common.amenityName' => 'Název vybavení (okolí)',
+			'common.addNewAmenity' => 'Přidat nové vybavení (okolí)',
+			'common.editAmenity' => 'Upravit vybavení (okolí)',
+			'common.family' => 'Rodina',
+			'common.lateFee' => 'Poplatek z prodlení',
+			'common.lateFeeAfterDays' => '${_root.common.lateFee} po (dnech)',
+			'common.propertyPricing' => ({required String propertyType}) => 'Cena ${propertyType}',
+			'common.thankYouSoMuchYouHaveJustPublishedYourProperty' => 'Mockrát děkujeme, právě jste zveřejnili svou nemovitost',
+			'common.titleAndDescription' => 'Název a popis',
+			'common.rentPricing' => 'Cena nájmu',
+			'common.step' => 'Krok',
+			'common.of' => 'Z',
+			'common.pricing' => 'Ceny',
+			'common.sameRentForAllUnit' => 'Stejné nájemné pro všechny jednotky',
+			'common.unit' => 'jednotka',
+			'common.pleaseSelectAnUnitFirst' => 'Prosím vyberte nejprve jednotku.',
+			'common.saleAmount' => 'Částka prodeje',
+			'common.selectCategory' => 'Vyberte kategorii',
+			'common.pleaseSelectACategory' => 'Prosím vyberte kategorii',
+			'common.pleaseEnterAdTitle' => 'Prosím zadejte název inzerátu',
+			'common.addCoverPhoto' => 'Přidat úvodní fotografii',
+			'common.findAProperty' => 'Najít nemovitost',
+			'common.categories' => 'Kategorie',
+			'common.recmmendedProperties' => 'Doporučené nemovitosti',
+			'common.recentSearch' => 'Poslední hledání',
+			'common.pleaseEnterYourAccountNumber' => 'Prosím zadejte číslo svého účtu.',
+			'common.pleaseSelectALanguageToContinue' => 'Prosím vyberte jazyk pro pokračování.',
+			'common.subscribe' => 'Předplatit',
+			'common.noFacilitiesFound' => 'Nebylo nalezeno žádné vybavení!',
+			'common.invalidLaborDetailsPleaseTryAgain' => 'Neplatné detaily pracovníka, zkuste to prosím znovu',
+			'common.maintenanceWork' => 'Údržbové práce',
+			'common.selectLabor' => 'Vybrat pracovníka',
+			'common.enterMaintenanceCost' => 'Zadejte náklady na údržbu',
+			'common.pleaseEnterMaintenanceCost' => 'Prosím zadejte náklady na údržbu',
+			'common.writeComment' => 'Napsat komentář',
+			'common.maintenancePending' => 'Čekající údržba',
+			'common.yourEarnings' => 'Vaše výdělky',
+			'common.totalPaid' => 'Celkem zaplaceno',
+			'common.linkANewBankAccount' => 'Připojit nový bankovní účet',
+			'common.payoutRequest' => 'Žádost o výplatu',
+			'exceptions.somethingWentWrong' => 'Něco se pokazilo, zkuste to prosím znovu',
+			'exceptions.noNidPassport' => 'Nebyl poskytnut žádný obrázek OP/Pasu.',
+			'exceptions.noRentPropertyFound' => 'Nebyla nalezena žádná pronajímaná nemovitost pro tohoto nájemce.',
+			'exceptions.noPropertyFoundWithKeyWord' => 'Nebyla nalezena žádná nemovitost!\nZkuste prosím jiné klíčové slovo',
+			'exceptions.noSubscriptionFoundRefreshPage' => 'Nebylo nalezeno žádné předplatné!\nProsím obnovte stránku a zkuste to znovu.',
+			'exceptions.invalidApiDataRefreshPage' => ({required String dataType}) => 'Neplatné informace ${dataType}! Prosím obnovte stránku a zkuste to znovu.',
+			'exceptions.invalidDownloadUrl' => 'Neplatná URL pro stažení!',
+			'exceptions.failedToSaveFile' => ({required String error}) => 'Nepodařilo se uložit soubor! ${error}',
+			'exceptions.errorOpeningFile' => ({required String error}) => 'Chyba při otevírání souboru! ${error}',
+			'exceptions.noVehicleInfoProvided' => 'Nebyly poskytnuty žádné informace o vozidle.',
+			'exceptions.yourApplicationRejected' => 'Vaše žádost byla zamítnuta',
+			'exceptions.noApplicationFoundHint.template' => ({required String subject}) => 'Nebyla nalezena žádná žádost!\n${subject} se zde zobrazí, až bude k dispozici.',
+			'exceptions.noApplicationFoundHint.subjects.tenant' => 'Vaše žádost',
+			'exceptions.noApplicationFoundHint.subjects.landlord' => 'Žádost nájemce',
+			'exceptions.noPropertyFoundHint.landlordHome' => 'Nebyla nalezena žádná nemovitost!\nZkuste prosím přidat nemovitost, abyste ji zde viděli.',
+			'exceptions.noPropertyFoundHint.tenantRecommended' => 'Nebyly nalezeny žádné doporučené nemovitosti\nZkuste to prosím později.',
+			'exceptions.noPropertyFoundHint.tenantAllProperty' => 'Nemovitosti nejsou k dispozici\nZkuste to prosím později.',
+			'exceptions.noImageProvided' => 'Nebyl poskytnut žádný obrázek',
+			'exceptions.noStatusMaintenantFound.landlord' => ({required Object status}) => 'Nebyla nalezena žádná údržba se stavem ${status}.',
+			'exceptions.noStatusMaintenantFound.tenant' => 'Nebyla nalezena žádná údržba! Zde můžete vidět žádosti o údržbu, které vytvoříte.',
+			'exceptions.noDepositFound' => 'Nebyly nalezeny žádné kauce!\nZde se zobrazí kauce, až budou k dispozici',
+			'exceptions.noRentPaymentFound' => 'Nebyly nalezeny žádné platby nájemného!\nZde se zobrazí platby nájemného, až budou k dispozici',
+			'exceptions.transactionSummaryApiException' => 'Nepodařilo se získat shrnutí transakcí.',
+			'exceptions.noWithdrawRequestFound' => 'Nebyla nalezena žádná žádost!\nZkuste prosím vytvořit žádost o výběr, abyste ji zde viděli.',
+			'exceptions.withdrawRequestNotApproved' => 'Tato žádost o výběr nebyla schválena!.',
+			'exceptions.nonZeroError' => 'Prosím zadejte platnou částku větší než nula.',
+			'exceptions.minAmountError' => ({required String minValue}) => 'Částka musí být alespoň ${minValue}.',
+			'exceptions.maxAmountError' => ({required String maxValue}) => 'Částka nesmí přesáhnout ${maxValue}.',
+			'exceptions.selectPaymentMethodHint' => 'Prosím vyberte nejprve způsob platby.',
+			'exceptions.noStatusRefundReqFound.landlord' => ({required Object status}) => 'Nebyla nalezena žádná žádost o vrácení peněz se stavem ${status}!\nZde uvidíte žádosti o vrácení peněz, až budou k dispozici.',
+			'exceptions.noStatusRefundReqFound.tenant' => 'Nebyla nalezena žádná žádost o vrácení peněz!\nZde můžete vytvořit žádost o vrácení peněz, abyste ji zde viděli.',
+			'exceptions.refundRequestHint.inTenantList' => 'Nájemce schválí vrácení peněz, až dostane peníze zpět',
+			'exceptions.refundRequestHint.tenantReqSuccess' => 'Žádost o vrácení peněz zkontrolujeme a schválíme do 24 hodin.',
+			'exceptions.oneToTenRequiredField' => ({required String value}) => 'Prosím vyberte počet ${value}',
+			'exceptions.invalidDateRange' => 'Neplatný rozsah dat.',
+			'exceptions.valueMustBeGreaterThanZero' => ({required String value}) => '${value} musí být větší než nula.',
+			'exceptions.editProperty.rentalChange' => 'Nemovitost k pronájmu se mění. Změna musí být platná (účinná) pouze pro platbu nájmu v příštím měsíci.',
+			'exceptions.editProperty.deleteOnRent' => 'Vaše nemovitost je již pronajata nájemci. Nelze ji smazat, dokud nejprve neodstraníte nájemce',
+			'exceptions.editProperty.alreayRented' => 'Tato nemovitost je již pronajata. Zkuste to prosím později.\nNebo můžete kontaktovat pronajímatele pro více informací.',
+			'exceptions.rentInvitation.landlordNoRentInvitation' => 'Nebyly nalezeny žádné pozvánky k pronájmu!\nZkuste prosím vytvořit pozvánku k pronájmu, abyste ji zde viděli.',
+			'exceptions.rentInvitation.tenantNoRentInvitation' => 'Nebyly nalezeny žádné pozvánky k pronájmu!\nZde se zobrazí pozvánky k pronájmu, až budou k dispozici.',
+			'exceptions.notenantFoundList' => 'Žádní nájemci!\nZkuste prosím přidat nájemce, abyste ho zde viděli.',
+			'exceptions.noFeaturesProvided' => 'Nebyly poskytnuty žádné vlastnosti.',
+			'exceptions.noNotificationFound' => 'Nejsou k dispozici žádná oznámení.\nZde uvidíte svá oznámení, až budou k dispozici.',
+			'exceptions.noFacilitiesFound' => 'Nebylo nalezeno žádné vybavení (budovy).',
+			'exceptions.noAmenitiesFound' => 'Nebylo nalezeno žádné vybavení (okolí)!',
+			'exceptions.noLaborFound' => 'Nebyl nalezen žádný pracovník\nZkuste to prosím později.',
+			'exceptions.areYouSureYouWantToRemoveThisUnit' => 'Jste si jisti, že chcete odebrat tuto jednotku?',
+			'prompt.logout.title' => _root.common.logout,
+			'prompt.logout.message' => 'Jste si jisti, že se chcete odhlásit?',
+			'prompt.application.rejectTitle' => 'Proč tuto žádost zamítáte?',
+			'prompt.application.applicationSent.successfully' => 'Žádost byla úspěšně odeslána!',
+			'prompt.application.applicationSent.sucessDescription' => 'Tuto žádost můžete vidět ve svém seznamu žádostí',
+			'prompt.labor.delete.title' => 'Smazat pracovníka?',
+			'prompt.labor.delete.description' => 'Jste si jisti, že chcete smazat tohoto pracovníka?',
+			'prompt.maintenanceRequest.rejectTitle' => 'Proč je tato žádost zamítána?',
+			'prompt.maintenanceRequest.processTitle' => 'Jste si jisti, že zpracováváte tuto žádost o údržbu?',
+			'prompt.maintenanceRequest.completeTitle' => 'Práce dokončena?',
+			'prompt.withdrawMethod.deleteTitle' => 'Smazat způsob výběru?',
+			'prompt.withdrawMethod.deleteDescription' => 'Jste si jisti, že chcete smazat tento způsob výběru?',
+			'prompt.unsavedChanges.title' => 'Jste si jisti, že se chcete vrátit?',
+			'prompt.unsavedChanges.message' => 'Změněná pole nebudou uložena!',
+			'prompt.property.delete.title' => 'Smazat nemovitost?',
+			'prompt.property.delete.message' => 'Jste si jisti, že chcete smazat tuto nemovitost?',
+			'prompt.rentInvitation.landlordApprove.title' => 'Jste si jisti, že chcete schválit tento pronájem?',
+			'prompt.rentInvitation.landlordApprove.description' => 'Ujistěte se, že jste zkontrolovali smlouvu podepsanou nájemcem.',
+			'prompt.rentInvitation.tenantAccept.title' => 'Jste si jisti, že chcete přijmout tuto pozvánku?',
+			'prompt.rentInvitation.tenantAccept.description' => 'Ujistěte se, že jste si stáhli soubor pdf se smlouvou!',
+			'prompt.sessionExpired.title' => 'Relace vypršela',
+			'prompt.sessionExpired.message' => 'Vaše relace vypršela. Prosím přihlaste se znovu',
+			'prompt.sessionExpired.action' => 'Přihlásit se',
+			'prompt.noInternet.title' => 'Žádné připojení k internetu',
+			'prompt.noInternet.message' => 'Prosím zkontrolujte své Wi-Fi nebo mobilní připojení a zkuste to znovu',
+			'prompt.noInternet.action' => 'Zkusit znovu',
+			'prompt.permissionHandler.title' => 'Vyžadováno povolení!',
+			'prompt.permissionHandler.message' => 'Musíte udělit povolení v nastavení aplikace. Chcete nyní otevřít nastavení?',
+			'prompt.imagePicker.title' => 'Vyberte možnost',
+			'prompt.imagePicker.gallery' => 'Galerie',
+			'prompt.imagePicker.camera' => 'Fotoaparát',
+			'prompt.verificationDialog.title' => 'Ověřte svůj e-mail',
+			'prompt.verificationDialog.message' => 'Odeslali jsme ověřovací kód na e-mail',
+			'prompt.verificationDialog.messageWithEmail' => ({required String? email}) => '${_root.prompt.verificationDialog.message} na ${email}',
+			'prompt.notification.clearTitle' => 'Vymazat oznámení?',
+			'prompt.notification.clearMessage' => 'Jste si jisti, že chcete vymazat všechna oznámení?',
+			'prompt.genericDeletePrompt.title' => ({required String item}) => 'Chcete smazat tuto položku ${item}',
+			'prompt.subscriptionModal.title' => 'Předplatné vypršelo!',
+			'prompt.subscriptionModal.message' => 'Prosím předplaťte si pro pokračování.',
+			'form.fullName.label' => _root.common.fullName,
+			'form.fullName.hint' => 'Zadejte ${_root.common.fullName}',
+			'form.fullName.errors.required' => 'Prosím zadejte své ${_root.common.fullName}',
+			'form.email.label' => _root.common.email,
+			'form.email.hint' => 'Zadejte svůj ${_root.common.email}',
+			'form.email.errors.required' => 'Prosím zadejte svou ${_root.common.email} adresu',
+			'form.email.errors.invalid' => '⦸ Neplatný e-mail, zkuste to prosím znovu',
+			'form.password.label' => _root.common.password,
+			'form.password.hint' => '* * * * * * * *',
+			'form.password.errors.required' => 'Prosím zadejte své ${_root.common.password}',
+			'form.password.errors.minLength' => ({required Object count}) => 'Heslo musí mít alespoň ${count} znaků!',
+			'form.confirmPassword.label' => 'Potvrdit ${_root.common.password}',
+			'form.confirmPassword.hint' => '* * * * * * * *',
+			'form.confirmPassword.errors.required' => 'Prosím zadejte své ${_root.common.password}',
+			'form.confirmPassword.errors.notMatched' => 'Potvrzovací heslo se neshoduje!',
+			'form.mobileNumber.label' => _root.common.mobileNumber,
+			'form.mobileNumber.hint' => '(+60) 555-0123',
+			'form.mobileNumber.errors.required' => 'Prosím zadejte své ${_root.common.mobileNumber}',
+			'form.address1.label' => 'Adresa 1',
+			'form.address1.hint' => 'Číslo domu a název ulice',
+			'form.address1.errors.required' => 'Prosím zadejte svou ${_root.form.address1.label}',
+			'form.address2.label' => 'Adresa 2',
+			'form.address2.hint' => 'Byt, apartmán, jednotka, atd.',
+			'form.address2.errors.required' => 'Prosím zadejte svou ${_root.form.address2.label}',
+			'form.postalCode.label' => _root.common.postalCode,
+			'form.postalCode.hint' => 'Zadejte ${_root.common.postalCode}',
+			'form.postalCode.errors.required' => 'Prosím zadejte své ${_root.common.postalCode}',
+			'form.city.label' => _root.common.city,
+			'form.city.hint' => 'Zadejte název ${_root.common.city}.',
+			'form.city.errors.required' => 'Prosím zadejte název svého ${_root.common.city}.',
+			'form.state.label' => _root.common.state,
+			'form.state.hint' => 'Zadejte název ${_root.common.state}.',
+			'form.state.errors.required' => 'Prosím zadejte název svého ${_root.common.state}.',
+			'form.country.label' => _root.common.country,
+			'form.country.hint' => 'Vyberte ${_root.common.country}.',
+			'form.country.errors.required' => 'Prosím vyberte svou ${_root.common.country}',
+			'form.otp.errors.required' => 'Prosím zadejte ověřovací kód (OTP).',
+			'form.otp.errors.invalid' => 'Prosím zadejte správný ověřovací kód (OTP).',
+			'form.title.label' => 'Název',
+			'form.title.hint' => 'Zadejte název',
+			'form.title.errors.required' => 'Prosím zadejte název',
+			'form.date.label' => ({required String label}) => '${label}',
+			'form.date.hint' => ({required String label}) => 'Vyberte ${_root.form.date.label(label: label)}',
+			'form.date.errors.required' => ({required String label}) => 'Prosím vyberte ${_root.form.date.label(label: label)}',
+			'form.reason.label' => 'Důvod',
+			'form.reason.hint' => 'Zadejte důvod',
+			'form.reason.errors.required' => 'Prosím zadejte důvod',
+			'form.withdrawMethod.label' => _root.common.withdrawMethod,
+			'form.withdrawMethod.hint' => 'Vyberte ${_root.common.withdrawMethod}',
+			'form.withdrawMethod.errors.required' => 'Prosím vyberte ${_root.common.withdrawMethod}',
+			'form.fileField.label' => ({required String label}) => '${label}',
+			'form.fileField.hint' => ({required String label}) => 'Nahrát ${label}',
+			'form.fileField.errors.required' => ({required String label}) => 'Prosím vyberte ${label}',
+			'form.note.label' => ({required String note}) => '${note}',
+			'form.note.hint' => ({required String note}) => 'Zadejte ${_root.form.note.label(note: note)}',
+			'form.note.errors.required' => ({required String note}) => 'Prosím zadejte ${_root.form.note.label(note: note)}',
+			'form.gender.label' => _root.common.gender,
+			'form.gender.hint' => 'Vyberte ${_root.common.gender}',
+			'form.gender.errors.required' => 'Prosím vyberte ${_root.common.gender}',
+			'form.anyField.label' => ({required String label}) => '${label}',
+			'form.anyField.hint' => ({required String label}) => 'Zadejte ${_root.form.anyField.label(label: label)}',
+			'form.anyField.errors.required' => ({required String label}) => 'Prosím zadejte ${_root.form.anyField.label(label: label)}',
+			'form.anyField.errors.invalid' => ({required String label}) => 'Prosím zadejte platné ${_root.form.anyField.label(label: label)}',
+			'form.anyDropdown.label' => ({required String label}) => '${label}',
+			'form.anyDropdown.hint' => ({required String label}) => 'Vyberte ${_root.form.anyDropdown.label(label: label)}',
+			'form.anyDropdown.errors.required' => ({required String label}) => 'Prosím vyberte ${_root.form.anyDropdown.label(label: label)}',
+			'form.anyDropdown.errors.invalid' => ({required String label}) => 'Prosím vyberte platné ${_root.form.anyDropdown.label(label: label)}',
+			'action.next' => 'Další',
+			'action.getStarted' => 'Začít',
+			'action.skip' => 'Přeskočit',
+			'action.select' => 'Vybrat',
+			'action.save' => 'Uložit',
+			'action.signIn' => 'Přihlásit se',
+			'action.signUp' => 'Zaregistrovat se',
+			'action.kContinue' => 'Pokračovat',
+			'action.clearAll' => 'Vymazat vše',
+			'action.cancelRenting' => _root.common.cancelRenting,
+			'action.send' => 'Odeslat',
+			'action.pay' => 'Zaplatit',
+			'action.remove' => 'Odebrat',
+			'action.goBack' => 'Zpět',
+			'action.buyNow' => 'Koupit nyní',
+			_ => null,
+		} ?? switch (path) {
+			'action.no' => 'Ne',
+			'action.open' => 'Otevřít',
+			'action.addProperty' => 'Přidat nemovitost',
+			'action.process' => 'Zpracovat',
+			'action.approve' => 'Schválit',
+			'action.reject' => 'Zamítnout',
+			'action.viewRent' => 'Zobrazit pronájem',
+			'action.openNavigationMenu' => 'Otevřít navigační menu',
+			'action.seeAll' => 'Zobrazit vše',
+			'action.update' => 'Aktualizovat',
+			'action.printTransaction' => 'Vytisknout transakci',
+			'action.payoutRequest' => 'Žádost o výplatu',
+			'action.addNew' => '+ Přidat nové',
+			'action.sendRequest' => 'Odeslat žádost',
+			'action.print' => 'Tisk',
+			'action.requestForRefund' => 'Žádost o vrácení peněz',
+			'action.previous' => 'Předchozí',
+			'action.delete' => 'Smazat',
+			'action.applyProperty' => 'Požádat o nemovitost',
+			'action.viewApplication' => 'Zobrazit žádost',
+			'action.inviteTenant' => 'Pozvat nájemce',
+			'action.inviteRent' => 'Pozvat k pronájmu',
+			'action.cancel' => 'Zrušit',
+			'action.accept' => 'Přijmout',
+			'action.submit' => 'Odeslat',
+			'action.yes' => 'Ano',
+			'action.okay' => 'Dobře',
+			'action.confirm' => 'Potvrdit',
+			'action.apply' => 'Použít',
+			'action.reset' => 'Resetovat',
+			'action.retry' => 'Zkusit znovu',
+			'action.viewAll' => 'Zobrazit vše',
+			'action.addMore' => 'Přidat další',
+			'action.done' => 'Hotovo',
+			'pages.language.appbarTitle' => '${_root.action.select} ${_root.common.language}',
+			'pages.onboard.onboardData.data1.title' => 'Najděte svou nemovitost',
+			'pages.onboard.onboardData.data1.description' => 'Zjednodušili jsme nalezení místa, které vyhovuje vašemu životu — ať už jde o pokoj, byt nebo dům.',
+			'pages.onboard.onboardData.data2.title' => 'Byt ve městě',
+			'pages.onboard.onboardData.data2.description' => 'Šetříme váš čas tím, že vás rychle spojíme s perfektní nemovitostí, než bude pryč, abyste si mohli užít svůj nový domov, nebo zdarma zveřejněte svou vlastní.',
+			'pages.onboard.onboardData.data3.title' => 'Váš dům pohody',
+			'pages.onboard.onboardData.data3.description' => 'Pokud hledáte místo k bydlení, podívejte se na naše domy k pronájmu. Máme širokou nabídku domů, ze kterých si můžete vybrat po celé zemi.',
+			'pages.signIn.title' => 'Vítejte zpět',
+			'pages.signIn.subtitle' => 'Přihlaste se nyní a začněte úžasnou cestu.',
+			'pages.signIn.extra.rememberMe' => 'Zapamatovat si mě',
+			'pages.signIn.extra.signUpNavigator' => ({required InlineSpanBuilder getStarted}) => TextSpan(children: [ const TextSpan(text: 'Nemáte účet? '), getStarted(_root.action.getStarted), ]), 
+			'pages.signIn.extra.forgotPassword' => '${_root.common.forgotPassword}?',
+			'pages.forgotPassword.title' => 'Zapomenuté heslo',
+			'pages.forgotPassword.subtitle' => 'Zadejte svou e-mailovou adresu pro obnovení hesla.',
+			'pages.otpVerification.title' => 'Ověření',
+			'pages.otpVerification.subtitle' => ({required String email}) => '6místný PIN byl odeslán na vaši e-mailovou adresu. ${email}',
+			'pages.otpVerification.extra.codeResend.codeSendIn' => ({required Object minutes, required Object seconds}) => 'Kód odeslán za ${minutes}:${seconds}',
+			'pages.otpVerification.extra.codeResend.resendCode' => ({required InlineSpanBuilder resendCode}) => TextSpan(children: [ const TextSpan(text: ' '), resendCode('Znovu odeslat kód'), const TextSpan(text: ' '), ]), 
+			'pages.resetPassword.title' => 'Obnovit heslo',
+			'pages.resetPassword.subtitle' => 'Obnovte své heslo pro zotavení a přihlášení do vašeho účtu',
+			'pages.resetPassword.extra.dialog.title' => 'Úspěšně změněno!',
+			'pages.resetPassword.extra.dialog.subtitle' => 'Přihlaste se svým novým heslem.\n Přesměrování na Přihlášení...',
+			'pages.signUp.title' => 'Vytvořit účet',
+			'pages.signUp.subtitle' => 'Zaregistrujte se nyní a začněte úžasnou cestu',
+			'pages.signUp.extra.signInNavigator' => ({required InlineSpanBuilder signIn}) => TextSpan(children: [ const TextSpan(text: 'Máte účet? '), signIn(_root.action.signIn), ]), 
+			'pages.welcome.title' => 'Kdo jste?',
+			'pages.welcome.subtitle' => 'Vyberte prosím jednu z možností níže.',
+			'pages.welcome.extra.landlordTag' => 'Spravovat své vlastní nemovitosti',
+			'pages.welcome.extra.tenantTag' => 'Přihlásit se ke svému nájemnímu účtu',
+			'pages.aboutUs.appbarTitle' => _root.common.aboutUs,
+			'pages.termsAndConditions.appbarTitle' => _root.common.termsAndConditions,
+			'pages.notificationList.appbarTitle' => 'Oznámení',
+			'pages.contactUs.appbarTitle' => _root.common.contactUs,
+			'pages.contactUs.extra.messageHint' => 'Zpráva...',
+			'pages.cancelRenting.appbarTitle' => _root.common.cancelRenting,
+			'pages.cancelRenting.title' => 'Proč ${_root.common.cancelRenting}?',
+			'pages.cancelRenting.form.reason.hint' => 'Napište důvod',
+			'pages.cancelRenting.form.reason.errors.required' => 'Prosím zadejte důvod zrušení nájmu',
+			'pages.invoiceDetails.appbarTitle' => _root.common.viewDetails,
+			'pages.offlinePayment.appbarTitle' => 'Platba offline',
+			'pages.offlinePayment.form.paymentNote.label' => 'Poznámka k platbě (${_root.common.optional})',
+			'pages.offlinePayment.form.paymentNote.hint' => 'Zadejte nějaký text...',
+			'pages.offlinePayment.extra.payAmount' => ({required InlineSpan amount}) => TextSpan(children: [ const TextSpan(text: 'Částka k úhradě: '), amount, ]), 
+			'pages.offlinePayment.extra.accountHolderName' => 'Jméno majitele účtu',
+			'pages.offlinePayment.extra.accountNumber' => 'Číslo účtu',
+			'pages.offlinePayment.extra.swiftCode' => 'SWIFT kód',
+			'pages.offlinePayment.extra.branch' => 'Pobočka',
+			'pages.offlinePayment.extra.fileTypeHint' => ({required InlineSpanBuilder fileType, required InlineSpanBuilder fileSize}) => TextSpan(children: [ const TextSpan(text: 'Vyberte pouze soubory ve formátu '), fileType('JPG, PNG,PDF'), const TextSpan(text: ' nebo '), fileType('DOC'), const TextSpan(text: '. Velikost souboru '), fileSize('2000 KB'), ]), 
+			'pages.paymentStatus.success.actionButton' => 'Zobrazit fakturu',
+			'pages.paymentStatus.success.title' => _root.common.thankYou,
+			'pages.paymentStatus.success.description' => 'Platbu zkontrolujeme a schválíme do 24 hodin.',
+			'pages.paymentStatus.fail.actionButton' => 'Zkusit znovu',
+			'pages.paymentStatus.fail.title' => 'Jejda! Platba selhala',
+			'pages.paymentStatus.fail.description' => 'Vaše transakce selhala kvůli technické chybě.',
+			'pages.propertyDetails.extra.landlord' => ({required InlineSpan landlordName}) => TextSpan(children: [ TextSpan(text: '${_root.common.landlord}: '), landlordName, ]), 
+			'pages.propertyDetails.extra.ratingReviews' => ({required InlineSpan rating, required InlineSpanBuilder reviews}) => TextSpan(children: [ rating, const TextSpan(text: ' '), reviews(_root.common.reviews), ]), 
+			'pages.propertyDetails.extra.features' => ({required InlineSpanBuilder fa}) => TextSpan(children: [ const TextSpan(text: 'Vlastnosti '), fa('(Vybavení & Příslušenství)'), ]), 
+			'pages.propertyDetails.extra.selectRentalPeriod' => 'Vyberte dobu pronájmu',
+			'pages.propertyDetails.extra.writeAReview' => '+ Napsat recenzi',
+			'pages.search.appbarTitle' => 'Hledat',
+			'pages.search.extra.hint' => 'Hledat pozemky, byty, pokoje...',
+			'pages.search.extra.noRecentSearch' => 'Nemáte žádné nedávné vyhledávání.',
+			'pages.subscriptionPlan.appbarTitle' => 'Vyberte si svůj plán',
+			'pages.subscriptionPlan.extra.subscriptionPaymentSuccess' => 'Platba předplatného proběhla úspěšně.\nNyní můžete přistupovat k předplaceným funkcím.',
+			'pages.landlordMaintenanceReport.totalMaintenanceCost' => ({required InlineSpan amount}) => TextSpan(children: [ const TextSpan(text: 'Celkové náklady na údržbu: '), amount, ]), 
+			'pages.landlordMaintenanceReport.maintenancePending' => '${_root.common.maintenance} ${_root.enums.maintenanceStatus.pending}',
+			'pages.landlordMaintenanceReport.maintenanceProcessing' => '${_root.common.maintenance} ${_root.enums.maintenanceStatus.processing}',
+			'pages.landlordMaintenanceReport.maintenanceCompleted' => '${_root.common.maintenance} ${_root.enums.maintenanceStatus.completed}',
+			'pages.landlordMaintenanceReport.maintenanceRejected' => '${_root.common.maintenance} ${_root.enums.maintenanceStatus.rejected}',
+			'enums.propertyStatus.allProperty' => 'Všechny nemovitosti',
+			'enums.propertyStatus.pending' => 'Čekající',
+			'enums.propertyStatus.active' => 'Aktivní',
+			'enums.propertyStatus.inactive' => 'Neaktivní',
+			'enums.propertyStatus.rejected' => 'Zamítnuto',
+			'enums.propertyType.rent' => 'Pronájem',
+			'enums.propertyType.sale' => 'Prodej',
+			'enums.propertyCategory.apartment' => 'Byt (Apartment)',
+			'enums.propertyCategory.house' => 'Dům',
+			'enums.propertyCategory.commercial' => 'Komerční',
+			'enums.propertyCategory.land' => 'Pozemek',
+			'enums.propertyCategory.room' => 'Pokoj',
+			'enums.propertyCategory.unitOrFlat' => 'Jednotka / Byt (Flat)',
+			'enums.propertyCategory.bungalow' => 'Bungalov',
+			'enums.propertyCategory.plot' => 'Pozemek (Plot)',
+			'enums.applicationStatus.all' => 'Vše',
+			'enums.applicationStatus.pending' => 'Čekající',
+			'enums.applicationStatus.processing' => 'Zpracovává se',
+			'enums.applicationStatus.approved' => 'Schváleno',
+			'enums.applicationStatus.rejected' => 'Zamítnuto',
+			'enums.myRentStatus.pending' => 'Čekající',
+			'enums.myRentStatus.processing' => 'Zpracovává se',
+			'enums.myRentStatus.active' => 'Aktivní',
+			'enums.myRentStatus.expired' => 'Vypršelo',
+			'enums.myRentStatus.cancelled' => 'Zrušeno',
+			'enums.maintenanceStatus.pending' => 'Čekající',
+			'enums.maintenanceStatus.processing' => 'Zpracovává se',
+			'enums.maintenanceStatus.rejected' => 'Zamítnuto',
+			'enums.maintenanceStatus.completed' => 'Dokončeno',
+			'enums.tenantProfileType.privateIndividual' => 'Soukromá osoba (jednotlivec)',
+			'enums.tenantProfileType.company' => 'Společnost',
+			'enums.tenantType.newTenant' => 'Nový nájemce',
+			'enums.tenantType.activeTenant' => 'Aktivní nájemce',
+			'enums.tenantType.expiredTenant' => 'Nájemce po vypršení smlouvy',
+			'enums.paymentStatus.all' => 'Vše',
+			'enums.paymentStatus.pending' => 'Čekající',
+			'enums.paymentStatus.paid' => 'Zaplaceno',
+			'enums.paymentStatus.unpaid' => 'Nezaplaceno',
+			'enums.paymentStatus.rejected' => 'Zamítnuto',
+			'enums.paymentStatus.refund' => 'Vrácení peněz',
+			'enums.paymentOptions.onlinePayment' => 'Online platba',
+			'enums.paymentOptions.offlinePayment' => 'Offline platba',
+			'enums.paymentType.securityDeposit' => 'Kauce/Jistota',
+			'enums.paymentType.rentPayment' => 'Platba nájemného',
+			'enums.paymentType.subscription' => 'Předplatné',
+			'enums.gender.male' => 'Muž',
+			'enums.gender.female' => 'Žena',
+			'enums.gender.other' => 'Jiné',
+			'enums.ecRelation.wife' => 'Manželka',
+			'enums.ecRelation.parent' => 'Rodič',
+			'enums.ecRelation.friend' => 'Přítel',
+			'enums.ecRelation.brother' => 'Bratr',
+			'enums.ecRelation.sister' => 'Sestra',
+			'enums.ecRelation.child' => 'Dítě',
+			'enums.vehicleType.car' => 'Auto',
+			'enums.vehicleType.motorcycles' => 'Motocykly',
+			'enums.vehicleType.lorry' => 'Nákladní automobil',
+			'enums.sortBy.lowToHigh' => 'Od nejnižší po nejvyšší',
+			'enums.sortBy.highToLow' => 'Od nejvyšší po nejnižší',
+			'enums.residentialType.flat' => 'Byt (Flat)',
+			'enums.residentialType.apartment' => 'Byt (Apartment)',
+			'enums.residentialType.condominium' => 'Kondominium',
+			'enums.residentialType.serviceResidence' => 'Servisovaná rezidence',
+			'enums.residentialType.studio' => 'Studio',
+			'enums.residentialType.duplex' => 'Mezonet (Duplex)',
+			'enums.residentialType.townhouseCondo' => 'Řadový dům (Townhouse) / Kondominium',
+			'enums.residentialType.condo' => 'Kondominium / Servisovaná rezidence / Penthouse',
+			'enums.residentialType.house' => 'Domy',
+			'enums.residentialType.shoplot' => 'Obchodní prostor',
+			'enums.residentialType.sharing' => 'Sdílení domu / bytu (Flat)',
+			'enums.residentialType.others' => 'Ostatní',
+			'enums.floorRange.high' => 'Vysoké patro',
+			'enums.floorRange.medium' => 'Střední patro',
+			'enums.floorRange.low' => 'Nízké patro',
+			'enums.furnishings.fullyFurnished' => 'Kompletně zařízeno',
+			'enums.furnishings.partiallyFurnished' => 'Částečně zařízeno',
+			'enums.furnishings.notFurnished' => 'Není zařízeno',
+			'enums.commercialPropertyType.officeSpace' => 'Kancelářské prostory',
+			'enums.commercialPropertyType.retailSpace' => 'Maloobchodní prostory',
+			'enums.commercialPropertyType.shopLot' => 'Obchodní prostor',
+			'enums.commercialPropertyType.warehouseFactory' => 'Sklad / Továrna',
+			'enums.commercialPropertyType.hotelResort' => 'Hotel / Resort',
+			'enums.commercialPropertyType.sofo' => 'Sofo',
+			'enums.commercialPropertyType.soho' => 'Soho',
+			'enums.commercialPropertyType.sovo' => 'Sovo',
+			'enums.commercialPropertyType.others' => 'Ostatní',
+			'enums.landPropertyType.residential' => 'Obytný',
+			'enums.landPropertyType.industrial' => 'Průmyslový',
+			'enums.landPropertyType.agricultural' => 'Zemědělský',
+			'enums.landPropertyType.commercial' => 'Komerční',
+			'enums.landPropertyType.mixedDevelopment' => 'Smíšená zástavba',
+			'enums.landPropertyType.others' => 'Ostatní',
+			'enums.minimumRentalPeriod.sixMonths' => '6 měsíců',
+			'enums.minimumRentalPeriod.oneYear' => '1 rok',
+			'enums.minimumRentalPeriod.oneAndHalfYears' => '1,5 roku',
+			'enums.minimumRentalPeriod.twoYears' => '2 roky',
+			'enums.minimumRentalPeriod.twoAndHalfYears' => '2,5 roku',
+			'enums.dropdownDateFilter.daily' => 'Denně',
+			'enums.dropdownDateFilter.weekly' => 'Týdně',
+			'enums.dropdownDateFilter.monthly' => 'Měsíčně',
+			'enums.dropdownDateFilter.yearly' => 'Ročně',
+			'enums.dropdownDateFilter.custom' => 'Vlastní',
+			'enums.bungalowType.modern' => 'Moderní',
+			'enums.bungalowType.cottage' => 'Chata',
+			'enums.bungalowType.luxury' => 'Luxusní',
+			'enums.bungalowType.ecoSmart' => 'Eko / Chytrý',
+			'enums.bungalowType.beachSide' => 'U pláže',
+			'enums.bungalowType.others' => 'Ostatní',
+			_ => null,
+		};
 	}
 }
-

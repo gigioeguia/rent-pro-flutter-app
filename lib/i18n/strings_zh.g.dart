@@ -3,6 +3,7 @@
 ///
 // coverage:ignore-file
 // ignore_for_file: type=lint, unused_import
+// dart format off
 
 import 'package:flutter/widgets.dart';
 import 'package:intl/intl.dart';
@@ -10,25 +11,26 @@ import 'package:slang/generated.dart';
 import 'strings.g.dart';
 
 // Path: <root>
-class TranslationsZh implements Translations {
+class TranslationsZh with BaseTranslations<AppLocale, Translations> implements Translations {
 	/// You can call this constructor and build your own translation instance of this locale.
 	/// Constructing via the enum [AppLocale.build] is preferred.
 	TranslationsZh({Map<String, Node>? overrides, PluralResolver? cardinalResolver, PluralResolver? ordinalResolver, TranslationMetadata<AppLocale, Translations>? meta})
 		: assert(overrides == null, 'Set "translation_overrides: true" in order to enable this feature.'),
-		  $meta = meta ?? TranslationMetadata(
+		  _meta = meta ?? TranslationMetadata(
 		    locale: AppLocale.zh,
 		    overrides: overrides ?? {},
 		    cardinalResolver: cardinalResolver,
 		    ordinalResolver: ordinalResolver,
 		  ) {
-		$meta.setFlatMapFunction(_flatMapFunction);
+		_meta.setFlatMapFunction(_flatMapFunction);
 	}
 
 	/// Metadata for the translations of <zh>.
-	@override final TranslationMetadata<AppLocale, Translations> $meta;
+	final TranslationMetadata<AppLocale, Translations> _meta;
+	@override TranslationMetadata<AppLocale, Translations> get $meta => _meta;
 
 	/// Access flat map
-	@override dynamic operator[](String key) => $meta.getTranslation(key);
+	@override dynamic operator[](String key) => _meta.getTranslation(key);
 
 	late final TranslationsZh _root = this; // ignore: unused_field
 
@@ -36,18 +38,18 @@ class TranslationsZh implements Translations {
 	TranslationsZh $copyWith({TranslationMetadata<AppLocale, Translations>? meta}) => TranslationsZh(meta: meta ?? this.$meta);
 
 	// Translations
-	@override late final _TranslationsCommonZh common = _TranslationsCommonZh._(_root);
-	@override late final _TranslationsExceptionsZh exceptions = _TranslationsExceptionsZh._(_root);
-	@override late final _TranslationsPromptZh prompt = _TranslationsPromptZh._(_root);
-	@override late final _TranslationsFormZh form = _TranslationsFormZh._(_root);
-	@override late final _TranslationsActionZh action = _TranslationsActionZh._(_root);
-	@override late final _TranslationsPagesZh pages = _TranslationsPagesZh._(_root);
-	@override late final _TranslationsEnumsZh enums = _TranslationsEnumsZh._(_root);
+	@override late final _Translations$common$zh common = _Translations$common$zh._(_root);
+	@override late final _Translations$exceptions$zh exceptions = _Translations$exceptions$zh._(_root);
+	@override late final _Translations$prompt$zh prompt = _Translations$prompt$zh._(_root);
+	@override late final _Translations$form$zh form = _Translations$form$zh._(_root);
+	@override late final _Translations$action$zh action = _Translations$action$zh._(_root);
+	@override late final _Translations$pages$zh pages = _Translations$pages$zh._(_root);
+	@override late final _Translations$enums$zh enums = _Translations$enums$zh._(_root);
 }
 
 // Path: common
-class _TranslationsCommonZh implements TranslationsCommonEn {
-	_TranslationsCommonZh._(this._root);
+class _Translations$common$zh implements Translations$common$en {
+	_Translations$common$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -123,7 +125,7 @@ class _TranslationsCommonZh implements TranslationsCommonEn {
 	@override String get optional => '可选';
 	@override String get nomineeName => '${_root.common.nominee} ${_root.common.name}';
 	@override String get nomineeEmail => '${_root.common.nominee} ${_root.common.email}';
-	@override late final _TranslationsCommonNomineeMobileZh nomineeMobile = _TranslationsCommonNomineeMobileZh._(_root);
+	@override late final _Translations$common$nomineeMobile$zh nomineeMobile = _Translations$common$nomineeMobile$zh._(_root);
 	@override String get emergencyContact => '紧急联系人';
 	@override String get relation => '关系';
 	@override String get relationWith => '${_root.common.relation} 与';
@@ -135,9 +137,9 @@ class _TranslationsCommonZh implements TranslationsCommonEn {
 	@override String get officePhoneNo => '办公室电话号码';
 	@override String get officeMobileNo => '办公室 ${_root.common.mobileNumber}';
 	@override String get vehicle => '车辆';
-	@override late final _TranslationsCommonVehiclesInfoZh vehiclesInfo = _TranslationsCommonVehiclesInfoZh._(_root);
+	@override late final _Translations$common$vehiclesInfo$zh vehiclesInfo = _Translations$common$vehiclesInfo$zh._(_root);
 	@override String get vehiclesType => '${_root.common.vehicle} 类型';
-	@override late final _TranslationsCommonVehicleRegistrationNoZh vehicleRegistrationNo = _TranslationsCommonVehicleRegistrationNoZh._(_root);
+	@override late final _Translations$common$vehicleRegistrationNo$zh vehicleRegistrationNo = _Translations$common$vehicleRegistrationNo$zh._(_root);
 	@override String get vehicleBrand => '${_root.common.vehicle} 品牌';
 	@override String get rentProperty => '租赁物业';
 	@override String get propertyDetails => '物业详情';
@@ -432,8 +434,8 @@ class _TranslationsCommonZh implements TranslationsCommonEn {
 }
 
 // Path: exceptions
-class _TranslationsExceptionsZh implements TranslationsExceptionsEn {
-	_TranslationsExceptionsZh._(this._root);
+class _Translations$exceptions$zh implements Translations$exceptions$en {
+	_Translations$exceptions$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -449,10 +451,10 @@ class _TranslationsExceptionsZh implements TranslationsExceptionsEn {
 	@override String errorOpeningFile({required String error}) => '打开文件错误！${error}';
 	@override String get noVehicleInfoProvided => '未提供车辆信息。';
 	@override String get yourApplicationRejected => '您的申请已被拒绝';
-	@override late final _TranslationsExceptionsNoApplicationFoundHintZh noApplicationFoundHint = _TranslationsExceptionsNoApplicationFoundHintZh._(_root);
-	@override late final _TranslationsExceptionsNoPropertyFoundHintZh noPropertyFoundHint = _TranslationsExceptionsNoPropertyFoundHintZh._(_root);
+	@override late final _Translations$exceptions$noApplicationFoundHint$zh noApplicationFoundHint = _Translations$exceptions$noApplicationFoundHint$zh._(_root);
+	@override late final _Translations$exceptions$noPropertyFoundHint$zh noPropertyFoundHint = _Translations$exceptions$noPropertyFoundHint$zh._(_root);
 	@override String get noImageProvided => '未提供图像';
-	@override late final _TranslationsExceptionsNoStatusMaintenantFoundZh noStatusMaintenantFound = _TranslationsExceptionsNoStatusMaintenantFoundZh._(_root);
+	@override late final _Translations$exceptions$noStatusMaintenantFound$zh noStatusMaintenantFound = _Translations$exceptions$noStatusMaintenantFound$zh._(_root);
 	@override String get noDepositFound => '未找到安全押金！\n请在可用时查看安全押金';
 	@override String get noRentPaymentFound => '未找到租金付款！\n请在可用时查看租金付款';
 	@override String get transactionSummaryApiException => '获取交易摘要失败。';
@@ -462,13 +464,13 @@ class _TranslationsExceptionsZh implements TranslationsExceptionsEn {
 	@override String minAmountError({required String minValue}) => '金额必须至少为 ${minValue}。';
 	@override String maxAmountError({required String maxValue}) => '金额不得超过 ${maxValue}。';
 	@override String get selectPaymentMethodHint => '请先选择付款方式。';
-	@override late final _TranslationsExceptionsNoStatusRefundReqFoundZh noStatusRefundReqFound = _TranslationsExceptionsNoStatusRefundReqFoundZh._(_root);
-	@override late final _TranslationsExceptionsRefundRequestHintZh refundRequestHint = _TranslationsExceptionsRefundRequestHintZh._(_root);
+	@override late final _Translations$exceptions$noStatusRefundReqFound$zh noStatusRefundReqFound = _Translations$exceptions$noStatusRefundReqFound$zh._(_root);
+	@override late final _Translations$exceptions$refundRequestHint$zh refundRequestHint = _Translations$exceptions$refundRequestHint$zh._(_root);
 	@override String oneToTenRequiredField({required String value}) => '请选择 ${value} 的数量';
 	@override String get invalidDateRange => '无效日期范围。';
 	@override String valueMustBeGreaterThanZero({required String value}) => '${value} 必须大于零。';
-	@override late final _TranslationsExceptionsEditPropertyZh editProperty = _TranslationsExceptionsEditPropertyZh._(_root);
-	@override late final _TranslationsExceptionsRentInvitationZh rentInvitation = _TranslationsExceptionsRentInvitationZh._(_root);
+	@override late final _Translations$exceptions$editProperty$zh editProperty = _Translations$exceptions$editProperty$zh._(_root);
+	@override late final _Translations$exceptions$rentInvitation$zh rentInvitation = _Translations$exceptions$rentInvitation$zh._(_root);
 	@override String get notenantFoundList => '无租户！\n请尝试添加租户以在此处查看。';
 	@override String get noFeaturesProvided => '未提供特色。';
 	@override String get noNotificationFound => '无通知可用。\n您可以在可用时在此处查看通知。';
@@ -479,63 +481,63 @@ class _TranslationsExceptionsZh implements TranslationsExceptionsEn {
 }
 
 // Path: prompt
-class _TranslationsPromptZh implements TranslationsPromptEn {
-	_TranslationsPromptZh._(this._root);
+class _Translations$prompt$zh implements Translations$prompt$en {
+	_Translations$prompt$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsPromptLogoutZh logout = _TranslationsPromptLogoutZh._(_root);
-	@override late final _TranslationsPromptApplicationZh application = _TranslationsPromptApplicationZh._(_root);
-	@override late final _TranslationsPromptLaborZh labor = _TranslationsPromptLaborZh._(_root);
-	@override late final _TranslationsPromptMaintenanceRequestZh maintenanceRequest = _TranslationsPromptMaintenanceRequestZh._(_root);
-	@override late final _TranslationsPromptWithdrawMethodZh withdrawMethod = _TranslationsPromptWithdrawMethodZh._(_root);
-	@override late final _TranslationsPromptUnsavedChangesZh unsavedChanges = _TranslationsPromptUnsavedChangesZh._(_root);
-	@override late final _TranslationsPromptPropertyZh property = _TranslationsPromptPropertyZh._(_root);
-	@override late final _TranslationsPromptRentInvitationZh rentInvitation = _TranslationsPromptRentInvitationZh._(_root);
-	@override late final _TranslationsPromptSessionExpiredZh sessionExpired = _TranslationsPromptSessionExpiredZh._(_root);
-	@override late final _TranslationsPromptNoInternetZh noInternet = _TranslationsPromptNoInternetZh._(_root);
-	@override late final _TranslationsPromptPermissionHandlerZh permissionHandler = _TranslationsPromptPermissionHandlerZh._(_root);
-	@override late final _TranslationsPromptImagePickerZh imagePicker = _TranslationsPromptImagePickerZh._(_root);
-	@override late final _TranslationsPromptVerificationDialogZh verificationDialog = _TranslationsPromptVerificationDialogZh._(_root);
-	@override late final _TranslationsPromptNotificationZh notification = _TranslationsPromptNotificationZh._(_root);
-	@override late final _TranslationsPromptGenericDeletePromptZh genericDeletePrompt = _TranslationsPromptGenericDeletePromptZh._(_root);
-	@override late final _TranslationsPromptSubscriptionModalZh subscriptionModal = _TranslationsPromptSubscriptionModalZh._(_root);
+	@override late final _Translations$prompt$logout$zh logout = _Translations$prompt$logout$zh._(_root);
+	@override late final _Translations$prompt$application$zh application = _Translations$prompt$application$zh._(_root);
+	@override late final _Translations$prompt$labor$zh labor = _Translations$prompt$labor$zh._(_root);
+	@override late final _Translations$prompt$maintenanceRequest$zh maintenanceRequest = _Translations$prompt$maintenanceRequest$zh._(_root);
+	@override late final _Translations$prompt$withdrawMethod$zh withdrawMethod = _Translations$prompt$withdrawMethod$zh._(_root);
+	@override late final _Translations$prompt$unsavedChanges$zh unsavedChanges = _Translations$prompt$unsavedChanges$zh._(_root);
+	@override late final _Translations$prompt$property$zh property = _Translations$prompt$property$zh._(_root);
+	@override late final _Translations$prompt$rentInvitation$zh rentInvitation = _Translations$prompt$rentInvitation$zh._(_root);
+	@override late final _Translations$prompt$sessionExpired$zh sessionExpired = _Translations$prompt$sessionExpired$zh._(_root);
+	@override late final _Translations$prompt$noInternet$zh noInternet = _Translations$prompt$noInternet$zh._(_root);
+	@override late final _Translations$prompt$permissionHandler$zh permissionHandler = _Translations$prompt$permissionHandler$zh._(_root);
+	@override late final _Translations$prompt$imagePicker$zh imagePicker = _Translations$prompt$imagePicker$zh._(_root);
+	@override late final _Translations$prompt$verificationDialog$zh verificationDialog = _Translations$prompt$verificationDialog$zh._(_root);
+	@override late final _Translations$prompt$notification$zh notification = _Translations$prompt$notification$zh._(_root);
+	@override late final _Translations$prompt$genericDeletePrompt$zh genericDeletePrompt = _Translations$prompt$genericDeletePrompt$zh._(_root);
+	@override late final _Translations$prompt$subscriptionModal$zh subscriptionModal = _Translations$prompt$subscriptionModal$zh._(_root);
 }
 
 // Path: form
-class _TranslationsFormZh implements TranslationsFormEn {
-	_TranslationsFormZh._(this._root);
+class _Translations$form$zh implements Translations$form$en {
+	_Translations$form$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsFormFullNameZh fullName = _TranslationsFormFullNameZh._(_root);
-	@override late final _TranslationsFormEmailZh email = _TranslationsFormEmailZh._(_root);
-	@override late final _TranslationsFormPasswordZh password = _TranslationsFormPasswordZh._(_root);
-	@override late final _TranslationsFormConfirmPasswordZh confirmPassword = _TranslationsFormConfirmPasswordZh._(_root);
-	@override late final _TranslationsFormMobileNumberZh mobileNumber = _TranslationsFormMobileNumberZh._(_root);
-	@override late final _TranslationsFormAddress1Zh address1 = _TranslationsFormAddress1Zh._(_root);
-	@override late final _TranslationsFormAddress2Zh address2 = _TranslationsFormAddress2Zh._(_root);
-	@override late final _TranslationsFormPostalCodeZh postalCode = _TranslationsFormPostalCodeZh._(_root);
-	@override late final _TranslationsFormCityZh city = _TranslationsFormCityZh._(_root);
-	@override late final _TranslationsFormStateZh state = _TranslationsFormStateZh._(_root);
-	@override late final _TranslationsFormCountryZh country = _TranslationsFormCountryZh._(_root);
-	@override late final _TranslationsFormOtpZh otp = _TranslationsFormOtpZh._(_root);
-	@override late final _TranslationsFormTitleZh title = _TranslationsFormTitleZh._(_root);
-	@override late final _TranslationsFormDateZh date = _TranslationsFormDateZh._(_root);
-	@override late final _TranslationsFormReasonZh reason = _TranslationsFormReasonZh._(_root);
-	@override late final _TranslationsFormWithdrawMethodZh withdrawMethod = _TranslationsFormWithdrawMethodZh._(_root);
-	@override late final _TranslationsFormFileFieldZh fileField = _TranslationsFormFileFieldZh._(_root);
-	@override late final _TranslationsFormNoteZh note = _TranslationsFormNoteZh._(_root);
-	@override late final _TranslationsFormGenderZh gender = _TranslationsFormGenderZh._(_root);
-	@override late final _TranslationsFormAnyFieldZh anyField = _TranslationsFormAnyFieldZh._(_root);
-	@override late final _TranslationsFormAnyDropdownZh anyDropdown = _TranslationsFormAnyDropdownZh._(_root);
+	@override late final _Translations$form$fullName$zh fullName = _Translations$form$fullName$zh._(_root);
+	@override late final _Translations$form$email$zh email = _Translations$form$email$zh._(_root);
+	@override late final _Translations$form$password$zh password = _Translations$form$password$zh._(_root);
+	@override late final _Translations$form$confirmPassword$zh confirmPassword = _Translations$form$confirmPassword$zh._(_root);
+	@override late final _Translations$form$mobileNumber$zh mobileNumber = _Translations$form$mobileNumber$zh._(_root);
+	@override late final _Translations$form$address1$zh address1 = _Translations$form$address1$zh._(_root);
+	@override late final _Translations$form$address2$zh address2 = _Translations$form$address2$zh._(_root);
+	@override late final _Translations$form$postalCode$zh postalCode = _Translations$form$postalCode$zh._(_root);
+	@override late final _Translations$form$city$zh city = _Translations$form$city$zh._(_root);
+	@override late final _Translations$form$state$zh state = _Translations$form$state$zh._(_root);
+	@override late final _Translations$form$country$zh country = _Translations$form$country$zh._(_root);
+	@override late final _Translations$form$otp$zh otp = _Translations$form$otp$zh._(_root);
+	@override late final _Translations$form$title$zh title = _Translations$form$title$zh._(_root);
+	@override late final _Translations$form$date$zh date = _Translations$form$date$zh._(_root);
+	@override late final _Translations$form$reason$zh reason = _Translations$form$reason$zh._(_root);
+	@override late final _Translations$form$withdrawMethod$zh withdrawMethod = _Translations$form$withdrawMethod$zh._(_root);
+	@override late final _Translations$form$fileField$zh fileField = _Translations$form$fileField$zh._(_root);
+	@override late final _Translations$form$note$zh note = _Translations$form$note$zh._(_root);
+	@override late final _Translations$form$gender$zh gender = _Translations$form$gender$zh._(_root);
+	@override late final _Translations$form$anyField$zh anyField = _Translations$form$anyField$zh._(_root);
+	@override late final _Translations$form$anyDropdown$zh anyDropdown = _Translations$form$anyDropdown$zh._(_root);
 }
 
 // Path: action
-class _TranslationsActionZh implements TranslationsActionEn {
-	_TranslationsActionZh._(this._root);
+class _Translations$action$zh implements Translations$action$en {
+	_Translations$action$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -592,69 +594,69 @@ class _TranslationsActionZh implements TranslationsActionEn {
 }
 
 // Path: pages
-class _TranslationsPagesZh implements TranslationsPagesEn {
-	_TranslationsPagesZh._(this._root);
+class _Translations$pages$zh implements Translations$pages$en {
+	_Translations$pages$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsPagesLanguageZh language = _TranslationsPagesLanguageZh._(_root);
-	@override late final _TranslationsPagesOnboardZh onboard = _TranslationsPagesOnboardZh._(_root);
-	@override late final _TranslationsPagesSignInZh signIn = _TranslationsPagesSignInZh._(_root);
-	@override late final _TranslationsPagesForgotPasswordZh forgotPassword = _TranslationsPagesForgotPasswordZh._(_root);
-	@override late final _TranslationsPagesOtpVerificationZh otpVerification = _TranslationsPagesOtpVerificationZh._(_root);
-	@override late final _TranslationsPagesResetPasswordZh resetPassword = _TranslationsPagesResetPasswordZh._(_root);
-	@override late final _TranslationsPagesSignUpZh signUp = _TranslationsPagesSignUpZh._(_root);
-	@override late final _TranslationsPagesWelcomeZh welcome = _TranslationsPagesWelcomeZh._(_root);
-	@override late final _TranslationsPagesAboutUsZh aboutUs = _TranslationsPagesAboutUsZh._(_root);
-	@override late final _TranslationsPagesTermsAndConditionsZh termsAndConditions = _TranslationsPagesTermsAndConditionsZh._(_root);
-	@override late final _TranslationsPagesNotificationListZh notificationList = _TranslationsPagesNotificationListZh._(_root);
-	@override late final _TranslationsPagesContactUsZh contactUs = _TranslationsPagesContactUsZh._(_root);
-	@override late final _TranslationsPagesCancelRentingZh cancelRenting = _TranslationsPagesCancelRentingZh._(_root);
-	@override late final _TranslationsPagesInvoiceDetailsZh invoiceDetails = _TranslationsPagesInvoiceDetailsZh._(_root);
-	@override late final _TranslationsPagesOfflinePaymentZh offlinePayment = _TranslationsPagesOfflinePaymentZh._(_root);
-	@override late final _TranslationsPagesPaymentStatusZh paymentStatus = _TranslationsPagesPaymentStatusZh._(_root);
-	@override late final _TranslationsPagesPropertyDetailsZh propertyDetails = _TranslationsPagesPropertyDetailsZh._(_root);
-	@override late final _TranslationsPagesSearchZh search = _TranslationsPagesSearchZh._(_root);
-	@override late final _TranslationsPagesSubscriptionPlanZh subscriptionPlan = _TranslationsPagesSubscriptionPlanZh._(_root);
-	@override late final _TranslationsPagesLandlordMaintenanceReportZh landlordMaintenanceReport = _TranslationsPagesLandlordMaintenanceReportZh._(_root);
+	@override late final _Translations$pages$language$zh language = _Translations$pages$language$zh._(_root);
+	@override late final _Translations$pages$onboard$zh onboard = _Translations$pages$onboard$zh._(_root);
+	@override late final _Translations$pages$signIn$zh signIn = _Translations$pages$signIn$zh._(_root);
+	@override late final _Translations$pages$forgotPassword$zh forgotPassword = _Translations$pages$forgotPassword$zh._(_root);
+	@override late final _Translations$pages$otpVerification$zh otpVerification = _Translations$pages$otpVerification$zh._(_root);
+	@override late final _Translations$pages$resetPassword$zh resetPassword = _Translations$pages$resetPassword$zh._(_root);
+	@override late final _Translations$pages$signUp$zh signUp = _Translations$pages$signUp$zh._(_root);
+	@override late final _Translations$pages$welcome$zh welcome = _Translations$pages$welcome$zh._(_root);
+	@override late final _Translations$pages$aboutUs$zh aboutUs = _Translations$pages$aboutUs$zh._(_root);
+	@override late final _Translations$pages$termsAndConditions$zh termsAndConditions = _Translations$pages$termsAndConditions$zh._(_root);
+	@override late final _Translations$pages$notificationList$zh notificationList = _Translations$pages$notificationList$zh._(_root);
+	@override late final _Translations$pages$contactUs$zh contactUs = _Translations$pages$contactUs$zh._(_root);
+	@override late final _Translations$pages$cancelRenting$zh cancelRenting = _Translations$pages$cancelRenting$zh._(_root);
+	@override late final _Translations$pages$invoiceDetails$zh invoiceDetails = _Translations$pages$invoiceDetails$zh._(_root);
+	@override late final _Translations$pages$offlinePayment$zh offlinePayment = _Translations$pages$offlinePayment$zh._(_root);
+	@override late final _Translations$pages$paymentStatus$zh paymentStatus = _Translations$pages$paymentStatus$zh._(_root);
+	@override late final _Translations$pages$propertyDetails$zh propertyDetails = _Translations$pages$propertyDetails$zh._(_root);
+	@override late final _Translations$pages$search$zh search = _Translations$pages$search$zh._(_root);
+	@override late final _Translations$pages$subscriptionPlan$zh subscriptionPlan = _Translations$pages$subscriptionPlan$zh._(_root);
+	@override late final _Translations$pages$landlordMaintenanceReport$zh landlordMaintenanceReport = _Translations$pages$landlordMaintenanceReport$zh._(_root);
 }
 
 // Path: enums
-class _TranslationsEnumsZh implements TranslationsEnumsEn {
-	_TranslationsEnumsZh._(this._root);
+class _Translations$enums$zh implements Translations$enums$en {
+	_Translations$enums$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsEnumsPropertyStatusZh propertyStatus = _TranslationsEnumsPropertyStatusZh._(_root);
-	@override late final _TranslationsEnumsPropertyTypeZh propertyType = _TranslationsEnumsPropertyTypeZh._(_root);
-	@override late final _TranslationsEnumsPropertyCategoryZh propertyCategory = _TranslationsEnumsPropertyCategoryZh._(_root);
-	@override late final _TranslationsEnumsApplicationStatusZh applicationStatus = _TranslationsEnumsApplicationStatusZh._(_root);
-	@override late final _TranslationsEnumsMyRentStatusZh myRentStatus = _TranslationsEnumsMyRentStatusZh._(_root);
-	@override late final _TranslationsEnumsMaintenanceStatusZh maintenanceStatus = _TranslationsEnumsMaintenanceStatusZh._(_root);
-	@override late final _TranslationsEnumsTenantProfileTypeZh tenantProfileType = _TranslationsEnumsTenantProfileTypeZh._(_root);
-	@override late final _TranslationsEnumsTenantTypeZh tenantType = _TranslationsEnumsTenantTypeZh._(_root);
-	@override late final _TranslationsEnumsPaymentStatusZh paymentStatus = _TranslationsEnumsPaymentStatusZh._(_root);
-	@override late final _TranslationsEnumsPaymentOptionsZh paymentOptions = _TranslationsEnumsPaymentOptionsZh._(_root);
-	@override late final _TranslationsEnumsPaymentTypeZh paymentType = _TranslationsEnumsPaymentTypeZh._(_root);
-	@override late final _TranslationsEnumsGenderZh gender = _TranslationsEnumsGenderZh._(_root);
-	@override late final _TranslationsEnumsEcRelationZh ecRelation = _TranslationsEnumsEcRelationZh._(_root);
-	@override late final _TranslationsEnumsVehicleTypeZh vehicleType = _TranslationsEnumsVehicleTypeZh._(_root);
-	@override late final _TranslationsEnumsSortByZh sortBy = _TranslationsEnumsSortByZh._(_root);
-	@override late final _TranslationsEnumsResidentialTypeZh residentialType = _TranslationsEnumsResidentialTypeZh._(_root);
-	@override late final _TranslationsEnumsFloorRangeZh floorRange = _TranslationsEnumsFloorRangeZh._(_root);
-	@override late final _TranslationsEnumsFurnishingsZh furnishings = _TranslationsEnumsFurnishingsZh._(_root);
-	@override late final _TranslationsEnumsCommercialPropertyTypeZh commercialPropertyType = _TranslationsEnumsCommercialPropertyTypeZh._(_root);
-	@override late final _TranslationsEnumsLandPropertyTypeZh landPropertyType = _TranslationsEnumsLandPropertyTypeZh._(_root);
-	@override late final _TranslationsEnumsMinimumRentalPeriodZh minimumRentalPeriod = _TranslationsEnumsMinimumRentalPeriodZh._(_root);
-	@override late final _TranslationsEnumsDropdownDateFilterZh dropdownDateFilter = _TranslationsEnumsDropdownDateFilterZh._(_root);
-	@override late final _TranslationsEnumsBungalowTypeZh bungalowType = _TranslationsEnumsBungalowTypeZh._(_root);
+	@override late final _Translations$enums$propertyStatus$zh propertyStatus = _Translations$enums$propertyStatus$zh._(_root);
+	@override late final _Translations$enums$propertyType$zh propertyType = _Translations$enums$propertyType$zh._(_root);
+	@override late final _Translations$enums$propertyCategory$zh propertyCategory = _Translations$enums$propertyCategory$zh._(_root);
+	@override late final _Translations$enums$applicationStatus$zh applicationStatus = _Translations$enums$applicationStatus$zh._(_root);
+	@override late final _Translations$enums$myRentStatus$zh myRentStatus = _Translations$enums$myRentStatus$zh._(_root);
+	@override late final _Translations$enums$maintenanceStatus$zh maintenanceStatus = _Translations$enums$maintenanceStatus$zh._(_root);
+	@override late final _Translations$enums$tenantProfileType$zh tenantProfileType = _Translations$enums$tenantProfileType$zh._(_root);
+	@override late final _Translations$enums$tenantType$zh tenantType = _Translations$enums$tenantType$zh._(_root);
+	@override late final _Translations$enums$paymentStatus$zh paymentStatus = _Translations$enums$paymentStatus$zh._(_root);
+	@override late final _Translations$enums$paymentOptions$zh paymentOptions = _Translations$enums$paymentOptions$zh._(_root);
+	@override late final _Translations$enums$paymentType$zh paymentType = _Translations$enums$paymentType$zh._(_root);
+	@override late final _Translations$enums$gender$zh gender = _Translations$enums$gender$zh._(_root);
+	@override late final _Translations$enums$ecRelation$zh ecRelation = _Translations$enums$ecRelation$zh._(_root);
+	@override late final _Translations$enums$vehicleType$zh vehicleType = _Translations$enums$vehicleType$zh._(_root);
+	@override late final _Translations$enums$sortBy$zh sortBy = _Translations$enums$sortBy$zh._(_root);
+	@override late final _Translations$enums$residentialType$zh residentialType = _Translations$enums$residentialType$zh._(_root);
+	@override late final _Translations$enums$floorRange$zh floorRange = _Translations$enums$floorRange$zh._(_root);
+	@override late final _Translations$enums$furnishings$zh furnishings = _Translations$enums$furnishings$zh._(_root);
+	@override late final _Translations$enums$commercialPropertyType$zh commercialPropertyType = _Translations$enums$commercialPropertyType$zh._(_root);
+	@override late final _Translations$enums$landPropertyType$zh landPropertyType = _Translations$enums$landPropertyType$zh._(_root);
+	@override late final _Translations$enums$minimumRentalPeriod$zh minimumRentalPeriod = _Translations$enums$minimumRentalPeriod$zh._(_root);
+	@override late final _Translations$enums$dropdownDateFilter$zh dropdownDateFilter = _Translations$enums$dropdownDateFilter$zh._(_root);
+	@override late final _Translations$enums$bungalowType$zh bungalowType = _Translations$enums$bungalowType$zh._(_root);
 }
 
 // Path: common.nomineeMobile
-class _TranslationsCommonNomineeMobileZh implements TranslationsCommonNomineeMobileEn {
-	_TranslationsCommonNomineeMobileZh._(this._root);
+class _Translations$common$nomineeMobile$zh implements Translations$common$nomineeMobile$en {
+	_Translations$common$nomineeMobile$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -664,8 +666,8 @@ class _TranslationsCommonNomineeMobileZh implements TranslationsCommonNomineeMob
 }
 
 // Path: common.vehiclesInfo
-class _TranslationsCommonVehiclesInfoZh implements TranslationsCommonVehiclesInfoEn {
-	_TranslationsCommonVehiclesInfoZh._(this._root);
+class _Translations$common$vehiclesInfo$zh implements Translations$common$vehiclesInfo$en {
+	_Translations$common$vehiclesInfo$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -675,8 +677,8 @@ class _TranslationsCommonVehiclesInfoZh implements TranslationsCommonVehiclesInf
 }
 
 // Path: common.vehicleRegistrationNo
-class _TranslationsCommonVehicleRegistrationNoZh implements TranslationsCommonVehicleRegistrationNoEn {
-	_TranslationsCommonVehicleRegistrationNoZh._(this._root);
+class _Translations$common$vehicleRegistrationNo$zh implements Translations$common$vehicleRegistrationNo$en {
+	_Translations$common$vehicleRegistrationNo$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -687,19 +689,19 @@ class _TranslationsCommonVehicleRegistrationNoZh implements TranslationsCommonVe
 }
 
 // Path: exceptions.noApplicationFoundHint
-class _TranslationsExceptionsNoApplicationFoundHintZh implements TranslationsExceptionsNoApplicationFoundHintEn {
-	_TranslationsExceptionsNoApplicationFoundHintZh._(this._root);
+class _Translations$exceptions$noApplicationFoundHint$zh implements Translations$exceptions$noApplicationFoundHint$en {
+	_Translations$exceptions$noApplicationFoundHint$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
 	// Translations
 	@override String template({required String subject}) => '未找到申请！\n${subject} 将在可用时显示在此处。';
-	@override late final _TranslationsExceptionsNoApplicationFoundHintSubjectsZh subjects = _TranslationsExceptionsNoApplicationFoundHintSubjectsZh._(_root);
+	@override late final _Translations$exceptions$noApplicationFoundHint$subjects$zh subjects = _Translations$exceptions$noApplicationFoundHint$subjects$zh._(_root);
 }
 
 // Path: exceptions.noPropertyFoundHint
-class _TranslationsExceptionsNoPropertyFoundHintZh implements TranslationsExceptionsNoPropertyFoundHintEn {
-	_TranslationsExceptionsNoPropertyFoundHintZh._(this._root);
+class _Translations$exceptions$noPropertyFoundHint$zh implements Translations$exceptions$noPropertyFoundHint$en {
+	_Translations$exceptions$noPropertyFoundHint$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -710,8 +712,8 @@ class _TranslationsExceptionsNoPropertyFoundHintZh implements TranslationsExcept
 }
 
 // Path: exceptions.noStatusMaintenantFound
-class _TranslationsExceptionsNoStatusMaintenantFoundZh implements TranslationsExceptionsNoStatusMaintenantFoundEn {
-	_TranslationsExceptionsNoStatusMaintenantFoundZh._(this._root);
+class _Translations$exceptions$noStatusMaintenantFound$zh implements Translations$exceptions$noStatusMaintenantFound$en {
+	_Translations$exceptions$noStatusMaintenantFound$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -721,8 +723,8 @@ class _TranslationsExceptionsNoStatusMaintenantFoundZh implements TranslationsEx
 }
 
 // Path: exceptions.noStatusRefundReqFound
-class _TranslationsExceptionsNoStatusRefundReqFoundZh implements TranslationsExceptionsNoStatusRefundReqFoundEn {
-	_TranslationsExceptionsNoStatusRefundReqFoundZh._(this._root);
+class _Translations$exceptions$noStatusRefundReqFound$zh implements Translations$exceptions$noStatusRefundReqFound$en {
+	_Translations$exceptions$noStatusRefundReqFound$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -732,8 +734,8 @@ class _TranslationsExceptionsNoStatusRefundReqFoundZh implements TranslationsExc
 }
 
 // Path: exceptions.refundRequestHint
-class _TranslationsExceptionsRefundRequestHintZh implements TranslationsExceptionsRefundRequestHintEn {
-	_TranslationsExceptionsRefundRequestHintZh._(this._root);
+class _Translations$exceptions$refundRequestHint$zh implements Translations$exceptions$refundRequestHint$en {
+	_Translations$exceptions$refundRequestHint$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -743,8 +745,8 @@ class _TranslationsExceptionsRefundRequestHintZh implements TranslationsExceptio
 }
 
 // Path: exceptions.editProperty
-class _TranslationsExceptionsEditPropertyZh implements TranslationsExceptionsEditPropertyEn {
-	_TranslationsExceptionsEditPropertyZh._(this._root);
+class _Translations$exceptions$editProperty$zh implements Translations$exceptions$editProperty$en {
+	_Translations$exceptions$editProperty$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -755,8 +757,8 @@ class _TranslationsExceptionsEditPropertyZh implements TranslationsExceptionsEdi
 }
 
 // Path: exceptions.rentInvitation
-class _TranslationsExceptionsRentInvitationZh implements TranslationsExceptionsRentInvitationEn {
-	_TranslationsExceptionsRentInvitationZh._(this._root);
+class _Translations$exceptions$rentInvitation$zh implements Translations$exceptions$rentInvitation$en {
+	_Translations$exceptions$rentInvitation$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -766,8 +768,8 @@ class _TranslationsExceptionsRentInvitationZh implements TranslationsExceptionsR
 }
 
 // Path: prompt.logout
-class _TranslationsPromptLogoutZh implements TranslationsPromptLogoutEn {
-	_TranslationsPromptLogoutZh._(this._root);
+class _Translations$prompt$logout$zh implements Translations$prompt$logout$en {
+	_Translations$prompt$logout$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -777,29 +779,29 @@ class _TranslationsPromptLogoutZh implements TranslationsPromptLogoutEn {
 }
 
 // Path: prompt.application
-class _TranslationsPromptApplicationZh implements TranslationsPromptApplicationEn {
-	_TranslationsPromptApplicationZh._(this._root);
+class _Translations$prompt$application$zh implements Translations$prompt$application$en {
+	_Translations$prompt$application$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
 	// Translations
 	@override String get rejectTitle => '您为什么要拒绝此申请？';
-	@override late final _TranslationsPromptApplicationApplicationSentZh applicationSent = _TranslationsPromptApplicationApplicationSentZh._(_root);
+	@override late final _Translations$prompt$application$applicationSent$zh applicationSent = _Translations$prompt$application$applicationSent$zh._(_root);
 }
 
 // Path: prompt.labor
-class _TranslationsPromptLaborZh implements TranslationsPromptLaborEn {
-	_TranslationsPromptLaborZh._(this._root);
+class _Translations$prompt$labor$zh implements Translations$prompt$labor$en {
+	_Translations$prompt$labor$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsPromptLaborDeleteZh delete = _TranslationsPromptLaborDeleteZh._(_root);
+	@override late final _Translations$prompt$labor$delete$zh delete = _Translations$prompt$labor$delete$zh._(_root);
 }
 
 // Path: prompt.maintenanceRequest
-class _TranslationsPromptMaintenanceRequestZh implements TranslationsPromptMaintenanceRequestEn {
-	_TranslationsPromptMaintenanceRequestZh._(this._root);
+class _Translations$prompt$maintenanceRequest$zh implements Translations$prompt$maintenanceRequest$en {
+	_Translations$prompt$maintenanceRequest$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -810,8 +812,8 @@ class _TranslationsPromptMaintenanceRequestZh implements TranslationsPromptMaint
 }
 
 // Path: prompt.withdrawMethod
-class _TranslationsPromptWithdrawMethodZh implements TranslationsPromptWithdrawMethodEn {
-	_TranslationsPromptWithdrawMethodZh._(this._root);
+class _Translations$prompt$withdrawMethod$zh implements Translations$prompt$withdrawMethod$en {
+	_Translations$prompt$withdrawMethod$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -821,8 +823,8 @@ class _TranslationsPromptWithdrawMethodZh implements TranslationsPromptWithdrawM
 }
 
 // Path: prompt.unsavedChanges
-class _TranslationsPromptUnsavedChangesZh implements TranslationsPromptUnsavedChangesEn {
-	_TranslationsPromptUnsavedChangesZh._(this._root);
+class _Translations$prompt$unsavedChanges$zh implements Translations$prompt$unsavedChanges$en {
+	_Translations$prompt$unsavedChanges$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -832,29 +834,29 @@ class _TranslationsPromptUnsavedChangesZh implements TranslationsPromptUnsavedCh
 }
 
 // Path: prompt.property
-class _TranslationsPromptPropertyZh implements TranslationsPromptPropertyEn {
-	_TranslationsPromptPropertyZh._(this._root);
+class _Translations$prompt$property$zh implements Translations$prompt$property$en {
+	_Translations$prompt$property$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsPromptPropertyDeleteZh delete = _TranslationsPromptPropertyDeleteZh._(_root);
+	@override late final _Translations$prompt$property$delete$zh delete = _Translations$prompt$property$delete$zh._(_root);
 }
 
 // Path: prompt.rentInvitation
-class _TranslationsPromptRentInvitationZh implements TranslationsPromptRentInvitationEn {
-	_TranslationsPromptRentInvitationZh._(this._root);
+class _Translations$prompt$rentInvitation$zh implements Translations$prompt$rentInvitation$en {
+	_Translations$prompt$rentInvitation$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsPromptRentInvitationLandlordApproveZh landlordApprove = _TranslationsPromptRentInvitationLandlordApproveZh._(_root);
-	@override late final _TranslationsPromptRentInvitationTenantAcceptZh tenantAccept = _TranslationsPromptRentInvitationTenantAcceptZh._(_root);
+	@override late final _Translations$prompt$rentInvitation$landlordApprove$zh landlordApprove = _Translations$prompt$rentInvitation$landlordApprove$zh._(_root);
+	@override late final _Translations$prompt$rentInvitation$tenantAccept$zh tenantAccept = _Translations$prompt$rentInvitation$tenantAccept$zh._(_root);
 }
 
 // Path: prompt.sessionExpired
-class _TranslationsPromptSessionExpiredZh implements TranslationsPromptSessionExpiredEn {
-	_TranslationsPromptSessionExpiredZh._(this._root);
+class _Translations$prompt$sessionExpired$zh implements Translations$prompt$sessionExpired$en {
+	_Translations$prompt$sessionExpired$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -865,8 +867,8 @@ class _TranslationsPromptSessionExpiredZh implements TranslationsPromptSessionEx
 }
 
 // Path: prompt.noInternet
-class _TranslationsPromptNoInternetZh implements TranslationsPromptNoInternetEn {
-	_TranslationsPromptNoInternetZh._(this._root);
+class _Translations$prompt$noInternet$zh implements Translations$prompt$noInternet$en {
+	_Translations$prompt$noInternet$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -877,8 +879,8 @@ class _TranslationsPromptNoInternetZh implements TranslationsPromptNoInternetEn 
 }
 
 // Path: prompt.permissionHandler
-class _TranslationsPromptPermissionHandlerZh implements TranslationsPromptPermissionHandlerEn {
-	_TranslationsPromptPermissionHandlerZh._(this._root);
+class _Translations$prompt$permissionHandler$zh implements Translations$prompt$permissionHandler$en {
+	_Translations$prompt$permissionHandler$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -888,8 +890,8 @@ class _TranslationsPromptPermissionHandlerZh implements TranslationsPromptPermis
 }
 
 // Path: prompt.imagePicker
-class _TranslationsPromptImagePickerZh implements TranslationsPromptImagePickerEn {
-	_TranslationsPromptImagePickerZh._(this._root);
+class _Translations$prompt$imagePicker$zh implements Translations$prompt$imagePicker$en {
+	_Translations$prompt$imagePicker$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -900,8 +902,8 @@ class _TranslationsPromptImagePickerZh implements TranslationsPromptImagePickerE
 }
 
 // Path: prompt.verificationDialog
-class _TranslationsPromptVerificationDialogZh implements TranslationsPromptVerificationDialogEn {
-	_TranslationsPromptVerificationDialogZh._(this._root);
+class _Translations$prompt$verificationDialog$zh implements Translations$prompt$verificationDialog$en {
+	_Translations$prompt$verificationDialog$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -912,8 +914,8 @@ class _TranslationsPromptVerificationDialogZh implements TranslationsPromptVerif
 }
 
 // Path: prompt.notification
-class _TranslationsPromptNotificationZh implements TranslationsPromptNotificationEn {
-	_TranslationsPromptNotificationZh._(this._root);
+class _Translations$prompt$notification$zh implements Translations$prompt$notification$en {
+	_Translations$prompt$notification$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -923,8 +925,8 @@ class _TranslationsPromptNotificationZh implements TranslationsPromptNotificatio
 }
 
 // Path: prompt.genericDeletePrompt
-class _TranslationsPromptGenericDeletePromptZh implements TranslationsPromptGenericDeletePromptEn {
-	_TranslationsPromptGenericDeletePromptZh._(this._root);
+class _Translations$prompt$genericDeletePrompt$zh implements Translations$prompt$genericDeletePrompt$en {
+	_Translations$prompt$genericDeletePrompt$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -933,8 +935,8 @@ class _TranslationsPromptGenericDeletePromptZh implements TranslationsPromptGene
 }
 
 // Path: prompt.subscriptionModal
-class _TranslationsPromptSubscriptionModalZh implements TranslationsPromptSubscriptionModalEn {
-	_TranslationsPromptSubscriptionModalZh._(this._root);
+class _Translations$prompt$subscriptionModal$zh implements Translations$prompt$subscriptionModal$en {
+	_Translations$prompt$subscriptionModal$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -944,258 +946,258 @@ class _TranslationsPromptSubscriptionModalZh implements TranslationsPromptSubscr
 }
 
 // Path: form.fullName
-class _TranslationsFormFullNameZh implements TranslationsFormFullNameEn {
-	_TranslationsFormFullNameZh._(this._root);
+class _Translations$form$fullName$zh implements Translations$form$fullName$en {
+	_Translations$form$fullName$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => _root.common.fullName;
 	@override String get hint => '输入 ${_root.common.fullName}';
-	@override late final _TranslationsFormFullNameErrorsZh errors = _TranslationsFormFullNameErrorsZh._(_root);
+	@override late final _Translations$form$fullName$errors$zh errors = _Translations$form$fullName$errors$zh._(_root);
 }
 
 // Path: form.email
-class _TranslationsFormEmailZh implements TranslationsFormEmailEn {
-	_TranslationsFormEmailZh._(this._root);
+class _Translations$form$email$zh implements Translations$form$email$en {
+	_Translations$form$email$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => _root.common.email;
 	@override String get hint => '输入您的 ${_root.common.email}';
-	@override late final _TranslationsFormEmailErrorsZh errors = _TranslationsFormEmailErrorsZh._(_root);
+	@override late final _Translations$form$email$errors$zh errors = _Translations$form$email$errors$zh._(_root);
 }
 
 // Path: form.password
-class _TranslationsFormPasswordZh implements TranslationsFormPasswordEn {
-	_TranslationsFormPasswordZh._(this._root);
+class _Translations$form$password$zh implements Translations$form$password$en {
+	_Translations$form$password$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => _root.common.password;
 	@override String get hint => '* * * * * * * *';
-	@override late final _TranslationsFormPasswordErrorsZh errors = _TranslationsFormPasswordErrorsZh._(_root);
+	@override late final _Translations$form$password$errors$zh errors = _Translations$form$password$errors$zh._(_root);
 }
 
 // Path: form.confirmPassword
-class _TranslationsFormConfirmPasswordZh implements TranslationsFormConfirmPasswordEn {
-	_TranslationsFormConfirmPasswordZh._(this._root);
+class _Translations$form$confirmPassword$zh implements Translations$form$confirmPassword$en {
+	_Translations$form$confirmPassword$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => '确认 ${_root.common.password}';
 	@override String get hint => '* * * * * * * *';
-	@override late final _TranslationsFormConfirmPasswordErrorsZh errors = _TranslationsFormConfirmPasswordErrorsZh._(_root);
+	@override late final _Translations$form$confirmPassword$errors$zh errors = _Translations$form$confirmPassword$errors$zh._(_root);
 }
 
 // Path: form.mobileNumber
-class _TranslationsFormMobileNumberZh implements TranslationsFormMobileNumberEn {
-	_TranslationsFormMobileNumberZh._(this._root);
+class _Translations$form$mobileNumber$zh implements Translations$form$mobileNumber$en {
+	_Translations$form$mobileNumber$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => _root.common.mobileNumber;
 	@override String get hint => '(+60) 555-0123';
-	@override late final _TranslationsFormMobileNumberErrorsZh errors = _TranslationsFormMobileNumberErrorsZh._(_root);
+	@override late final _Translations$form$mobileNumber$errors$zh errors = _Translations$form$mobileNumber$errors$zh._(_root);
 }
 
 // Path: form.address1
-class _TranslationsFormAddress1Zh implements TranslationsFormAddress1En {
-	_TranslationsFormAddress1Zh._(this._root);
+class _Translations$form$address1$zh implements Translations$form$address1$en {
+	_Translations$form$address1$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => '${_root.common.address} 1';
 	@override String get hint => '房屋号码和街道名称';
-	@override late final _TranslationsFormAddress1ErrorsZh errors = _TranslationsFormAddress1ErrorsZh._(_root);
+	@override late final _Translations$form$address1$errors$zh errors = _Translations$form$address1$errors$zh._(_root);
 }
 
 // Path: form.address2
-class _TranslationsFormAddress2Zh implements TranslationsFormAddress2En {
-	_TranslationsFormAddress2Zh._(this._root);
+class _Translations$form$address2$zh implements Translations$form$address2$en {
+	_Translations$form$address2$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => '${_root.common.address} 2';
 	@override String get hint => '公寓、套房、单元等';
-	@override late final _TranslationsFormAddress2ErrorsZh errors = _TranslationsFormAddress2ErrorsZh._(_root);
+	@override late final _Translations$form$address2$errors$zh errors = _Translations$form$address2$errors$zh._(_root);
 }
 
 // Path: form.postalCode
-class _TranslationsFormPostalCodeZh implements TranslationsFormPostalCodeEn {
-	_TranslationsFormPostalCodeZh._(this._root);
+class _Translations$form$postalCode$zh implements Translations$form$postalCode$en {
+	_Translations$form$postalCode$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => _root.common.postalCode;
 	@override String get hint => '输入 ${_root.common.postalCode}';
-	@override late final _TranslationsFormPostalCodeErrorsZh errors = _TranslationsFormPostalCodeErrorsZh._(_root);
+	@override late final _Translations$form$postalCode$errors$zh errors = _Translations$form$postalCode$errors$zh._(_root);
 }
 
 // Path: form.city
-class _TranslationsFormCityZh implements TranslationsFormCityEn {
-	_TranslationsFormCityZh._(this._root);
+class _Translations$form$city$zh implements Translations$form$city$en {
+	_Translations$form$city$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => _root.common.city;
 	@override String get hint => '输入 ${_root.common.city} 名称。';
-	@override late final _TranslationsFormCityErrorsZh errors = _TranslationsFormCityErrorsZh._(_root);
+	@override late final _Translations$form$city$errors$zh errors = _Translations$form$city$errors$zh._(_root);
 }
 
 // Path: form.state
-class _TranslationsFormStateZh implements TranslationsFormStateEn {
-	_TranslationsFormStateZh._(this._root);
+class _Translations$form$state$zh implements Translations$form$state$en {
+	_Translations$form$state$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => _root.common.state;
 	@override String get hint => '输入 ${_root.common.state} 名称。';
-	@override late final _TranslationsFormStateErrorsZh errors = _TranslationsFormStateErrorsZh._(_root);
+	@override late final _Translations$form$state$errors$zh errors = _Translations$form$state$errors$zh._(_root);
 }
 
 // Path: form.country
-class _TranslationsFormCountryZh implements TranslationsFormCountryEn {
-	_TranslationsFormCountryZh._(this._root);
+class _Translations$form$country$zh implements Translations$form$country$en {
+	_Translations$form$country$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => _root.common.country;
 	@override String get hint => '选择 ${_root.common.country}。';
-	@override late final _TranslationsFormCountryErrorsZh errors = _TranslationsFormCountryErrorsZh._(_root);
+	@override late final _Translations$form$country$errors$zh errors = _Translations$form$country$errors$zh._(_root);
 }
 
 // Path: form.otp
-class _TranslationsFormOtpZh implements TranslationsFormOtpEn {
-	_TranslationsFormOtpZh._(this._root);
+class _Translations$form$otp$zh implements Translations$form$otp$en {
+	_Translations$form$otp$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsFormOtpErrorsZh errors = _TranslationsFormOtpErrorsZh._(_root);
+	@override late final _Translations$form$otp$errors$zh errors = _Translations$form$otp$errors$zh._(_root);
 }
 
 // Path: form.title
-class _TranslationsFormTitleZh implements TranslationsFormTitleEn {
-	_TranslationsFormTitleZh._(this._root);
+class _Translations$form$title$zh implements Translations$form$title$en {
+	_Translations$form$title$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => '标题';
 	@override String get hint => '输入标题';
-	@override late final _TranslationsFormTitleErrorsZh errors = _TranslationsFormTitleErrorsZh._(_root);
+	@override late final _Translations$form$title$errors$zh errors = _Translations$form$title$errors$zh._(_root);
 }
 
 // Path: form.date
-class _TranslationsFormDateZh implements TranslationsFormDateEn {
-	_TranslationsFormDateZh._(this._root);
+class _Translations$form$date$zh implements Translations$form$date$en {
+	_Translations$form$date$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
 	// Translations
 	@override String label({required String label}) => '${label}';
 	@override String hint({required String label}) => '选择 ${_root.form.date.label(label: label)}';
-	@override late final _TranslationsFormDateErrorsZh errors = _TranslationsFormDateErrorsZh._(_root);
+	@override late final _Translations$form$date$errors$zh errors = _Translations$form$date$errors$zh._(_root);
 }
 
 // Path: form.reason
-class _TranslationsFormReasonZh implements TranslationsFormReasonEn {
-	_TranslationsFormReasonZh._(this._root);
+class _Translations$form$reason$zh implements Translations$form$reason$en {
+	_Translations$form$reason$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => '原因';
 	@override String get hint => '输入原因';
-	@override late final _TranslationsFormReasonErrorsZh errors = _TranslationsFormReasonErrorsZh._(_root);
+	@override late final _Translations$form$reason$errors$zh errors = _Translations$form$reason$errors$zh._(_root);
 }
 
 // Path: form.withdrawMethod
-class _TranslationsFormWithdrawMethodZh implements TranslationsFormWithdrawMethodEn {
-	_TranslationsFormWithdrawMethodZh._(this._root);
+class _Translations$form$withdrawMethod$zh implements Translations$form$withdrawMethod$en {
+	_Translations$form$withdrawMethod$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => _root.common.withdrawMethod;
 	@override String get hint => '选择 ${_root.common.withdrawMethod}';
-	@override late final _TranslationsFormWithdrawMethodErrorsZh errors = _TranslationsFormWithdrawMethodErrorsZh._(_root);
+	@override late final _Translations$form$withdrawMethod$errors$zh errors = _Translations$form$withdrawMethod$errors$zh._(_root);
 }
 
 // Path: form.fileField
-class _TranslationsFormFileFieldZh implements TranslationsFormFileFieldEn {
-	_TranslationsFormFileFieldZh._(this._root);
+class _Translations$form$fileField$zh implements Translations$form$fileField$en {
+	_Translations$form$fileField$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
 	// Translations
 	@override String label({required String label}) => '${label}';
 	@override String hint({required String label}) => '上传 ${label}';
-	@override late final _TranslationsFormFileFieldErrorsZh errors = _TranslationsFormFileFieldErrorsZh._(_root);
+	@override late final _Translations$form$fileField$errors$zh errors = _Translations$form$fileField$errors$zh._(_root);
 }
 
 // Path: form.note
-class _TranslationsFormNoteZh implements TranslationsFormNoteEn {
-	_TranslationsFormNoteZh._(this._root);
+class _Translations$form$note$zh implements Translations$form$note$en {
+	_Translations$form$note$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
 	// Translations
 	@override String label({required String note}) => '${note}';
 	@override String hint({required String note}) => '输入 ${_root.form.note.label(note: note)}';
-	@override late final _TranslationsFormNoteErrorsZh errors = _TranslationsFormNoteErrorsZh._(_root);
+	@override late final _Translations$form$note$errors$zh errors = _Translations$form$note$errors$zh._(_root);
 }
 
 // Path: form.gender
-class _TranslationsFormGenderZh implements TranslationsFormGenderEn {
-	_TranslationsFormGenderZh._(this._root);
+class _Translations$form$gender$zh implements Translations$form$gender$en {
+	_Translations$form$gender$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => _root.common.gender;
 	@override String get hint => '选择 ${_root.common.gender}';
-	@override late final _TranslationsFormGenderErrorsZh errors = _TranslationsFormGenderErrorsZh._(_root);
+	@override late final _Translations$form$gender$errors$zh errors = _Translations$form$gender$errors$zh._(_root);
 }
 
 // Path: form.anyField
-class _TranslationsFormAnyFieldZh implements TranslationsFormAnyFieldEn {
-	_TranslationsFormAnyFieldZh._(this._root);
+class _Translations$form$anyField$zh implements Translations$form$anyField$en {
+	_Translations$form$anyField$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
 	// Translations
 	@override String label({required String label}) => '${label}';
 	@override String hint({required String label}) => '输入 ${_root.form.anyField.label(label: label)}';
-	@override late final _TranslationsFormAnyFieldErrorsZh errors = _TranslationsFormAnyFieldErrorsZh._(_root);
+	@override late final _Translations$form$anyField$errors$zh errors = _Translations$form$anyField$errors$zh._(_root);
 }
 
 // Path: form.anyDropdown
-class _TranslationsFormAnyDropdownZh implements TranslationsFormAnyDropdownEn {
-	_TranslationsFormAnyDropdownZh._(this._root);
+class _Translations$form$anyDropdown$zh implements Translations$form$anyDropdown$en {
+	_Translations$form$anyDropdown$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
 	// Translations
 	@override String label({required String label}) => '${label}';
 	@override String hint({required String label}) => '选择 ${_root.form.anyDropdown.label(label: label)}';
-	@override late final _TranslationsFormAnyDropdownErrorsZh errors = _TranslationsFormAnyDropdownErrorsZh._(_root);
+	@override late final _Translations$form$anyDropdown$errors$zh errors = _Translations$form$anyDropdown$errors$zh._(_root);
 }
 
 // Path: pages.language
-class _TranslationsPagesLanguageZh implements TranslationsPagesLanguageEn {
-	_TranslationsPagesLanguageZh._(this._root);
+class _Translations$pages$language$zh implements Translations$pages$language$en {
+	_Translations$pages$language$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -1204,30 +1206,30 @@ class _TranslationsPagesLanguageZh implements TranslationsPagesLanguageEn {
 }
 
 // Path: pages.onboard
-class _TranslationsPagesOnboardZh implements TranslationsPagesOnboardEn {
-	_TranslationsPagesOnboardZh._(this._root);
+class _Translations$pages$onboard$zh implements Translations$pages$onboard$en {
+	_Translations$pages$onboard$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsPagesOnboardOnboardDataZh onboardData = _TranslationsPagesOnboardOnboardDataZh._(_root);
+	@override late final _Translations$pages$onboard$onboardData$zh onboardData = _Translations$pages$onboard$onboardData$zh._(_root);
 }
 
 // Path: pages.signIn
-class _TranslationsPagesSignInZh implements TranslationsPagesSignInEn {
-	_TranslationsPagesSignInZh._(this._root);
+class _Translations$pages$signIn$zh implements Translations$pages$signIn$en {
+	_Translations$pages$signIn$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
 	// Translations
 	@override String get title => '欢迎回来';
 	@override String get subtitle => '现在登录开始精彩旅程。';
-	@override late final _TranslationsPagesSignInExtraZh extra = _TranslationsPagesSignInExtraZh._(_root);
+	@override late final _Translations$pages$signIn$extra$zh extra = _Translations$pages$signIn$extra$zh._(_root);
 }
 
 // Path: pages.forgotPassword
-class _TranslationsPagesForgotPasswordZh implements TranslationsPagesForgotPasswordEn {
-	_TranslationsPagesForgotPasswordZh._(this._root);
+class _Translations$pages$forgotPassword$zh implements Translations$pages$forgotPassword$en {
+	_Translations$pages$forgotPassword$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -1237,56 +1239,56 @@ class _TranslationsPagesForgotPasswordZh implements TranslationsPagesForgotPassw
 }
 
 // Path: pages.otpVerification
-class _TranslationsPagesOtpVerificationZh implements TranslationsPagesOtpVerificationEn {
-	_TranslationsPagesOtpVerificationZh._(this._root);
+class _Translations$pages$otpVerification$zh implements Translations$pages$otpVerification$en {
+	_Translations$pages$otpVerification$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
 	// Translations
 	@override String get title => '验证';
 	@override String subtitle({required String email}) => '6 位 PIN 已发送到您的电子邮件地址。${email}';
-	@override late final _TranslationsPagesOtpVerificationExtraZh extra = _TranslationsPagesOtpVerificationExtraZh._(_root);
+	@override late final _Translations$pages$otpVerification$extra$zh extra = _Translations$pages$otpVerification$extra$zh._(_root);
 }
 
 // Path: pages.resetPassword
-class _TranslationsPagesResetPasswordZh implements TranslationsPagesResetPasswordEn {
-	_TranslationsPagesResetPasswordZh._(this._root);
+class _Translations$pages$resetPassword$zh implements Translations$pages$resetPassword$en {
+	_Translations$pages$resetPassword$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
 	// Translations
 	@override String get title => '重置密码';
 	@override String get subtitle => '重置密码以恢复并登录您的账户';
-	@override late final _TranslationsPagesResetPasswordExtraZh extra = _TranslationsPagesResetPasswordExtraZh._(_root);
+	@override late final _Translations$pages$resetPassword$extra$zh extra = _Translations$pages$resetPassword$extra$zh._(_root);
 }
 
 // Path: pages.signUp
-class _TranslationsPagesSignUpZh implements TranslationsPagesSignUpEn {
-	_TranslationsPagesSignUpZh._(this._root);
+class _Translations$pages$signUp$zh implements Translations$pages$signUp$en {
+	_Translations$pages$signUp$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
 	// Translations
 	@override String get title => '创建账户';
 	@override String get subtitle => '现在注册开始精彩旅程';
-	@override late final _TranslationsPagesSignUpExtraZh extra = _TranslationsPagesSignUpExtraZh._(_root);
+	@override late final _Translations$pages$signUp$extra$zh extra = _Translations$pages$signUp$extra$zh._(_root);
 }
 
 // Path: pages.welcome
-class _TranslationsPagesWelcomeZh implements TranslationsPagesWelcomeEn {
-	_TranslationsPagesWelcomeZh._(this._root);
+class _Translations$pages$welcome$zh implements Translations$pages$welcome$en {
+	_Translations$pages$welcome$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
 	// Translations
 	@override String get title => '您是谁？';
 	@override String get subtitle => '请在下面选择选项。';
-	@override late final _TranslationsPagesWelcomeExtraZh extra = _TranslationsPagesWelcomeExtraZh._(_root);
+	@override late final _Translations$pages$welcome$extra$zh extra = _Translations$pages$welcome$extra$zh._(_root);
 }
 
 // Path: pages.aboutUs
-class _TranslationsPagesAboutUsZh implements TranslationsPagesAboutUsEn {
-	_TranslationsPagesAboutUsZh._(this._root);
+class _Translations$pages$aboutUs$zh implements Translations$pages$aboutUs$en {
+	_Translations$pages$aboutUs$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -1295,8 +1297,8 @@ class _TranslationsPagesAboutUsZh implements TranslationsPagesAboutUsEn {
 }
 
 // Path: pages.termsAndConditions
-class _TranslationsPagesTermsAndConditionsZh implements TranslationsPagesTermsAndConditionsEn {
-	_TranslationsPagesTermsAndConditionsZh._(this._root);
+class _Translations$pages$termsAndConditions$zh implements Translations$pages$termsAndConditions$en {
+	_Translations$pages$termsAndConditions$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -1305,8 +1307,8 @@ class _TranslationsPagesTermsAndConditionsZh implements TranslationsPagesTermsAn
 }
 
 // Path: pages.notificationList
-class _TranslationsPagesNotificationListZh implements TranslationsPagesNotificationListEn {
-	_TranslationsPagesNotificationListZh._(this._root);
+class _Translations$pages$notificationList$zh implements Translations$pages$notificationList$en {
+	_Translations$pages$notificationList$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -1315,31 +1317,31 @@ class _TranslationsPagesNotificationListZh implements TranslationsPagesNotificat
 }
 
 // Path: pages.contactUs
-class _TranslationsPagesContactUsZh implements TranslationsPagesContactUsEn {
-	_TranslationsPagesContactUsZh._(this._root);
+class _Translations$pages$contactUs$zh implements Translations$pages$contactUs$en {
+	_Translations$pages$contactUs$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
 	// Translations
 	@override String get appbarTitle => _root.common.contactUs;
-	@override late final _TranslationsPagesContactUsExtraZh extra = _TranslationsPagesContactUsExtraZh._(_root);
+	@override late final _Translations$pages$contactUs$extra$zh extra = _Translations$pages$contactUs$extra$zh._(_root);
 }
 
 // Path: pages.cancelRenting
-class _TranslationsPagesCancelRentingZh implements TranslationsPagesCancelRentingEn {
-	_TranslationsPagesCancelRentingZh._(this._root);
+class _Translations$pages$cancelRenting$zh implements Translations$pages$cancelRenting$en {
+	_Translations$pages$cancelRenting$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
 	// Translations
 	@override String get appbarTitle => _root.common.cancelRenting;
 	@override String get title => '您为什么要 ${_root.common.cancelRenting}？';
-	@override late final _TranslationsPagesCancelRentingFormZh form = _TranslationsPagesCancelRentingFormZh._(_root);
+	@override late final _Translations$pages$cancelRenting$form$zh form = _Translations$pages$cancelRenting$form$zh._(_root);
 }
 
 // Path: pages.invoiceDetails
-class _TranslationsPagesInvoiceDetailsZh implements TranslationsPagesInvoiceDetailsEn {
-	_TranslationsPagesInvoiceDetailsZh._(this._root);
+class _Translations$pages$invoiceDetails$zh implements Translations$pages$invoiceDetails$en {
+	_Translations$pages$invoiceDetails$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -1348,63 +1350,63 @@ class _TranslationsPagesInvoiceDetailsZh implements TranslationsPagesInvoiceDeta
 }
 
 // Path: pages.offlinePayment
-class _TranslationsPagesOfflinePaymentZh implements TranslationsPagesOfflinePaymentEn {
-	_TranslationsPagesOfflinePaymentZh._(this._root);
+class _Translations$pages$offlinePayment$zh implements Translations$pages$offlinePayment$en {
+	_Translations$pages$offlinePayment$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
 	// Translations
 	@override String get appbarTitle => '离线付款';
-	@override late final _TranslationsPagesOfflinePaymentFormZh form = _TranslationsPagesOfflinePaymentFormZh._(_root);
-	@override late final _TranslationsPagesOfflinePaymentExtraZh extra = _TranslationsPagesOfflinePaymentExtraZh._(_root);
+	@override late final _Translations$pages$offlinePayment$form$zh form = _Translations$pages$offlinePayment$form$zh._(_root);
+	@override late final _Translations$pages$offlinePayment$extra$zh extra = _Translations$pages$offlinePayment$extra$zh._(_root);
 }
 
 // Path: pages.paymentStatus
-class _TranslationsPagesPaymentStatusZh implements TranslationsPagesPaymentStatusEn {
-	_TranslationsPagesPaymentStatusZh._(this._root);
+class _Translations$pages$paymentStatus$zh implements Translations$pages$paymentStatus$en {
+	_Translations$pages$paymentStatus$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsPagesPaymentStatusSuccessZh success = _TranslationsPagesPaymentStatusSuccessZh._(_root);
-	@override late final _TranslationsPagesPaymentStatusFailZh fail = _TranslationsPagesPaymentStatusFailZh._(_root);
+	@override late final _Translations$pages$paymentStatus$success$zh success = _Translations$pages$paymentStatus$success$zh._(_root);
+	@override late final _Translations$pages$paymentStatus$fail$zh fail = _Translations$pages$paymentStatus$fail$zh._(_root);
 }
 
 // Path: pages.propertyDetails
-class _TranslationsPagesPropertyDetailsZh implements TranslationsPagesPropertyDetailsEn {
-	_TranslationsPagesPropertyDetailsZh._(this._root);
+class _Translations$pages$propertyDetails$zh implements Translations$pages$propertyDetails$en {
+	_Translations$pages$propertyDetails$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsPagesPropertyDetailsExtraZh extra = _TranslationsPagesPropertyDetailsExtraZh._(_root);
+	@override late final _Translations$pages$propertyDetails$extra$zh extra = _Translations$pages$propertyDetails$extra$zh._(_root);
 }
 
 // Path: pages.search
-class _TranslationsPagesSearchZh implements TranslationsPagesSearchEn {
-	_TranslationsPagesSearchZh._(this._root);
+class _Translations$pages$search$zh implements Translations$pages$search$en {
+	_Translations$pages$search$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
 	// Translations
 	@override String get appbarTitle => '搜索';
-	@override late final _TranslationsPagesSearchExtraZh extra = _TranslationsPagesSearchExtraZh._(_root);
+	@override late final _Translations$pages$search$extra$zh extra = _Translations$pages$search$extra$zh._(_root);
 }
 
 // Path: pages.subscriptionPlan
-class _TranslationsPagesSubscriptionPlanZh implements TranslationsPagesSubscriptionPlanEn {
-	_TranslationsPagesSubscriptionPlanZh._(this._root);
+class _Translations$pages$subscriptionPlan$zh implements Translations$pages$subscriptionPlan$en {
+	_Translations$pages$subscriptionPlan$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
 	// Translations
 	@override String get appbarTitle => '选择您的计划';
-	@override late final _TranslationsPagesSubscriptionPlanExtraZh extra = _TranslationsPagesSubscriptionPlanExtraZh._(_root);
+	@override late final _Translations$pages$subscriptionPlan$extra$zh extra = _Translations$pages$subscriptionPlan$extra$zh._(_root);
 }
 
 // Path: pages.landlordMaintenanceReport
-class _TranslationsPagesLandlordMaintenanceReportZh implements TranslationsPagesLandlordMaintenanceReportEn {
-	_TranslationsPagesLandlordMaintenanceReportZh._(this._root);
+class _Translations$pages$landlordMaintenanceReport$zh implements Translations$pages$landlordMaintenanceReport$en {
+	_Translations$pages$landlordMaintenanceReport$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -1420,8 +1422,8 @@ class _TranslationsPagesLandlordMaintenanceReportZh implements TranslationsPages
 }
 
 // Path: enums.propertyStatus
-class _TranslationsEnumsPropertyStatusZh implements TranslationsEnumsPropertyStatusEn {
-	_TranslationsEnumsPropertyStatusZh._(this._root);
+class _Translations$enums$propertyStatus$zh implements Translations$enums$propertyStatus$en {
+	_Translations$enums$propertyStatus$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -1434,8 +1436,8 @@ class _TranslationsEnumsPropertyStatusZh implements TranslationsEnumsPropertySta
 }
 
 // Path: enums.propertyType
-class _TranslationsEnumsPropertyTypeZh implements TranslationsEnumsPropertyTypeEn {
-	_TranslationsEnumsPropertyTypeZh._(this._root);
+class _Translations$enums$propertyType$zh implements Translations$enums$propertyType$en {
+	_Translations$enums$propertyType$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -1445,8 +1447,8 @@ class _TranslationsEnumsPropertyTypeZh implements TranslationsEnumsPropertyTypeE
 }
 
 // Path: enums.propertyCategory
-class _TranslationsEnumsPropertyCategoryZh implements TranslationsEnumsPropertyCategoryEn {
-	_TranslationsEnumsPropertyCategoryZh._(this._root);
+class _Translations$enums$propertyCategory$zh implements Translations$enums$propertyCategory$en {
+	_Translations$enums$propertyCategory$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -1462,8 +1464,8 @@ class _TranslationsEnumsPropertyCategoryZh implements TranslationsEnumsPropertyC
 }
 
 // Path: enums.applicationStatus
-class _TranslationsEnumsApplicationStatusZh implements TranslationsEnumsApplicationStatusEn {
-	_TranslationsEnumsApplicationStatusZh._(this._root);
+class _Translations$enums$applicationStatus$zh implements Translations$enums$applicationStatus$en {
+	_Translations$enums$applicationStatus$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -1476,8 +1478,8 @@ class _TranslationsEnumsApplicationStatusZh implements TranslationsEnumsApplicat
 }
 
 // Path: enums.myRentStatus
-class _TranslationsEnumsMyRentStatusZh implements TranslationsEnumsMyRentStatusEn {
-	_TranslationsEnumsMyRentStatusZh._(this._root);
+class _Translations$enums$myRentStatus$zh implements Translations$enums$myRentStatus$en {
+	_Translations$enums$myRentStatus$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -1490,8 +1492,8 @@ class _TranslationsEnumsMyRentStatusZh implements TranslationsEnumsMyRentStatusE
 }
 
 // Path: enums.maintenanceStatus
-class _TranslationsEnumsMaintenanceStatusZh implements TranslationsEnumsMaintenanceStatusEn {
-	_TranslationsEnumsMaintenanceStatusZh._(this._root);
+class _Translations$enums$maintenanceStatus$zh implements Translations$enums$maintenanceStatus$en {
+	_Translations$enums$maintenanceStatus$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -1503,8 +1505,8 @@ class _TranslationsEnumsMaintenanceStatusZh implements TranslationsEnumsMaintena
 }
 
 // Path: enums.tenantProfileType
-class _TranslationsEnumsTenantProfileTypeZh implements TranslationsEnumsTenantProfileTypeEn {
-	_TranslationsEnumsTenantProfileTypeZh._(this._root);
+class _Translations$enums$tenantProfileType$zh implements Translations$enums$tenantProfileType$en {
+	_Translations$enums$tenantProfileType$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -1514,8 +1516,8 @@ class _TranslationsEnumsTenantProfileTypeZh implements TranslationsEnumsTenantPr
 }
 
 // Path: enums.tenantType
-class _TranslationsEnumsTenantTypeZh implements TranslationsEnumsTenantTypeEn {
-	_TranslationsEnumsTenantTypeZh._(this._root);
+class _Translations$enums$tenantType$zh implements Translations$enums$tenantType$en {
+	_Translations$enums$tenantType$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -1526,8 +1528,8 @@ class _TranslationsEnumsTenantTypeZh implements TranslationsEnumsTenantTypeEn {
 }
 
 // Path: enums.paymentStatus
-class _TranslationsEnumsPaymentStatusZh implements TranslationsEnumsPaymentStatusEn {
-	_TranslationsEnumsPaymentStatusZh._(this._root);
+class _Translations$enums$paymentStatus$zh implements Translations$enums$paymentStatus$en {
+	_Translations$enums$paymentStatus$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -1541,8 +1543,8 @@ class _TranslationsEnumsPaymentStatusZh implements TranslationsEnumsPaymentStatu
 }
 
 // Path: enums.paymentOptions
-class _TranslationsEnumsPaymentOptionsZh implements TranslationsEnumsPaymentOptionsEn {
-	_TranslationsEnumsPaymentOptionsZh._(this._root);
+class _Translations$enums$paymentOptions$zh implements Translations$enums$paymentOptions$en {
+	_Translations$enums$paymentOptions$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -1552,8 +1554,8 @@ class _TranslationsEnumsPaymentOptionsZh implements TranslationsEnumsPaymentOpti
 }
 
 // Path: enums.paymentType
-class _TranslationsEnumsPaymentTypeZh implements TranslationsEnumsPaymentTypeEn {
-	_TranslationsEnumsPaymentTypeZh._(this._root);
+class _Translations$enums$paymentType$zh implements Translations$enums$paymentType$en {
+	_Translations$enums$paymentType$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -1564,8 +1566,8 @@ class _TranslationsEnumsPaymentTypeZh implements TranslationsEnumsPaymentTypeEn 
 }
 
 // Path: enums.gender
-class _TranslationsEnumsGenderZh implements TranslationsEnumsGenderEn {
-	_TranslationsEnumsGenderZh._(this._root);
+class _Translations$enums$gender$zh implements Translations$enums$gender$en {
+	_Translations$enums$gender$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -1576,8 +1578,8 @@ class _TranslationsEnumsGenderZh implements TranslationsEnumsGenderEn {
 }
 
 // Path: enums.ecRelation
-class _TranslationsEnumsEcRelationZh implements TranslationsEnumsEcRelationEn {
-	_TranslationsEnumsEcRelationZh._(this._root);
+class _Translations$enums$ecRelation$zh implements Translations$enums$ecRelation$en {
+	_Translations$enums$ecRelation$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -1591,8 +1593,8 @@ class _TranslationsEnumsEcRelationZh implements TranslationsEnumsEcRelationEn {
 }
 
 // Path: enums.vehicleType
-class _TranslationsEnumsVehicleTypeZh implements TranslationsEnumsVehicleTypeEn {
-	_TranslationsEnumsVehicleTypeZh._(this._root);
+class _Translations$enums$vehicleType$zh implements Translations$enums$vehicleType$en {
+	_Translations$enums$vehicleType$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -1603,8 +1605,8 @@ class _TranslationsEnumsVehicleTypeZh implements TranslationsEnumsVehicleTypeEn 
 }
 
 // Path: enums.sortBy
-class _TranslationsEnumsSortByZh implements TranslationsEnumsSortByEn {
-	_TranslationsEnumsSortByZh._(this._root);
+class _Translations$enums$sortBy$zh implements Translations$enums$sortBy$en {
+	_Translations$enums$sortBy$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -1614,8 +1616,8 @@ class _TranslationsEnumsSortByZh implements TranslationsEnumsSortByEn {
 }
 
 // Path: enums.residentialType
-class _TranslationsEnumsResidentialTypeZh implements TranslationsEnumsResidentialTypeEn {
-	_TranslationsEnumsResidentialTypeZh._(this._root);
+class _Translations$enums$residentialType$zh implements Translations$enums$residentialType$en {
+	_Translations$enums$residentialType$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -1635,8 +1637,8 @@ class _TranslationsEnumsResidentialTypeZh implements TranslationsEnumsResidentia
 }
 
 // Path: enums.floorRange
-class _TranslationsEnumsFloorRangeZh implements TranslationsEnumsFloorRangeEn {
-	_TranslationsEnumsFloorRangeZh._(this._root);
+class _Translations$enums$floorRange$zh implements Translations$enums$floorRange$en {
+	_Translations$enums$floorRange$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -1647,8 +1649,8 @@ class _TranslationsEnumsFloorRangeZh implements TranslationsEnumsFloorRangeEn {
 }
 
 // Path: enums.furnishings
-class _TranslationsEnumsFurnishingsZh implements TranslationsEnumsFurnishingsEn {
-	_TranslationsEnumsFurnishingsZh._(this._root);
+class _Translations$enums$furnishings$zh implements Translations$enums$furnishings$en {
+	_Translations$enums$furnishings$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -1659,8 +1661,8 @@ class _TranslationsEnumsFurnishingsZh implements TranslationsEnumsFurnishingsEn 
 }
 
 // Path: enums.commercialPropertyType
-class _TranslationsEnumsCommercialPropertyTypeZh implements TranslationsEnumsCommercialPropertyTypeEn {
-	_TranslationsEnumsCommercialPropertyTypeZh._(this._root);
+class _Translations$enums$commercialPropertyType$zh implements Translations$enums$commercialPropertyType$en {
+	_Translations$enums$commercialPropertyType$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -1677,8 +1679,8 @@ class _TranslationsEnumsCommercialPropertyTypeZh implements TranslationsEnumsCom
 }
 
 // Path: enums.landPropertyType
-class _TranslationsEnumsLandPropertyTypeZh implements TranslationsEnumsLandPropertyTypeEn {
-	_TranslationsEnumsLandPropertyTypeZh._(this._root);
+class _Translations$enums$landPropertyType$zh implements Translations$enums$landPropertyType$en {
+	_Translations$enums$landPropertyType$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -1692,8 +1694,8 @@ class _TranslationsEnumsLandPropertyTypeZh implements TranslationsEnumsLandPrope
 }
 
 // Path: enums.minimumRentalPeriod
-class _TranslationsEnumsMinimumRentalPeriodZh implements TranslationsEnumsMinimumRentalPeriodEn {
-	_TranslationsEnumsMinimumRentalPeriodZh._(this._root);
+class _Translations$enums$minimumRentalPeriod$zh implements Translations$enums$minimumRentalPeriod$en {
+	_Translations$enums$minimumRentalPeriod$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -1706,8 +1708,8 @@ class _TranslationsEnumsMinimumRentalPeriodZh implements TranslationsEnumsMinimu
 }
 
 // Path: enums.dropdownDateFilter
-class _TranslationsEnumsDropdownDateFilterZh implements TranslationsEnumsDropdownDateFilterEn {
-	_TranslationsEnumsDropdownDateFilterZh._(this._root);
+class _Translations$enums$dropdownDateFilter$zh implements Translations$enums$dropdownDateFilter$en {
+	_Translations$enums$dropdownDateFilter$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -1720,8 +1722,8 @@ class _TranslationsEnumsDropdownDateFilterZh implements TranslationsEnumsDropdow
 }
 
 // Path: enums.bungalowType
-class _TranslationsEnumsBungalowTypeZh implements TranslationsEnumsBungalowTypeEn {
-	_TranslationsEnumsBungalowTypeZh._(this._root);
+class _Translations$enums$bungalowType$zh implements Translations$enums$bungalowType$en {
+	_Translations$enums$bungalowType$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -1735,8 +1737,8 @@ class _TranslationsEnumsBungalowTypeZh implements TranslationsEnumsBungalowTypeE
 }
 
 // Path: exceptions.noApplicationFoundHint.subjects
-class _TranslationsExceptionsNoApplicationFoundHintSubjectsZh implements TranslationsExceptionsNoApplicationFoundHintSubjectsEn {
-	_TranslationsExceptionsNoApplicationFoundHintSubjectsZh._(this._root);
+class _Translations$exceptions$noApplicationFoundHint$subjects$zh implements Translations$exceptions$noApplicationFoundHint$subjects$en {
+	_Translations$exceptions$noApplicationFoundHint$subjects$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -1746,8 +1748,8 @@ class _TranslationsExceptionsNoApplicationFoundHintSubjectsZh implements Transla
 }
 
 // Path: prompt.application.applicationSent
-class _TranslationsPromptApplicationApplicationSentZh implements TranslationsPromptApplicationApplicationSentEn {
-	_TranslationsPromptApplicationApplicationSentZh._(this._root);
+class _Translations$prompt$application$applicationSent$zh implements Translations$prompt$application$applicationSent$en {
+	_Translations$prompt$application$applicationSent$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -1757,8 +1759,8 @@ class _TranslationsPromptApplicationApplicationSentZh implements TranslationsPro
 }
 
 // Path: prompt.labor.delete
-class _TranslationsPromptLaborDeleteZh implements TranslationsPromptLaborDeleteEn {
-	_TranslationsPromptLaborDeleteZh._(this._root);
+class _Translations$prompt$labor$delete$zh implements Translations$prompt$labor$delete$en {
+	_Translations$prompt$labor$delete$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -1768,8 +1770,8 @@ class _TranslationsPromptLaborDeleteZh implements TranslationsPromptLaborDeleteE
 }
 
 // Path: prompt.property.delete
-class _TranslationsPromptPropertyDeleteZh implements TranslationsPromptPropertyDeleteEn {
-	_TranslationsPromptPropertyDeleteZh._(this._root);
+class _Translations$prompt$property$delete$zh implements Translations$prompt$property$delete$en {
+	_Translations$prompt$property$delete$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -1779,8 +1781,8 @@ class _TranslationsPromptPropertyDeleteZh implements TranslationsPromptPropertyD
 }
 
 // Path: prompt.rentInvitation.landlordApprove
-class _TranslationsPromptRentInvitationLandlordApproveZh implements TranslationsPromptRentInvitationLandlordApproveEn {
-	_TranslationsPromptRentInvitationLandlordApproveZh._(this._root);
+class _Translations$prompt$rentInvitation$landlordApprove$zh implements Translations$prompt$rentInvitation$landlordApprove$en {
+	_Translations$prompt$rentInvitation$landlordApprove$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -1790,8 +1792,8 @@ class _TranslationsPromptRentInvitationLandlordApproveZh implements Translations
 }
 
 // Path: prompt.rentInvitation.tenantAccept
-class _TranslationsPromptRentInvitationTenantAcceptZh implements TranslationsPromptRentInvitationTenantAcceptEn {
-	_TranslationsPromptRentInvitationTenantAcceptZh._(this._root);
+class _Translations$prompt$rentInvitation$tenantAccept$zh implements Translations$prompt$rentInvitation$tenantAccept$en {
+	_Translations$prompt$rentInvitation$tenantAccept$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -1801,8 +1803,8 @@ class _TranslationsPromptRentInvitationTenantAcceptZh implements TranslationsPro
 }
 
 // Path: form.fullName.errors
-class _TranslationsFormFullNameErrorsZh implements TranslationsFormFullNameErrorsEn {
-	_TranslationsFormFullNameErrorsZh._(this._root);
+class _Translations$form$fullName$errors$zh implements Translations$form$fullName$errors$en {
+	_Translations$form$fullName$errors$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -1811,8 +1813,8 @@ class _TranslationsFormFullNameErrorsZh implements TranslationsFormFullNameError
 }
 
 // Path: form.email.errors
-class _TranslationsFormEmailErrorsZh implements TranslationsFormEmailErrorsEn {
-	_TranslationsFormEmailErrorsZh._(this._root);
+class _Translations$form$email$errors$zh implements Translations$form$email$errors$en {
+	_Translations$form$email$errors$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -1822,8 +1824,8 @@ class _TranslationsFormEmailErrorsZh implements TranslationsFormEmailErrorsEn {
 }
 
 // Path: form.password.errors
-class _TranslationsFormPasswordErrorsZh implements TranslationsFormPasswordErrorsEn {
-	_TranslationsFormPasswordErrorsZh._(this._root);
+class _Translations$form$password$errors$zh implements Translations$form$password$errors$en {
+	_Translations$form$password$errors$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -1833,8 +1835,8 @@ class _TranslationsFormPasswordErrorsZh implements TranslationsFormPasswordError
 }
 
 // Path: form.confirmPassword.errors
-class _TranslationsFormConfirmPasswordErrorsZh implements TranslationsFormConfirmPasswordErrorsEn {
-	_TranslationsFormConfirmPasswordErrorsZh._(this._root);
+class _Translations$form$confirmPassword$errors$zh implements Translations$form$confirmPassword$errors$en {
+	_Translations$form$confirmPassword$errors$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -1844,8 +1846,8 @@ class _TranslationsFormConfirmPasswordErrorsZh implements TranslationsFormConfir
 }
 
 // Path: form.mobileNumber.errors
-class _TranslationsFormMobileNumberErrorsZh implements TranslationsFormMobileNumberErrorsEn {
-	_TranslationsFormMobileNumberErrorsZh._(this._root);
+class _Translations$form$mobileNumber$errors$zh implements Translations$form$mobileNumber$errors$en {
+	_Translations$form$mobileNumber$errors$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -1854,8 +1856,8 @@ class _TranslationsFormMobileNumberErrorsZh implements TranslationsFormMobileNum
 }
 
 // Path: form.address1.errors
-class _TranslationsFormAddress1ErrorsZh implements TranslationsFormAddress1ErrorsEn {
-	_TranslationsFormAddress1ErrorsZh._(this._root);
+class _Translations$form$address1$errors$zh implements Translations$form$address1$errors$en {
+	_Translations$form$address1$errors$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -1864,8 +1866,8 @@ class _TranslationsFormAddress1ErrorsZh implements TranslationsFormAddress1Error
 }
 
 // Path: form.address2.errors
-class _TranslationsFormAddress2ErrorsZh implements TranslationsFormAddress2ErrorsEn {
-	_TranslationsFormAddress2ErrorsZh._(this._root);
+class _Translations$form$address2$errors$zh implements Translations$form$address2$errors$en {
+	_Translations$form$address2$errors$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -1874,8 +1876,8 @@ class _TranslationsFormAddress2ErrorsZh implements TranslationsFormAddress2Error
 }
 
 // Path: form.postalCode.errors
-class _TranslationsFormPostalCodeErrorsZh implements TranslationsFormPostalCodeErrorsEn {
-	_TranslationsFormPostalCodeErrorsZh._(this._root);
+class _Translations$form$postalCode$errors$zh implements Translations$form$postalCode$errors$en {
+	_Translations$form$postalCode$errors$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -1884,8 +1886,8 @@ class _TranslationsFormPostalCodeErrorsZh implements TranslationsFormPostalCodeE
 }
 
 // Path: form.city.errors
-class _TranslationsFormCityErrorsZh implements TranslationsFormCityErrorsEn {
-	_TranslationsFormCityErrorsZh._(this._root);
+class _Translations$form$city$errors$zh implements Translations$form$city$errors$en {
+	_Translations$form$city$errors$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -1894,8 +1896,8 @@ class _TranslationsFormCityErrorsZh implements TranslationsFormCityErrorsEn {
 }
 
 // Path: form.state.errors
-class _TranslationsFormStateErrorsZh implements TranslationsFormStateErrorsEn {
-	_TranslationsFormStateErrorsZh._(this._root);
+class _Translations$form$state$errors$zh implements Translations$form$state$errors$en {
+	_Translations$form$state$errors$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -1904,8 +1906,8 @@ class _TranslationsFormStateErrorsZh implements TranslationsFormStateErrorsEn {
 }
 
 // Path: form.country.errors
-class _TranslationsFormCountryErrorsZh implements TranslationsFormCountryErrorsEn {
-	_TranslationsFormCountryErrorsZh._(this._root);
+class _Translations$form$country$errors$zh implements Translations$form$country$errors$en {
+	_Translations$form$country$errors$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -1914,8 +1916,8 @@ class _TranslationsFormCountryErrorsZh implements TranslationsFormCountryErrorsE
 }
 
 // Path: form.otp.errors
-class _TranslationsFormOtpErrorsZh implements TranslationsFormOtpErrorsEn {
-	_TranslationsFormOtpErrorsZh._(this._root);
+class _Translations$form$otp$errors$zh implements Translations$form$otp$errors$en {
+	_Translations$form$otp$errors$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -1925,8 +1927,8 @@ class _TranslationsFormOtpErrorsZh implements TranslationsFormOtpErrorsEn {
 }
 
 // Path: form.title.errors
-class _TranslationsFormTitleErrorsZh implements TranslationsFormTitleErrorsEn {
-	_TranslationsFormTitleErrorsZh._(this._root);
+class _Translations$form$title$errors$zh implements Translations$form$title$errors$en {
+	_Translations$form$title$errors$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -1935,8 +1937,8 @@ class _TranslationsFormTitleErrorsZh implements TranslationsFormTitleErrorsEn {
 }
 
 // Path: form.date.errors
-class _TranslationsFormDateErrorsZh implements TranslationsFormDateErrorsEn {
-	_TranslationsFormDateErrorsZh._(this._root);
+class _Translations$form$date$errors$zh implements Translations$form$date$errors$en {
+	_Translations$form$date$errors$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -1945,8 +1947,8 @@ class _TranslationsFormDateErrorsZh implements TranslationsFormDateErrorsEn {
 }
 
 // Path: form.reason.errors
-class _TranslationsFormReasonErrorsZh implements TranslationsFormReasonErrorsEn {
-	_TranslationsFormReasonErrorsZh._(this._root);
+class _Translations$form$reason$errors$zh implements Translations$form$reason$errors$en {
+	_Translations$form$reason$errors$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -1955,8 +1957,8 @@ class _TranslationsFormReasonErrorsZh implements TranslationsFormReasonErrorsEn 
 }
 
 // Path: form.withdrawMethod.errors
-class _TranslationsFormWithdrawMethodErrorsZh implements TranslationsFormWithdrawMethodErrorsEn {
-	_TranslationsFormWithdrawMethodErrorsZh._(this._root);
+class _Translations$form$withdrawMethod$errors$zh implements Translations$form$withdrawMethod$errors$en {
+	_Translations$form$withdrawMethod$errors$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -1965,8 +1967,8 @@ class _TranslationsFormWithdrawMethodErrorsZh implements TranslationsFormWithdra
 }
 
 // Path: form.fileField.errors
-class _TranslationsFormFileFieldErrorsZh implements TranslationsFormFileFieldErrorsEn {
-	_TranslationsFormFileFieldErrorsZh._(this._root);
+class _Translations$form$fileField$errors$zh implements Translations$form$fileField$errors$en {
+	_Translations$form$fileField$errors$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -1975,8 +1977,8 @@ class _TranslationsFormFileFieldErrorsZh implements TranslationsFormFileFieldErr
 }
 
 // Path: form.note.errors
-class _TranslationsFormNoteErrorsZh implements TranslationsFormNoteErrorsEn {
-	_TranslationsFormNoteErrorsZh._(this._root);
+class _Translations$form$note$errors$zh implements Translations$form$note$errors$en {
+	_Translations$form$note$errors$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -1985,8 +1987,8 @@ class _TranslationsFormNoteErrorsZh implements TranslationsFormNoteErrorsEn {
 }
 
 // Path: form.gender.errors
-class _TranslationsFormGenderErrorsZh implements TranslationsFormGenderErrorsEn {
-	_TranslationsFormGenderErrorsZh._(this._root);
+class _Translations$form$gender$errors$zh implements Translations$form$gender$errors$en {
+	_Translations$form$gender$errors$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -1995,8 +1997,8 @@ class _TranslationsFormGenderErrorsZh implements TranslationsFormGenderErrorsEn 
 }
 
 // Path: form.anyField.errors
-class _TranslationsFormAnyFieldErrorsZh implements TranslationsFormAnyFieldErrorsEn {
-	_TranslationsFormAnyFieldErrorsZh._(this._root);
+class _Translations$form$anyField$errors$zh implements Translations$form$anyField$errors$en {
+	_Translations$form$anyField$errors$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -2006,8 +2008,8 @@ class _TranslationsFormAnyFieldErrorsZh implements TranslationsFormAnyFieldError
 }
 
 // Path: form.anyDropdown.errors
-class _TranslationsFormAnyDropdownErrorsZh implements TranslationsFormAnyDropdownErrorsEn {
-	_TranslationsFormAnyDropdownErrorsZh._(this._root);
+class _Translations$form$anyDropdown$errors$zh implements Translations$form$anyDropdown$errors$en {
+	_Translations$form$anyDropdown$errors$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -2017,20 +2019,20 @@ class _TranslationsFormAnyDropdownErrorsZh implements TranslationsFormAnyDropdow
 }
 
 // Path: pages.onboard.onboardData
-class _TranslationsPagesOnboardOnboardDataZh implements TranslationsPagesOnboardOnboardDataEn {
-	_TranslationsPagesOnboardOnboardDataZh._(this._root);
+class _Translations$pages$onboard$onboardData$zh implements Translations$pages$onboard$onboardData$en {
+	_Translations$pages$onboard$onboardData$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsPagesOnboardOnboardDataData1Zh data1 = _TranslationsPagesOnboardOnboardDataData1Zh._(_root);
-	@override late final _TranslationsPagesOnboardOnboardDataData2Zh data2 = _TranslationsPagesOnboardOnboardDataData2Zh._(_root);
-	@override late final _TranslationsPagesOnboardOnboardDataData3Zh data3 = _TranslationsPagesOnboardOnboardDataData3Zh._(_root);
+	@override late final _Translations$pages$onboard$onboardData$data1$zh data1 = _Translations$pages$onboard$onboardData$data1$zh._(_root);
+	@override late final _Translations$pages$onboard$onboardData$data2$zh data2 = _Translations$pages$onboard$onboardData$data2$zh._(_root);
+	@override late final _Translations$pages$onboard$onboardData$data3$zh data3 = _Translations$pages$onboard$onboardData$data3$zh._(_root);
 }
 
 // Path: pages.signIn.extra
-class _TranslationsPagesSignInExtraZh implements TranslationsPagesSignInExtraEn {
-	_TranslationsPagesSignInExtraZh._(this._root);
+class _Translations$pages$signIn$extra$zh implements Translations$pages$signIn$extra$en {
+	_Translations$pages$signIn$extra$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -2044,28 +2046,28 @@ class _TranslationsPagesSignInExtraZh implements TranslationsPagesSignInExtraEn 
 }
 
 // Path: pages.otpVerification.extra
-class _TranslationsPagesOtpVerificationExtraZh implements TranslationsPagesOtpVerificationExtraEn {
-	_TranslationsPagesOtpVerificationExtraZh._(this._root);
+class _Translations$pages$otpVerification$extra$zh implements Translations$pages$otpVerification$extra$en {
+	_Translations$pages$otpVerification$extra$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsPagesOtpVerificationExtraCodeResendZh codeResend = _TranslationsPagesOtpVerificationExtraCodeResendZh._(_root);
+	@override late final _Translations$pages$otpVerification$extra$codeResend$zh codeResend = _Translations$pages$otpVerification$extra$codeResend$zh._(_root);
 }
 
 // Path: pages.resetPassword.extra
-class _TranslationsPagesResetPasswordExtraZh implements TranslationsPagesResetPasswordExtraEn {
-	_TranslationsPagesResetPasswordExtraZh._(this._root);
+class _Translations$pages$resetPassword$extra$zh implements Translations$pages$resetPassword$extra$en {
+	_Translations$pages$resetPassword$extra$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsPagesResetPasswordExtraDialogZh dialog = _TranslationsPagesResetPasswordExtraDialogZh._(_root);
+	@override late final _Translations$pages$resetPassword$extra$dialog$zh dialog = _Translations$pages$resetPassword$extra$dialog$zh._(_root);
 }
 
 // Path: pages.signUp.extra
-class _TranslationsPagesSignUpExtraZh implements TranslationsPagesSignUpExtraEn {
-	_TranslationsPagesSignUpExtraZh._(this._root);
+class _Translations$pages$signUp$extra$zh implements Translations$pages$signUp$extra$en {
+	_Translations$pages$signUp$extra$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -2077,8 +2079,8 @@ class _TranslationsPagesSignUpExtraZh implements TranslationsPagesSignUpExtraEn 
 }
 
 // Path: pages.welcome.extra
-class _TranslationsPagesWelcomeExtraZh implements TranslationsPagesWelcomeExtraEn {
-	_TranslationsPagesWelcomeExtraZh._(this._root);
+class _Translations$pages$welcome$extra$zh implements Translations$pages$welcome$extra$en {
+	_Translations$pages$welcome$extra$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -2088,8 +2090,8 @@ class _TranslationsPagesWelcomeExtraZh implements TranslationsPagesWelcomeExtraE
 }
 
 // Path: pages.contactUs.extra
-class _TranslationsPagesContactUsExtraZh implements TranslationsPagesContactUsExtraEn {
-	_TranslationsPagesContactUsExtraZh._(this._root);
+class _Translations$pages$contactUs$extra$zh implements Translations$pages$contactUs$extra$en {
+	_Translations$pages$contactUs$extra$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -2098,28 +2100,28 @@ class _TranslationsPagesContactUsExtraZh implements TranslationsPagesContactUsEx
 }
 
 // Path: pages.cancelRenting.form
-class _TranslationsPagesCancelRentingFormZh implements TranslationsPagesCancelRentingFormEn {
-	_TranslationsPagesCancelRentingFormZh._(this._root);
+class _Translations$pages$cancelRenting$form$zh implements Translations$pages$cancelRenting$form$en {
+	_Translations$pages$cancelRenting$form$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsPagesCancelRentingFormReasonZh reason = _TranslationsPagesCancelRentingFormReasonZh._(_root);
+	@override late final _Translations$pages$cancelRenting$form$reason$zh reason = _Translations$pages$cancelRenting$form$reason$zh._(_root);
 }
 
 // Path: pages.offlinePayment.form
-class _TranslationsPagesOfflinePaymentFormZh implements TranslationsPagesOfflinePaymentFormEn {
-	_TranslationsPagesOfflinePaymentFormZh._(this._root);
+class _Translations$pages$offlinePayment$form$zh implements Translations$pages$offlinePayment$form$en {
+	_Translations$pages$offlinePayment$form$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsPagesOfflinePaymentFormPaymentNoteZh paymentNote = _TranslationsPagesOfflinePaymentFormPaymentNoteZh._(_root);
+	@override late final _Translations$pages$offlinePayment$form$paymentNote$zh paymentNote = _Translations$pages$offlinePayment$form$paymentNote$zh._(_root);
 }
 
 // Path: pages.offlinePayment.extra
-class _TranslationsPagesOfflinePaymentExtraZh implements TranslationsPagesOfflinePaymentExtraEn {
-	_TranslationsPagesOfflinePaymentExtraZh._(this._root);
+class _Translations$pages$offlinePayment$extra$zh implements Translations$pages$offlinePayment$extra$en {
+	_Translations$pages$offlinePayment$extra$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -2143,8 +2145,8 @@ class _TranslationsPagesOfflinePaymentExtraZh implements TranslationsPagesOfflin
 }
 
 // Path: pages.paymentStatus.success
-class _TranslationsPagesPaymentStatusSuccessZh implements TranslationsPagesPaymentStatusSuccessEn {
-	_TranslationsPagesPaymentStatusSuccessZh._(this._root);
+class _Translations$pages$paymentStatus$success$zh implements Translations$pages$paymentStatus$success$en {
+	_Translations$pages$paymentStatus$success$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -2155,8 +2157,8 @@ class _TranslationsPagesPaymentStatusSuccessZh implements TranslationsPagesPayme
 }
 
 // Path: pages.paymentStatus.fail
-class _TranslationsPagesPaymentStatusFailZh implements TranslationsPagesPaymentStatusFailEn {
-	_TranslationsPagesPaymentStatusFailZh._(this._root);
+class _Translations$pages$paymentStatus$fail$zh implements Translations$pages$paymentStatus$fail$en {
+	_Translations$pages$paymentStatus$fail$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -2167,8 +2169,8 @@ class _TranslationsPagesPaymentStatusFailZh implements TranslationsPagesPaymentS
 }
 
 // Path: pages.propertyDetails.extra
-class _TranslationsPagesPropertyDetailsExtraZh implements TranslationsPagesPropertyDetailsExtraEn {
-	_TranslationsPagesPropertyDetailsExtraZh._(this._root);
+class _Translations$pages$propertyDetails$extra$zh implements Translations$pages$propertyDetails$extra$en {
+	_Translations$pages$propertyDetails$extra$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -2191,8 +2193,8 @@ class _TranslationsPagesPropertyDetailsExtraZh implements TranslationsPagesPrope
 }
 
 // Path: pages.search.extra
-class _TranslationsPagesSearchExtraZh implements TranslationsPagesSearchExtraEn {
-	_TranslationsPagesSearchExtraZh._(this._root);
+class _Translations$pages$search$extra$zh implements Translations$pages$search$extra$en {
+	_Translations$pages$search$extra$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -2202,8 +2204,8 @@ class _TranslationsPagesSearchExtraZh implements TranslationsPagesSearchExtraEn 
 }
 
 // Path: pages.subscriptionPlan.extra
-class _TranslationsPagesSubscriptionPlanExtraZh implements TranslationsPagesSubscriptionPlanExtraEn {
-	_TranslationsPagesSubscriptionPlanExtraZh._(this._root);
+class _Translations$pages$subscriptionPlan$extra$zh implements Translations$pages$subscriptionPlan$extra$en {
+	_Translations$pages$subscriptionPlan$extra$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -2212,8 +2214,8 @@ class _TranslationsPagesSubscriptionPlanExtraZh implements TranslationsPagesSubs
 }
 
 // Path: pages.onboard.onboardData.data1
-class _TranslationsPagesOnboardOnboardDataData1Zh implements TranslationsPagesOnboardOnboardDataData1En {
-	_TranslationsPagesOnboardOnboardDataData1Zh._(this._root);
+class _Translations$pages$onboard$onboardData$data1$zh implements Translations$pages$onboard$onboardData$data1$en {
+	_Translations$pages$onboard$onboardData$data1$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -2223,8 +2225,8 @@ class _TranslationsPagesOnboardOnboardDataData1Zh implements TranslationsPagesOn
 }
 
 // Path: pages.onboard.onboardData.data2
-class _TranslationsPagesOnboardOnboardDataData2Zh implements TranslationsPagesOnboardOnboardDataData2En {
-	_TranslationsPagesOnboardOnboardDataData2Zh._(this._root);
+class _Translations$pages$onboard$onboardData$data2$zh implements Translations$pages$onboard$onboardData$data2$en {
+	_Translations$pages$onboard$onboardData$data2$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -2234,8 +2236,8 @@ class _TranslationsPagesOnboardOnboardDataData2Zh implements TranslationsPagesOn
 }
 
 // Path: pages.onboard.onboardData.data3
-class _TranslationsPagesOnboardOnboardDataData3Zh implements TranslationsPagesOnboardOnboardDataData3En {
-	_TranslationsPagesOnboardOnboardDataData3Zh._(this._root);
+class _Translations$pages$onboard$onboardData$data3$zh implements Translations$pages$onboard$onboardData$data3$en {
+	_Translations$pages$onboard$onboardData$data3$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -2245,8 +2247,8 @@ class _TranslationsPagesOnboardOnboardDataData3Zh implements TranslationsPagesOn
 }
 
 // Path: pages.otpVerification.extra.codeResend
-class _TranslationsPagesOtpVerificationExtraCodeResendZh implements TranslationsPagesOtpVerificationExtraCodeResendEn {
-	_TranslationsPagesOtpVerificationExtraCodeResendZh._(this._root);
+class _Translations$pages$otpVerification$extra$codeResend$zh implements Translations$pages$otpVerification$extra$codeResend$en {
+	_Translations$pages$otpVerification$extra$codeResend$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -2260,8 +2262,8 @@ class _TranslationsPagesOtpVerificationExtraCodeResendZh implements Translations
 }
 
 // Path: pages.resetPassword.extra.dialog
-class _TranslationsPagesResetPasswordExtraDialogZh implements TranslationsPagesResetPasswordExtraDialogEn {
-	_TranslationsPagesResetPasswordExtraDialogZh._(this._root);
+class _Translations$pages$resetPassword$extra$dialog$zh implements Translations$pages$resetPassword$extra$dialog$en {
+	_Translations$pages$resetPassword$extra$dialog$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -2271,19 +2273,19 @@ class _TranslationsPagesResetPasswordExtraDialogZh implements TranslationsPagesR
 }
 
 // Path: pages.cancelRenting.form.reason
-class _TranslationsPagesCancelRentingFormReasonZh implements TranslationsPagesCancelRentingFormReasonEn {
-	_TranslationsPagesCancelRentingFormReasonZh._(this._root);
+class _Translations$pages$cancelRenting$form$reason$zh implements Translations$pages$cancelRenting$form$reason$en {
+	_Translations$pages$cancelRenting$form$reason$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
 	// Translations
 	@override String get hint => '写原因';
-	@override late final _TranslationsPagesCancelRentingFormReasonErrorsZh errors = _TranslationsPagesCancelRentingFormReasonErrorsZh._(_root);
+	@override late final _Translations$pages$cancelRenting$form$reason$errors$zh errors = _Translations$pages$cancelRenting$form$reason$errors$zh._(_root);
 }
 
 // Path: pages.offlinePayment.form.paymentNote
-class _TranslationsPagesOfflinePaymentFormPaymentNoteZh implements TranslationsPagesOfflinePaymentFormPaymentNoteEn {
-	_TranslationsPagesOfflinePaymentFormPaymentNoteZh._(this._root);
+class _Translations$pages$offlinePayment$form$paymentNote$zh implements Translations$pages$offlinePayment$form$paymentNote$en {
+	_Translations$pages$offlinePayment$form$paymentNote$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -2293,8 +2295,8 @@ class _TranslationsPagesOfflinePaymentFormPaymentNoteZh implements TranslationsP
 }
 
 // Path: pages.cancelRenting.form.reason.errors
-class _TranslationsPagesCancelRentingFormReasonErrorsZh implements TranslationsPagesCancelRentingFormReasonErrorsEn {
-	_TranslationsPagesCancelRentingFormReasonErrorsZh._(this._root);
+class _Translations$pages$cancelRenting$form$reason$errors$zh implements Translations$pages$cancelRenting$form$reason$errors$en {
+	_Translations$pages$cancelRenting$form$reason$errors$zh._(this._root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -2302,807 +2304,740 @@ class _TranslationsPagesCancelRentingFormReasonErrorsZh implements TranslationsP
 	@override String get required => '请输入租赁取消的原因';
 }
 
-/// Flat map(s) containing all translations.
+/// The flat map containing all translations for locale <zh>.
 /// Only for edge cases! For simple maps, use the map function of this library.
+///
+/// The Dart AOT compiler has issues with very large switch statements,
+/// so the map is split into smaller functions (512 entries each).
 extension on TranslationsZh {
 	dynamic _flatMapFunction(String path) {
-		switch (path) {
-			case 'common.profile': return '个人资料';
-			case 'common.language': return '语言';
-			case 'common.subscriptionPlan': return '订阅计划';
-			case 'common.contactUs': return '联系我们';
-			case 'common.termsAndConditions': return '条款与条件';
-			case 'common.aboutUs': return '关于我们';
-			case 'common.logout': return '登出';
-			case 'common.editProfile': return '编辑个人资料';
-			case 'common.fullName': return '全名';
-			case 'common.email': return '电子邮件';
-			case 'common.mobileNumber': return '手机号码';
-			case 'common.address': return '地址';
-			case 'common.postalCode': return '邮政编码';
-			case 'common.city': return '城市';
-			case 'common.country': return '国家';
-			case 'common.state': return '州';
-			case 'common.password': return '密码';
-			case 'common.forgotPassword': return '忘记密码';
-			case 'common.tenant': return '租户';
-			case 'common.landlord': return '房东';
-			case 'common.cancelRenting': return '取消租赁';
-			case 'common.startDate': return '开始日期';
-			case 'common.endDate': return '结束日期';
-			case 'common.fromDate': return '从日期';
-			case 'common.toDate': return '到日期';
-			case 'common.online': return '在线';
-			case 'common.bankList': return '银行列表';
-			case 'common.withdrawMethod': return '提现方式';
-			case 'common.uploadPaymentReceipt': return '上传付款收据';
-			case 'common.offlinePaymentNote': return ({required InlineSpanBuilder note, required InlineSpanBuilder duraion}) => TextSpan(children: [
-				const TextSpan(text: '注意：'),
-				note('付款需要管理员在'),
-				const TextSpan(text: ' '),
-				duraion('24~48 小时内手动批准。'),
-			]);
-			case 'common.reviews': return '评论';
-			case 'common.description': return '描述';
-			case 'common.about': return '关于';
-			case 'common.propertyTypes': return '物业类型';
-			case 'common.features': return '特色';
-			case 'common.floorPlans': return '楼层平面图';
-			case 'common.buildingDetails': return '建筑详情';
-			case 'common.buildingName': return '建筑名称';
-			case 'common.propertyAddress': return '物业地址';
-			case 'common.completionYear': return '竣工年份';
-			case 'common.lotNumber': return '地块编号';
-			case 'common.residentialType': return '住宅类型';
-			case 'common.furnishings': return '家具';
-			case 'common.floorRange': return '楼层范围';
-			case 'common.bedrooms': return '卧室';
-			case 'common.bathrooms': return '浴室';
-			case 'common.propertySize': return '物业面积';
-			case 'common.rentalPeriod': return '租赁期';
-			case 'common.securityDeposit': return '押金';
-			case 'common.utilityBill': return '水电费';
-			case 'common.facilities': return '设施';
-			case 'common.amenities': return '便利设施';
-			case 'common.expiringReason': return '到期原因';
-			case 'common.tenantDetails': return '租户详情';
-			case 'common.typeOfTenant': return '租户类型';
-			case 'common.tenantName': return '租户姓名';
-			case 'common.nidPassport': return '身份证/护照';
-			case 'common.nidPassportId': return '${_root.common.nidPassport} 证件号';
-			case 'common.tenantId': return '租户 ID';
-			case 'common.dateOfBirth': return '出生日期';
-			case 'common.gender': return '性别';
-			case 'common.nominee': return '提名人';
-			case 'common.name': return '姓名';
-			case 'common.optional': return '可选';
-			case 'common.nomineeName': return '${_root.common.nominee} ${_root.common.name}';
-			case 'common.nomineeEmail': return '${_root.common.nominee} ${_root.common.email}';
-			case 'common.nomineeMobile.short': return '${_root.common.nominee} 手机号码';
-			case 'common.nomineeMobile.full': return '${_root.common.nominee} ${_root.common.mobileNumber}';
-			case 'common.emergencyContact': return '紧急联系人';
-			case 'common.relation': return '关系';
-			case 'common.relationWith': return '${_root.common.relation} 与';
-			case 'common.relationWithYou': return '${_root.common.relationWith} 你';
-			case 'common.company': return '公司';
-			case 'common.companyName': return '${_root.common.company} ${_root.common.name}';
-			case 'common.companySSMNo': return '${_root.common.company} SSM 号码';
-			case 'common.workplace': return '工作场所';
-			case 'common.officePhoneNo': return '办公室电话号码';
-			case 'common.officeMobileNo': return '办公室 ${_root.common.mobileNumber}';
-			case 'common.vehicle': return '车辆';
-			case 'common.vehiclesInfo.plain': return '车辆信息';
-			case 'common.vehiclesInfo.optional': return '车辆信息 (${_root.common.optional})';
-			case 'common.vehiclesType': return '${_root.common.vehicle} 类型';
-			case 'common.vehicleRegistrationNo.normal': return '车辆登记号';
-			case 'common.vehicleRegistrationNo.short': return '登记号';
-			case 'common.vehicleRegistrationNo.alt': return '车牌号';
-			case 'common.vehicleBrand': return '${_root.common.vehicle} 品牌';
-			case 'common.rentProperty': return '租赁物业';
-			case 'common.propertyDetails': return '物业详情';
-			case 'common.propertyId': return '物业 ID';
-			case 'common.propertyType': return '物业类型';
-			case 'common.propertyName': return '物业名称';
-			case 'common.paymentDetails': return '付款详情';
-			case 'common.monthlyRent': return '月租';
-			case 'common.thisMonthPayment': return '本月付款';
-			case 'common.totalPaidRent': return '总已付租金';
-			case 'common.dueRent': return '到期租金';
-			case 'common.rentStartDate': return '租赁 ${_root.common.startDate}';
-			case 'common.rentEndDate': return '租赁 ${_root.common.endDate}';
-			case 'common.status': return '状态';
-			case 'common.rentAgreementPdf': return '租赁协议 PDF';
-			case 'common.noFile': return '无文件';
-			case 'common.tenantImageOp': return '租户图像 ${_root.common.optional}';
-			case 'common.addNewVechicle': return '添加新车辆';
-			case 'common.uploadNidPassport': return '上传身份证/护照';
-			case 'common.nidPassportUploadNote': return '仅接受图像文件类型。文件限制高达 2.5 MB。';
-			case 'common.search': return '搜索';
-			case 'common.sortBy': return '排序依据';
-			case 'common.subscription': return '订阅';
-			case 'common.downloading': return '下载中...';
-			case 'common.downloadSuccess': return '文件下载成功！';
-			case 'common.addPropertyBannerTitle': return '想要出租您的物业吗？';
-			case 'common.application': return '申请';
-			case 'common.tenantHasPaidDeposit': return '租户已支付押金。';
-			case 'common.askProcessingRentApplication': return '您确定要处理此租赁物业请求吗？';
-			case 'common.dateAndTime': return '日期和时间';
-			case 'common.applicationDetails': return '申请详情';
-			case 'common.depositStatus': return '押金状态';
-			case 'common.uploadRentAgreement': return '上传租赁协议';
-			case 'common.uploadFilePDF': return '上传文件 (PDF)';
-			case 'common.askSelectRentAgreement': return '请选择协议文档文件。';
-			case 'common.landlordRentAgreementPDF': return '房东租赁协议 PDF';
-			case 'common.tenantRentAgreementPDF': return '租户租赁协议 PDF';
-			case 'common.landlordApplicationApproveNote': return ({required InlineSpanBuilder note}) => TextSpan(children: [
-				const TextSpan(text: '注意：'),
-				note('仅在租户支付押金后批准申请。'),
-			]);
-			case 'common.reasonOfRejection': return '拒绝原因';
-			case 'common.youveRejectedThisApplication': return '您已拒绝此申请';
-			case 'common.landlordDetails': return '房东详情';
-			case 'common.landlordName': return '房东姓名';
-			case 'common.downloadRentAgreement': return '下载租赁协议';
-			case 'common.acceptTermsConditions': return ({required InlineSpanBuilder toc}) => TextSpan(children: [
-				const TextSpan(text: '接受 '),
-				toc('条款与条件'),
-			]);
-			case 'common.tenantAgreementSignNote1': return ({required InlineSpanBuilder note}) => TextSpan(children: [
-				const TextSpan(text: '注意：'),
-				note('请下载并阅读协议。请通过 WhatsApp 或电子邮件将签署的协议发送给房东。'),
-			]);
-			case 'common.tenantAgreementSignNote2': return ({required InlineSpanBuilder note}) => TextSpan(children: [
-				const TextSpan(text: '注意：'),
-				note('房东在租户支付安全押金、水电费和一个月预付租金时批准申请。'),
-			]);
-			case 'common.completeRentAgreementPdf': return ({required InlineSpanBuilder complete}) => TextSpan(children: [
-				const TextSpan(text: '租赁协议 (PDF) '),
-				complete('完整协议'),
-			]);
-			case 'common.tenantApplicationDepositNote': return ({required InlineSpanBuilder note}) => TextSpan(children: [
-				const TextSpan(text: '注意：'),
-				note('房东在租户支付安全押金、水电费和一个月预付租金时批准申请。'),
-			]);
-			case 'common.whatsapp': return 'WhatsApp';
-			case 'common.applicationList': return '申请列表';
-			case 'common.viewDetails': return '查看详情';
-			case 'common.searchHint': return '${_root.common.search}...';
-			case 'common.home': return '首页';
-			case 'common.dashboard': return '仪表板';
-			case 'common.tenants': return '租户';
-			case 'common.maintenance': return '维护';
-			case 'common.maintenanceList': return '维护列表';
-			case 'common.maintenanceReport': return '维护报告';
-			case 'common.labor': return '劳动力';
-			case 'common.applications': return '申请';
-			case 'common.rentInvitation': return '租赁邀请';
-			case 'common.payment': return '付款';
-			case 'common.rentPayment': return '租金付款';
-			case 'common.depositUtilityPayment': return '押金和水电费付款';
-			case 'common.refundRequest': return '退款请求';
-			case 'common.withdrawRequest': return '提现请求';
-			case 'common.myProperty': return '我的物业';
-			case 'common.myRent': return '我的租赁';
-			case 'common.wishlist': return '愿望清单';
-			case 'common.properties': return '物业';
-			case 'common.allProperties': return '所有物业';
-			case 'common.totalPropery': return '总物业';
-			case 'common.occupied': return '已占用';
-			case 'common.vacant': return '空置';
-			case 'common.accounting': return '会计';
-			case 'common.totalIncome': return '总收入';
-			case 'common.totalExpense': return '总支出';
-			case 'common.currentBalance': return '当前余额';
-			case 'common.totalWithdrawal': return '总 (提现)';
-			case 'common.totalProperties': return '总物业';
-			case 'common.totalTenant': return '总租户';
-			case 'common.totalRentPaid': return '总租金已付';
-			case 'common.totalRentDue': return '总租金到期';
-			case 'common.totalApplication': return '总申请';
-			case 'common.pendingApplication': return '待处理申请';
-			case 'common.processingApplication': return '处理中申请';
-			case 'common.approveApplication': return '批准申请';
-			case 'common.rejectApplication': return '拒绝申请';
-			case 'common.maintenanceCost': return '维护成本';
-			case 'common.transactionSummary': return '交易摘要';
-			case 'common.maintenanceRequest': return '维护请求';
-			case 'common.notifications': return '通知';
-			case 'common.myProperties': return '我的物业';
-			case 'common.recommendationProperties': return '推荐物业';
-			case 'common.laborList': return '劳动力列表';
-			case 'common.addLabor': return '添加劳动力';
-			case 'common.laborDetails': return '劳动力详情';
-			case 'common.laborSalary': return '劳动力工资';
-			case 'common.editLabor': return '编辑劳动力';
-			case 'common.addNewLabor': return '添加新劳动力';
-			case 'common.enterAmount': return '输入金额';
-			case 'common.maintenanceDetails': return '维护详情';
-			case 'common.laborName': return '劳动力姓名';
-			case 'common.comment': return '评论';
-			case 'common.image': return '图像';
-			case 'common.complete': return '完成';
-			case 'common.details': return '详情';
-			case 'common.title': return '标题';
-			case 'common.date': return '日期';
-			case 'common.reason': return '原因';
-			case 'common.edit': return '编辑';
-			case 'common.property': return '物业';
-			case 'common.completeYourProfile': return '完善您的个人资料';
-			case 'common.profileImage': return '个人资料图像';
-			case 'common.imagePickHint': return '仅 JPEG 和 PNG 图像，最大尺寸 120x120 像素。';
-			case 'common.invoiceId': return '发票 ID';
-			case 'common.depositAmount': return '押金金额';
-			case 'common.landlordPhone': return '房东电话';
-			case 'common.rentalAdvance': return '租赁 (预付)';
-			case 'common.totalAmount': return '总金额';
-			case 'common.rentAmount': return '租金金额';
-			case 'common.adminCharge': return '管理费';
-			case 'common.editAccount': return '编辑账户';
-			case 'common.addNewAccount': return '添加新账户';
-			case 'common.transactionId': return '交易 ID';
-			case 'common.transactionType': return '交易类型';
-			case 'common.requestDate': return '请求日期';
-			case 'common.amount': return '金额';
-			case 'common.fee': return '费用';
-			case 'common.paymentStatus': return '付款状态';
-			case 'common.generatedTime': return '生成时间';
-			case 'common.systemGeneratedReportHint': return ({required InlineSpan appName}) => TextSpan(children: [
-				const TextSpan(text: '这是 '),
-				appName,
-				const TextSpan(text: ' 的系统生成报告'),
-			]);
-			case 'common.withdrawHistory': return '提现历史';
-			case 'common.history': return '历史';
-			case 'common.withdrawAmount': return '提现金额';
-			case 'common.availableBalance': return '可用余额';
-			case 'common.withdrawCharge': return '提现费用';
-			case 'common.paymentMethod': return '付款方式';
-			case 'common.requestSendSuccess': return '请求发送成功！';
-			case 'common.paymentReceiptSubmitSuccess': return '付款收据提交成功。';
-			case 'common.refundReason': return '退款原因';
-			case 'common.note': return '注意';
-			case 'common.refundReceiveSuccess': return '退款收到成功。';
-			case 'common.downloadPaymentReceipt': return '下载付款收据';
-			case 'common.invoice': return '发票';
-			case 'common.selectPropertyToSeeInvoice': return '选择物业查看发票号码...';
-			case 'common.bankAccName': return '银行账户名称';
-			case 'common.bankName': return '银行名称';
-			case 'common.bankAccNum': return '银行账户号码';
-			case 'common.thankYou': return '谢谢！';
-			case 'common.basicInfo': return '基本信息';
-			case 'common.descriptionPricing': return '描述和定价';
-			case 'common.contact': return '联系';
-			case 'common.photos': return '照片';
-			case 'common.successfullySubmitted': return '提交成功！';
-			case 'common.editProperty': return '编辑物业';
-			case 'common.addNewProperty': return '添加新物业';
-			case 'common.propertyManageRequestSuccess': return '您的广告已提交审核。';
-			case 'common.postAnotherProperty': return '发布另一个物业';
-			case 'common.browseYourProperty': return '浏览您的物业';
-			case 'common.stepIndicator': return ({required InlineSpan step, required InlineSpan totalSteps}) => TextSpan(children: [
-				const TextSpan(text: '步骤 '),
-				step,
-				const TextSpan(text: ' / '),
-				totalSteps,
-			]);
-			case 'common.whatWouldYouLikeToPost': return '您想发布什么？';
-			case 'common.category': return '类别';
-			case 'common.invalidCategory': return '无效类别';
-			case 'common.unitNumber': return '单元号码';
-			case 'common.sqft': return '平方英尺';
-			case 'common.propertySizeMustBeGreaterThan0': return '物业面积应大于零';
-			case 'common.whatAreTheFacility': return '有哪些设施？';
-			case 'common.whatAreTheAmenity': return '有哪些便利设施？';
-			case 'common.parkingLot': return '停车场';
-			case 'common.houseType': return '房屋类型';
-			case 'common.value': return '价值';
-			case 'common.unitLotSize': return '单元/地块大小';
-			case 'common.landSize': return '土地大小';
-			case 'common.acres': return '英亩';
-			case 'common.roomSize': return '房间大小';
-			case 'common.askTenantPreference': return '您的租户偏好是什么？';
-			case 'common.couple': return '夫妻';
-			case 'common.describeTheProperty': return ({required String propertyType}) => '描述 ${propertyType}';
-			case 'common.adTitle': return '广告标题';
-			case 'common.minimumRentalPeriod': return '最低租赁期';
-			case 'common.whatsappNumber': return '${_root.common.whatsapp} 号码';
-			case 'common.hideOrDisplayEmail': return '隐藏或显示电子邮件地址';
-			case 'common.thankYouForPostingProperty': return ({required String appName}) => '感谢您在 ${appName} 上发布！';
-			case 'common.propertyList': return '物业列表';
-			case 'common.newInviteRent': return '新邀请租赁';
-			case 'common.rentAgreement': return '租赁协议';
-			case 'common.rentDetails': return '租赁详情';
-			case 'common.landlordRentInvitationPendingNote': return ({required InlineSpanBuilder note}) => TextSpan(children: [
-				const TextSpan(text: '注意：'),
-				note('请等待租户接受邀请。'),
-			]);
-			case 'common.rent': return '租赁';
-			case 'common.editTenant': return '编辑租户';
-			case 'common.addNewTenant': return '添加新租户';
-			case 'common.shareInstallLink': return '分享安装链接';
-			case 'common.tenantList': return '租户列表';
-			case 'common.editMaintenanceRequest': return '编辑维护请求';
-			case 'common.addNewMaintenance': return '添加新维护';
-			case 'common.landlordId': return '房东 ID';
-			case 'common.tenantAgrementUnderReviewNote': return ({required InlineSpanBuilder note}) => TextSpan(children: [
-				const TextSpan(text: '注意 '),
-				note('您的协议正在审核中。请等待房东批准您的租赁。'),
-			]);
-			case 'common.editReview': return '编辑评论';
-			case 'common.writeAReview': return '写评论';
-			case 'common.selectRating': return '选择评分';
-			case 'common.enterYourOpinion': return '输入您的意见';
-			case 'common.askToEnterReviewMsg': return '请输入评论消息';
-			case 'common.pressBackAgainToExit': return '再次按返回键退出。';
-			case 'common.selectPaymentMethod': return '选择付款方式';
-			case 'common.filter': return '过滤';
-			case 'common.perMonth': return '/1 个月';
-			case 'common.searchHintWithAppName': return ({required String appName}) => '在 ${appName} 中搜索任何内容...';
-			case 'common.propertyInfo': return '物业信息';
-			case 'common.units': return '单元';
-			case 'common.depositPeriod': return '押金期';
-			case 'common.facilitiesList': return '设施列表';
-			case 'common.facility': return '设施';
-			case 'common.amenity': return '便利设施';
-			case 'common.amenitiesList': return '便利设施列表';
-			case 'common.addNewFacility': return '添加新设施';
-			case 'common.editFacility': return '编辑设施';
-			case 'common.facilityName': return '设施名称';
-			case 'common.amenityName': return '便利设施名称';
-			case 'common.addNewAmenity': return '添加新便利设施';
-			case 'common.editAmenity': return '编辑便利设施';
-			case 'common.family': return '家庭';
-			case 'common.lateFee': return '滞纳金';
-			case 'common.lateFeeAfterDays': return '${_root.common.lateFee} 后 (天)';
-			case 'common.propertyPricing': return ({required String propertyType}) => '${propertyType} 定价';
-			case 'common.thankYouSoMuchYouHaveJustPublishedYourProperty': return '非常感谢您，您刚刚发布了您的房产';
-			case 'common.titleAndDescription': return '标题与描述';
-			case 'common.rentPricing': return '租金定价';
-			case 'common.step': return '步骤';
-			case 'common.of': return '的';
-			case 'common.pricing': return '定价';
-			case 'common.sameRentForAllUnit': return '所有单元租金相同';
-			case 'common.unit': return '单元';
-			case 'common.pleaseSelectAnUnitFirst': return '请先选择一个单元。';
-			case 'common.saleAmount': return '销售金额';
-			case 'common.selectCategory': return '选择一个类别';
-			case 'common.pleaseSelectACategory': return '请选择一个类别';
-			case 'common.pleaseEnterAdTitle': return '请输入广告标题';
-			case 'common.addCoverPhoto': return '添加封面照片';
-			case 'common.findAProperty': return '查找房产';
-			case 'common.categories': return '类别';
-			case 'common.recmmendedProperties': return '推荐房产';
-			case 'common.recentSearch': return '最近搜索';
-			case 'common.pleaseEnterYourAccountNumber': return '请输入您的账号。';
-			case 'common.pleaseSelectALanguageToContinue': return '请选择一种语言以继续。';
-			case 'common.subscribe': return '订阅';
-			case 'common.noFacilitiesFound': return '未找到设施！';
-			case 'common.invalidLaborDetailsPleaseTryAgain': return '无效的劳务详情，请重试';
-			case 'common.maintenanceWork': return '维护工作';
-			case 'common.selectLabor': return '选择劳务';
-			case 'common.enterMaintenanceCost': return '输入维护费用';
-			case 'common.pleaseEnterMaintenanceCost': return '请输入维护费用';
-			case 'common.writeComment': return '撰写评论';
-			case 'common.maintenancePending': return '待维护';
-			case 'common.yourEarnings': return '您的收入';
-			case 'common.totalPaid': return '总计已支付';
-			case 'common.linkANewBankAccount': return '关联新银行账户';
-			case 'common.payoutRequest': return '提款请求';
-			case 'exceptions.somethingWentWrong': return '出了点问题，请重试';
-			case 'exceptions.noNidPassport': return '未提供身份证/护照图像。';
-			case 'exceptions.noRentPropertyFound': return '未找到此租户的租赁物业。';
-			case 'exceptions.noPropertyFoundWithKeyWord': return '未找到物业！\n请尝试其他关键词';
-			case 'exceptions.noSubscriptionFoundRefreshPage': return '未找到订阅计划！\n请刷新页面并重试。';
-			case 'exceptions.invalidApiDataRefreshPage': return ({required String dataType}) => '无效 ${dataType} 信息！请刷新页面并重试。';
-			case 'exceptions.invalidDownloadUrl': return '无效下载网址！';
-			case 'exceptions.failedToSaveFile': return ({required String error}) => '保存文件失败！${error}';
-			case 'exceptions.errorOpeningFile': return ({required String error}) => '打开文件错误！${error}';
-			case 'exceptions.noVehicleInfoProvided': return '未提供车辆信息。';
-			case 'exceptions.yourApplicationRejected': return '您的申请已被拒绝';
-			case 'exceptions.noApplicationFoundHint.template': return ({required String subject}) => '未找到申请！\n${subject} 将在可用时显示在此处。';
-			case 'exceptions.noApplicationFoundHint.subjects.tenant': return '您的申请';
-			case 'exceptions.noApplicationFoundHint.subjects.landlord': return '租户的申请';
-			case 'exceptions.noPropertyFoundHint.landlordHome': return '未找到物业！\n请尝试添加物业以在此处查看。';
-			case 'exceptions.noPropertyFoundHint.tenantRecommended': return '未找到推荐物业\n请稍后重试。';
-			case 'exceptions.noPropertyFoundHint.tenantAllProperty': return '物业不可用\n请稍后重试。';
-			case 'exceptions.noImageProvided': return '未提供图像';
-			case 'exceptions.noStatusMaintenantFound.landlord': return ({required Object status}) => '未找到 ${status} 维护。';
-			case 'exceptions.noStatusMaintenantFound.tenant': return '未找到维护！您可以在此处创建维护请求。';
-			case 'exceptions.noDepositFound': return '未找到安全押金！\n请在可用时查看安全押金';
-			case 'exceptions.noRentPaymentFound': return '未找到租金付款！\n请在可用时查看租金付款';
-			case 'exceptions.transactionSummaryApiException': return '获取交易摘要失败。';
-			case 'exceptions.noWithdrawRequestFound': return '未找到请求！\n请尝试创建提现请求以在此处查看。';
-			case 'exceptions.withdrawRequestNotApproved': return '此提现请求尚未批准！。';
-			case 'exceptions.nonZeroError': return '请输入大于零的有效金额。';
-			case 'exceptions.minAmountError': return ({required String minValue}) => '金额必须至少为 ${minValue}。';
-			case 'exceptions.maxAmountError': return ({required String maxValue}) => '金额不得超过 ${maxValue}。';
-			case 'exceptions.selectPaymentMethodHint': return '请先选择付款方式。';
-			case 'exceptions.noStatusRefundReqFound.landlord': return ({required Object status}) => '未找到 ${status} 退款请求！\n您可以在可用时在此处查看退款请求。';
-			case 'exceptions.noStatusRefundReqFound.tenant': return '未找到退款请求！\n您可以在此处创建退款请求。';
-			case 'exceptions.refundRequestHint.inTenantList': return '租户将在收到退款后批准退款';
-			case 'exceptions.refundRequestHint.tenantReqSuccess': return '我们将在 24 小时内审核退款请求并批准。';
-			case 'exceptions.oneToTenRequiredField': return ({required String value}) => '请选择 ${value} 的数量';
-			case 'exceptions.invalidDateRange': return '无效日期范围。';
-			case 'exceptions.valueMustBeGreaterThanZero': return ({required String value}) => '${value} 必须大于零。';
-			case 'exceptions.editProperty.rentalChange': return '租赁物业正在更改。必须仅对下个月的租赁付款有效。';
-			case 'exceptions.editProperty.deleteOnRent': return '您的物业已被租户租用。在移除租户之前无法删除';
-			case 'exceptions.editProperty.alreayRented': return '此物业已被租用。请稍后重试。\n或联系房东获取更多信息。';
-			case 'exceptions.rentInvitation.landlordNoRentInvitation': return '未找到租赁邀请！\n请尝试创建租赁邀请以在此处查看。';
-			case 'exceptions.rentInvitation.tenantNoRentInvitation': return '未找到租赁邀请！\n您可以在可用时在此处查看租赁邀请。';
-			case 'exceptions.notenantFoundList': return '无租户！\n请尝试添加租户以在此处查看。';
-			case 'exceptions.noFeaturesProvided': return '未提供特色。';
-			case 'exceptions.noNotificationFound': return '无通知可用。\n您可以在可用时在此处查看通知。';
-			case 'exceptions.noFacilitiesFound': return '未找到设施。';
-			case 'exceptions.noAmenitiesFound': return '未找到便利设施！';
-			case 'exceptions.noLaborFound': return '未找到劳动力\n请稍后重试。';
-			case 'exceptions.areYouSureYouWantToRemoveThisUnit': return '您确定要移除此单元吗？';
-			case 'prompt.logout.title': return _root.common.logout;
-			case 'prompt.logout.message': return '您确定要登出吗？';
-			case 'prompt.application.rejectTitle': return '您为什么要拒绝此申请？';
-			case 'prompt.application.applicationSent.successfully': return '申请发送成功！';
-			case 'prompt.application.applicationSent.sucessDescription': return '您可以在申请列表中查看此申请';
-			case 'prompt.labor.delete.title': return '删除劳动力？';
-			case 'prompt.labor.delete.description': return '您确定要删除此劳动力吗？';
-			case 'prompt.maintenanceRequest.rejectTitle': return '此请求为何被拒绝？';
-			case 'prompt.maintenanceRequest.processTitle': return '您确定要处理此维护请求吗？';
-			case 'prompt.maintenanceRequest.completeTitle': return '工作完成了吗？';
-			case 'prompt.withdrawMethod.deleteTitle': return '删除提现方式？';
-			case 'prompt.withdrawMethod.deleteDescription': return '您确定要删除此提现方式吗？';
-			case 'prompt.unsavedChanges.title': return '您确定要返回吗？';
-			case 'prompt.unsavedChanges.message': return '已更改的字段将不会保存！';
-			case 'prompt.property.delete.title': return '删除物业？';
-			case 'prompt.property.delete.message': return '您确定要删除此物业吗？';
-			case 'prompt.rentInvitation.landlordApprove.title': return '您确定要批准此租赁吗？';
-			case 'prompt.rentInvitation.landlordApprove.description': return '请确保您已审核租户签署的协议。';
-			case 'prompt.rentInvitation.tenantAccept.title': return '您确定要接受此邀请吗？';
-			case 'prompt.rentInvitation.tenantAccept.description': return '请确保您已下载 PDF 文件！';
-			case 'prompt.sessionExpired.title': return '会话已过期';
-			case 'prompt.sessionExpired.message': return '您的会话已过期。请重新登录';
-			case 'prompt.sessionExpired.action': return '登录';
-			case 'prompt.noInternet.title': return '无互联网连接';
-			case 'prompt.noInternet.message': return '请检查您的 Wi-Fi 移动网络连接并重试';
-			case 'prompt.noInternet.action': return '重试';
-			case 'prompt.permissionHandler.title': return '需要权限！';
-			case 'prompt.permissionHandler.message': return '您需要在应用设置中授予权限。是否要立即打开设置？';
-			case 'prompt.imagePicker.title': return '选择选项';
-			case 'prompt.imagePicker.gallery': return '图库';
-			case 'prompt.imagePicker.camera': return '相机';
-			case 'prompt.verificationDialog.title': return '验证您的电子邮件';
-			case 'prompt.verificationDialog.message': return '我们已发送验证代码电子邮件';
-			case 'prompt.verificationDialog.messageWithEmail': return ({required String? email}) => '${_root.prompt.verificationDialog.message} 到 ${email}';
-			case 'prompt.notification.clearTitle': return '清除通知？';
-			case 'prompt.notification.clearMessage': return '您确定要清除所有通知吗？';
-			case 'prompt.genericDeletePrompt.title': return ({required String item}) => '您要删除此 ${item} 吗';
-			case 'prompt.subscriptionModal.title': return '订阅已过期！';
-			case 'prompt.subscriptionModal.message': return '请订阅以继续。';
-			case 'form.fullName.label': return _root.common.fullName;
-			case 'form.fullName.hint': return '输入 ${_root.common.fullName}';
-			case 'form.fullName.errors.required': return '请输入您的 ${_root.common.fullName}';
-			case 'form.email.label': return _root.common.email;
-			case 'form.email.hint': return '输入您的 ${_root.common.email}';
-			case 'form.email.errors.required': return '请输入您的 ${_root.common.email} 地址';
-			case 'form.email.errors.invalid': return '⦸ 无效电子邮件，请重试';
-			case 'form.password.label': return _root.common.password;
-			case 'form.password.hint': return '* * * * * * * *';
-			case 'form.password.errors.required': return '请输入您的 ${_root.common.password}';
-			case 'form.password.errors.minLength': return ({required Object count}) => '密码必须至少 ${count} 个字符！';
-			case 'form.confirmPassword.label': return '确认 ${_root.common.password}';
-			case 'form.confirmPassword.hint': return '* * * * * * * *';
-			case 'form.confirmPassword.errors.required': return '请输入您的 ${_root.common.password}';
-			case 'form.confirmPassword.errors.notMatched': return '确认密码不匹配！';
-			case 'form.mobileNumber.label': return _root.common.mobileNumber;
-			case 'form.mobileNumber.hint': return '(+60) 555-0123';
-			case 'form.mobileNumber.errors.required': return '请输入您的 ${_root.common.mobileNumber}';
-			case 'form.address1.label': return '${_root.common.address} 1';
-			case 'form.address1.hint': return '房屋号码和街道名称';
-			case 'form.address1.errors.required': return '请输入您的 ${_root.form.address1.label}';
-			case 'form.address2.label': return '${_root.common.address} 2';
-			case 'form.address2.hint': return '公寓、套房、单元等';
-			case 'form.address2.errors.required': return '请输入您的 ${_root.form.address2.label}';
-			case 'form.postalCode.label': return _root.common.postalCode;
-			case 'form.postalCode.hint': return '输入 ${_root.common.postalCode}';
-			case 'form.postalCode.errors.required': return '请输入您的 ${_root.common.postalCode}';
-			case 'form.city.label': return _root.common.city;
-			case 'form.city.hint': return '输入 ${_root.common.city} 名称。';
-			case 'form.city.errors.required': return '请输入您的 ${_root.common.city} 名称。';
-			case 'form.state.label': return _root.common.state;
-			case 'form.state.hint': return '输入 ${_root.common.state} 名称。';
-			case 'form.state.errors.required': return '请输入您的 ${_root.common.state} 名称。';
-			case 'form.country.label': return _root.common.country;
-			case 'form.country.hint': return '选择 ${_root.common.country}。';
-			case 'form.country.errors.required': return '请选择您的 ${_root.common.country}';
-			case 'form.otp.errors.required': return '请输入 otp。';
-			case 'form.otp.errors.invalid': return '请输入正确的 otp。';
-			case 'form.title.label': return '标题';
-			case 'form.title.hint': return '输入标题';
-			case 'form.title.errors.required': return '请输入标题';
-			case 'form.date.label': return ({required String label}) => '${label}';
-			case 'form.date.hint': return ({required String label}) => '选择 ${_root.form.date.label(label: label)}';
-			case 'form.date.errors.required': return ({required String label}) => '请选择 ${_root.form.date.label(label: label)}';
-			case 'form.reason.label': return '原因';
-			case 'form.reason.hint': return '输入原因';
-			case 'form.reason.errors.required': return '请输入原因';
-			case 'form.withdrawMethod.label': return _root.common.withdrawMethod;
-			case 'form.withdrawMethod.hint': return '选择 ${_root.common.withdrawMethod}';
-			case 'form.withdrawMethod.errors.required': return '请选择 ${_root.common.withdrawMethod}';
-			case 'form.fileField.label': return ({required String label}) => '${label}';
-			case 'form.fileField.hint': return ({required String label}) => '上传 ${label}';
-			case 'form.fileField.errors.required': return ({required String label}) => '请选择 ${label}';
-			case 'form.note.label': return ({required String note}) => '${note}';
-			case 'form.note.hint': return ({required String note}) => '输入 ${_root.form.note.label(note: note)}';
-			case 'form.note.errors.required': return ({required String note}) => '请输入 ${_root.form.note.label(note: note)}';
-			case 'form.gender.label': return _root.common.gender;
-			case 'form.gender.hint': return '选择 ${_root.common.gender}';
-			case 'form.gender.errors.required': return '请选择 ${_root.common.gender}';
-			case 'form.anyField.label': return ({required String label}) => '${label}';
-			case 'form.anyField.hint': return ({required String label}) => '输入 ${_root.form.anyField.label(label: label)}';
-			case 'form.anyField.errors.required': return ({required String label}) => '请输入 ${_root.form.anyField.label(label: label)}';
-			case 'form.anyField.errors.invalid': return ({required String label}) => '请输入有效的 ${_root.form.anyField.label(label: label)}';
-			case 'form.anyDropdown.label': return ({required String label}) => '${label}';
-			case 'form.anyDropdown.hint': return ({required String label}) => '选择 ${_root.form.anyDropdown.label(label: label)}';
-			case 'form.anyDropdown.errors.required': return ({required String label}) => '请选择 ${_root.form.anyDropdown.label(label: label)}';
-			case 'form.anyDropdown.errors.invalid': return ({required String label}) => '请选择有效的 ${_root.form.anyDropdown.label(label: label)}';
-			case 'action.next': return '下一步';
-			case 'action.getStarted': return '开始';
-			case 'action.skip': return '跳过';
-			case 'action.select': return '选择';
-			case 'action.save': return '保存';
-			case 'action.signIn': return '登录';
-			case 'action.signUp': return '注册';
-			case 'action.kContinue': return '继续';
-			case 'action.clearAll': return '全部清除';
-			case 'action.cancelRenting': return _root.common.cancelRenting;
-			case 'action.send': return '发送';
-			case 'action.pay': return '支付';
-			case 'action.remove': return '移除';
-			case 'action.goBack': return '返回';
-			case 'action.buyNow': return '立即购买';
-			case 'action.no': return '否';
-			case 'action.open': return '打开';
-			case 'action.addProperty': return '添加物业';
-			case 'action.process': return '处理';
-			case 'action.approve': return '批准';
-			case 'action.reject': return '拒绝';
-			case 'action.viewRent': return '查看租赁';
-			case 'action.openNavigationMenu': return '打开导航菜单';
-			case 'action.seeAll': return '查看全部';
-			case 'action.update': return '更新';
-			case 'action.printTransaction': return '打印交易';
-			case 'action.payoutRequest': return '付款请求';
-			case 'action.addNew': return '+ 添加新';
-			case 'action.sendRequest': return '发送请求';
-			case 'action.print': return '打印';
-			case 'action.requestForRefund': return '请求退款';
-			case 'action.previous': return '上一个';
-			case 'action.delete': return '删除';
-			case 'action.applyProperty': return '申请物业';
-			case 'action.viewApplication': return '查看申请';
-			case 'action.inviteTenant': return '邀请租户';
-			case 'action.inviteRent': return '邀请租赁';
-			case 'action.cancel': return '取消';
-			case 'action.accept': return '接受';
-			case 'action.submit': return '提交';
-			case 'action.yes': return '是';
-			case 'action.okay': return '好的';
-			case 'action.confirm': return '确认';
-			case 'action.apply': return '申请';
-			case 'action.reset': return '重置';
-			case 'action.retry': return '重试';
-			case 'action.viewAll': return '查看全部';
-			case 'action.addMore': return '添加更多';
-			case 'action.done': return '完成';
-			case 'pages.language.appbarTitle': return '${_root.action.select} ${_root.common.language}';
-			case 'pages.onboard.onboardData.data1.title': return '寻找您的物业';
-			case 'pages.onboard.onboardData.data1.description': return '我们让寻找适合您生活的场所变得轻而易举——无论是房间、公寓还是房屋。';
-			case 'pages.onboard.onboardData.data2.title': return '城镇公寓';
-			case 'pages.onboard.onboardData.data2.description': return '我们节省您的时间，通过快速匹配完美的物业在它消失之前，这样您就可以享受新家，或免费列出自己的物业。';
-			case 'pages.onboard.onboardData.data3.title': return '您的舒适房屋';
-			case 'pages.onboard.onboardData.data3.description': return '如果您正在寻找居住的地方，请查看我们的出租房屋。我们有广泛的房屋供您选择，遍布全国。';
-			case 'pages.signIn.title': return '欢迎回来';
-			case 'pages.signIn.subtitle': return '现在登录开始精彩旅程。';
-			case 'pages.signIn.extra.rememberMe': return '记住我';
-			case 'pages.signIn.extra.signUpNavigator': return ({required InlineSpanBuilder getStarted}) => TextSpan(children: [
-				const TextSpan(text: '没有账户？'),
-				getStarted(_root.action.getStarted),
-			]);
-			case 'pages.signIn.extra.forgotPassword': return '${_root.common.forgotPassword}？';
-			case 'pages.forgotPassword.title': return '忘记密码';
-			case 'pages.forgotPassword.subtitle': return '输入您的电子邮件地址以恢复密码。';
-			case 'pages.otpVerification.title': return '验证';
-			case 'pages.otpVerification.subtitle': return ({required String email}) => '6 位 PIN 已发送到您的电子邮件地址。${email}';
-			case 'pages.otpVerification.extra.codeResend.codeSendIn': return ({required Object minutes, required Object seconds}) => '代码发送在 ${minutes}:${seconds}';
-			case 'pages.otpVerification.extra.codeResend.resendCode': return ({required InlineSpanBuilder resendCode}) => TextSpan(children: [
-				const TextSpan(text: ' '),
-				resendCode('重新发送代码'),
-				const TextSpan(text: ' '),
-			]);
-			case 'pages.resetPassword.title': return '重置密码';
-			case 'pages.resetPassword.subtitle': return '重置密码以恢复并登录您的账户';
-			case 'pages.resetPassword.extra.dialog.title': return '更改成功！';
-			case 'pages.resetPassword.extra.dialog.subtitle': return '使用新密码登录。\n正在将您重定向到登录...';
-			case 'pages.signUp.title': return '创建账户';
-			case 'pages.signUp.subtitle': return '现在注册开始精彩旅程';
-			case 'pages.signUp.extra.signInNavigator': return ({required InlineSpanBuilder signIn}) => TextSpan(children: [
-				const TextSpan(text: '有账户？'),
-				signIn(_root.action.signIn),
-			]);
-			case 'pages.welcome.title': return '您是谁？';
-			case 'pages.welcome.subtitle': return '请在下面选择选项。';
-			case 'pages.welcome.extra.landlordTag': return '管理您自己的物业';
-			case 'pages.welcome.extra.tenantTag': return '登录到您的租赁账户';
-			case 'pages.aboutUs.appbarTitle': return _root.common.aboutUs;
-			case 'pages.termsAndConditions.appbarTitle': return _root.common.termsAndConditions;
-			case 'pages.notificationList.appbarTitle': return '通知';
-			case 'pages.contactUs.appbarTitle': return _root.common.contactUs;
-			case 'pages.contactUs.extra.messageHint': return '消息...';
-			case 'pages.cancelRenting.appbarTitle': return _root.common.cancelRenting;
-			case 'pages.cancelRenting.title': return '您为什么要 ${_root.common.cancelRenting}？';
-			case 'pages.cancelRenting.form.reason.hint': return '写原因';
-			case 'pages.cancelRenting.form.reason.errors.required': return '请输入租赁取消的原因';
-			case 'pages.invoiceDetails.appbarTitle': return _root.common.viewDetails;
-			case 'pages.offlinePayment.appbarTitle': return '离线付款';
-			case 'pages.offlinePayment.form.paymentNote.label': return '付款注意 (${_root.common.optional})';
-			case 'pages.offlinePayment.form.paymentNote.hint': return '输入一些文本...';
-			case 'pages.offlinePayment.extra.payAmount': return ({required InlineSpan amount}) => TextSpan(children: [
-				const TextSpan(text: '支付金额：'),
-				amount,
-			]);
-			case 'pages.offlinePayment.extra.accountHolderName': return '账户持有人姓名';
-			case 'pages.offlinePayment.extra.accountNumber': return '账户号码';
-			case 'pages.offlinePayment.extra.swiftCode': return 'Swift 代码';
-			case 'pages.offlinePayment.extra.branch': return '分支';
-			case 'pages.offlinePayment.extra.fileTypeHint': return ({required InlineSpanBuilder fileType, required InlineSpanBuilder fileSize}) => TextSpan(children: [
-				const TextSpan(text: '选择 '),
-				fileType('JPG, PNG,PDF'),
-				const TextSpan(text: ' 或 '),
-				fileType('DOC'),
-				const TextSpan(text: ' 格式文件。文件大小 '),
-				fileSize('2000 KB'),
-			]);
-			case 'pages.paymentStatus.success.actionButton': return '查看发票';
-			case 'pages.paymentStatus.success.title': return _root.common.thankYou;
-			case 'pages.paymentStatus.success.description': return '我们将在 24 小时内审核付款并批准。';
-			case 'pages.paymentStatus.fail.actionButton': return '重试';
-			case 'pages.paymentStatus.fail.title': return '糟糕！付款失败';
-			case 'pages.paymentStatus.fail.description': return '由于某些技术错误，您的交易失败。';
-			case 'pages.propertyDetails.extra.landlord': return ({required InlineSpan landlordName}) => TextSpan(children: [
-				TextSpan(text: '${_root.common.landlord}: '),
-				landlordName,
-			]);
-			case 'pages.propertyDetails.extra.ratingReviews': return ({required InlineSpan rating, required InlineSpanBuilder reviews}) => TextSpan(children: [
-				rating,
-				const TextSpan(text: ' '),
-				reviews(_root.common.reviews),
-			]);
-			case 'pages.propertyDetails.extra.features': return ({required InlineSpanBuilder fa}) => TextSpan(children: [
-				const TextSpan(text: '特色 '),
-				fa('(设施和便利设施)'),
-			]);
-			case 'pages.propertyDetails.extra.selectRentalPeriod': return '选择租赁期';
-			case 'pages.propertyDetails.extra.writeAReview': return '+ 写评论';
-			case 'pages.search.appbarTitle': return '搜索';
-			case 'pages.search.extra.hint': return '搜索地块、公寓、房间...';
-			case 'pages.search.extra.noRecentSearch': return '您没有最近的搜索。';
-			case 'pages.subscriptionPlan.appbarTitle': return '选择您的计划';
-			case 'pages.subscriptionPlan.extra.subscriptionPaymentSuccess': return '订阅付款成功。\n您现在可以访问订阅功能。';
-			case 'pages.landlordMaintenanceReport.totalMaintenanceCost': return ({required InlineSpan amount}) => TextSpan(children: [
-				const TextSpan(text: '总维护成本：'),
-				amount,
-			]);
-			case 'pages.landlordMaintenanceReport.maintenancePending': return '${_root.common.maintenance} ${_root.enums.maintenanceStatus.pending}';
-			case 'pages.landlordMaintenanceReport.maintenanceProcessing': return '${_root.common.maintenance} ${_root.enums.maintenanceStatus.processing}';
-			case 'pages.landlordMaintenanceReport.maintenanceCompleted': return '${_root.common.maintenance} ${_root.enums.maintenanceStatus.completed}';
-			case 'pages.landlordMaintenanceReport.maintenanceRejected': return '${_root.common.maintenance} ${_root.enums.maintenanceStatus.rejected}';
-			case 'enums.propertyStatus.allProperty': return '所有物业';
-			case 'enums.propertyStatus.pending': return '待处理';
-			case 'enums.propertyStatus.active': return '活跃';
-			case 'enums.propertyStatus.inactive': return '不活跃';
-			case 'enums.propertyStatus.rejected': return '拒绝';
-			case 'enums.propertyType.rent': return '租赁';
-			case 'enums.propertyType.sale': return '销售';
-			case 'enums.propertyCategory.apartment': return '公寓';
-			case 'enums.propertyCategory.house': return '房屋';
-			case 'enums.propertyCategory.commercial': return '商业';
-			case 'enums.propertyCategory.land': return '土地';
-			case 'enums.propertyCategory.room': return '房间';
-			case 'enums.propertyCategory.unitOrFlat': return '单元/公寓';
-			case 'enums.propertyCategory.bungalow': return '平房';
-			case 'enums.propertyCategory.plot': return '地块';
-			case 'enums.applicationStatus.all': return '全部';
-			case 'enums.applicationStatus.pending': return '待处理';
-			case 'enums.applicationStatus.processing': return '处理中';
-			case 'enums.applicationStatus.approved': return '批准';
-			case 'enums.applicationStatus.rejected': return '拒绝';
-			case 'enums.myRentStatus.pending': return '待处理';
-			case 'enums.myRentStatus.processing': return '处理中';
-			case 'enums.myRentStatus.active': return '活跃';
-			case 'enums.myRentStatus.expired': return '过期';
-			case 'enums.myRentStatus.cancelled': return '取消';
-			case 'enums.maintenanceStatus.pending': return '待处理';
-			case 'enums.maintenanceStatus.processing': return '处理中';
-			case 'enums.maintenanceStatus.rejected': return '拒绝';
-			case 'enums.maintenanceStatus.completed': return '完成';
-			case 'enums.tenantProfileType.privateIndividual': return '私人 (个人)';
-			case 'enums.tenantProfileType.company': return '公司';
-			case 'enums.tenantType.newTenant': return '新租户';
-			case 'enums.tenantType.activeTenant': return '活跃租户';
-			case 'enums.tenantType.expiredTenant': return '过期租户';
-			case 'enums.paymentStatus.all': return '全部';
-			case 'enums.paymentStatus.pending': return '待处理';
-			case 'enums.paymentStatus.paid': return '已付';
-			case 'enums.paymentStatus.unpaid': return '未付';
-			case 'enums.paymentStatus.rejected': return '拒绝';
-			case 'enums.paymentStatus.refund': return '退款';
-			case 'enums.paymentOptions.onlinePayment': return '在线付款';
-			case 'enums.paymentOptions.offlinePayment': return '离线付款';
-			case 'enums.paymentType.securityDeposit': return '安全押金';
-			case 'enums.paymentType.rentPayment': return '租金付款';
-			case 'enums.paymentType.subscription': return '订阅';
-			case 'enums.gender.male': return '男性';
-			case 'enums.gender.female': return '女性';
-			case 'enums.gender.other': return '其他';
-			case 'enums.ecRelation.wife': return '妻子';
-			case 'enums.ecRelation.parent': return '父母';
-			case 'enums.ecRelation.friend': return '朋友';
-			case 'enums.ecRelation.brother': return '兄弟';
-			case 'enums.ecRelation.sister': return '姐妹';
-			case 'enums.ecRelation.child': return '孩子';
-			case 'enums.vehicleType.car': return '汽车';
-			case 'enums.vehicleType.motorcycles': return '摩托车';
-			case 'enums.vehicleType.lorry': return '卡车';
-			case 'enums.sortBy.lowToHigh': return '从低到高';
-			case 'enums.sortBy.highToLow': return '从高到低';
-			case 'enums.residentialType.flat': return '公寓';
-			case 'enums.residentialType.apartment': return '公寓';
-			case 'enums.residentialType.condominium': return '公寓';
-			case 'enums.residentialType.serviceResidence': return '服务住宅';
-			case 'enums.residentialType.studio': return '工作室';
-			case 'enums.residentialType.duplex': return '双层';
-			case 'enums.residentialType.townhouseCondo': return '联排别墅公寓';
-			case 'enums.residentialType.condo': return '公寓/服务住宅/顶层';
-			case 'enums.residentialType.house': return '房屋';
-			case 'enums.residentialType.shoplot': return '店铺';
-			case 'enums.residentialType.sharing': return '合住房屋/公寓';
-			case 'enums.residentialType.others': return '其他';
-			case 'enums.floorRange.high': return '高';
-			case 'enums.floorRange.medium': return '中';
-			case 'enums.floorRange.low': return '低';
-			case 'enums.furnishings.fullyFurnished': return '全装修';
-			case 'enums.furnishings.partiallyFurnished': return '部分装修';
-			case 'enums.furnishings.notFurnished': return '未装修';
-			case 'enums.commercialPropertyType.officeSpace': return '办公空间';
-			case 'enums.commercialPropertyType.retailSpace': return '零售空间';
-			case 'enums.commercialPropertyType.shopLot': return '店铺';
-			case 'enums.commercialPropertyType.warehouseFactory': return '仓库/工厂';
-			case 'enums.commercialPropertyType.hotelResort': return '酒店/度假村';
-			case 'enums.commercialPropertyType.sofo': return 'SOFO';
-			case 'enums.commercialPropertyType.soho': return 'SOHO';
-			case 'enums.commercialPropertyType.sovo': return 'SOVO';
-			case 'enums.commercialPropertyType.others': return '其他';
-			case 'enums.landPropertyType.residential': return '住宅';
-			case 'enums.landPropertyType.industrial': return '工业';
-			case 'enums.landPropertyType.agricultural': return '农业';
-			case 'enums.landPropertyType.commercial': return '商业';
-			case 'enums.landPropertyType.mixedDevelopment': return '混合开发';
-			case 'enums.landPropertyType.others': return '其他';
-			case 'enums.minimumRentalPeriod.sixMonths': return '6 个月';
-			case 'enums.minimumRentalPeriod.oneYear': return '1 年';
-			case 'enums.minimumRentalPeriod.oneAndHalfYears': return '1.5 年';
-			case 'enums.minimumRentalPeriod.twoYears': return '2 年';
-			case 'enums.minimumRentalPeriod.twoAndHalfYears': return '2.5 年';
-			case 'enums.dropdownDateFilter.daily': return '每日';
-			case 'enums.dropdownDateFilter.weekly': return '每周';
-			case 'enums.dropdownDateFilter.monthly': return '每月';
-			case 'enums.dropdownDateFilter.yearly': return '每年';
-			case 'enums.dropdownDateFilter.custom': return '自定义';
-			case 'enums.bungalowType.modern': return '现代';
-			case 'enums.bungalowType.cottage': return '小屋';
-			case 'enums.bungalowType.luxury': return '豪华';
-			case 'enums.bungalowType.ecoSmart': return '生态/智能';
-			case 'enums.bungalowType.beachSide': return '海边';
-			case 'enums.bungalowType.others': return '其他';
-			default: return null;
-		}
+		return switch (path) {
+			'common.profile' => '个人资料',
+			'common.language' => '语言',
+			'common.subscriptionPlan' => '订阅计划',
+			'common.contactUs' => '联系我们',
+			'common.termsAndConditions' => '条款与条件',
+			'common.aboutUs' => '关于我们',
+			'common.logout' => '登出',
+			'common.editProfile' => '编辑个人资料',
+			'common.fullName' => '全名',
+			'common.email' => '电子邮件',
+			'common.mobileNumber' => '手机号码',
+			'common.address' => '地址',
+			'common.postalCode' => '邮政编码',
+			'common.city' => '城市',
+			'common.country' => '国家',
+			'common.state' => '州',
+			'common.password' => '密码',
+			'common.forgotPassword' => '忘记密码',
+			'common.tenant' => '租户',
+			'common.landlord' => '房东',
+			'common.cancelRenting' => '取消租赁',
+			'common.startDate' => '开始日期',
+			'common.endDate' => '结束日期',
+			'common.fromDate' => '从日期',
+			'common.toDate' => '到日期',
+			'common.online' => '在线',
+			'common.bankList' => '银行列表',
+			'common.withdrawMethod' => '提现方式',
+			'common.uploadPaymentReceipt' => '上传付款收据',
+			'common.offlinePaymentNote' => ({required InlineSpanBuilder note, required InlineSpanBuilder duraion}) => TextSpan(children: [ const TextSpan(text: '注意：'), note('付款需要管理员在'), const TextSpan(text: ' '), duraion('24~48 小时内手动批准。'), ]), 
+			'common.reviews' => '评论',
+			'common.description' => '描述',
+			'common.about' => '关于',
+			'common.propertyTypes' => '物业类型',
+			'common.features' => '特色',
+			'common.floorPlans' => '楼层平面图',
+			'common.buildingDetails' => '建筑详情',
+			'common.buildingName' => '建筑名称',
+			'common.propertyAddress' => '物业地址',
+			'common.completionYear' => '竣工年份',
+			'common.lotNumber' => '地块编号',
+			'common.residentialType' => '住宅类型',
+			'common.furnishings' => '家具',
+			'common.floorRange' => '楼层范围',
+			'common.bedrooms' => '卧室',
+			'common.bathrooms' => '浴室',
+			'common.propertySize' => '物业面积',
+			'common.rentalPeriod' => '租赁期',
+			'common.securityDeposit' => '押金',
+			'common.utilityBill' => '水电费',
+			'common.facilities' => '设施',
+			'common.amenities' => '便利设施',
+			'common.expiringReason' => '到期原因',
+			'common.tenantDetails' => '租户详情',
+			'common.typeOfTenant' => '租户类型',
+			'common.tenantName' => '租户姓名',
+			'common.nidPassport' => '身份证/护照',
+			'common.nidPassportId' => '${_root.common.nidPassport} 证件号',
+			'common.tenantId' => '租户 ID',
+			'common.dateOfBirth' => '出生日期',
+			'common.gender' => '性别',
+			'common.nominee' => '提名人',
+			'common.name' => '姓名',
+			'common.optional' => '可选',
+			'common.nomineeName' => '${_root.common.nominee} ${_root.common.name}',
+			'common.nomineeEmail' => '${_root.common.nominee} ${_root.common.email}',
+			'common.nomineeMobile.short' => '${_root.common.nominee} 手机号码',
+			'common.nomineeMobile.full' => '${_root.common.nominee} ${_root.common.mobileNumber}',
+			'common.emergencyContact' => '紧急联系人',
+			'common.relation' => '关系',
+			'common.relationWith' => '${_root.common.relation} 与',
+			'common.relationWithYou' => '${_root.common.relationWith} 你',
+			'common.company' => '公司',
+			'common.companyName' => '${_root.common.company} ${_root.common.name}',
+			'common.companySSMNo' => '${_root.common.company} SSM 号码',
+			'common.workplace' => '工作场所',
+			'common.officePhoneNo' => '办公室电话号码',
+			'common.officeMobileNo' => '办公室 ${_root.common.mobileNumber}',
+			'common.vehicle' => '车辆',
+			'common.vehiclesInfo.plain' => '车辆信息',
+			'common.vehiclesInfo.optional' => '车辆信息 (${_root.common.optional})',
+			'common.vehiclesType' => '${_root.common.vehicle} 类型',
+			'common.vehicleRegistrationNo.normal' => '车辆登记号',
+			'common.vehicleRegistrationNo.short' => '登记号',
+			'common.vehicleRegistrationNo.alt' => '车牌号',
+			'common.vehicleBrand' => '${_root.common.vehicle} 品牌',
+			'common.rentProperty' => '租赁物业',
+			'common.propertyDetails' => '物业详情',
+			'common.propertyId' => '物业 ID',
+			'common.propertyType' => '物业类型',
+			'common.propertyName' => '物业名称',
+			'common.paymentDetails' => '付款详情',
+			'common.monthlyRent' => '月租',
+			'common.thisMonthPayment' => '本月付款',
+			'common.totalPaidRent' => '总已付租金',
+			'common.dueRent' => '到期租金',
+			'common.rentStartDate' => '租赁 ${_root.common.startDate}',
+			'common.rentEndDate' => '租赁 ${_root.common.endDate}',
+			'common.status' => '状态',
+			'common.rentAgreementPdf' => '租赁协议 PDF',
+			'common.noFile' => '无文件',
+			'common.tenantImageOp' => '租户图像 ${_root.common.optional}',
+			'common.addNewVechicle' => '添加新车辆',
+			'common.uploadNidPassport' => '上传身份证/护照',
+			'common.nidPassportUploadNote' => '仅接受图像文件类型。文件限制高达 2.5 MB。',
+			'common.search' => '搜索',
+			'common.sortBy' => '排序依据',
+			'common.subscription' => '订阅',
+			'common.downloading' => '下载中...',
+			'common.downloadSuccess' => '文件下载成功！',
+			'common.addPropertyBannerTitle' => '想要出租您的物业吗？',
+			'common.application' => '申请',
+			'common.tenantHasPaidDeposit' => '租户已支付押金。',
+			'common.askProcessingRentApplication' => '您确定要处理此租赁物业请求吗？',
+			'common.dateAndTime' => '日期和时间',
+			'common.applicationDetails' => '申请详情',
+			'common.depositStatus' => '押金状态',
+			'common.uploadRentAgreement' => '上传租赁协议',
+			'common.uploadFilePDF' => '上传文件 (PDF)',
+			'common.askSelectRentAgreement' => '请选择协议文档文件。',
+			'common.landlordRentAgreementPDF' => '房东租赁协议 PDF',
+			'common.tenantRentAgreementPDF' => '租户租赁协议 PDF',
+			'common.landlordApplicationApproveNote' => ({required InlineSpanBuilder note}) => TextSpan(children: [ const TextSpan(text: '注意：'), note('仅在租户支付押金后批准申请。'), ]), 
+			'common.reasonOfRejection' => '拒绝原因',
+			'common.youveRejectedThisApplication' => '您已拒绝此申请',
+			'common.landlordDetails' => '房东详情',
+			'common.landlordName' => '房东姓名',
+			'common.downloadRentAgreement' => '下载租赁协议',
+			'common.acceptTermsConditions' => ({required InlineSpanBuilder toc}) => TextSpan(children: [ const TextSpan(text: '接受 '), toc('条款与条件'), ]), 
+			'common.tenantAgreementSignNote1' => ({required InlineSpanBuilder note}) => TextSpan(children: [ const TextSpan(text: '注意：'), note('请下载并阅读协议。请通过 WhatsApp 或电子邮件将签署的协议发送给房东。'), ]), 
+			'common.tenantAgreementSignNote2' => ({required InlineSpanBuilder note}) => TextSpan(children: [ const TextSpan(text: '注意：'), note('房东在租户支付安全押金、水电费和一个月预付租金时批准申请。'), ]), 
+			'common.completeRentAgreementPdf' => ({required InlineSpanBuilder complete}) => TextSpan(children: [ const TextSpan(text: '租赁协议 (PDF) '), complete('完整协议'), ]), 
+			'common.tenantApplicationDepositNote' => ({required InlineSpanBuilder note}) => TextSpan(children: [ const TextSpan(text: '注意：'), note('房东在租户支付安全押金、水电费和一个月预付租金时批准申请。'), ]), 
+			'common.whatsapp' => 'WhatsApp',
+			'common.applicationList' => '申请列表',
+			'common.viewDetails' => '查看详情',
+			'common.searchHint' => '${_root.common.search}...',
+			'common.home' => '首页',
+			'common.dashboard' => '仪表板',
+			'common.tenants' => '租户',
+			'common.maintenance' => '维护',
+			'common.maintenanceList' => '维护列表',
+			'common.maintenanceReport' => '维护报告',
+			'common.labor' => '劳动力',
+			'common.applications' => '申请',
+			'common.rentInvitation' => '租赁邀请',
+			'common.payment' => '付款',
+			'common.rentPayment' => '租金付款',
+			'common.depositUtilityPayment' => '押金和水电费付款',
+			'common.refundRequest' => '退款请求',
+			'common.withdrawRequest' => '提现请求',
+			'common.myProperty' => '我的物业',
+			'common.myRent' => '我的租赁',
+			'common.wishlist' => '愿望清单',
+			'common.properties' => '物业',
+			'common.allProperties' => '所有物业',
+			'common.totalPropery' => '总物业',
+			'common.occupied' => '已占用',
+			'common.vacant' => '空置',
+			'common.accounting' => '会计',
+			'common.totalIncome' => '总收入',
+			'common.totalExpense' => '总支出',
+			'common.currentBalance' => '当前余额',
+			'common.totalWithdrawal' => '总 (提现)',
+			'common.totalProperties' => '总物业',
+			'common.totalTenant' => '总租户',
+			'common.totalRentPaid' => '总租金已付',
+			'common.totalRentDue' => '总租金到期',
+			'common.totalApplication' => '总申请',
+			'common.pendingApplication' => '待处理申请',
+			'common.processingApplication' => '处理中申请',
+			'common.approveApplication' => '批准申请',
+			'common.rejectApplication' => '拒绝申请',
+			'common.maintenanceCost' => '维护成本',
+			'common.transactionSummary' => '交易摘要',
+			'common.maintenanceRequest' => '维护请求',
+			'common.notifications' => '通知',
+			'common.myProperties' => '我的物业',
+			'common.recommendationProperties' => '推荐物业',
+			'common.laborList' => '劳动力列表',
+			'common.addLabor' => '添加劳动力',
+			'common.laborDetails' => '劳动力详情',
+			'common.laborSalary' => '劳动力工资',
+			'common.editLabor' => '编辑劳动力',
+			'common.addNewLabor' => '添加新劳动力',
+			'common.enterAmount' => '输入金额',
+			'common.maintenanceDetails' => '维护详情',
+			'common.laborName' => '劳动力姓名',
+			'common.comment' => '评论',
+			'common.image' => '图像',
+			'common.complete' => '完成',
+			'common.details' => '详情',
+			'common.title' => '标题',
+			'common.date' => '日期',
+			'common.reason' => '原因',
+			'common.edit' => '编辑',
+			'common.property' => '物业',
+			'common.completeYourProfile' => '完善您的个人资料',
+			'common.profileImage' => '个人资料图像',
+			'common.imagePickHint' => '仅 JPEG 和 PNG 图像，最大尺寸 120x120 像素。',
+			'common.invoiceId' => '发票 ID',
+			'common.depositAmount' => '押金金额',
+			'common.landlordPhone' => '房东电话',
+			'common.rentalAdvance' => '租赁 (预付)',
+			'common.totalAmount' => '总金额',
+			'common.rentAmount' => '租金金额',
+			'common.adminCharge' => '管理费',
+			'common.editAccount' => '编辑账户',
+			'common.addNewAccount' => '添加新账户',
+			'common.transactionId' => '交易 ID',
+			'common.transactionType' => '交易类型',
+			'common.requestDate' => '请求日期',
+			'common.amount' => '金额',
+			'common.fee' => '费用',
+			'common.paymentStatus' => '付款状态',
+			'common.generatedTime' => '生成时间',
+			'common.systemGeneratedReportHint' => ({required InlineSpan appName}) => TextSpan(children: [ const TextSpan(text: '这是 '), appName, const TextSpan(text: ' 的系统生成报告'), ]), 
+			'common.withdrawHistory' => '提现历史',
+			'common.history' => '历史',
+			'common.withdrawAmount' => '提现金额',
+			'common.availableBalance' => '可用余额',
+			'common.withdrawCharge' => '提现费用',
+			'common.paymentMethod' => '付款方式',
+			'common.requestSendSuccess' => '请求发送成功！',
+			'common.paymentReceiptSubmitSuccess' => '付款收据提交成功。',
+			'common.refundReason' => '退款原因',
+			'common.note' => '注意',
+			'common.refundReceiveSuccess' => '退款收到成功。',
+			'common.downloadPaymentReceipt' => '下载付款收据',
+			'common.invoice' => '发票',
+			'common.selectPropertyToSeeInvoice' => '选择物业查看发票号码...',
+			'common.bankAccName' => '银行账户名称',
+			'common.bankName' => '银行名称',
+			'common.bankAccNum' => '银行账户号码',
+			'common.thankYou' => '谢谢！',
+			'common.basicInfo' => '基本信息',
+			'common.descriptionPricing' => '描述和定价',
+			'common.contact' => '联系',
+			'common.photos' => '照片',
+			'common.successfullySubmitted' => '提交成功！',
+			'common.editProperty' => '编辑物业',
+			'common.addNewProperty' => '添加新物业',
+			'common.propertyManageRequestSuccess' => '您的广告已提交审核。',
+			'common.postAnotherProperty' => '发布另一个物业',
+			'common.browseYourProperty' => '浏览您的物业',
+			'common.stepIndicator' => ({required InlineSpan step, required InlineSpan totalSteps}) => TextSpan(children: [ const TextSpan(text: '步骤 '), step, const TextSpan(text: ' / '), totalSteps, ]), 
+			'common.whatWouldYouLikeToPost' => '您想发布什么？',
+			'common.category' => '类别',
+			'common.invalidCategory' => '无效类别',
+			'common.unitNumber' => '单元号码',
+			'common.sqft' => '平方英尺',
+			'common.propertySizeMustBeGreaterThan0' => '物业面积应大于零',
+			'common.whatAreTheFacility' => '有哪些设施？',
+			'common.whatAreTheAmenity' => '有哪些便利设施？',
+			'common.parkingLot' => '停车场',
+			'common.houseType' => '房屋类型',
+			'common.value' => '价值',
+			'common.unitLotSize' => '单元/地块大小',
+			'common.landSize' => '土地大小',
+			'common.acres' => '英亩',
+			'common.roomSize' => '房间大小',
+			'common.askTenantPreference' => '您的租户偏好是什么？',
+			'common.couple' => '夫妻',
+			'common.describeTheProperty' => ({required String propertyType}) => '描述 ${propertyType}',
+			'common.adTitle' => '广告标题',
+			'common.minimumRentalPeriod' => '最低租赁期',
+			'common.whatsappNumber' => '${_root.common.whatsapp} 号码',
+			'common.hideOrDisplayEmail' => '隐藏或显示电子邮件地址',
+			'common.thankYouForPostingProperty' => ({required String appName}) => '感谢您在 ${appName} 上发布！',
+			'common.propertyList' => '物业列表',
+			'common.newInviteRent' => '新邀请租赁',
+			'common.rentAgreement' => '租赁协议',
+			'common.rentDetails' => '租赁详情',
+			'common.landlordRentInvitationPendingNote' => ({required InlineSpanBuilder note}) => TextSpan(children: [ const TextSpan(text: '注意：'), note('请等待租户接受邀请。'), ]), 
+			'common.rent' => '租赁',
+			'common.editTenant' => '编辑租户',
+			'common.addNewTenant' => '添加新租户',
+			'common.shareInstallLink' => '分享安装链接',
+			'common.tenantList' => '租户列表',
+			'common.editMaintenanceRequest' => '编辑维护请求',
+			'common.addNewMaintenance' => '添加新维护',
+			'common.landlordId' => '房东 ID',
+			'common.tenantAgrementUnderReviewNote' => ({required InlineSpanBuilder note}) => TextSpan(children: [ const TextSpan(text: '注意 '), note('您的协议正在审核中。请等待房东批准您的租赁。'), ]), 
+			'common.editReview' => '编辑评论',
+			'common.writeAReview' => '写评论',
+			'common.selectRating' => '选择评分',
+			'common.enterYourOpinion' => '输入您的意见',
+			'common.askToEnterReviewMsg' => '请输入评论消息',
+			'common.pressBackAgainToExit' => '再次按返回键退出。',
+			'common.selectPaymentMethod' => '选择付款方式',
+			'common.filter' => '过滤',
+			'common.perMonth' => '/1 个月',
+			'common.searchHintWithAppName' => ({required String appName}) => '在 ${appName} 中搜索任何内容...',
+			'common.propertyInfo' => '物业信息',
+			'common.units' => '单元',
+			'common.depositPeriod' => '押金期',
+			'common.facilitiesList' => '设施列表',
+			'common.facility' => '设施',
+			'common.amenity' => '便利设施',
+			'common.amenitiesList' => '便利设施列表',
+			'common.addNewFacility' => '添加新设施',
+			'common.editFacility' => '编辑设施',
+			'common.facilityName' => '设施名称',
+			'common.amenityName' => '便利设施名称',
+			'common.addNewAmenity' => '添加新便利设施',
+			'common.editAmenity' => '编辑便利设施',
+			'common.family' => '家庭',
+			'common.lateFee' => '滞纳金',
+			'common.lateFeeAfterDays' => '${_root.common.lateFee} 后 (天)',
+			'common.propertyPricing' => ({required String propertyType}) => '${propertyType} 定价',
+			'common.thankYouSoMuchYouHaveJustPublishedYourProperty' => '非常感谢您，您刚刚发布了您的房产',
+			'common.titleAndDescription' => '标题与描述',
+			'common.rentPricing' => '租金定价',
+			'common.step' => '步骤',
+			'common.of' => '的',
+			'common.pricing' => '定价',
+			'common.sameRentForAllUnit' => '所有单元租金相同',
+			'common.unit' => '单元',
+			'common.pleaseSelectAnUnitFirst' => '请先选择一个单元。',
+			'common.saleAmount' => '销售金额',
+			'common.selectCategory' => '选择一个类别',
+			'common.pleaseSelectACategory' => '请选择一个类别',
+			'common.pleaseEnterAdTitle' => '请输入广告标题',
+			'common.addCoverPhoto' => '添加封面照片',
+			'common.findAProperty' => '查找房产',
+			'common.categories' => '类别',
+			'common.recmmendedProperties' => '推荐房产',
+			'common.recentSearch' => '最近搜索',
+			'common.pleaseEnterYourAccountNumber' => '请输入您的账号。',
+			'common.pleaseSelectALanguageToContinue' => '请选择一种语言以继续。',
+			'common.subscribe' => '订阅',
+			'common.noFacilitiesFound' => '未找到设施！',
+			'common.invalidLaborDetailsPleaseTryAgain' => '无效的劳务详情，请重试',
+			'common.maintenanceWork' => '维护工作',
+			'common.selectLabor' => '选择劳务',
+			'common.enterMaintenanceCost' => '输入维护费用',
+			'common.pleaseEnterMaintenanceCost' => '请输入维护费用',
+			'common.writeComment' => '撰写评论',
+			'common.maintenancePending' => '待维护',
+			'common.yourEarnings' => '您的收入',
+			'common.totalPaid' => '总计已支付',
+			'common.linkANewBankAccount' => '关联新银行账户',
+			'common.payoutRequest' => '提款请求',
+			'exceptions.somethingWentWrong' => '出了点问题，请重试',
+			'exceptions.noNidPassport' => '未提供身份证/护照图像。',
+			'exceptions.noRentPropertyFound' => '未找到此租户的租赁物业。',
+			'exceptions.noPropertyFoundWithKeyWord' => '未找到物业！\n请尝试其他关键词',
+			'exceptions.noSubscriptionFoundRefreshPage' => '未找到订阅计划！\n请刷新页面并重试。',
+			'exceptions.invalidApiDataRefreshPage' => ({required String dataType}) => '无效 ${dataType} 信息！请刷新页面并重试。',
+			'exceptions.invalidDownloadUrl' => '无效下载网址！',
+			'exceptions.failedToSaveFile' => ({required String error}) => '保存文件失败！${error}',
+			'exceptions.errorOpeningFile' => ({required String error}) => '打开文件错误！${error}',
+			'exceptions.noVehicleInfoProvided' => '未提供车辆信息。',
+			'exceptions.yourApplicationRejected' => '您的申请已被拒绝',
+			'exceptions.noApplicationFoundHint.template' => ({required String subject}) => '未找到申请！\n${subject} 将在可用时显示在此处。',
+			'exceptions.noApplicationFoundHint.subjects.tenant' => '您的申请',
+			'exceptions.noApplicationFoundHint.subjects.landlord' => '租户的申请',
+			'exceptions.noPropertyFoundHint.landlordHome' => '未找到物业！\n请尝试添加物业以在此处查看。',
+			'exceptions.noPropertyFoundHint.tenantRecommended' => '未找到推荐物业\n请稍后重试。',
+			'exceptions.noPropertyFoundHint.tenantAllProperty' => '物业不可用\n请稍后重试。',
+			'exceptions.noImageProvided' => '未提供图像',
+			'exceptions.noStatusMaintenantFound.landlord' => ({required Object status}) => '未找到 ${status} 维护。',
+			'exceptions.noStatusMaintenantFound.tenant' => '未找到维护！您可以在此处创建维护请求。',
+			'exceptions.noDepositFound' => '未找到安全押金！\n请在可用时查看安全押金',
+			'exceptions.noRentPaymentFound' => '未找到租金付款！\n请在可用时查看租金付款',
+			'exceptions.transactionSummaryApiException' => '获取交易摘要失败。',
+			'exceptions.noWithdrawRequestFound' => '未找到请求！\n请尝试创建提现请求以在此处查看。',
+			'exceptions.withdrawRequestNotApproved' => '此提现请求尚未批准！。',
+			'exceptions.nonZeroError' => '请输入大于零的有效金额。',
+			'exceptions.minAmountError' => ({required String minValue}) => '金额必须至少为 ${minValue}。',
+			'exceptions.maxAmountError' => ({required String maxValue}) => '金额不得超过 ${maxValue}。',
+			'exceptions.selectPaymentMethodHint' => '请先选择付款方式。',
+			'exceptions.noStatusRefundReqFound.landlord' => ({required Object status}) => '未找到 ${status} 退款请求！\n您可以在可用时在此处查看退款请求。',
+			'exceptions.noStatusRefundReqFound.tenant' => '未找到退款请求！\n您可以在此处创建退款请求。',
+			'exceptions.refundRequestHint.inTenantList' => '租户将在收到退款后批准退款',
+			'exceptions.refundRequestHint.tenantReqSuccess' => '我们将在 24 小时内审核退款请求并批准。',
+			'exceptions.oneToTenRequiredField' => ({required String value}) => '请选择 ${value} 的数量',
+			'exceptions.invalidDateRange' => '无效日期范围。',
+			'exceptions.valueMustBeGreaterThanZero' => ({required String value}) => '${value} 必须大于零。',
+			'exceptions.editProperty.rentalChange' => '租赁物业正在更改。必须仅对下个月的租赁付款有效。',
+			'exceptions.editProperty.deleteOnRent' => '您的物业已被租户租用。在移除租户之前无法删除',
+			'exceptions.editProperty.alreayRented' => '此物业已被租用。请稍后重试。\n或联系房东获取更多信息。',
+			'exceptions.rentInvitation.landlordNoRentInvitation' => '未找到租赁邀请！\n请尝试创建租赁邀请以在此处查看。',
+			'exceptions.rentInvitation.tenantNoRentInvitation' => '未找到租赁邀请！\n您可以在可用时在此处查看租赁邀请。',
+			'exceptions.notenantFoundList' => '无租户！\n请尝试添加租户以在此处查看。',
+			'exceptions.noFeaturesProvided' => '未提供特色。',
+			'exceptions.noNotificationFound' => '无通知可用。\n您可以在可用时在此处查看通知。',
+			'exceptions.noFacilitiesFound' => '未找到设施。',
+			'exceptions.noAmenitiesFound' => '未找到便利设施！',
+			'exceptions.noLaborFound' => '未找到劳动力\n请稍后重试。',
+			'exceptions.areYouSureYouWantToRemoveThisUnit' => '您确定要移除此单元吗？',
+			'prompt.logout.title' => _root.common.logout,
+			'prompt.logout.message' => '您确定要登出吗？',
+			'prompt.application.rejectTitle' => '您为什么要拒绝此申请？',
+			'prompt.application.applicationSent.successfully' => '申请发送成功！',
+			'prompt.application.applicationSent.sucessDescription' => '您可以在申请列表中查看此申请',
+			'prompt.labor.delete.title' => '删除劳动力？',
+			'prompt.labor.delete.description' => '您确定要删除此劳动力吗？',
+			'prompt.maintenanceRequest.rejectTitle' => '此请求为何被拒绝？',
+			'prompt.maintenanceRequest.processTitle' => '您确定要处理此维护请求吗？',
+			'prompt.maintenanceRequest.completeTitle' => '工作完成了吗？',
+			'prompt.withdrawMethod.deleteTitle' => '删除提现方式？',
+			'prompt.withdrawMethod.deleteDescription' => '您确定要删除此提现方式吗？',
+			'prompt.unsavedChanges.title' => '您确定要返回吗？',
+			'prompt.unsavedChanges.message' => '已更改的字段将不会保存！',
+			'prompt.property.delete.title' => '删除物业？',
+			'prompt.property.delete.message' => '您确定要删除此物业吗？',
+			'prompt.rentInvitation.landlordApprove.title' => '您确定要批准此租赁吗？',
+			'prompt.rentInvitation.landlordApprove.description' => '请确保您已审核租户签署的协议。',
+			'prompt.rentInvitation.tenantAccept.title' => '您确定要接受此邀请吗？',
+			'prompt.rentInvitation.tenantAccept.description' => '请确保您已下载 PDF 文件！',
+			'prompt.sessionExpired.title' => '会话已过期',
+			'prompt.sessionExpired.message' => '您的会话已过期。请重新登录',
+			'prompt.sessionExpired.action' => '登录',
+			'prompt.noInternet.title' => '无互联网连接',
+			'prompt.noInternet.message' => '请检查您的 Wi-Fi 移动网络连接并重试',
+			'prompt.noInternet.action' => '重试',
+			'prompt.permissionHandler.title' => '需要权限！',
+			'prompt.permissionHandler.message' => '您需要在应用设置中授予权限。是否要立即打开设置？',
+			'prompt.imagePicker.title' => '选择选项',
+			'prompt.imagePicker.gallery' => '图库',
+			'prompt.imagePicker.camera' => '相机',
+			'prompt.verificationDialog.title' => '验证您的电子邮件',
+			'prompt.verificationDialog.message' => '我们已发送验证代码电子邮件',
+			'prompt.verificationDialog.messageWithEmail' => ({required String? email}) => '${_root.prompt.verificationDialog.message} 到 ${email}',
+			'prompt.notification.clearTitle' => '清除通知？',
+			'prompt.notification.clearMessage' => '您确定要清除所有通知吗？',
+			'prompt.genericDeletePrompt.title' => ({required String item}) => '您要删除此 ${item} 吗',
+			'prompt.subscriptionModal.title' => '订阅已过期！',
+			'prompt.subscriptionModal.message' => '请订阅以继续。',
+			'form.fullName.label' => _root.common.fullName,
+			'form.fullName.hint' => '输入 ${_root.common.fullName}',
+			'form.fullName.errors.required' => '请输入您的 ${_root.common.fullName}',
+			'form.email.label' => _root.common.email,
+			'form.email.hint' => '输入您的 ${_root.common.email}',
+			'form.email.errors.required' => '请输入您的 ${_root.common.email} 地址',
+			'form.email.errors.invalid' => '⦸ 无效电子邮件，请重试',
+			'form.password.label' => _root.common.password,
+			'form.password.hint' => '* * * * * * * *',
+			'form.password.errors.required' => '请输入您的 ${_root.common.password}',
+			'form.password.errors.minLength' => ({required Object count}) => '密码必须至少 ${count} 个字符！',
+			'form.confirmPassword.label' => '确认 ${_root.common.password}',
+			'form.confirmPassword.hint' => '* * * * * * * *',
+			'form.confirmPassword.errors.required' => '请输入您的 ${_root.common.password}',
+			'form.confirmPassword.errors.notMatched' => '确认密码不匹配！',
+			'form.mobileNumber.label' => _root.common.mobileNumber,
+			'form.mobileNumber.hint' => '(+60) 555-0123',
+			'form.mobileNumber.errors.required' => '请输入您的 ${_root.common.mobileNumber}',
+			'form.address1.label' => '${_root.common.address} 1',
+			'form.address1.hint' => '房屋号码和街道名称',
+			'form.address1.errors.required' => '请输入您的 ${_root.form.address1.label}',
+			'form.address2.label' => '${_root.common.address} 2',
+			'form.address2.hint' => '公寓、套房、单元等',
+			'form.address2.errors.required' => '请输入您的 ${_root.form.address2.label}',
+			'form.postalCode.label' => _root.common.postalCode,
+			'form.postalCode.hint' => '输入 ${_root.common.postalCode}',
+			'form.postalCode.errors.required' => '请输入您的 ${_root.common.postalCode}',
+			'form.city.label' => _root.common.city,
+			'form.city.hint' => '输入 ${_root.common.city} 名称。',
+			'form.city.errors.required' => '请输入您的 ${_root.common.city} 名称。',
+			'form.state.label' => _root.common.state,
+			'form.state.hint' => '输入 ${_root.common.state} 名称。',
+			'form.state.errors.required' => '请输入您的 ${_root.common.state} 名称。',
+			'form.country.label' => _root.common.country,
+			'form.country.hint' => '选择 ${_root.common.country}。',
+			'form.country.errors.required' => '请选择您的 ${_root.common.country}',
+			'form.otp.errors.required' => '请输入 otp。',
+			'form.otp.errors.invalid' => '请输入正确的 otp。',
+			'form.title.label' => '标题',
+			'form.title.hint' => '输入标题',
+			'form.title.errors.required' => '请输入标题',
+			'form.date.label' => ({required String label}) => '${label}',
+			'form.date.hint' => ({required String label}) => '选择 ${_root.form.date.label(label: label)}',
+			'form.date.errors.required' => ({required String label}) => '请选择 ${_root.form.date.label(label: label)}',
+			'form.reason.label' => '原因',
+			'form.reason.hint' => '输入原因',
+			'form.reason.errors.required' => '请输入原因',
+			'form.withdrawMethod.label' => _root.common.withdrawMethod,
+			'form.withdrawMethod.hint' => '选择 ${_root.common.withdrawMethod}',
+			'form.withdrawMethod.errors.required' => '请选择 ${_root.common.withdrawMethod}',
+			'form.fileField.label' => ({required String label}) => '${label}',
+			'form.fileField.hint' => ({required String label}) => '上传 ${label}',
+			'form.fileField.errors.required' => ({required String label}) => '请选择 ${label}',
+			'form.note.label' => ({required String note}) => '${note}',
+			'form.note.hint' => ({required String note}) => '输入 ${_root.form.note.label(note: note)}',
+			'form.note.errors.required' => ({required String note}) => '请输入 ${_root.form.note.label(note: note)}',
+			'form.gender.label' => _root.common.gender,
+			'form.gender.hint' => '选择 ${_root.common.gender}',
+			'form.gender.errors.required' => '请选择 ${_root.common.gender}',
+			'form.anyField.label' => ({required String label}) => '${label}',
+			'form.anyField.hint' => ({required String label}) => '输入 ${_root.form.anyField.label(label: label)}',
+			'form.anyField.errors.required' => ({required String label}) => '请输入 ${_root.form.anyField.label(label: label)}',
+			'form.anyField.errors.invalid' => ({required String label}) => '请输入有效的 ${_root.form.anyField.label(label: label)}',
+			'form.anyDropdown.label' => ({required String label}) => '${label}',
+			'form.anyDropdown.hint' => ({required String label}) => '选择 ${_root.form.anyDropdown.label(label: label)}',
+			'form.anyDropdown.errors.required' => ({required String label}) => '请选择 ${_root.form.anyDropdown.label(label: label)}',
+			'form.anyDropdown.errors.invalid' => ({required String label}) => '请选择有效的 ${_root.form.anyDropdown.label(label: label)}',
+			'action.next' => '下一步',
+			'action.getStarted' => '开始',
+			'action.skip' => '跳过',
+			'action.select' => '选择',
+			'action.save' => '保存',
+			'action.signIn' => '登录',
+			'action.signUp' => '注册',
+			'action.kContinue' => '继续',
+			'action.clearAll' => '全部清除',
+			'action.cancelRenting' => _root.common.cancelRenting,
+			'action.send' => '发送',
+			'action.pay' => '支付',
+			'action.remove' => '移除',
+			'action.goBack' => '返回',
+			'action.buyNow' => '立即购买',
+			_ => null,
+		} ?? switch (path) {
+			'action.no' => '否',
+			'action.open' => '打开',
+			'action.addProperty' => '添加物业',
+			'action.process' => '处理',
+			'action.approve' => '批准',
+			'action.reject' => '拒绝',
+			'action.viewRent' => '查看租赁',
+			'action.openNavigationMenu' => '打开导航菜单',
+			'action.seeAll' => '查看全部',
+			'action.update' => '更新',
+			'action.printTransaction' => '打印交易',
+			'action.payoutRequest' => '付款请求',
+			'action.addNew' => '+ 添加新',
+			'action.sendRequest' => '发送请求',
+			'action.print' => '打印',
+			'action.requestForRefund' => '请求退款',
+			'action.previous' => '上一个',
+			'action.delete' => '删除',
+			'action.applyProperty' => '申请物业',
+			'action.viewApplication' => '查看申请',
+			'action.inviteTenant' => '邀请租户',
+			'action.inviteRent' => '邀请租赁',
+			'action.cancel' => '取消',
+			'action.accept' => '接受',
+			'action.submit' => '提交',
+			'action.yes' => '是',
+			'action.okay' => '好的',
+			'action.confirm' => '确认',
+			'action.apply' => '申请',
+			'action.reset' => '重置',
+			'action.retry' => '重试',
+			'action.viewAll' => '查看全部',
+			'action.addMore' => '添加更多',
+			'action.done' => '完成',
+			'pages.language.appbarTitle' => '${_root.action.select} ${_root.common.language}',
+			'pages.onboard.onboardData.data1.title' => '寻找您的物业',
+			'pages.onboard.onboardData.data1.description' => '我们让寻找适合您生活的场所变得轻而易举——无论是房间、公寓还是房屋。',
+			'pages.onboard.onboardData.data2.title' => '城镇公寓',
+			'pages.onboard.onboardData.data2.description' => '我们节省您的时间，通过快速匹配完美的物业在它消失之前，这样您就可以享受新家，或免费列出自己的物业。',
+			'pages.onboard.onboardData.data3.title' => '您的舒适房屋',
+			'pages.onboard.onboardData.data3.description' => '如果您正在寻找居住的地方，请查看我们的出租房屋。我们有广泛的房屋供您选择，遍布全国。',
+			'pages.signIn.title' => '欢迎回来',
+			'pages.signIn.subtitle' => '现在登录开始精彩旅程。',
+			'pages.signIn.extra.rememberMe' => '记住我',
+			'pages.signIn.extra.signUpNavigator' => ({required InlineSpanBuilder getStarted}) => TextSpan(children: [ const TextSpan(text: '没有账户？'), getStarted(_root.action.getStarted), ]), 
+			'pages.signIn.extra.forgotPassword' => '${_root.common.forgotPassword}？',
+			'pages.forgotPassword.title' => '忘记密码',
+			'pages.forgotPassword.subtitle' => '输入您的电子邮件地址以恢复密码。',
+			'pages.otpVerification.title' => '验证',
+			'pages.otpVerification.subtitle' => ({required String email}) => '6 位 PIN 已发送到您的电子邮件地址。${email}',
+			'pages.otpVerification.extra.codeResend.codeSendIn' => ({required Object minutes, required Object seconds}) => '代码发送在 ${minutes}:${seconds}',
+			'pages.otpVerification.extra.codeResend.resendCode' => ({required InlineSpanBuilder resendCode}) => TextSpan(children: [ const TextSpan(text: ' '), resendCode('重新发送代码'), const TextSpan(text: ' '), ]), 
+			'pages.resetPassword.title' => '重置密码',
+			'pages.resetPassword.subtitle' => '重置密码以恢复并登录您的账户',
+			'pages.resetPassword.extra.dialog.title' => '更改成功！',
+			'pages.resetPassword.extra.dialog.subtitle' => '使用新密码登录。\n正在将您重定向到登录...',
+			'pages.signUp.title' => '创建账户',
+			'pages.signUp.subtitle' => '现在注册开始精彩旅程',
+			'pages.signUp.extra.signInNavigator' => ({required InlineSpanBuilder signIn}) => TextSpan(children: [ const TextSpan(text: '有账户？'), signIn(_root.action.signIn), ]), 
+			'pages.welcome.title' => '您是谁？',
+			'pages.welcome.subtitle' => '请在下面选择选项。',
+			'pages.welcome.extra.landlordTag' => '管理您自己的物业',
+			'pages.welcome.extra.tenantTag' => '登录到您的租赁账户',
+			'pages.aboutUs.appbarTitle' => _root.common.aboutUs,
+			'pages.termsAndConditions.appbarTitle' => _root.common.termsAndConditions,
+			'pages.notificationList.appbarTitle' => '通知',
+			'pages.contactUs.appbarTitle' => _root.common.contactUs,
+			'pages.contactUs.extra.messageHint' => '消息...',
+			'pages.cancelRenting.appbarTitle' => _root.common.cancelRenting,
+			'pages.cancelRenting.title' => '您为什么要 ${_root.common.cancelRenting}？',
+			'pages.cancelRenting.form.reason.hint' => '写原因',
+			'pages.cancelRenting.form.reason.errors.required' => '请输入租赁取消的原因',
+			'pages.invoiceDetails.appbarTitle' => _root.common.viewDetails,
+			'pages.offlinePayment.appbarTitle' => '离线付款',
+			'pages.offlinePayment.form.paymentNote.label' => '付款注意 (${_root.common.optional})',
+			'pages.offlinePayment.form.paymentNote.hint' => '输入一些文本...',
+			'pages.offlinePayment.extra.payAmount' => ({required InlineSpan amount}) => TextSpan(children: [ const TextSpan(text: '支付金额：'), amount, ]), 
+			'pages.offlinePayment.extra.accountHolderName' => '账户持有人姓名',
+			'pages.offlinePayment.extra.accountNumber' => '账户号码',
+			'pages.offlinePayment.extra.swiftCode' => 'Swift 代码',
+			'pages.offlinePayment.extra.branch' => '分支',
+			'pages.offlinePayment.extra.fileTypeHint' => ({required InlineSpanBuilder fileType, required InlineSpanBuilder fileSize}) => TextSpan(children: [ const TextSpan(text: '选择 '), fileType('JPG, PNG,PDF'), const TextSpan(text: ' 或 '), fileType('DOC'), const TextSpan(text: ' 格式文件。文件大小 '), fileSize('2000 KB'), ]), 
+			'pages.paymentStatus.success.actionButton' => '查看发票',
+			'pages.paymentStatus.success.title' => _root.common.thankYou,
+			'pages.paymentStatus.success.description' => '我们将在 24 小时内审核付款并批准。',
+			'pages.paymentStatus.fail.actionButton' => '重试',
+			'pages.paymentStatus.fail.title' => '糟糕！付款失败',
+			'pages.paymentStatus.fail.description' => '由于某些技术错误，您的交易失败。',
+			'pages.propertyDetails.extra.landlord' => ({required InlineSpan landlordName}) => TextSpan(children: [ TextSpan(text: '${_root.common.landlord}: '), landlordName, ]), 
+			'pages.propertyDetails.extra.ratingReviews' => ({required InlineSpan rating, required InlineSpanBuilder reviews}) => TextSpan(children: [ rating, const TextSpan(text: ' '), reviews(_root.common.reviews), ]), 
+			'pages.propertyDetails.extra.features' => ({required InlineSpanBuilder fa}) => TextSpan(children: [ const TextSpan(text: '特色 '), fa('(设施和便利设施)'), ]), 
+			'pages.propertyDetails.extra.selectRentalPeriod' => '选择租赁期',
+			'pages.propertyDetails.extra.writeAReview' => '+ 写评论',
+			'pages.search.appbarTitle' => '搜索',
+			'pages.search.extra.hint' => '搜索地块、公寓、房间...',
+			'pages.search.extra.noRecentSearch' => '您没有最近的搜索。',
+			'pages.subscriptionPlan.appbarTitle' => '选择您的计划',
+			'pages.subscriptionPlan.extra.subscriptionPaymentSuccess' => '订阅付款成功。\n您现在可以访问订阅功能。',
+			'pages.landlordMaintenanceReport.totalMaintenanceCost' => ({required InlineSpan amount}) => TextSpan(children: [ const TextSpan(text: '总维护成本：'), amount, ]), 
+			'pages.landlordMaintenanceReport.maintenancePending' => '${_root.common.maintenance} ${_root.enums.maintenanceStatus.pending}',
+			'pages.landlordMaintenanceReport.maintenanceProcessing' => '${_root.common.maintenance} ${_root.enums.maintenanceStatus.processing}',
+			'pages.landlordMaintenanceReport.maintenanceCompleted' => '${_root.common.maintenance} ${_root.enums.maintenanceStatus.completed}',
+			'pages.landlordMaintenanceReport.maintenanceRejected' => '${_root.common.maintenance} ${_root.enums.maintenanceStatus.rejected}',
+			'enums.propertyStatus.allProperty' => '所有物业',
+			'enums.propertyStatus.pending' => '待处理',
+			'enums.propertyStatus.active' => '活跃',
+			'enums.propertyStatus.inactive' => '不活跃',
+			'enums.propertyStatus.rejected' => '拒绝',
+			'enums.propertyType.rent' => '租赁',
+			'enums.propertyType.sale' => '销售',
+			'enums.propertyCategory.apartment' => '公寓',
+			'enums.propertyCategory.house' => '房屋',
+			'enums.propertyCategory.commercial' => '商业',
+			'enums.propertyCategory.land' => '土地',
+			'enums.propertyCategory.room' => '房间',
+			'enums.propertyCategory.unitOrFlat' => '单元/公寓',
+			'enums.propertyCategory.bungalow' => '平房',
+			'enums.propertyCategory.plot' => '地块',
+			'enums.applicationStatus.all' => '全部',
+			'enums.applicationStatus.pending' => '待处理',
+			'enums.applicationStatus.processing' => '处理中',
+			'enums.applicationStatus.approved' => '批准',
+			'enums.applicationStatus.rejected' => '拒绝',
+			'enums.myRentStatus.pending' => '待处理',
+			'enums.myRentStatus.processing' => '处理中',
+			'enums.myRentStatus.active' => '活跃',
+			'enums.myRentStatus.expired' => '过期',
+			'enums.myRentStatus.cancelled' => '取消',
+			'enums.maintenanceStatus.pending' => '待处理',
+			'enums.maintenanceStatus.processing' => '处理中',
+			'enums.maintenanceStatus.rejected' => '拒绝',
+			'enums.maintenanceStatus.completed' => '完成',
+			'enums.tenantProfileType.privateIndividual' => '私人 (个人)',
+			'enums.tenantProfileType.company' => '公司',
+			'enums.tenantType.newTenant' => '新租户',
+			'enums.tenantType.activeTenant' => '活跃租户',
+			'enums.tenantType.expiredTenant' => '过期租户',
+			'enums.paymentStatus.all' => '全部',
+			'enums.paymentStatus.pending' => '待处理',
+			'enums.paymentStatus.paid' => '已付',
+			'enums.paymentStatus.unpaid' => '未付',
+			'enums.paymentStatus.rejected' => '拒绝',
+			'enums.paymentStatus.refund' => '退款',
+			'enums.paymentOptions.onlinePayment' => '在线付款',
+			'enums.paymentOptions.offlinePayment' => '离线付款',
+			'enums.paymentType.securityDeposit' => '安全押金',
+			'enums.paymentType.rentPayment' => '租金付款',
+			'enums.paymentType.subscription' => '订阅',
+			'enums.gender.male' => '男性',
+			'enums.gender.female' => '女性',
+			'enums.gender.other' => '其他',
+			'enums.ecRelation.wife' => '妻子',
+			'enums.ecRelation.parent' => '父母',
+			'enums.ecRelation.friend' => '朋友',
+			'enums.ecRelation.brother' => '兄弟',
+			'enums.ecRelation.sister' => '姐妹',
+			'enums.ecRelation.child' => '孩子',
+			'enums.vehicleType.car' => '汽车',
+			'enums.vehicleType.motorcycles' => '摩托车',
+			'enums.vehicleType.lorry' => '卡车',
+			'enums.sortBy.lowToHigh' => '从低到高',
+			'enums.sortBy.highToLow' => '从高到低',
+			'enums.residentialType.flat' => '公寓',
+			'enums.residentialType.apartment' => '公寓',
+			'enums.residentialType.condominium' => '公寓',
+			'enums.residentialType.serviceResidence' => '服务住宅',
+			'enums.residentialType.studio' => '工作室',
+			'enums.residentialType.duplex' => '双层',
+			'enums.residentialType.townhouseCondo' => '联排别墅公寓',
+			'enums.residentialType.condo' => '公寓/服务住宅/顶层',
+			'enums.residentialType.house' => '房屋',
+			'enums.residentialType.shoplot' => '店铺',
+			'enums.residentialType.sharing' => '合住房屋/公寓',
+			'enums.residentialType.others' => '其他',
+			'enums.floorRange.high' => '高',
+			'enums.floorRange.medium' => '中',
+			'enums.floorRange.low' => '低',
+			'enums.furnishings.fullyFurnished' => '全装修',
+			'enums.furnishings.partiallyFurnished' => '部分装修',
+			'enums.furnishings.notFurnished' => '未装修',
+			'enums.commercialPropertyType.officeSpace' => '办公空间',
+			'enums.commercialPropertyType.retailSpace' => '零售空间',
+			'enums.commercialPropertyType.shopLot' => '店铺',
+			'enums.commercialPropertyType.warehouseFactory' => '仓库/工厂',
+			'enums.commercialPropertyType.hotelResort' => '酒店/度假村',
+			'enums.commercialPropertyType.sofo' => 'SOFO',
+			'enums.commercialPropertyType.soho' => 'SOHO',
+			'enums.commercialPropertyType.sovo' => 'SOVO',
+			'enums.commercialPropertyType.others' => '其他',
+			'enums.landPropertyType.residential' => '住宅',
+			'enums.landPropertyType.industrial' => '工业',
+			'enums.landPropertyType.agricultural' => '农业',
+			'enums.landPropertyType.commercial' => '商业',
+			'enums.landPropertyType.mixedDevelopment' => '混合开发',
+			'enums.landPropertyType.others' => '其他',
+			'enums.minimumRentalPeriod.sixMonths' => '6 个月',
+			'enums.minimumRentalPeriod.oneYear' => '1 年',
+			'enums.minimumRentalPeriod.oneAndHalfYears' => '1.5 年',
+			'enums.minimumRentalPeriod.twoYears' => '2 年',
+			'enums.minimumRentalPeriod.twoAndHalfYears' => '2.5 年',
+			'enums.dropdownDateFilter.daily' => '每日',
+			'enums.dropdownDateFilter.weekly' => '每周',
+			'enums.dropdownDateFilter.monthly' => '每月',
+			'enums.dropdownDateFilter.yearly' => '每年',
+			'enums.dropdownDateFilter.custom' => '自定义',
+			'enums.bungalowType.modern' => '现代',
+			'enums.bungalowType.cottage' => '小屋',
+			'enums.bungalowType.luxury' => '豪华',
+			'enums.bungalowType.ecoSmart' => '生态/智能',
+			'enums.bungalowType.beachSide' => '海边',
+			'enums.bungalowType.others' => '其他',
+			_ => null,
+		};
 	}
 }
-

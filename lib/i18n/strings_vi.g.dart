@@ -3,6 +3,7 @@
 ///
 // coverage:ignore-file
 // ignore_for_file: type=lint, unused_import
+// dart format off
 
 import 'package:flutter/widgets.dart';
 import 'package:intl/intl.dart';
@@ -10,25 +11,26 @@ import 'package:slang/generated.dart';
 import 'strings.g.dart';
 
 // Path: <root>
-class TranslationsVi implements Translations {
+class TranslationsVi with BaseTranslations<AppLocale, Translations> implements Translations {
 	/// You can call this constructor and build your own translation instance of this locale.
 	/// Constructing via the enum [AppLocale.build] is preferred.
 	TranslationsVi({Map<String, Node>? overrides, PluralResolver? cardinalResolver, PluralResolver? ordinalResolver, TranslationMetadata<AppLocale, Translations>? meta})
 		: assert(overrides == null, 'Set "translation_overrides: true" in order to enable this feature.'),
-		  $meta = meta ?? TranslationMetadata(
+		  _meta = meta ?? TranslationMetadata(
 		    locale: AppLocale.vi,
 		    overrides: overrides ?? {},
 		    cardinalResolver: cardinalResolver,
 		    ordinalResolver: ordinalResolver,
 		  ) {
-		$meta.setFlatMapFunction(_flatMapFunction);
+		_meta.setFlatMapFunction(_flatMapFunction);
 	}
 
 	/// Metadata for the translations of <vi>.
-	@override final TranslationMetadata<AppLocale, Translations> $meta;
+	final TranslationMetadata<AppLocale, Translations> _meta;
+	@override TranslationMetadata<AppLocale, Translations> get $meta => _meta;
 
 	/// Access flat map
-	@override dynamic operator[](String key) => $meta.getTranslation(key);
+	@override dynamic operator[](String key) => _meta.getTranslation(key);
 
 	late final TranslationsVi _root = this; // ignore: unused_field
 
@@ -36,18 +38,18 @@ class TranslationsVi implements Translations {
 	TranslationsVi $copyWith({TranslationMetadata<AppLocale, Translations>? meta}) => TranslationsVi(meta: meta ?? this.$meta);
 
 	// Translations
-	@override late final _TranslationsCommonVi common = _TranslationsCommonVi._(_root);
-	@override late final _TranslationsExceptionsVi exceptions = _TranslationsExceptionsVi._(_root);
-	@override late final _TranslationsPromptVi prompt = _TranslationsPromptVi._(_root);
-	@override late final _TranslationsFormVi form = _TranslationsFormVi._(_root);
-	@override late final _TranslationsActionVi action = _TranslationsActionVi._(_root);
-	@override late final _TranslationsPagesVi pages = _TranslationsPagesVi._(_root);
-	@override late final _TranslationsEnumsVi enums = _TranslationsEnumsVi._(_root);
+	@override late final _Translations$common$vi common = _Translations$common$vi._(_root);
+	@override late final _Translations$exceptions$vi exceptions = _Translations$exceptions$vi._(_root);
+	@override late final _Translations$prompt$vi prompt = _Translations$prompt$vi._(_root);
+	@override late final _Translations$form$vi form = _Translations$form$vi._(_root);
+	@override late final _Translations$action$vi action = _Translations$action$vi._(_root);
+	@override late final _Translations$pages$vi pages = _Translations$pages$vi._(_root);
+	@override late final _Translations$enums$vi enums = _Translations$enums$vi._(_root);
 }
 
 // Path: common
-class _TranslationsCommonVi implements TranslationsCommonEn {
-	_TranslationsCommonVi._(this._root);
+class _Translations$common$vi implements Translations$common$en {
+	_Translations$common$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
@@ -123,7 +125,7 @@ class _TranslationsCommonVi implements TranslationsCommonEn {
 	@override String get optional => 'Tùy chọn';
 	@override String get nomineeName => '${_root.common.nominee} ${_root.common.name}';
 	@override String get nomineeEmail => '${_root.common.nominee} ${_root.common.email}';
-	@override late final _TranslationsCommonNomineeMobileVi nomineeMobile = _TranslationsCommonNomineeMobileVi._(_root);
+	@override late final _Translations$common$nomineeMobile$vi nomineeMobile = _Translations$common$nomineeMobile$vi._(_root);
 	@override String get emergencyContact => 'Liên hệ khẩn cấp';
 	@override String get relation => 'Quan hệ';
 	@override String get relationWith => '${_root.common.relation} Với';
@@ -135,9 +137,9 @@ class _TranslationsCommonVi implements TranslationsCommonEn {
 	@override String get officePhoneNo => 'Số điện thoại văn phòng';
 	@override String get officeMobileNo => '${_root.common.mobileNumber} văn phòng';
 	@override String get vehicle => 'Phương tiện';
-	@override late final _TranslationsCommonVehiclesInfoVi vehiclesInfo = _TranslationsCommonVehiclesInfoVi._(_root);
+	@override late final _Translations$common$vehiclesInfo$vi vehiclesInfo = _Translations$common$vehiclesInfo$vi._(_root);
 	@override String get vehiclesType => '${_root.common.vehicle} Loại';
-	@override late final _TranslationsCommonVehicleRegistrationNoVi vehicleRegistrationNo = _TranslationsCommonVehicleRegistrationNoVi._(_root);
+	@override late final _Translations$common$vehicleRegistrationNo$vi vehicleRegistrationNo = _Translations$common$vehicleRegistrationNo$vi._(_root);
 	@override String get vehicleBrand => '${_root.common.vehicle} Thương hiệu';
 	@override String get rentProperty => 'Thuê bất động sản';
 	@override String get propertyDetails => 'Chi tiết bất động sản';
@@ -431,8 +433,8 @@ class _TranslationsCommonVi implements TranslationsCommonEn {
 }
 
 // Path: exceptions
-class _TranslationsExceptionsVi implements TranslationsExceptionsEn {
-	_TranslationsExceptionsVi._(this._root);
+class _Translations$exceptions$vi implements Translations$exceptions$en {
+	_Translations$exceptions$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
@@ -448,10 +450,10 @@ class _TranslationsExceptionsVi implements TranslationsExceptionsEn {
 	@override String errorOpeningFile({required String error}) => 'Lỗi mở tệp! ${error}';
 	@override String get noVehicleInfoProvided => 'Không cung cấp thông tin phương tiện.';
 	@override String get yourApplicationRejected => 'Đơn xin của bạn đã bị từ chối';
-	@override late final _TranslationsExceptionsNoApplicationFoundHintVi noApplicationFoundHint = _TranslationsExceptionsNoApplicationFoundHintVi._(_root);
-	@override late final _TranslationsExceptionsNoPropertyFoundHintVi noPropertyFoundHint = _TranslationsExceptionsNoPropertyFoundHintVi._(_root);
+	@override late final _Translations$exceptions$noApplicationFoundHint$vi noApplicationFoundHint = _Translations$exceptions$noApplicationFoundHint$vi._(_root);
+	@override late final _Translations$exceptions$noPropertyFoundHint$vi noPropertyFoundHint = _Translations$exceptions$noPropertyFoundHint$vi._(_root);
 	@override String get noImageProvided => 'Không cung cấp hình ảnh';
-	@override late final _TranslationsExceptionsNoStatusMaintenantFoundVi noStatusMaintenantFound = _TranslationsExceptionsNoStatusMaintenantFoundVi._(_root);
+	@override late final _Translations$exceptions$noStatusMaintenantFound$vi noStatusMaintenantFound = _Translations$exceptions$noStatusMaintenantFound$vi._(_root);
 	@override String get noDepositFound => 'Không tìm thấy tiền đặt cọc!\nBạn có thể xem tiền đặt cọc khi có sẵn';
 	@override String get noRentPaymentFound => 'Không tìm thấy thanh toán tiền thuê!\nBạn có thể xem thanh toán tiền thuê khi có sẵn';
 	@override String get transactionSummaryApiException => 'Không lấy được tóm tắt giao dịch.';
@@ -461,13 +463,13 @@ class _TranslationsExceptionsVi implements TranslationsExceptionsEn {
 	@override String minAmountError({required String minValue}) => 'Số tiền phải ít nhất ${minValue}.';
 	@override String maxAmountError({required String maxValue}) => 'Số tiền không được vượt quá ${maxValue}.';
 	@override String get selectPaymentMethodHint => 'Vui lòng chọn phương thức thanh toán trước.';
-	@override late final _TranslationsExceptionsNoStatusRefundReqFoundVi noStatusRefundReqFound = _TranslationsExceptionsNoStatusRefundReqFoundVi._(_root);
-	@override late final _TranslationsExceptionsRefundRequestHintVi refundRequestHint = _TranslationsExceptionsRefundRequestHintVi._(_root);
+	@override late final _Translations$exceptions$noStatusRefundReqFound$vi noStatusRefundReqFound = _Translations$exceptions$noStatusRefundReqFound$vi._(_root);
+	@override late final _Translations$exceptions$refundRequestHint$vi refundRequestHint = _Translations$exceptions$refundRequestHint$vi._(_root);
 	@override String oneToTenRequiredField({required String value}) => 'Vui lòng chọn số ${value}';
 	@override String get invalidDateRange => 'Phạm vi ngày không hợp lệ.';
 	@override String valueMustBeGreaterThanZero({required String value}) => '${value} phải lớn hơn 0.';
-	@override late final _TranslationsExceptionsEditPropertyVi editProperty = _TranslationsExceptionsEditPropertyVi._(_root);
-	@override late final _TranslationsExceptionsRentInvitationVi rentInvitation = _TranslationsExceptionsRentInvitationVi._(_root);
+	@override late final _Translations$exceptions$editProperty$vi editProperty = _Translations$exceptions$editProperty$vi._(_root);
+	@override late final _Translations$exceptions$rentInvitation$vi rentInvitation = _Translations$exceptions$rentInvitation$vi._(_root);
 	@override String get notenantFoundList => 'Không có người thuê!\nVui lòng thử thêm người thuê để xem ở đây.';
 	@override String get noFeaturesProvided => 'Không cung cấp tính năng.';
 	@override String get noNotificationFound => 'Không có thông báo khả dụng.\nBạn có thể xem thông báo của mình ở đây khi có sẵn.';
@@ -478,63 +480,63 @@ class _TranslationsExceptionsVi implements TranslationsExceptionsEn {
 }
 
 // Path: prompt
-class _TranslationsPromptVi implements TranslationsPromptEn {
-	_TranslationsPromptVi._(this._root);
+class _Translations$prompt$vi implements Translations$prompt$en {
+	_Translations$prompt$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsPromptLogoutVi logout = _TranslationsPromptLogoutVi._(_root);
-	@override late final _TranslationsPromptApplicationVi application = _TranslationsPromptApplicationVi._(_root);
-	@override late final _TranslationsPromptLaborVi labor = _TranslationsPromptLaborVi._(_root);
-	@override late final _TranslationsPromptMaintenanceRequestVi maintenanceRequest = _TranslationsPromptMaintenanceRequestVi._(_root);
-	@override late final _TranslationsPromptWithdrawMethodVi withdrawMethod = _TranslationsPromptWithdrawMethodVi._(_root);
-	@override late final _TranslationsPromptUnsavedChangesVi unsavedChanges = _TranslationsPromptUnsavedChangesVi._(_root);
-	@override late final _TranslationsPromptPropertyVi property = _TranslationsPromptPropertyVi._(_root);
-	@override late final _TranslationsPromptRentInvitationVi rentInvitation = _TranslationsPromptRentInvitationVi._(_root);
-	@override late final _TranslationsPromptSessionExpiredVi sessionExpired = _TranslationsPromptSessionExpiredVi._(_root);
-	@override late final _TranslationsPromptNoInternetVi noInternet = _TranslationsPromptNoInternetVi._(_root);
-	@override late final _TranslationsPromptPermissionHandlerVi permissionHandler = _TranslationsPromptPermissionHandlerVi._(_root);
-	@override late final _TranslationsPromptImagePickerVi imagePicker = _TranslationsPromptImagePickerVi._(_root);
-	@override late final _TranslationsPromptVerificationDialogVi verificationDialog = _TranslationsPromptVerificationDialogVi._(_root);
-	@override late final _TranslationsPromptNotificationVi notification = _TranslationsPromptNotificationVi._(_root);
-	@override late final _TranslationsPromptGenericDeletePromptVi genericDeletePrompt = _TranslationsPromptGenericDeletePromptVi._(_root);
-	@override late final _TranslationsPromptSubscriptionModalVi subscriptionModal = _TranslationsPromptSubscriptionModalVi._(_root);
+	@override late final _Translations$prompt$logout$vi logout = _Translations$prompt$logout$vi._(_root);
+	@override late final _Translations$prompt$application$vi application = _Translations$prompt$application$vi._(_root);
+	@override late final _Translations$prompt$labor$vi labor = _Translations$prompt$labor$vi._(_root);
+	@override late final _Translations$prompt$maintenanceRequest$vi maintenanceRequest = _Translations$prompt$maintenanceRequest$vi._(_root);
+	@override late final _Translations$prompt$withdrawMethod$vi withdrawMethod = _Translations$prompt$withdrawMethod$vi._(_root);
+	@override late final _Translations$prompt$unsavedChanges$vi unsavedChanges = _Translations$prompt$unsavedChanges$vi._(_root);
+	@override late final _Translations$prompt$property$vi property = _Translations$prompt$property$vi._(_root);
+	@override late final _Translations$prompt$rentInvitation$vi rentInvitation = _Translations$prompt$rentInvitation$vi._(_root);
+	@override late final _Translations$prompt$sessionExpired$vi sessionExpired = _Translations$prompt$sessionExpired$vi._(_root);
+	@override late final _Translations$prompt$noInternet$vi noInternet = _Translations$prompt$noInternet$vi._(_root);
+	@override late final _Translations$prompt$permissionHandler$vi permissionHandler = _Translations$prompt$permissionHandler$vi._(_root);
+	@override late final _Translations$prompt$imagePicker$vi imagePicker = _Translations$prompt$imagePicker$vi._(_root);
+	@override late final _Translations$prompt$verificationDialog$vi verificationDialog = _Translations$prompt$verificationDialog$vi._(_root);
+	@override late final _Translations$prompt$notification$vi notification = _Translations$prompt$notification$vi._(_root);
+	@override late final _Translations$prompt$genericDeletePrompt$vi genericDeletePrompt = _Translations$prompt$genericDeletePrompt$vi._(_root);
+	@override late final _Translations$prompt$subscriptionModal$vi subscriptionModal = _Translations$prompt$subscriptionModal$vi._(_root);
 }
 
 // Path: form
-class _TranslationsFormVi implements TranslationsFormEn {
-	_TranslationsFormVi._(this._root);
+class _Translations$form$vi implements Translations$form$en {
+	_Translations$form$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsFormFullNameVi fullName = _TranslationsFormFullNameVi._(_root);
-	@override late final _TranslationsFormEmailVi email = _TranslationsFormEmailVi._(_root);
-	@override late final _TranslationsFormPasswordVi password = _TranslationsFormPasswordVi._(_root);
-	@override late final _TranslationsFormConfirmPasswordVi confirmPassword = _TranslationsFormConfirmPasswordVi._(_root);
-	@override late final _TranslationsFormMobileNumberVi mobileNumber = _TranslationsFormMobileNumberVi._(_root);
-	@override late final _TranslationsFormAddress1Vi address1 = _TranslationsFormAddress1Vi._(_root);
-	@override late final _TranslationsFormAddress2Vi address2 = _TranslationsFormAddress2Vi._(_root);
-	@override late final _TranslationsFormPostalCodeVi postalCode = _TranslationsFormPostalCodeVi._(_root);
-	@override late final _TranslationsFormCityVi city = _TranslationsFormCityVi._(_root);
-	@override late final _TranslationsFormStateVi state = _TranslationsFormStateVi._(_root);
-	@override late final _TranslationsFormCountryVi country = _TranslationsFormCountryVi._(_root);
-	@override late final _TranslationsFormOtpVi otp = _TranslationsFormOtpVi._(_root);
-	@override late final _TranslationsFormTitleVi title = _TranslationsFormTitleVi._(_root);
-	@override late final _TranslationsFormDateVi date = _TranslationsFormDateVi._(_root);
-	@override late final _TranslationsFormReasonVi reason = _TranslationsFormReasonVi._(_root);
-	@override late final _TranslationsFormWithdrawMethodVi withdrawMethod = _TranslationsFormWithdrawMethodVi._(_root);
-	@override late final _TranslationsFormFileFieldVi fileField = _TranslationsFormFileFieldVi._(_root);
-	@override late final _TranslationsFormNoteVi note = _TranslationsFormNoteVi._(_root);
-	@override late final _TranslationsFormGenderVi gender = _TranslationsFormGenderVi._(_root);
-	@override late final _TranslationsFormAnyFieldVi anyField = _TranslationsFormAnyFieldVi._(_root);
-	@override late final _TranslationsFormAnyDropdownVi anyDropdown = _TranslationsFormAnyDropdownVi._(_root);
+	@override late final _Translations$form$fullName$vi fullName = _Translations$form$fullName$vi._(_root);
+	@override late final _Translations$form$email$vi email = _Translations$form$email$vi._(_root);
+	@override late final _Translations$form$password$vi password = _Translations$form$password$vi._(_root);
+	@override late final _Translations$form$confirmPassword$vi confirmPassword = _Translations$form$confirmPassword$vi._(_root);
+	@override late final _Translations$form$mobileNumber$vi mobileNumber = _Translations$form$mobileNumber$vi._(_root);
+	@override late final _Translations$form$address1$vi address1 = _Translations$form$address1$vi._(_root);
+	@override late final _Translations$form$address2$vi address2 = _Translations$form$address2$vi._(_root);
+	@override late final _Translations$form$postalCode$vi postalCode = _Translations$form$postalCode$vi._(_root);
+	@override late final _Translations$form$city$vi city = _Translations$form$city$vi._(_root);
+	@override late final _Translations$form$state$vi state = _Translations$form$state$vi._(_root);
+	@override late final _Translations$form$country$vi country = _Translations$form$country$vi._(_root);
+	@override late final _Translations$form$otp$vi otp = _Translations$form$otp$vi._(_root);
+	@override late final _Translations$form$title$vi title = _Translations$form$title$vi._(_root);
+	@override late final _Translations$form$date$vi date = _Translations$form$date$vi._(_root);
+	@override late final _Translations$form$reason$vi reason = _Translations$form$reason$vi._(_root);
+	@override late final _Translations$form$withdrawMethod$vi withdrawMethod = _Translations$form$withdrawMethod$vi._(_root);
+	@override late final _Translations$form$fileField$vi fileField = _Translations$form$fileField$vi._(_root);
+	@override late final _Translations$form$note$vi note = _Translations$form$note$vi._(_root);
+	@override late final _Translations$form$gender$vi gender = _Translations$form$gender$vi._(_root);
+	@override late final _Translations$form$anyField$vi anyField = _Translations$form$anyField$vi._(_root);
+	@override late final _Translations$form$anyDropdown$vi anyDropdown = _Translations$form$anyDropdown$vi._(_root);
 }
 
 // Path: action
-class _TranslationsActionVi implements TranslationsActionEn {
-	_TranslationsActionVi._(this._root);
+class _Translations$action$vi implements Translations$action$en {
+	_Translations$action$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
@@ -591,69 +593,69 @@ class _TranslationsActionVi implements TranslationsActionEn {
 }
 
 // Path: pages
-class _TranslationsPagesVi implements TranslationsPagesEn {
-	_TranslationsPagesVi._(this._root);
+class _Translations$pages$vi implements Translations$pages$en {
+	_Translations$pages$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsPagesLanguageVi language = _TranslationsPagesLanguageVi._(_root);
-	@override late final _TranslationsPagesOnboardVi onboard = _TranslationsPagesOnboardVi._(_root);
-	@override late final _TranslationsPagesSignInVi signIn = _TranslationsPagesSignInVi._(_root);
-	@override late final _TranslationsPagesForgotPasswordVi forgotPassword = _TranslationsPagesForgotPasswordVi._(_root);
-	@override late final _TranslationsPagesOtpVerificationVi otpVerification = _TranslationsPagesOtpVerificationVi._(_root);
-	@override late final _TranslationsPagesResetPasswordVi resetPassword = _TranslationsPagesResetPasswordVi._(_root);
-	@override late final _TranslationsPagesSignUpVi signUp = _TranslationsPagesSignUpVi._(_root);
-	@override late final _TranslationsPagesWelcomeVi welcome = _TranslationsPagesWelcomeVi._(_root);
-	@override late final _TranslationsPagesAboutUsVi aboutUs = _TranslationsPagesAboutUsVi._(_root);
-	@override late final _TranslationsPagesTermsAndConditionsVi termsAndConditions = _TranslationsPagesTermsAndConditionsVi._(_root);
-	@override late final _TranslationsPagesNotificationListVi notificationList = _TranslationsPagesNotificationListVi._(_root);
-	@override late final _TranslationsPagesContactUsVi contactUs = _TranslationsPagesContactUsVi._(_root);
-	@override late final _TranslationsPagesCancelRentingVi cancelRenting = _TranslationsPagesCancelRentingVi._(_root);
-	@override late final _TranslationsPagesInvoiceDetailsVi invoiceDetails = _TranslationsPagesInvoiceDetailsVi._(_root);
-	@override late final _TranslationsPagesOfflinePaymentVi offlinePayment = _TranslationsPagesOfflinePaymentVi._(_root);
-	@override late final _TranslationsPagesPaymentStatusVi paymentStatus = _TranslationsPagesPaymentStatusVi._(_root);
-	@override late final _TranslationsPagesPropertyDetailsVi propertyDetails = _TranslationsPagesPropertyDetailsVi._(_root);
-	@override late final _TranslationsPagesSearchVi search = _TranslationsPagesSearchVi._(_root);
-	@override late final _TranslationsPagesSubscriptionPlanVi subscriptionPlan = _TranslationsPagesSubscriptionPlanVi._(_root);
-	@override late final _TranslationsPagesLandlordMaintenanceReportVi landlordMaintenanceReport = _TranslationsPagesLandlordMaintenanceReportVi._(_root);
+	@override late final _Translations$pages$language$vi language = _Translations$pages$language$vi._(_root);
+	@override late final _Translations$pages$onboard$vi onboard = _Translations$pages$onboard$vi._(_root);
+	@override late final _Translations$pages$signIn$vi signIn = _Translations$pages$signIn$vi._(_root);
+	@override late final _Translations$pages$forgotPassword$vi forgotPassword = _Translations$pages$forgotPassword$vi._(_root);
+	@override late final _Translations$pages$otpVerification$vi otpVerification = _Translations$pages$otpVerification$vi._(_root);
+	@override late final _Translations$pages$resetPassword$vi resetPassword = _Translations$pages$resetPassword$vi._(_root);
+	@override late final _Translations$pages$signUp$vi signUp = _Translations$pages$signUp$vi._(_root);
+	@override late final _Translations$pages$welcome$vi welcome = _Translations$pages$welcome$vi._(_root);
+	@override late final _Translations$pages$aboutUs$vi aboutUs = _Translations$pages$aboutUs$vi._(_root);
+	@override late final _Translations$pages$termsAndConditions$vi termsAndConditions = _Translations$pages$termsAndConditions$vi._(_root);
+	@override late final _Translations$pages$notificationList$vi notificationList = _Translations$pages$notificationList$vi._(_root);
+	@override late final _Translations$pages$contactUs$vi contactUs = _Translations$pages$contactUs$vi._(_root);
+	@override late final _Translations$pages$cancelRenting$vi cancelRenting = _Translations$pages$cancelRenting$vi._(_root);
+	@override late final _Translations$pages$invoiceDetails$vi invoiceDetails = _Translations$pages$invoiceDetails$vi._(_root);
+	@override late final _Translations$pages$offlinePayment$vi offlinePayment = _Translations$pages$offlinePayment$vi._(_root);
+	@override late final _Translations$pages$paymentStatus$vi paymentStatus = _Translations$pages$paymentStatus$vi._(_root);
+	@override late final _Translations$pages$propertyDetails$vi propertyDetails = _Translations$pages$propertyDetails$vi._(_root);
+	@override late final _Translations$pages$search$vi search = _Translations$pages$search$vi._(_root);
+	@override late final _Translations$pages$subscriptionPlan$vi subscriptionPlan = _Translations$pages$subscriptionPlan$vi._(_root);
+	@override late final _Translations$pages$landlordMaintenanceReport$vi landlordMaintenanceReport = _Translations$pages$landlordMaintenanceReport$vi._(_root);
 }
 
 // Path: enums
-class _TranslationsEnumsVi implements TranslationsEnumsEn {
-	_TranslationsEnumsVi._(this._root);
+class _Translations$enums$vi implements Translations$enums$en {
+	_Translations$enums$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsEnumsPropertyStatusVi propertyStatus = _TranslationsEnumsPropertyStatusVi._(_root);
-	@override late final _TranslationsEnumsPropertyTypeVi propertyType = _TranslationsEnumsPropertyTypeVi._(_root);
-	@override late final _TranslationsEnumsPropertyCategoryVi propertyCategory = _TranslationsEnumsPropertyCategoryVi._(_root);
-	@override late final _TranslationsEnumsApplicationStatusVi applicationStatus = _TranslationsEnumsApplicationStatusVi._(_root);
-	@override late final _TranslationsEnumsMyRentStatusVi myRentStatus = _TranslationsEnumsMyRentStatusVi._(_root);
-	@override late final _TranslationsEnumsMaintenanceStatusVi maintenanceStatus = _TranslationsEnumsMaintenanceStatusVi._(_root);
-	@override late final _TranslationsEnumsTenantProfileTypeVi tenantProfileType = _TranslationsEnumsTenantProfileTypeVi._(_root);
-	@override late final _TranslationsEnumsTenantTypeVi tenantType = _TranslationsEnumsTenantTypeVi._(_root);
-	@override late final _TranslationsEnumsPaymentStatusVi paymentStatus = _TranslationsEnumsPaymentStatusVi._(_root);
-	@override late final _TranslationsEnumsPaymentOptionsVi paymentOptions = _TranslationsEnumsPaymentOptionsVi._(_root);
-	@override late final _TranslationsEnumsPaymentTypeVi paymentType = _TranslationsEnumsPaymentTypeVi._(_root);
-	@override late final _TranslationsEnumsGenderVi gender = _TranslationsEnumsGenderVi._(_root);
-	@override late final _TranslationsEnumsEcRelationVi ecRelation = _TranslationsEnumsEcRelationVi._(_root);
-	@override late final _TranslationsEnumsVehicleTypeVi vehicleType = _TranslationsEnumsVehicleTypeVi._(_root);
-	@override late final _TranslationsEnumsSortByVi sortBy = _TranslationsEnumsSortByVi._(_root);
-	@override late final _TranslationsEnumsResidentialTypeVi residentialType = _TranslationsEnumsResidentialTypeVi._(_root);
-	@override late final _TranslationsEnumsFloorRangeVi floorRange = _TranslationsEnumsFloorRangeVi._(_root);
-	@override late final _TranslationsEnumsFurnishingsVi furnishings = _TranslationsEnumsFurnishingsVi._(_root);
-	@override late final _TranslationsEnumsCommercialPropertyTypeVi commercialPropertyType = _TranslationsEnumsCommercialPropertyTypeVi._(_root);
-	@override late final _TranslationsEnumsLandPropertyTypeVi landPropertyType = _TranslationsEnumsLandPropertyTypeVi._(_root);
-	@override late final _TranslationsEnumsMinimumRentalPeriodVi minimumRentalPeriod = _TranslationsEnumsMinimumRentalPeriodVi._(_root);
-	@override late final _TranslationsEnumsDropdownDateFilterVi dropdownDateFilter = _TranslationsEnumsDropdownDateFilterVi._(_root);
-	@override late final _TranslationsEnumsBungalowTypeVi bungalowType = _TranslationsEnumsBungalowTypeVi._(_root);
+	@override late final _Translations$enums$propertyStatus$vi propertyStatus = _Translations$enums$propertyStatus$vi._(_root);
+	@override late final _Translations$enums$propertyType$vi propertyType = _Translations$enums$propertyType$vi._(_root);
+	@override late final _Translations$enums$propertyCategory$vi propertyCategory = _Translations$enums$propertyCategory$vi._(_root);
+	@override late final _Translations$enums$applicationStatus$vi applicationStatus = _Translations$enums$applicationStatus$vi._(_root);
+	@override late final _Translations$enums$myRentStatus$vi myRentStatus = _Translations$enums$myRentStatus$vi._(_root);
+	@override late final _Translations$enums$maintenanceStatus$vi maintenanceStatus = _Translations$enums$maintenanceStatus$vi._(_root);
+	@override late final _Translations$enums$tenantProfileType$vi tenantProfileType = _Translations$enums$tenantProfileType$vi._(_root);
+	@override late final _Translations$enums$tenantType$vi tenantType = _Translations$enums$tenantType$vi._(_root);
+	@override late final _Translations$enums$paymentStatus$vi paymentStatus = _Translations$enums$paymentStatus$vi._(_root);
+	@override late final _Translations$enums$paymentOptions$vi paymentOptions = _Translations$enums$paymentOptions$vi._(_root);
+	@override late final _Translations$enums$paymentType$vi paymentType = _Translations$enums$paymentType$vi._(_root);
+	@override late final _Translations$enums$gender$vi gender = _Translations$enums$gender$vi._(_root);
+	@override late final _Translations$enums$ecRelation$vi ecRelation = _Translations$enums$ecRelation$vi._(_root);
+	@override late final _Translations$enums$vehicleType$vi vehicleType = _Translations$enums$vehicleType$vi._(_root);
+	@override late final _Translations$enums$sortBy$vi sortBy = _Translations$enums$sortBy$vi._(_root);
+	@override late final _Translations$enums$residentialType$vi residentialType = _Translations$enums$residentialType$vi._(_root);
+	@override late final _Translations$enums$floorRange$vi floorRange = _Translations$enums$floorRange$vi._(_root);
+	@override late final _Translations$enums$furnishings$vi furnishings = _Translations$enums$furnishings$vi._(_root);
+	@override late final _Translations$enums$commercialPropertyType$vi commercialPropertyType = _Translations$enums$commercialPropertyType$vi._(_root);
+	@override late final _Translations$enums$landPropertyType$vi landPropertyType = _Translations$enums$landPropertyType$vi._(_root);
+	@override late final _Translations$enums$minimumRentalPeriod$vi minimumRentalPeriod = _Translations$enums$minimumRentalPeriod$vi._(_root);
+	@override late final _Translations$enums$dropdownDateFilter$vi dropdownDateFilter = _Translations$enums$dropdownDateFilter$vi._(_root);
+	@override late final _Translations$enums$bungalowType$vi bungalowType = _Translations$enums$bungalowType$vi._(_root);
 }
 
 // Path: common.nomineeMobile
-class _TranslationsCommonNomineeMobileVi implements TranslationsCommonNomineeMobileEn {
-	_TranslationsCommonNomineeMobileVi._(this._root);
+class _Translations$common$nomineeMobile$vi implements Translations$common$nomineeMobile$en {
+	_Translations$common$nomineeMobile$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
@@ -663,8 +665,8 @@ class _TranslationsCommonNomineeMobileVi implements TranslationsCommonNomineeMob
 }
 
 // Path: common.vehiclesInfo
-class _TranslationsCommonVehiclesInfoVi implements TranslationsCommonVehiclesInfoEn {
-	_TranslationsCommonVehiclesInfoVi._(this._root);
+class _Translations$common$vehiclesInfo$vi implements Translations$common$vehiclesInfo$en {
+	_Translations$common$vehiclesInfo$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
@@ -674,8 +676,8 @@ class _TranslationsCommonVehiclesInfoVi implements TranslationsCommonVehiclesInf
 }
 
 // Path: common.vehicleRegistrationNo
-class _TranslationsCommonVehicleRegistrationNoVi implements TranslationsCommonVehicleRegistrationNoEn {
-	_TranslationsCommonVehicleRegistrationNoVi._(this._root);
+class _Translations$common$vehicleRegistrationNo$vi implements Translations$common$vehicleRegistrationNo$en {
+	_Translations$common$vehicleRegistrationNo$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
@@ -686,19 +688,19 @@ class _TranslationsCommonVehicleRegistrationNoVi implements TranslationsCommonVe
 }
 
 // Path: exceptions.noApplicationFoundHint
-class _TranslationsExceptionsNoApplicationFoundHintVi implements TranslationsExceptionsNoApplicationFoundHintEn {
-	_TranslationsExceptionsNoApplicationFoundHintVi._(this._root);
+class _Translations$exceptions$noApplicationFoundHint$vi implements Translations$exceptions$noApplicationFoundHint$en {
+	_Translations$exceptions$noApplicationFoundHint$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
 	// Translations
 	@override String template({required String subject}) => 'Không tìm thấy đơn xin!\n${subject} sẽ được hiển thị ở đây khi có sẵn.';
-	@override late final _TranslationsExceptionsNoApplicationFoundHintSubjectsVi subjects = _TranslationsExceptionsNoApplicationFoundHintSubjectsVi._(_root);
+	@override late final _Translations$exceptions$noApplicationFoundHint$subjects$vi subjects = _Translations$exceptions$noApplicationFoundHint$subjects$vi._(_root);
 }
 
 // Path: exceptions.noPropertyFoundHint
-class _TranslationsExceptionsNoPropertyFoundHintVi implements TranslationsExceptionsNoPropertyFoundHintEn {
-	_TranslationsExceptionsNoPropertyFoundHintVi._(this._root);
+class _Translations$exceptions$noPropertyFoundHint$vi implements Translations$exceptions$noPropertyFoundHint$en {
+	_Translations$exceptions$noPropertyFoundHint$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
@@ -709,8 +711,8 @@ class _TranslationsExceptionsNoPropertyFoundHintVi implements TranslationsExcept
 }
 
 // Path: exceptions.noStatusMaintenantFound
-class _TranslationsExceptionsNoStatusMaintenantFoundVi implements TranslationsExceptionsNoStatusMaintenantFoundEn {
-	_TranslationsExceptionsNoStatusMaintenantFoundVi._(this._root);
+class _Translations$exceptions$noStatusMaintenantFound$vi implements Translations$exceptions$noStatusMaintenantFound$en {
+	_Translations$exceptions$noStatusMaintenantFound$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
@@ -720,8 +722,8 @@ class _TranslationsExceptionsNoStatusMaintenantFoundVi implements TranslationsEx
 }
 
 // Path: exceptions.noStatusRefundReqFound
-class _TranslationsExceptionsNoStatusRefundReqFoundVi implements TranslationsExceptionsNoStatusRefundReqFoundEn {
-	_TranslationsExceptionsNoStatusRefundReqFoundVi._(this._root);
+class _Translations$exceptions$noStatusRefundReqFound$vi implements Translations$exceptions$noStatusRefundReqFound$en {
+	_Translations$exceptions$noStatusRefundReqFound$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
@@ -731,8 +733,8 @@ class _TranslationsExceptionsNoStatusRefundReqFoundVi implements TranslationsExc
 }
 
 // Path: exceptions.refundRequestHint
-class _TranslationsExceptionsRefundRequestHintVi implements TranslationsExceptionsRefundRequestHintEn {
-	_TranslationsExceptionsRefundRequestHintVi._(this._root);
+class _Translations$exceptions$refundRequestHint$vi implements Translations$exceptions$refundRequestHint$en {
+	_Translations$exceptions$refundRequestHint$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
@@ -742,8 +744,8 @@ class _TranslationsExceptionsRefundRequestHintVi implements TranslationsExceptio
 }
 
 // Path: exceptions.editProperty
-class _TranslationsExceptionsEditPropertyVi implements TranslationsExceptionsEditPropertyEn {
-	_TranslationsExceptionsEditPropertyVi._(this._root);
+class _Translations$exceptions$editProperty$vi implements Translations$exceptions$editProperty$en {
+	_Translations$exceptions$editProperty$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
@@ -754,8 +756,8 @@ class _TranslationsExceptionsEditPropertyVi implements TranslationsExceptionsEdi
 }
 
 // Path: exceptions.rentInvitation
-class _TranslationsExceptionsRentInvitationVi implements TranslationsExceptionsRentInvitationEn {
-	_TranslationsExceptionsRentInvitationVi._(this._root);
+class _Translations$exceptions$rentInvitation$vi implements Translations$exceptions$rentInvitation$en {
+	_Translations$exceptions$rentInvitation$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
@@ -765,8 +767,8 @@ class _TranslationsExceptionsRentInvitationVi implements TranslationsExceptionsR
 }
 
 // Path: prompt.logout
-class _TranslationsPromptLogoutVi implements TranslationsPromptLogoutEn {
-	_TranslationsPromptLogoutVi._(this._root);
+class _Translations$prompt$logout$vi implements Translations$prompt$logout$en {
+	_Translations$prompt$logout$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
@@ -776,29 +778,29 @@ class _TranslationsPromptLogoutVi implements TranslationsPromptLogoutEn {
 }
 
 // Path: prompt.application
-class _TranslationsPromptApplicationVi implements TranslationsPromptApplicationEn {
-	_TranslationsPromptApplicationVi._(this._root);
+class _Translations$prompt$application$vi implements Translations$prompt$application$en {
+	_Translations$prompt$application$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
 	// Translations
 	@override String get rejectTitle => 'Tại sao bạn từ chối đơn xin này?';
-	@override late final _TranslationsPromptApplicationApplicationSentVi applicationSent = _TranslationsPromptApplicationApplicationSentVi._(_root);
+	@override late final _Translations$prompt$application$applicationSent$vi applicationSent = _Translations$prompt$application$applicationSent$vi._(_root);
 }
 
 // Path: prompt.labor
-class _TranslationsPromptLaborVi implements TranslationsPromptLaborEn {
-	_TranslationsPromptLaborVi._(this._root);
+class _Translations$prompt$labor$vi implements Translations$prompt$labor$en {
+	_Translations$prompt$labor$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsPromptLaborDeleteVi delete = _TranslationsPromptLaborDeleteVi._(_root);
+	@override late final _Translations$prompt$labor$delete$vi delete = _Translations$prompt$labor$delete$vi._(_root);
 }
 
 // Path: prompt.maintenanceRequest
-class _TranslationsPromptMaintenanceRequestVi implements TranslationsPromptMaintenanceRequestEn {
-	_TranslationsPromptMaintenanceRequestVi._(this._root);
+class _Translations$prompt$maintenanceRequest$vi implements Translations$prompt$maintenanceRequest$en {
+	_Translations$prompt$maintenanceRequest$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
@@ -809,8 +811,8 @@ class _TranslationsPromptMaintenanceRequestVi implements TranslationsPromptMaint
 }
 
 // Path: prompt.withdrawMethod
-class _TranslationsPromptWithdrawMethodVi implements TranslationsPromptWithdrawMethodEn {
-	_TranslationsPromptWithdrawMethodVi._(this._root);
+class _Translations$prompt$withdrawMethod$vi implements Translations$prompt$withdrawMethod$en {
+	_Translations$prompt$withdrawMethod$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
@@ -820,8 +822,8 @@ class _TranslationsPromptWithdrawMethodVi implements TranslationsPromptWithdrawM
 }
 
 // Path: prompt.unsavedChanges
-class _TranslationsPromptUnsavedChangesVi implements TranslationsPromptUnsavedChangesEn {
-	_TranslationsPromptUnsavedChangesVi._(this._root);
+class _Translations$prompt$unsavedChanges$vi implements Translations$prompt$unsavedChanges$en {
+	_Translations$prompt$unsavedChanges$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
@@ -831,29 +833,29 @@ class _TranslationsPromptUnsavedChangesVi implements TranslationsPromptUnsavedCh
 }
 
 // Path: prompt.property
-class _TranslationsPromptPropertyVi implements TranslationsPromptPropertyEn {
-	_TranslationsPromptPropertyVi._(this._root);
+class _Translations$prompt$property$vi implements Translations$prompt$property$en {
+	_Translations$prompt$property$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsPromptPropertyDeleteVi delete = _TranslationsPromptPropertyDeleteVi._(_root);
+	@override late final _Translations$prompt$property$delete$vi delete = _Translations$prompt$property$delete$vi._(_root);
 }
 
 // Path: prompt.rentInvitation
-class _TranslationsPromptRentInvitationVi implements TranslationsPromptRentInvitationEn {
-	_TranslationsPromptRentInvitationVi._(this._root);
+class _Translations$prompt$rentInvitation$vi implements Translations$prompt$rentInvitation$en {
+	_Translations$prompt$rentInvitation$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsPromptRentInvitationLandlordApproveVi landlordApprove = _TranslationsPromptRentInvitationLandlordApproveVi._(_root);
-	@override late final _TranslationsPromptRentInvitationTenantAcceptVi tenantAccept = _TranslationsPromptRentInvitationTenantAcceptVi._(_root);
+	@override late final _Translations$prompt$rentInvitation$landlordApprove$vi landlordApprove = _Translations$prompt$rentInvitation$landlordApprove$vi._(_root);
+	@override late final _Translations$prompt$rentInvitation$tenantAccept$vi tenantAccept = _Translations$prompt$rentInvitation$tenantAccept$vi._(_root);
 }
 
 // Path: prompt.sessionExpired
-class _TranslationsPromptSessionExpiredVi implements TranslationsPromptSessionExpiredEn {
-	_TranslationsPromptSessionExpiredVi._(this._root);
+class _Translations$prompt$sessionExpired$vi implements Translations$prompt$sessionExpired$en {
+	_Translations$prompt$sessionExpired$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
@@ -864,8 +866,8 @@ class _TranslationsPromptSessionExpiredVi implements TranslationsPromptSessionEx
 }
 
 // Path: prompt.noInternet
-class _TranslationsPromptNoInternetVi implements TranslationsPromptNoInternetEn {
-	_TranslationsPromptNoInternetVi._(this._root);
+class _Translations$prompt$noInternet$vi implements Translations$prompt$noInternet$en {
+	_Translations$prompt$noInternet$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
@@ -876,8 +878,8 @@ class _TranslationsPromptNoInternetVi implements TranslationsPromptNoInternetEn 
 }
 
 // Path: prompt.permissionHandler
-class _TranslationsPromptPermissionHandlerVi implements TranslationsPromptPermissionHandlerEn {
-	_TranslationsPromptPermissionHandlerVi._(this._root);
+class _Translations$prompt$permissionHandler$vi implements Translations$prompt$permissionHandler$en {
+	_Translations$prompt$permissionHandler$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
@@ -887,8 +889,8 @@ class _TranslationsPromptPermissionHandlerVi implements TranslationsPromptPermis
 }
 
 // Path: prompt.imagePicker
-class _TranslationsPromptImagePickerVi implements TranslationsPromptImagePickerEn {
-	_TranslationsPromptImagePickerVi._(this._root);
+class _Translations$prompt$imagePicker$vi implements Translations$prompt$imagePicker$en {
+	_Translations$prompt$imagePicker$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
@@ -899,8 +901,8 @@ class _TranslationsPromptImagePickerVi implements TranslationsPromptImagePickerE
 }
 
 // Path: prompt.verificationDialog
-class _TranslationsPromptVerificationDialogVi implements TranslationsPromptVerificationDialogEn {
-	_TranslationsPromptVerificationDialogVi._(this._root);
+class _Translations$prompt$verificationDialog$vi implements Translations$prompt$verificationDialog$en {
+	_Translations$prompt$verificationDialog$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
@@ -911,8 +913,8 @@ class _TranslationsPromptVerificationDialogVi implements TranslationsPromptVerif
 }
 
 // Path: prompt.notification
-class _TranslationsPromptNotificationVi implements TranslationsPromptNotificationEn {
-	_TranslationsPromptNotificationVi._(this._root);
+class _Translations$prompt$notification$vi implements Translations$prompt$notification$en {
+	_Translations$prompt$notification$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
@@ -922,8 +924,8 @@ class _TranslationsPromptNotificationVi implements TranslationsPromptNotificatio
 }
 
 // Path: prompt.genericDeletePrompt
-class _TranslationsPromptGenericDeletePromptVi implements TranslationsPromptGenericDeletePromptEn {
-	_TranslationsPromptGenericDeletePromptVi._(this._root);
+class _Translations$prompt$genericDeletePrompt$vi implements Translations$prompt$genericDeletePrompt$en {
+	_Translations$prompt$genericDeletePrompt$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
@@ -932,8 +934,8 @@ class _TranslationsPromptGenericDeletePromptVi implements TranslationsPromptGene
 }
 
 // Path: prompt.subscriptionModal
-class _TranslationsPromptSubscriptionModalVi implements TranslationsPromptSubscriptionModalEn {
-	_TranslationsPromptSubscriptionModalVi._(this._root);
+class _Translations$prompt$subscriptionModal$vi implements Translations$prompt$subscriptionModal$en {
+	_Translations$prompt$subscriptionModal$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
@@ -943,258 +945,258 @@ class _TranslationsPromptSubscriptionModalVi implements TranslationsPromptSubscr
 }
 
 // Path: form.fullName
-class _TranslationsFormFullNameVi implements TranslationsFormFullNameEn {
-	_TranslationsFormFullNameVi._(this._root);
+class _Translations$form$fullName$vi implements Translations$form$fullName$en {
+	_Translations$form$fullName$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => _root.common.fullName;
 	@override String get hint => 'Nhập ${_root.common.fullName}';
-	@override late final _TranslationsFormFullNameErrorsVi errors = _TranslationsFormFullNameErrorsVi._(_root);
+	@override late final _Translations$form$fullName$errors$vi errors = _Translations$form$fullName$errors$vi._(_root);
 }
 
 // Path: form.email
-class _TranslationsFormEmailVi implements TranslationsFormEmailEn {
-	_TranslationsFormEmailVi._(this._root);
+class _Translations$form$email$vi implements Translations$form$email$en {
+	_Translations$form$email$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => _root.common.email;
 	@override String get hint => 'Nhập ${_root.common.email}';
-	@override late final _TranslationsFormEmailErrorsVi errors = _TranslationsFormEmailErrorsVi._(_root);
+	@override late final _Translations$form$email$errors$vi errors = _Translations$form$email$errors$vi._(_root);
 }
 
 // Path: form.password
-class _TranslationsFormPasswordVi implements TranslationsFormPasswordEn {
-	_TranslationsFormPasswordVi._(this._root);
+class _Translations$form$password$vi implements Translations$form$password$en {
+	_Translations$form$password$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => _root.common.password;
 	@override String get hint => '* * * * * * * *';
-	@override late final _TranslationsFormPasswordErrorsVi errors = _TranslationsFormPasswordErrorsVi._(_root);
+	@override late final _Translations$form$password$errors$vi errors = _Translations$form$password$errors$vi._(_root);
 }
 
 // Path: form.confirmPassword
-class _TranslationsFormConfirmPasswordVi implements TranslationsFormConfirmPasswordEn {
-	_TranslationsFormConfirmPasswordVi._(this._root);
+class _Translations$form$confirmPassword$vi implements Translations$form$confirmPassword$en {
+	_Translations$form$confirmPassword$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => 'Xác nhận ${_root.common.password}';
 	@override String get hint => '* * * * * * * *';
-	@override late final _TranslationsFormConfirmPasswordErrorsVi errors = _TranslationsFormConfirmPasswordErrorsVi._(_root);
+	@override late final _Translations$form$confirmPassword$errors$vi errors = _Translations$form$confirmPassword$errors$vi._(_root);
 }
 
 // Path: form.mobileNumber
-class _TranslationsFormMobileNumberVi implements TranslationsFormMobileNumberEn {
-	_TranslationsFormMobileNumberVi._(this._root);
+class _Translations$form$mobileNumber$vi implements Translations$form$mobileNumber$en {
+	_Translations$form$mobileNumber$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => _root.common.mobileNumber;
 	@override String get hint => '(+60) 555-0123';
-	@override late final _TranslationsFormMobileNumberErrorsVi errors = _TranslationsFormMobileNumberErrorsVi._(_root);
+	@override late final _Translations$form$mobileNumber$errors$vi errors = _Translations$form$mobileNumber$errors$vi._(_root);
 }
 
 // Path: form.address1
-class _TranslationsFormAddress1Vi implements TranslationsFormAddress1En {
-	_TranslationsFormAddress1Vi._(this._root);
+class _Translations$form$address1$vi implements Translations$form$address1$en {
+	_Translations$form$address1$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => '${_root.common.address} 1';
 	@override String get hint => 'Số nhà và tên đường';
-	@override late final _TranslationsFormAddress1ErrorsVi errors = _TranslationsFormAddress1ErrorsVi._(_root);
+	@override late final _Translations$form$address1$errors$vi errors = _Translations$form$address1$errors$vi._(_root);
 }
 
 // Path: form.address2
-class _TranslationsFormAddress2Vi implements TranslationsFormAddress2En {
-	_TranslationsFormAddress2Vi._(this._root);
+class _Translations$form$address2$vi implements Translations$form$address2$en {
+	_Translations$form$address2$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => '${_root.common.address} 2';
 	@override String get hint => 'Căn hộ,suite,đơn vị,v.v';
-	@override late final _TranslationsFormAddress2ErrorsVi errors = _TranslationsFormAddress2ErrorsVi._(_root);
+	@override late final _Translations$form$address2$errors$vi errors = _Translations$form$address2$errors$vi._(_root);
 }
 
 // Path: form.postalCode
-class _TranslationsFormPostalCodeVi implements TranslationsFormPostalCodeEn {
-	_TranslationsFormPostalCodeVi._(this._root);
+class _Translations$form$postalCode$vi implements Translations$form$postalCode$en {
+	_Translations$form$postalCode$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => _root.common.postalCode;
 	@override String get hint => 'Nhập ${_root.common.postalCode}';
-	@override late final _TranslationsFormPostalCodeErrorsVi errors = _TranslationsFormPostalCodeErrorsVi._(_root);
+	@override late final _Translations$form$postalCode$errors$vi errors = _Translations$form$postalCode$errors$vi._(_root);
 }
 
 // Path: form.city
-class _TranslationsFormCityVi implements TranslationsFormCityEn {
-	_TranslationsFormCityVi._(this._root);
+class _Translations$form$city$vi implements Translations$form$city$en {
+	_Translations$form$city$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => _root.common.city;
 	@override String get hint => 'Nhập tên ${_root.common.city}.';
-	@override late final _TranslationsFormCityErrorsVi errors = _TranslationsFormCityErrorsVi._(_root);
+	@override late final _Translations$form$city$errors$vi errors = _Translations$form$city$errors$vi._(_root);
 }
 
 // Path: form.state
-class _TranslationsFormStateVi implements TranslationsFormStateEn {
-	_TranslationsFormStateVi._(this._root);
+class _Translations$form$state$vi implements Translations$form$state$en {
+	_Translations$form$state$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => _root.common.state;
 	@override String get hint => 'Nhập tên ${_root.common.state}.';
-	@override late final _TranslationsFormStateErrorsVi errors = _TranslationsFormStateErrorsVi._(_root);
+	@override late final _Translations$form$state$errors$vi errors = _Translations$form$state$errors$vi._(_root);
 }
 
 // Path: form.country
-class _TranslationsFormCountryVi implements TranslationsFormCountryEn {
-	_TranslationsFormCountryVi._(this._root);
+class _Translations$form$country$vi implements Translations$form$country$en {
+	_Translations$form$country$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => _root.common.country;
 	@override String get hint => 'Chọn ${_root.common.country}.';
-	@override late final _TranslationsFormCountryErrorsVi errors = _TranslationsFormCountryErrorsVi._(_root);
+	@override late final _Translations$form$country$errors$vi errors = _Translations$form$country$errors$vi._(_root);
 }
 
 // Path: form.otp
-class _TranslationsFormOtpVi implements TranslationsFormOtpEn {
-	_TranslationsFormOtpVi._(this._root);
+class _Translations$form$otp$vi implements Translations$form$otp$en {
+	_Translations$form$otp$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsFormOtpErrorsVi errors = _TranslationsFormOtpErrorsVi._(_root);
+	@override late final _Translations$form$otp$errors$vi errors = _Translations$form$otp$errors$vi._(_root);
 }
 
 // Path: form.title
-class _TranslationsFormTitleVi implements TranslationsFormTitleEn {
-	_TranslationsFormTitleVi._(this._root);
+class _Translations$form$title$vi implements Translations$form$title$en {
+	_Translations$form$title$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => 'Tiêu đề';
 	@override String get hint => 'Nhập tiêu đề';
-	@override late final _TranslationsFormTitleErrorsVi errors = _TranslationsFormTitleErrorsVi._(_root);
+	@override late final _Translations$form$title$errors$vi errors = _Translations$form$title$errors$vi._(_root);
 }
 
 // Path: form.date
-class _TranslationsFormDateVi implements TranslationsFormDateEn {
-	_TranslationsFormDateVi._(this._root);
+class _Translations$form$date$vi implements Translations$form$date$en {
+	_Translations$form$date$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
 	// Translations
 	@override String label({required String label}) => '${label}';
 	@override String hint({required String label}) => 'Chọn ${_root.form.date.label(label: label)}';
-	@override late final _TranslationsFormDateErrorsVi errors = _TranslationsFormDateErrorsVi._(_root);
+	@override late final _Translations$form$date$errors$vi errors = _Translations$form$date$errors$vi._(_root);
 }
 
 // Path: form.reason
-class _TranslationsFormReasonVi implements TranslationsFormReasonEn {
-	_TranslationsFormReasonVi._(this._root);
+class _Translations$form$reason$vi implements Translations$form$reason$en {
+	_Translations$form$reason$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => 'Lý do';
 	@override String get hint => 'Nhập lý do';
-	@override late final _TranslationsFormReasonErrorsVi errors = _TranslationsFormReasonErrorsVi._(_root);
+	@override late final _Translations$form$reason$errors$vi errors = _Translations$form$reason$errors$vi._(_root);
 }
 
 // Path: form.withdrawMethod
-class _TranslationsFormWithdrawMethodVi implements TranslationsFormWithdrawMethodEn {
-	_TranslationsFormWithdrawMethodVi._(this._root);
+class _Translations$form$withdrawMethod$vi implements Translations$form$withdrawMethod$en {
+	_Translations$form$withdrawMethod$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => _root.common.withdrawMethod;
 	@override String get hint => 'Chọn ${_root.common.withdrawMethod}';
-	@override late final _TranslationsFormWithdrawMethodErrorsVi errors = _TranslationsFormWithdrawMethodErrorsVi._(_root);
+	@override late final _Translations$form$withdrawMethod$errors$vi errors = _Translations$form$withdrawMethod$errors$vi._(_root);
 }
 
 // Path: form.fileField
-class _TranslationsFormFileFieldVi implements TranslationsFormFileFieldEn {
-	_TranslationsFormFileFieldVi._(this._root);
+class _Translations$form$fileField$vi implements Translations$form$fileField$en {
+	_Translations$form$fileField$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
 	// Translations
 	@override String label({required String label}) => '${label}';
 	@override String hint({required String label}) => 'Tải lên ${label}';
-	@override late final _TranslationsFormFileFieldErrorsVi errors = _TranslationsFormFileFieldErrorsVi._(_root);
+	@override late final _Translations$form$fileField$errors$vi errors = _Translations$form$fileField$errors$vi._(_root);
 }
 
 // Path: form.note
-class _TranslationsFormNoteVi implements TranslationsFormNoteEn {
-	_TranslationsFormNoteVi._(this._root);
+class _Translations$form$note$vi implements Translations$form$note$en {
+	_Translations$form$note$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
 	// Translations
 	@override String label({required String note}) => '${note}';
 	@override String hint({required String note}) => 'Nhập ${_root.form.note.label(note: note)}';
-	@override late final _TranslationsFormNoteErrorsVi errors = _TranslationsFormNoteErrorsVi._(_root);
+	@override late final _Translations$form$note$errors$vi errors = _Translations$form$note$errors$vi._(_root);
 }
 
 // Path: form.gender
-class _TranslationsFormGenderVi implements TranslationsFormGenderEn {
-	_TranslationsFormGenderVi._(this._root);
+class _Translations$form$gender$vi implements Translations$form$gender$en {
+	_Translations$form$gender$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => _root.common.gender;
 	@override String get hint => 'Chọn ${_root.common.gender}';
-	@override late final _TranslationsFormGenderErrorsVi errors = _TranslationsFormGenderErrorsVi._(_root);
+	@override late final _Translations$form$gender$errors$vi errors = _Translations$form$gender$errors$vi._(_root);
 }
 
 // Path: form.anyField
-class _TranslationsFormAnyFieldVi implements TranslationsFormAnyFieldEn {
-	_TranslationsFormAnyFieldVi._(this._root);
+class _Translations$form$anyField$vi implements Translations$form$anyField$en {
+	_Translations$form$anyField$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
 	// Translations
 	@override String label({required String label}) => '${label}';
 	@override String hint({required String label}) => 'Nhập ${_root.form.anyField.label(label: label)}';
-	@override late final _TranslationsFormAnyFieldErrorsVi errors = _TranslationsFormAnyFieldErrorsVi._(_root);
+	@override late final _Translations$form$anyField$errors$vi errors = _Translations$form$anyField$errors$vi._(_root);
 }
 
 // Path: form.anyDropdown
-class _TranslationsFormAnyDropdownVi implements TranslationsFormAnyDropdownEn {
-	_TranslationsFormAnyDropdownVi._(this._root);
+class _Translations$form$anyDropdown$vi implements Translations$form$anyDropdown$en {
+	_Translations$form$anyDropdown$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
 	// Translations
 	@override String label({required String label}) => '${label}';
 	@override String hint({required String label}) => 'Chọn ${_root.form.anyDropdown.label(label: label)}';
-	@override late final _TranslationsFormAnyDropdownErrorsVi errors = _TranslationsFormAnyDropdownErrorsVi._(_root);
+	@override late final _Translations$form$anyDropdown$errors$vi errors = _Translations$form$anyDropdown$errors$vi._(_root);
 }
 
 // Path: pages.language
-class _TranslationsPagesLanguageVi implements TranslationsPagesLanguageEn {
-	_TranslationsPagesLanguageVi._(this._root);
+class _Translations$pages$language$vi implements Translations$pages$language$en {
+	_Translations$pages$language$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
@@ -1203,30 +1205,30 @@ class _TranslationsPagesLanguageVi implements TranslationsPagesLanguageEn {
 }
 
 // Path: pages.onboard
-class _TranslationsPagesOnboardVi implements TranslationsPagesOnboardEn {
-	_TranslationsPagesOnboardVi._(this._root);
+class _Translations$pages$onboard$vi implements Translations$pages$onboard$en {
+	_Translations$pages$onboard$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsPagesOnboardOnboardDataVi onboardData = _TranslationsPagesOnboardOnboardDataVi._(_root);
+	@override late final _Translations$pages$onboard$onboardData$vi onboardData = _Translations$pages$onboard$onboardData$vi._(_root);
 }
 
 // Path: pages.signIn
-class _TranslationsPagesSignInVi implements TranslationsPagesSignInEn {
-	_TranslationsPagesSignInVi._(this._root);
+class _Translations$pages$signIn$vi implements Translations$pages$signIn$en {
+	_Translations$pages$signIn$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
 	// Translations
 	@override String get title => 'Chào mừng trở lại';
 	@override String get subtitle => 'Đăng nhập ngay để bắt đầu hành trình tuyệt vời.';
-	@override late final _TranslationsPagesSignInExtraVi extra = _TranslationsPagesSignInExtraVi._(_root);
+	@override late final _Translations$pages$signIn$extra$vi extra = _Translations$pages$signIn$extra$vi._(_root);
 }
 
 // Path: pages.forgotPassword
-class _TranslationsPagesForgotPasswordVi implements TranslationsPagesForgotPasswordEn {
-	_TranslationsPagesForgotPasswordVi._(this._root);
+class _Translations$pages$forgotPassword$vi implements Translations$pages$forgotPassword$en {
+	_Translations$pages$forgotPassword$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
@@ -1236,56 +1238,56 @@ class _TranslationsPagesForgotPasswordVi implements TranslationsPagesForgotPassw
 }
 
 // Path: pages.otpVerification
-class _TranslationsPagesOtpVerificationVi implements TranslationsPagesOtpVerificationEn {
-	_TranslationsPagesOtpVerificationVi._(this._root);
+class _Translations$pages$otpVerification$vi implements Translations$pages$otpVerification$en {
+	_Translations$pages$otpVerification$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
 	// Translations
 	@override String get title => 'Xác minh';
 	@override String subtitle({required String email}) => 'Mã pin 6 chữ số đã được gửi đến địa chỉ email của bạn. ${email}';
-	@override late final _TranslationsPagesOtpVerificationExtraVi extra = _TranslationsPagesOtpVerificationExtraVi._(_root);
+	@override late final _Translations$pages$otpVerification$extra$vi extra = _Translations$pages$otpVerification$extra$vi._(_root);
 }
 
 // Path: pages.resetPassword
-class _TranslationsPagesResetPasswordVi implements TranslationsPagesResetPasswordEn {
-	_TranslationsPagesResetPasswordVi._(this._root);
+class _Translations$pages$resetPassword$vi implements Translations$pages$resetPassword$en {
+	_Translations$pages$resetPassword$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
 	// Translations
 	@override String get title => 'Đặt lại mật khẩu';
 	@override String get subtitle => 'Đặt lại mật khẩu của bạn để khôi phục và đăng nhập tài khoản';
-	@override late final _TranslationsPagesResetPasswordExtraVi extra = _TranslationsPagesResetPasswordExtraVi._(_root);
+	@override late final _Translations$pages$resetPassword$extra$vi extra = _Translations$pages$resetPassword$extra$vi._(_root);
 }
 
 // Path: pages.signUp
-class _TranslationsPagesSignUpVi implements TranslationsPagesSignUpEn {
-	_TranslationsPagesSignUpVi._(this._root);
+class _Translations$pages$signUp$vi implements Translations$pages$signUp$en {
+	_Translations$pages$signUp$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
 	// Translations
 	@override String get title => 'Tạo tài khoản';
 	@override String get subtitle => 'Đăng ký ngay để bắt đầu hành trình tuyệt vời';
-	@override late final _TranslationsPagesSignUpExtraVi extra = _TranslationsPagesSignUpExtraVi._(_root);
+	@override late final _Translations$pages$signUp$extra$vi extra = _Translations$pages$signUp$extra$vi._(_root);
 }
 
 // Path: pages.welcome
-class _TranslationsPagesWelcomeVi implements TranslationsPagesWelcomeEn {
-	_TranslationsPagesWelcomeVi._(this._root);
+class _Translations$pages$welcome$vi implements Translations$pages$welcome$en {
+	_Translations$pages$welcome$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
 	// Translations
 	@override String get title => 'Bạn là ai?';
 	@override String get subtitle => 'Vui lòng chọn tùy chọn bên dưới.';
-	@override late final _TranslationsPagesWelcomeExtraVi extra = _TranslationsPagesWelcomeExtraVi._(_root);
+	@override late final _Translations$pages$welcome$extra$vi extra = _Translations$pages$welcome$extra$vi._(_root);
 }
 
 // Path: pages.aboutUs
-class _TranslationsPagesAboutUsVi implements TranslationsPagesAboutUsEn {
-	_TranslationsPagesAboutUsVi._(this._root);
+class _Translations$pages$aboutUs$vi implements Translations$pages$aboutUs$en {
+	_Translations$pages$aboutUs$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
@@ -1294,8 +1296,8 @@ class _TranslationsPagesAboutUsVi implements TranslationsPagesAboutUsEn {
 }
 
 // Path: pages.termsAndConditions
-class _TranslationsPagesTermsAndConditionsVi implements TranslationsPagesTermsAndConditionsEn {
-	_TranslationsPagesTermsAndConditionsVi._(this._root);
+class _Translations$pages$termsAndConditions$vi implements Translations$pages$termsAndConditions$en {
+	_Translations$pages$termsAndConditions$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
@@ -1304,8 +1306,8 @@ class _TranslationsPagesTermsAndConditionsVi implements TranslationsPagesTermsAn
 }
 
 // Path: pages.notificationList
-class _TranslationsPagesNotificationListVi implements TranslationsPagesNotificationListEn {
-	_TranslationsPagesNotificationListVi._(this._root);
+class _Translations$pages$notificationList$vi implements Translations$pages$notificationList$en {
+	_Translations$pages$notificationList$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
@@ -1314,31 +1316,31 @@ class _TranslationsPagesNotificationListVi implements TranslationsPagesNotificat
 }
 
 // Path: pages.contactUs
-class _TranslationsPagesContactUsVi implements TranslationsPagesContactUsEn {
-	_TranslationsPagesContactUsVi._(this._root);
+class _Translations$pages$contactUs$vi implements Translations$pages$contactUs$en {
+	_Translations$pages$contactUs$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
 	// Translations
 	@override String get appbarTitle => _root.common.contactUs;
-	@override late final _TranslationsPagesContactUsExtraVi extra = _TranslationsPagesContactUsExtraVi._(_root);
+	@override late final _Translations$pages$contactUs$extra$vi extra = _Translations$pages$contactUs$extra$vi._(_root);
 }
 
 // Path: pages.cancelRenting
-class _TranslationsPagesCancelRentingVi implements TranslationsPagesCancelRentingEn {
-	_TranslationsPagesCancelRentingVi._(this._root);
+class _Translations$pages$cancelRenting$vi implements Translations$pages$cancelRenting$en {
+	_Translations$pages$cancelRenting$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
 	// Translations
 	@override String get appbarTitle => _root.common.cancelRenting;
 	@override String get title => 'Tại sao bạn ${_root.common.cancelRenting}?';
-	@override late final _TranslationsPagesCancelRentingFormVi form = _TranslationsPagesCancelRentingFormVi._(_root);
+	@override late final _Translations$pages$cancelRenting$form$vi form = _Translations$pages$cancelRenting$form$vi._(_root);
 }
 
 // Path: pages.invoiceDetails
-class _TranslationsPagesInvoiceDetailsVi implements TranslationsPagesInvoiceDetailsEn {
-	_TranslationsPagesInvoiceDetailsVi._(this._root);
+class _Translations$pages$invoiceDetails$vi implements Translations$pages$invoiceDetails$en {
+	_Translations$pages$invoiceDetails$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
@@ -1347,63 +1349,63 @@ class _TranslationsPagesInvoiceDetailsVi implements TranslationsPagesInvoiceDeta
 }
 
 // Path: pages.offlinePayment
-class _TranslationsPagesOfflinePaymentVi implements TranslationsPagesOfflinePaymentEn {
-	_TranslationsPagesOfflinePaymentVi._(this._root);
+class _Translations$pages$offlinePayment$vi implements Translations$pages$offlinePayment$en {
+	_Translations$pages$offlinePayment$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
 	// Translations
 	@override String get appbarTitle => 'Thanh toán ngoại tuyến';
-	@override late final _TranslationsPagesOfflinePaymentFormVi form = _TranslationsPagesOfflinePaymentFormVi._(_root);
-	@override late final _TranslationsPagesOfflinePaymentExtraVi extra = _TranslationsPagesOfflinePaymentExtraVi._(_root);
+	@override late final _Translations$pages$offlinePayment$form$vi form = _Translations$pages$offlinePayment$form$vi._(_root);
+	@override late final _Translations$pages$offlinePayment$extra$vi extra = _Translations$pages$offlinePayment$extra$vi._(_root);
 }
 
 // Path: pages.paymentStatus
-class _TranslationsPagesPaymentStatusVi implements TranslationsPagesPaymentStatusEn {
-	_TranslationsPagesPaymentStatusVi._(this._root);
+class _Translations$pages$paymentStatus$vi implements Translations$pages$paymentStatus$en {
+	_Translations$pages$paymentStatus$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsPagesPaymentStatusSuccessVi success = _TranslationsPagesPaymentStatusSuccessVi._(_root);
-	@override late final _TranslationsPagesPaymentStatusFailVi fail = _TranslationsPagesPaymentStatusFailVi._(_root);
+	@override late final _Translations$pages$paymentStatus$success$vi success = _Translations$pages$paymentStatus$success$vi._(_root);
+	@override late final _Translations$pages$paymentStatus$fail$vi fail = _Translations$pages$paymentStatus$fail$vi._(_root);
 }
 
 // Path: pages.propertyDetails
-class _TranslationsPagesPropertyDetailsVi implements TranslationsPagesPropertyDetailsEn {
-	_TranslationsPagesPropertyDetailsVi._(this._root);
+class _Translations$pages$propertyDetails$vi implements Translations$pages$propertyDetails$en {
+	_Translations$pages$propertyDetails$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsPagesPropertyDetailsExtraVi extra = _TranslationsPagesPropertyDetailsExtraVi._(_root);
+	@override late final _Translations$pages$propertyDetails$extra$vi extra = _Translations$pages$propertyDetails$extra$vi._(_root);
 }
 
 // Path: pages.search
-class _TranslationsPagesSearchVi implements TranslationsPagesSearchEn {
-	_TranslationsPagesSearchVi._(this._root);
+class _Translations$pages$search$vi implements Translations$pages$search$en {
+	_Translations$pages$search$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
 	// Translations
 	@override String get appbarTitle => 'Tìm kiếm';
-	@override late final _TranslationsPagesSearchExtraVi extra = _TranslationsPagesSearchExtraVi._(_root);
+	@override late final _Translations$pages$search$extra$vi extra = _Translations$pages$search$extra$vi._(_root);
 }
 
 // Path: pages.subscriptionPlan
-class _TranslationsPagesSubscriptionPlanVi implements TranslationsPagesSubscriptionPlanEn {
-	_TranslationsPagesSubscriptionPlanVi._(this._root);
+class _Translations$pages$subscriptionPlan$vi implements Translations$pages$subscriptionPlan$en {
+	_Translations$pages$subscriptionPlan$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
 	// Translations
 	@override String get appbarTitle => 'Chọn kế hoạch của bạn';
-	@override late final _TranslationsPagesSubscriptionPlanExtraVi extra = _TranslationsPagesSubscriptionPlanExtraVi._(_root);
+	@override late final _Translations$pages$subscriptionPlan$extra$vi extra = _Translations$pages$subscriptionPlan$extra$vi._(_root);
 }
 
 // Path: pages.landlordMaintenanceReport
-class _TranslationsPagesLandlordMaintenanceReportVi implements TranslationsPagesLandlordMaintenanceReportEn {
-	_TranslationsPagesLandlordMaintenanceReportVi._(this._root);
+class _Translations$pages$landlordMaintenanceReport$vi implements Translations$pages$landlordMaintenanceReport$en {
+	_Translations$pages$landlordMaintenanceReport$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
@@ -1419,8 +1421,8 @@ class _TranslationsPagesLandlordMaintenanceReportVi implements TranslationsPages
 }
 
 // Path: enums.propertyStatus
-class _TranslationsEnumsPropertyStatusVi implements TranslationsEnumsPropertyStatusEn {
-	_TranslationsEnumsPropertyStatusVi._(this._root);
+class _Translations$enums$propertyStatus$vi implements Translations$enums$propertyStatus$en {
+	_Translations$enums$propertyStatus$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
@@ -1433,8 +1435,8 @@ class _TranslationsEnumsPropertyStatusVi implements TranslationsEnumsPropertySta
 }
 
 // Path: enums.propertyType
-class _TranslationsEnumsPropertyTypeVi implements TranslationsEnumsPropertyTypeEn {
-	_TranslationsEnumsPropertyTypeVi._(this._root);
+class _Translations$enums$propertyType$vi implements Translations$enums$propertyType$en {
+	_Translations$enums$propertyType$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
@@ -1444,8 +1446,8 @@ class _TranslationsEnumsPropertyTypeVi implements TranslationsEnumsPropertyTypeE
 }
 
 // Path: enums.propertyCategory
-class _TranslationsEnumsPropertyCategoryVi implements TranslationsEnumsPropertyCategoryEn {
-	_TranslationsEnumsPropertyCategoryVi._(this._root);
+class _Translations$enums$propertyCategory$vi implements Translations$enums$propertyCategory$en {
+	_Translations$enums$propertyCategory$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
@@ -1461,8 +1463,8 @@ class _TranslationsEnumsPropertyCategoryVi implements TranslationsEnumsPropertyC
 }
 
 // Path: enums.applicationStatus
-class _TranslationsEnumsApplicationStatusVi implements TranslationsEnumsApplicationStatusEn {
-	_TranslationsEnumsApplicationStatusVi._(this._root);
+class _Translations$enums$applicationStatus$vi implements Translations$enums$applicationStatus$en {
+	_Translations$enums$applicationStatus$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
@@ -1475,8 +1477,8 @@ class _TranslationsEnumsApplicationStatusVi implements TranslationsEnumsApplicat
 }
 
 // Path: enums.myRentStatus
-class _TranslationsEnumsMyRentStatusVi implements TranslationsEnumsMyRentStatusEn {
-	_TranslationsEnumsMyRentStatusVi._(this._root);
+class _Translations$enums$myRentStatus$vi implements Translations$enums$myRentStatus$en {
+	_Translations$enums$myRentStatus$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
@@ -1489,8 +1491,8 @@ class _TranslationsEnumsMyRentStatusVi implements TranslationsEnumsMyRentStatusE
 }
 
 // Path: enums.maintenanceStatus
-class _TranslationsEnumsMaintenanceStatusVi implements TranslationsEnumsMaintenanceStatusEn {
-	_TranslationsEnumsMaintenanceStatusVi._(this._root);
+class _Translations$enums$maintenanceStatus$vi implements Translations$enums$maintenanceStatus$en {
+	_Translations$enums$maintenanceStatus$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
@@ -1502,8 +1504,8 @@ class _TranslationsEnumsMaintenanceStatusVi implements TranslationsEnumsMaintena
 }
 
 // Path: enums.tenantProfileType
-class _TranslationsEnumsTenantProfileTypeVi implements TranslationsEnumsTenantProfileTypeEn {
-	_TranslationsEnumsTenantProfileTypeVi._(this._root);
+class _Translations$enums$tenantProfileType$vi implements Translations$enums$tenantProfileType$en {
+	_Translations$enums$tenantProfileType$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
@@ -1513,8 +1515,8 @@ class _TranslationsEnumsTenantProfileTypeVi implements TranslationsEnumsTenantPr
 }
 
 // Path: enums.tenantType
-class _TranslationsEnumsTenantTypeVi implements TranslationsEnumsTenantTypeEn {
-	_TranslationsEnumsTenantTypeVi._(this._root);
+class _Translations$enums$tenantType$vi implements Translations$enums$tenantType$en {
+	_Translations$enums$tenantType$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
@@ -1525,8 +1527,8 @@ class _TranslationsEnumsTenantTypeVi implements TranslationsEnumsTenantTypeEn {
 }
 
 // Path: enums.paymentStatus
-class _TranslationsEnumsPaymentStatusVi implements TranslationsEnumsPaymentStatusEn {
-	_TranslationsEnumsPaymentStatusVi._(this._root);
+class _Translations$enums$paymentStatus$vi implements Translations$enums$paymentStatus$en {
+	_Translations$enums$paymentStatus$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
@@ -1540,8 +1542,8 @@ class _TranslationsEnumsPaymentStatusVi implements TranslationsEnumsPaymentStatu
 }
 
 // Path: enums.paymentOptions
-class _TranslationsEnumsPaymentOptionsVi implements TranslationsEnumsPaymentOptionsEn {
-	_TranslationsEnumsPaymentOptionsVi._(this._root);
+class _Translations$enums$paymentOptions$vi implements Translations$enums$paymentOptions$en {
+	_Translations$enums$paymentOptions$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
@@ -1551,8 +1553,8 @@ class _TranslationsEnumsPaymentOptionsVi implements TranslationsEnumsPaymentOpti
 }
 
 // Path: enums.paymentType
-class _TranslationsEnumsPaymentTypeVi implements TranslationsEnumsPaymentTypeEn {
-	_TranslationsEnumsPaymentTypeVi._(this._root);
+class _Translations$enums$paymentType$vi implements Translations$enums$paymentType$en {
+	_Translations$enums$paymentType$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
@@ -1563,8 +1565,8 @@ class _TranslationsEnumsPaymentTypeVi implements TranslationsEnumsPaymentTypeEn 
 }
 
 // Path: enums.gender
-class _TranslationsEnumsGenderVi implements TranslationsEnumsGenderEn {
-	_TranslationsEnumsGenderVi._(this._root);
+class _Translations$enums$gender$vi implements Translations$enums$gender$en {
+	_Translations$enums$gender$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
@@ -1575,8 +1577,8 @@ class _TranslationsEnumsGenderVi implements TranslationsEnumsGenderEn {
 }
 
 // Path: enums.ecRelation
-class _TranslationsEnumsEcRelationVi implements TranslationsEnumsEcRelationEn {
-	_TranslationsEnumsEcRelationVi._(this._root);
+class _Translations$enums$ecRelation$vi implements Translations$enums$ecRelation$en {
+	_Translations$enums$ecRelation$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
@@ -1590,8 +1592,8 @@ class _TranslationsEnumsEcRelationVi implements TranslationsEnumsEcRelationEn {
 }
 
 // Path: enums.vehicleType
-class _TranslationsEnumsVehicleTypeVi implements TranslationsEnumsVehicleTypeEn {
-	_TranslationsEnumsVehicleTypeVi._(this._root);
+class _Translations$enums$vehicleType$vi implements Translations$enums$vehicleType$en {
+	_Translations$enums$vehicleType$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
@@ -1602,8 +1604,8 @@ class _TranslationsEnumsVehicleTypeVi implements TranslationsEnumsVehicleTypeEn 
 }
 
 // Path: enums.sortBy
-class _TranslationsEnumsSortByVi implements TranslationsEnumsSortByEn {
-	_TranslationsEnumsSortByVi._(this._root);
+class _Translations$enums$sortBy$vi implements Translations$enums$sortBy$en {
+	_Translations$enums$sortBy$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
@@ -1613,8 +1615,8 @@ class _TranslationsEnumsSortByVi implements TranslationsEnumsSortByEn {
 }
 
 // Path: enums.residentialType
-class _TranslationsEnumsResidentialTypeVi implements TranslationsEnumsResidentialTypeEn {
-	_TranslationsEnumsResidentialTypeVi._(this._root);
+class _Translations$enums$residentialType$vi implements Translations$enums$residentialType$en {
+	_Translations$enums$residentialType$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
@@ -1634,8 +1636,8 @@ class _TranslationsEnumsResidentialTypeVi implements TranslationsEnumsResidentia
 }
 
 // Path: enums.floorRange
-class _TranslationsEnumsFloorRangeVi implements TranslationsEnumsFloorRangeEn {
-	_TranslationsEnumsFloorRangeVi._(this._root);
+class _Translations$enums$floorRange$vi implements Translations$enums$floorRange$en {
+	_Translations$enums$floorRange$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
@@ -1646,8 +1648,8 @@ class _TranslationsEnumsFloorRangeVi implements TranslationsEnumsFloorRangeEn {
 }
 
 // Path: enums.furnishings
-class _TranslationsEnumsFurnishingsVi implements TranslationsEnumsFurnishingsEn {
-	_TranslationsEnumsFurnishingsVi._(this._root);
+class _Translations$enums$furnishings$vi implements Translations$enums$furnishings$en {
+	_Translations$enums$furnishings$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
@@ -1658,8 +1660,8 @@ class _TranslationsEnumsFurnishingsVi implements TranslationsEnumsFurnishingsEn 
 }
 
 // Path: enums.commercialPropertyType
-class _TranslationsEnumsCommercialPropertyTypeVi implements TranslationsEnumsCommercialPropertyTypeEn {
-	_TranslationsEnumsCommercialPropertyTypeVi._(this._root);
+class _Translations$enums$commercialPropertyType$vi implements Translations$enums$commercialPropertyType$en {
+	_Translations$enums$commercialPropertyType$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
@@ -1676,8 +1678,8 @@ class _TranslationsEnumsCommercialPropertyTypeVi implements TranslationsEnumsCom
 }
 
 // Path: enums.landPropertyType
-class _TranslationsEnumsLandPropertyTypeVi implements TranslationsEnumsLandPropertyTypeEn {
-	_TranslationsEnumsLandPropertyTypeVi._(this._root);
+class _Translations$enums$landPropertyType$vi implements Translations$enums$landPropertyType$en {
+	_Translations$enums$landPropertyType$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
@@ -1691,8 +1693,8 @@ class _TranslationsEnumsLandPropertyTypeVi implements TranslationsEnumsLandPrope
 }
 
 // Path: enums.minimumRentalPeriod
-class _TranslationsEnumsMinimumRentalPeriodVi implements TranslationsEnumsMinimumRentalPeriodEn {
-	_TranslationsEnumsMinimumRentalPeriodVi._(this._root);
+class _Translations$enums$minimumRentalPeriod$vi implements Translations$enums$minimumRentalPeriod$en {
+	_Translations$enums$minimumRentalPeriod$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
@@ -1705,8 +1707,8 @@ class _TranslationsEnumsMinimumRentalPeriodVi implements TranslationsEnumsMinimu
 }
 
 // Path: enums.dropdownDateFilter
-class _TranslationsEnumsDropdownDateFilterVi implements TranslationsEnumsDropdownDateFilterEn {
-	_TranslationsEnumsDropdownDateFilterVi._(this._root);
+class _Translations$enums$dropdownDateFilter$vi implements Translations$enums$dropdownDateFilter$en {
+	_Translations$enums$dropdownDateFilter$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
@@ -1719,8 +1721,8 @@ class _TranslationsEnumsDropdownDateFilterVi implements TranslationsEnumsDropdow
 }
 
 // Path: enums.bungalowType
-class _TranslationsEnumsBungalowTypeVi implements TranslationsEnumsBungalowTypeEn {
-	_TranslationsEnumsBungalowTypeVi._(this._root);
+class _Translations$enums$bungalowType$vi implements Translations$enums$bungalowType$en {
+	_Translations$enums$bungalowType$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
@@ -1734,8 +1736,8 @@ class _TranslationsEnumsBungalowTypeVi implements TranslationsEnumsBungalowTypeE
 }
 
 // Path: exceptions.noApplicationFoundHint.subjects
-class _TranslationsExceptionsNoApplicationFoundHintSubjectsVi implements TranslationsExceptionsNoApplicationFoundHintSubjectsEn {
-	_TranslationsExceptionsNoApplicationFoundHintSubjectsVi._(this._root);
+class _Translations$exceptions$noApplicationFoundHint$subjects$vi implements Translations$exceptions$noApplicationFoundHint$subjects$en {
+	_Translations$exceptions$noApplicationFoundHint$subjects$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
@@ -1745,8 +1747,8 @@ class _TranslationsExceptionsNoApplicationFoundHintSubjectsVi implements Transla
 }
 
 // Path: prompt.application.applicationSent
-class _TranslationsPromptApplicationApplicationSentVi implements TranslationsPromptApplicationApplicationSentEn {
-	_TranslationsPromptApplicationApplicationSentVi._(this._root);
+class _Translations$prompt$application$applicationSent$vi implements Translations$prompt$application$applicationSent$en {
+	_Translations$prompt$application$applicationSent$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
@@ -1756,8 +1758,8 @@ class _TranslationsPromptApplicationApplicationSentVi implements TranslationsPro
 }
 
 // Path: prompt.labor.delete
-class _TranslationsPromptLaborDeleteVi implements TranslationsPromptLaborDeleteEn {
-	_TranslationsPromptLaborDeleteVi._(this._root);
+class _Translations$prompt$labor$delete$vi implements Translations$prompt$labor$delete$en {
+	_Translations$prompt$labor$delete$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
@@ -1767,8 +1769,8 @@ class _TranslationsPromptLaborDeleteVi implements TranslationsPromptLaborDeleteE
 }
 
 // Path: prompt.property.delete
-class _TranslationsPromptPropertyDeleteVi implements TranslationsPromptPropertyDeleteEn {
-	_TranslationsPromptPropertyDeleteVi._(this._root);
+class _Translations$prompt$property$delete$vi implements Translations$prompt$property$delete$en {
+	_Translations$prompt$property$delete$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
@@ -1778,8 +1780,8 @@ class _TranslationsPromptPropertyDeleteVi implements TranslationsPromptPropertyD
 }
 
 // Path: prompt.rentInvitation.landlordApprove
-class _TranslationsPromptRentInvitationLandlordApproveVi implements TranslationsPromptRentInvitationLandlordApproveEn {
-	_TranslationsPromptRentInvitationLandlordApproveVi._(this._root);
+class _Translations$prompt$rentInvitation$landlordApprove$vi implements Translations$prompt$rentInvitation$landlordApprove$en {
+	_Translations$prompt$rentInvitation$landlordApprove$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
@@ -1789,8 +1791,8 @@ class _TranslationsPromptRentInvitationLandlordApproveVi implements Translations
 }
 
 // Path: prompt.rentInvitation.tenantAccept
-class _TranslationsPromptRentInvitationTenantAcceptVi implements TranslationsPromptRentInvitationTenantAcceptEn {
-	_TranslationsPromptRentInvitationTenantAcceptVi._(this._root);
+class _Translations$prompt$rentInvitation$tenantAccept$vi implements Translations$prompt$rentInvitation$tenantAccept$en {
+	_Translations$prompt$rentInvitation$tenantAccept$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
@@ -1800,8 +1802,8 @@ class _TranslationsPromptRentInvitationTenantAcceptVi implements TranslationsPro
 }
 
 // Path: form.fullName.errors
-class _TranslationsFormFullNameErrorsVi implements TranslationsFormFullNameErrorsEn {
-	_TranslationsFormFullNameErrorsVi._(this._root);
+class _Translations$form$fullName$errors$vi implements Translations$form$fullName$errors$en {
+	_Translations$form$fullName$errors$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
@@ -1810,8 +1812,8 @@ class _TranslationsFormFullNameErrorsVi implements TranslationsFormFullNameError
 }
 
 // Path: form.email.errors
-class _TranslationsFormEmailErrorsVi implements TranslationsFormEmailErrorsEn {
-	_TranslationsFormEmailErrorsVi._(this._root);
+class _Translations$form$email$errors$vi implements Translations$form$email$errors$en {
+	_Translations$form$email$errors$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
@@ -1821,8 +1823,8 @@ class _TranslationsFormEmailErrorsVi implements TranslationsFormEmailErrorsEn {
 }
 
 // Path: form.password.errors
-class _TranslationsFormPasswordErrorsVi implements TranslationsFormPasswordErrorsEn {
-	_TranslationsFormPasswordErrorsVi._(this._root);
+class _Translations$form$password$errors$vi implements Translations$form$password$errors$en {
+	_Translations$form$password$errors$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
@@ -1832,8 +1834,8 @@ class _TranslationsFormPasswordErrorsVi implements TranslationsFormPasswordError
 }
 
 // Path: form.confirmPassword.errors
-class _TranslationsFormConfirmPasswordErrorsVi implements TranslationsFormConfirmPasswordErrorsEn {
-	_TranslationsFormConfirmPasswordErrorsVi._(this._root);
+class _Translations$form$confirmPassword$errors$vi implements Translations$form$confirmPassword$errors$en {
+	_Translations$form$confirmPassword$errors$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
@@ -1843,8 +1845,8 @@ class _TranslationsFormConfirmPasswordErrorsVi implements TranslationsFormConfir
 }
 
 // Path: form.mobileNumber.errors
-class _TranslationsFormMobileNumberErrorsVi implements TranslationsFormMobileNumberErrorsEn {
-	_TranslationsFormMobileNumberErrorsVi._(this._root);
+class _Translations$form$mobileNumber$errors$vi implements Translations$form$mobileNumber$errors$en {
+	_Translations$form$mobileNumber$errors$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
@@ -1853,8 +1855,8 @@ class _TranslationsFormMobileNumberErrorsVi implements TranslationsFormMobileNum
 }
 
 // Path: form.address1.errors
-class _TranslationsFormAddress1ErrorsVi implements TranslationsFormAddress1ErrorsEn {
-	_TranslationsFormAddress1ErrorsVi._(this._root);
+class _Translations$form$address1$errors$vi implements Translations$form$address1$errors$en {
+	_Translations$form$address1$errors$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
@@ -1863,8 +1865,8 @@ class _TranslationsFormAddress1ErrorsVi implements TranslationsFormAddress1Error
 }
 
 // Path: form.address2.errors
-class _TranslationsFormAddress2ErrorsVi implements TranslationsFormAddress2ErrorsEn {
-	_TranslationsFormAddress2ErrorsVi._(this._root);
+class _Translations$form$address2$errors$vi implements Translations$form$address2$errors$en {
+	_Translations$form$address2$errors$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
@@ -1873,8 +1875,8 @@ class _TranslationsFormAddress2ErrorsVi implements TranslationsFormAddress2Error
 }
 
 // Path: form.postalCode.errors
-class _TranslationsFormPostalCodeErrorsVi implements TranslationsFormPostalCodeErrorsEn {
-	_TranslationsFormPostalCodeErrorsVi._(this._root);
+class _Translations$form$postalCode$errors$vi implements Translations$form$postalCode$errors$en {
+	_Translations$form$postalCode$errors$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
@@ -1883,8 +1885,8 @@ class _TranslationsFormPostalCodeErrorsVi implements TranslationsFormPostalCodeE
 }
 
 // Path: form.city.errors
-class _TranslationsFormCityErrorsVi implements TranslationsFormCityErrorsEn {
-	_TranslationsFormCityErrorsVi._(this._root);
+class _Translations$form$city$errors$vi implements Translations$form$city$errors$en {
+	_Translations$form$city$errors$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
@@ -1893,8 +1895,8 @@ class _TranslationsFormCityErrorsVi implements TranslationsFormCityErrorsEn {
 }
 
 // Path: form.state.errors
-class _TranslationsFormStateErrorsVi implements TranslationsFormStateErrorsEn {
-	_TranslationsFormStateErrorsVi._(this._root);
+class _Translations$form$state$errors$vi implements Translations$form$state$errors$en {
+	_Translations$form$state$errors$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
@@ -1903,8 +1905,8 @@ class _TranslationsFormStateErrorsVi implements TranslationsFormStateErrorsEn {
 }
 
 // Path: form.country.errors
-class _TranslationsFormCountryErrorsVi implements TranslationsFormCountryErrorsEn {
-	_TranslationsFormCountryErrorsVi._(this._root);
+class _Translations$form$country$errors$vi implements Translations$form$country$errors$en {
+	_Translations$form$country$errors$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
@@ -1913,8 +1915,8 @@ class _TranslationsFormCountryErrorsVi implements TranslationsFormCountryErrorsE
 }
 
 // Path: form.otp.errors
-class _TranslationsFormOtpErrorsVi implements TranslationsFormOtpErrorsEn {
-	_TranslationsFormOtpErrorsVi._(this._root);
+class _Translations$form$otp$errors$vi implements Translations$form$otp$errors$en {
+	_Translations$form$otp$errors$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
@@ -1924,8 +1926,8 @@ class _TranslationsFormOtpErrorsVi implements TranslationsFormOtpErrorsEn {
 }
 
 // Path: form.title.errors
-class _TranslationsFormTitleErrorsVi implements TranslationsFormTitleErrorsEn {
-	_TranslationsFormTitleErrorsVi._(this._root);
+class _Translations$form$title$errors$vi implements Translations$form$title$errors$en {
+	_Translations$form$title$errors$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
@@ -1934,8 +1936,8 @@ class _TranslationsFormTitleErrorsVi implements TranslationsFormTitleErrorsEn {
 }
 
 // Path: form.date.errors
-class _TranslationsFormDateErrorsVi implements TranslationsFormDateErrorsEn {
-	_TranslationsFormDateErrorsVi._(this._root);
+class _Translations$form$date$errors$vi implements Translations$form$date$errors$en {
+	_Translations$form$date$errors$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
@@ -1944,8 +1946,8 @@ class _TranslationsFormDateErrorsVi implements TranslationsFormDateErrorsEn {
 }
 
 // Path: form.reason.errors
-class _TranslationsFormReasonErrorsVi implements TranslationsFormReasonErrorsEn {
-	_TranslationsFormReasonErrorsVi._(this._root);
+class _Translations$form$reason$errors$vi implements Translations$form$reason$errors$en {
+	_Translations$form$reason$errors$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
@@ -1954,8 +1956,8 @@ class _TranslationsFormReasonErrorsVi implements TranslationsFormReasonErrorsEn 
 }
 
 // Path: form.withdrawMethod.errors
-class _TranslationsFormWithdrawMethodErrorsVi implements TranslationsFormWithdrawMethodErrorsEn {
-	_TranslationsFormWithdrawMethodErrorsVi._(this._root);
+class _Translations$form$withdrawMethod$errors$vi implements Translations$form$withdrawMethod$errors$en {
+	_Translations$form$withdrawMethod$errors$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
@@ -1964,8 +1966,8 @@ class _TranslationsFormWithdrawMethodErrorsVi implements TranslationsFormWithdra
 }
 
 // Path: form.fileField.errors
-class _TranslationsFormFileFieldErrorsVi implements TranslationsFormFileFieldErrorsEn {
-	_TranslationsFormFileFieldErrorsVi._(this._root);
+class _Translations$form$fileField$errors$vi implements Translations$form$fileField$errors$en {
+	_Translations$form$fileField$errors$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
@@ -1974,8 +1976,8 @@ class _TranslationsFormFileFieldErrorsVi implements TranslationsFormFileFieldErr
 }
 
 // Path: form.note.errors
-class _TranslationsFormNoteErrorsVi implements TranslationsFormNoteErrorsEn {
-	_TranslationsFormNoteErrorsVi._(this._root);
+class _Translations$form$note$errors$vi implements Translations$form$note$errors$en {
+	_Translations$form$note$errors$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
@@ -1984,8 +1986,8 @@ class _TranslationsFormNoteErrorsVi implements TranslationsFormNoteErrorsEn {
 }
 
 // Path: form.gender.errors
-class _TranslationsFormGenderErrorsVi implements TranslationsFormGenderErrorsEn {
-	_TranslationsFormGenderErrorsVi._(this._root);
+class _Translations$form$gender$errors$vi implements Translations$form$gender$errors$en {
+	_Translations$form$gender$errors$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
@@ -1994,8 +1996,8 @@ class _TranslationsFormGenderErrorsVi implements TranslationsFormGenderErrorsEn 
 }
 
 // Path: form.anyField.errors
-class _TranslationsFormAnyFieldErrorsVi implements TranslationsFormAnyFieldErrorsEn {
-	_TranslationsFormAnyFieldErrorsVi._(this._root);
+class _Translations$form$anyField$errors$vi implements Translations$form$anyField$errors$en {
+	_Translations$form$anyField$errors$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
@@ -2005,8 +2007,8 @@ class _TranslationsFormAnyFieldErrorsVi implements TranslationsFormAnyFieldError
 }
 
 // Path: form.anyDropdown.errors
-class _TranslationsFormAnyDropdownErrorsVi implements TranslationsFormAnyDropdownErrorsEn {
-	_TranslationsFormAnyDropdownErrorsVi._(this._root);
+class _Translations$form$anyDropdown$errors$vi implements Translations$form$anyDropdown$errors$en {
+	_Translations$form$anyDropdown$errors$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
@@ -2016,20 +2018,20 @@ class _TranslationsFormAnyDropdownErrorsVi implements TranslationsFormAnyDropdow
 }
 
 // Path: pages.onboard.onboardData
-class _TranslationsPagesOnboardOnboardDataVi implements TranslationsPagesOnboardOnboardDataEn {
-	_TranslationsPagesOnboardOnboardDataVi._(this._root);
+class _Translations$pages$onboard$onboardData$vi implements Translations$pages$onboard$onboardData$en {
+	_Translations$pages$onboard$onboardData$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsPagesOnboardOnboardDataData1Vi data1 = _TranslationsPagesOnboardOnboardDataData1Vi._(_root);
-	@override late final _TranslationsPagesOnboardOnboardDataData2Vi data2 = _TranslationsPagesOnboardOnboardDataData2Vi._(_root);
-	@override late final _TranslationsPagesOnboardOnboardDataData3Vi data3 = _TranslationsPagesOnboardOnboardDataData3Vi._(_root);
+	@override late final _Translations$pages$onboard$onboardData$data1$vi data1 = _Translations$pages$onboard$onboardData$data1$vi._(_root);
+	@override late final _Translations$pages$onboard$onboardData$data2$vi data2 = _Translations$pages$onboard$onboardData$data2$vi._(_root);
+	@override late final _Translations$pages$onboard$onboardData$data3$vi data3 = _Translations$pages$onboard$onboardData$data3$vi._(_root);
 }
 
 // Path: pages.signIn.extra
-class _TranslationsPagesSignInExtraVi implements TranslationsPagesSignInExtraEn {
-	_TranslationsPagesSignInExtraVi._(this._root);
+class _Translations$pages$signIn$extra$vi implements Translations$pages$signIn$extra$en {
+	_Translations$pages$signIn$extra$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
@@ -2043,28 +2045,28 @@ class _TranslationsPagesSignInExtraVi implements TranslationsPagesSignInExtraEn 
 }
 
 // Path: pages.otpVerification.extra
-class _TranslationsPagesOtpVerificationExtraVi implements TranslationsPagesOtpVerificationExtraEn {
-	_TranslationsPagesOtpVerificationExtraVi._(this._root);
+class _Translations$pages$otpVerification$extra$vi implements Translations$pages$otpVerification$extra$en {
+	_Translations$pages$otpVerification$extra$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsPagesOtpVerificationExtraCodeResendVi codeResend = _TranslationsPagesOtpVerificationExtraCodeResendVi._(_root);
+	@override late final _Translations$pages$otpVerification$extra$codeResend$vi codeResend = _Translations$pages$otpVerification$extra$codeResend$vi._(_root);
 }
 
 // Path: pages.resetPassword.extra
-class _TranslationsPagesResetPasswordExtraVi implements TranslationsPagesResetPasswordExtraEn {
-	_TranslationsPagesResetPasswordExtraVi._(this._root);
+class _Translations$pages$resetPassword$extra$vi implements Translations$pages$resetPassword$extra$en {
+	_Translations$pages$resetPassword$extra$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsPagesResetPasswordExtraDialogVi dialog = _TranslationsPagesResetPasswordExtraDialogVi._(_root);
+	@override late final _Translations$pages$resetPassword$extra$dialog$vi dialog = _Translations$pages$resetPassword$extra$dialog$vi._(_root);
 }
 
 // Path: pages.signUp.extra
-class _TranslationsPagesSignUpExtraVi implements TranslationsPagesSignUpExtraEn {
-	_TranslationsPagesSignUpExtraVi._(this._root);
+class _Translations$pages$signUp$extra$vi implements Translations$pages$signUp$extra$en {
+	_Translations$pages$signUp$extra$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
@@ -2076,8 +2078,8 @@ class _TranslationsPagesSignUpExtraVi implements TranslationsPagesSignUpExtraEn 
 }
 
 // Path: pages.welcome.extra
-class _TranslationsPagesWelcomeExtraVi implements TranslationsPagesWelcomeExtraEn {
-	_TranslationsPagesWelcomeExtraVi._(this._root);
+class _Translations$pages$welcome$extra$vi implements Translations$pages$welcome$extra$en {
+	_Translations$pages$welcome$extra$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
@@ -2087,8 +2089,8 @@ class _TranslationsPagesWelcomeExtraVi implements TranslationsPagesWelcomeExtraE
 }
 
 // Path: pages.contactUs.extra
-class _TranslationsPagesContactUsExtraVi implements TranslationsPagesContactUsExtraEn {
-	_TranslationsPagesContactUsExtraVi._(this._root);
+class _Translations$pages$contactUs$extra$vi implements Translations$pages$contactUs$extra$en {
+	_Translations$pages$contactUs$extra$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
@@ -2097,28 +2099,28 @@ class _TranslationsPagesContactUsExtraVi implements TranslationsPagesContactUsEx
 }
 
 // Path: pages.cancelRenting.form
-class _TranslationsPagesCancelRentingFormVi implements TranslationsPagesCancelRentingFormEn {
-	_TranslationsPagesCancelRentingFormVi._(this._root);
+class _Translations$pages$cancelRenting$form$vi implements Translations$pages$cancelRenting$form$en {
+	_Translations$pages$cancelRenting$form$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsPagesCancelRentingFormReasonVi reason = _TranslationsPagesCancelRentingFormReasonVi._(_root);
+	@override late final _Translations$pages$cancelRenting$form$reason$vi reason = _Translations$pages$cancelRenting$form$reason$vi._(_root);
 }
 
 // Path: pages.offlinePayment.form
-class _TranslationsPagesOfflinePaymentFormVi implements TranslationsPagesOfflinePaymentFormEn {
-	_TranslationsPagesOfflinePaymentFormVi._(this._root);
+class _Translations$pages$offlinePayment$form$vi implements Translations$pages$offlinePayment$form$en {
+	_Translations$pages$offlinePayment$form$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsPagesOfflinePaymentFormPaymentNoteVi paymentNote = _TranslationsPagesOfflinePaymentFormPaymentNoteVi._(_root);
+	@override late final _Translations$pages$offlinePayment$form$paymentNote$vi paymentNote = _Translations$pages$offlinePayment$form$paymentNote$vi._(_root);
 }
 
 // Path: pages.offlinePayment.extra
-class _TranslationsPagesOfflinePaymentExtraVi implements TranslationsPagesOfflinePaymentExtraEn {
-	_TranslationsPagesOfflinePaymentExtraVi._(this._root);
+class _Translations$pages$offlinePayment$extra$vi implements Translations$pages$offlinePayment$extra$en {
+	_Translations$pages$offlinePayment$extra$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
@@ -2142,8 +2144,8 @@ class _TranslationsPagesOfflinePaymentExtraVi implements TranslationsPagesOfflin
 }
 
 // Path: pages.paymentStatus.success
-class _TranslationsPagesPaymentStatusSuccessVi implements TranslationsPagesPaymentStatusSuccessEn {
-	_TranslationsPagesPaymentStatusSuccessVi._(this._root);
+class _Translations$pages$paymentStatus$success$vi implements Translations$pages$paymentStatus$success$en {
+	_Translations$pages$paymentStatus$success$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
@@ -2154,8 +2156,8 @@ class _TranslationsPagesPaymentStatusSuccessVi implements TranslationsPagesPayme
 }
 
 // Path: pages.paymentStatus.fail
-class _TranslationsPagesPaymentStatusFailVi implements TranslationsPagesPaymentStatusFailEn {
-	_TranslationsPagesPaymentStatusFailVi._(this._root);
+class _Translations$pages$paymentStatus$fail$vi implements Translations$pages$paymentStatus$fail$en {
+	_Translations$pages$paymentStatus$fail$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
@@ -2166,8 +2168,8 @@ class _TranslationsPagesPaymentStatusFailVi implements TranslationsPagesPaymentS
 }
 
 // Path: pages.propertyDetails.extra
-class _TranslationsPagesPropertyDetailsExtraVi implements TranslationsPagesPropertyDetailsExtraEn {
-	_TranslationsPagesPropertyDetailsExtraVi._(this._root);
+class _Translations$pages$propertyDetails$extra$vi implements Translations$pages$propertyDetails$extra$en {
+	_Translations$pages$propertyDetails$extra$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
@@ -2190,8 +2192,8 @@ class _TranslationsPagesPropertyDetailsExtraVi implements TranslationsPagesPrope
 }
 
 // Path: pages.search.extra
-class _TranslationsPagesSearchExtraVi implements TranslationsPagesSearchExtraEn {
-	_TranslationsPagesSearchExtraVi._(this._root);
+class _Translations$pages$search$extra$vi implements Translations$pages$search$extra$en {
+	_Translations$pages$search$extra$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
@@ -2201,8 +2203,8 @@ class _TranslationsPagesSearchExtraVi implements TranslationsPagesSearchExtraEn 
 }
 
 // Path: pages.subscriptionPlan.extra
-class _TranslationsPagesSubscriptionPlanExtraVi implements TranslationsPagesSubscriptionPlanExtraEn {
-	_TranslationsPagesSubscriptionPlanExtraVi._(this._root);
+class _Translations$pages$subscriptionPlan$extra$vi implements Translations$pages$subscriptionPlan$extra$en {
+	_Translations$pages$subscriptionPlan$extra$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
@@ -2211,8 +2213,8 @@ class _TranslationsPagesSubscriptionPlanExtraVi implements TranslationsPagesSubs
 }
 
 // Path: pages.onboard.onboardData.data1
-class _TranslationsPagesOnboardOnboardDataData1Vi implements TranslationsPagesOnboardOnboardDataData1En {
-	_TranslationsPagesOnboardOnboardDataData1Vi._(this._root);
+class _Translations$pages$onboard$onboardData$data1$vi implements Translations$pages$onboard$onboardData$data1$en {
+	_Translations$pages$onboard$onboardData$data1$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
@@ -2222,8 +2224,8 @@ class _TranslationsPagesOnboardOnboardDataData1Vi implements TranslationsPagesOn
 }
 
 // Path: pages.onboard.onboardData.data2
-class _TranslationsPagesOnboardOnboardDataData2Vi implements TranslationsPagesOnboardOnboardDataData2En {
-	_TranslationsPagesOnboardOnboardDataData2Vi._(this._root);
+class _Translations$pages$onboard$onboardData$data2$vi implements Translations$pages$onboard$onboardData$data2$en {
+	_Translations$pages$onboard$onboardData$data2$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
@@ -2233,8 +2235,8 @@ class _TranslationsPagesOnboardOnboardDataData2Vi implements TranslationsPagesOn
 }
 
 // Path: pages.onboard.onboardData.data3
-class _TranslationsPagesOnboardOnboardDataData3Vi implements TranslationsPagesOnboardOnboardDataData3En {
-	_TranslationsPagesOnboardOnboardDataData3Vi._(this._root);
+class _Translations$pages$onboard$onboardData$data3$vi implements Translations$pages$onboard$onboardData$data3$en {
+	_Translations$pages$onboard$onboardData$data3$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
@@ -2244,8 +2246,8 @@ class _TranslationsPagesOnboardOnboardDataData3Vi implements TranslationsPagesOn
 }
 
 // Path: pages.otpVerification.extra.codeResend
-class _TranslationsPagesOtpVerificationExtraCodeResendVi implements TranslationsPagesOtpVerificationExtraCodeResendEn {
-	_TranslationsPagesOtpVerificationExtraCodeResendVi._(this._root);
+class _Translations$pages$otpVerification$extra$codeResend$vi implements Translations$pages$otpVerification$extra$codeResend$en {
+	_Translations$pages$otpVerification$extra$codeResend$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
@@ -2259,8 +2261,8 @@ class _TranslationsPagesOtpVerificationExtraCodeResendVi implements Translations
 }
 
 // Path: pages.resetPassword.extra.dialog
-class _TranslationsPagesResetPasswordExtraDialogVi implements TranslationsPagesResetPasswordExtraDialogEn {
-	_TranslationsPagesResetPasswordExtraDialogVi._(this._root);
+class _Translations$pages$resetPassword$extra$dialog$vi implements Translations$pages$resetPassword$extra$dialog$en {
+	_Translations$pages$resetPassword$extra$dialog$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
@@ -2270,19 +2272,19 @@ class _TranslationsPagesResetPasswordExtraDialogVi implements TranslationsPagesR
 }
 
 // Path: pages.cancelRenting.form.reason
-class _TranslationsPagesCancelRentingFormReasonVi implements TranslationsPagesCancelRentingFormReasonEn {
-	_TranslationsPagesCancelRentingFormReasonVi._(this._root);
+class _Translations$pages$cancelRenting$form$reason$vi implements Translations$pages$cancelRenting$form$reason$en {
+	_Translations$pages$cancelRenting$form$reason$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
 	// Translations
 	@override String get hint => 'Viết lý do';
-	@override late final _TranslationsPagesCancelRentingFormReasonErrorsVi errors = _TranslationsPagesCancelRentingFormReasonErrorsVi._(_root);
+	@override late final _Translations$pages$cancelRenting$form$reason$errors$vi errors = _Translations$pages$cancelRenting$form$reason$errors$vi._(_root);
 }
 
 // Path: pages.offlinePayment.form.paymentNote
-class _TranslationsPagesOfflinePaymentFormPaymentNoteVi implements TranslationsPagesOfflinePaymentFormPaymentNoteEn {
-	_TranslationsPagesOfflinePaymentFormPaymentNoteVi._(this._root);
+class _Translations$pages$offlinePayment$form$paymentNote$vi implements Translations$pages$offlinePayment$form$paymentNote$en {
+	_Translations$pages$offlinePayment$form$paymentNote$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
@@ -2292,8 +2294,8 @@ class _TranslationsPagesOfflinePaymentFormPaymentNoteVi implements TranslationsP
 }
 
 // Path: pages.cancelRenting.form.reason.errors
-class _TranslationsPagesCancelRentingFormReasonErrorsVi implements TranslationsPagesCancelRentingFormReasonErrorsEn {
-	_TranslationsPagesCancelRentingFormReasonErrorsVi._(this._root);
+class _Translations$pages$cancelRenting$form$reason$errors$vi implements Translations$pages$cancelRenting$form$reason$errors$en {
+	_Translations$pages$cancelRenting$form$reason$errors$vi._(this._root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
@@ -2301,806 +2303,740 @@ class _TranslationsPagesCancelRentingFormReasonErrorsVi implements TranslationsP
 	@override String get required => 'Vui lòng nhập lý do hủy thuê';
 }
 
-/// Flat map(s) containing all translations.
+/// The flat map containing all translations for locale <vi>.
 /// Only for edge cases! For simple maps, use the map function of this library.
+///
+/// The Dart AOT compiler has issues with very large switch statements,
+/// so the map is split into smaller functions (512 entries each).
 extension on TranslationsVi {
 	dynamic _flatMapFunction(String path) {
-		switch (path) {
-			case 'common.profile': return 'Hồ sơ';
-			case 'common.language': return 'Ngôn ngữ';
-			case 'common.subscriptionPlan': return 'Gói đăng ký';
-			case 'common.contactUs': return 'Liên hệ chúng tôi';
-			case 'common.termsAndConditions': return 'Điều khoản & Điều kiện';
-			case 'common.aboutUs': return 'Về chúng tôi';
-			case 'common.logout': return 'Đăng xuất';
-			case 'common.editProfile': return 'Chỉnh sửa hồ sơ';
-			case 'common.fullName': return 'Tên đầy đủ';
-			case 'common.email': return 'Email';
-			case 'common.mobileNumber': return 'Số điện thoại';
-			case 'common.address': return 'Địa chỉ';
-			case 'common.postalCode': return 'Mã bưu chính';
-			case 'common.city': return 'Thành phố';
-			case 'common.country': return 'Quốc gia';
-			case 'common.state': return 'Tiểu bang';
-			case 'common.password': return 'Mật khẩu';
-			case 'common.forgotPassword': return 'Quên mật khẩu';
-			case 'common.tenant': return 'Người thuê';
-			case 'common.landlord': return 'Chủ nhà';
-			case 'common.cancelRenting': return 'Hủy thuê';
-			case 'common.startDate': return 'Ngày bắt đầu';
-			case 'common.endDate': return 'Ngày kết thúc';
-			case 'common.fromDate': return 'Từ ngày';
-			case 'common.toDate': return 'Đến ngày';
-			case 'common.online': return 'Trực tuyến';
-			case 'common.bankList': return 'Danh sách ngân hàng';
-			case 'common.withdrawMethod': return 'Phương thức rút tiền';
-			case 'common.uploadPaymentReceipt': return 'Tải lên biên lai thanh toán';
-			case 'common.offlinePaymentNote': return ({required InlineSpanBuilder note, required InlineSpanBuilder duraion}) => TextSpan(children: [
-				const TextSpan(text: 'Lưu ý: '),
-				note('Thanh toán yêu cầu phê duyệt thủ công bởi quản trị viên trong vòng'),
-				const TextSpan(text: ' '),
-				duraion('24~48 giờ.'),
-			]);
-			case 'common.reviews': return 'Đánh giá';
-			case 'common.description': return 'Mô tả';
-			case 'common.about': return 'Về';
-			case 'common.propertyTypes': return 'Loại bất động sản';
-			case 'common.features': return 'Tính năng';
-			case 'common.floorPlans': return 'Sơ đồ tầng';
-			case 'common.buildingDetails': return 'Chi tiết tòa nhà';
-			case 'common.buildingName': return 'Tên tòa nhà';
-			case 'common.propertyAddress': return 'Địa chỉ bất động sản';
-			case 'common.completionYear': return 'Năm hoàn thành';
-			case 'common.lotNumber': return 'Số lô';
-			case 'common.residentialType': return 'Loại nhà ở';
-			case 'common.furnishings': return 'Nội thất';
-			case 'common.floorRange': return 'Phạm vi tầng';
-			case 'common.bedrooms': return 'Phòng ngủ';
-			case 'common.bathrooms': return 'Phòng tắm';
-			case 'common.propertySize': return 'Kích thước bất động sản';
-			case 'common.rentalPeriod': return 'Thời gian thuê';
-			case 'common.securityDeposit': return 'Tiền đặt cọc';
-			case 'common.utilityBill': return 'Hóa đơn tiện ích';
-			case 'common.facilities': return 'Cơ sở vật chất';
-			case 'common.amenities': return 'Tiện nghi';
-			case 'common.expiringReason': return 'Lý do hết hạn';
-			case 'common.tenantDetails': return 'Chi tiết người thuê';
-			case 'common.typeOfTenant': return 'Loại người thuê';
-			case 'common.tenantName': return 'Tên người thuê';
-			case 'common.nidPassport': return 'CMND/Hộ chiếu';
-			case 'common.nidPassportId': return '${_root.common.nidPassport} mã số';
-			case 'common.tenantId': return 'Mã số người thuê';
-			case 'common.dateOfBirth': return 'Ngày sinh';
-			case 'common.gender': return 'Giới tính';
-			case 'common.nominee': return 'Người được chỉ định';
-			case 'common.name': return 'Tên';
-			case 'common.optional': return 'Tùy chọn';
-			case 'common.nomineeName': return '${_root.common.nominee} ${_root.common.name}';
-			case 'common.nomineeEmail': return '${_root.common.nominee} ${_root.common.email}';
-			case 'common.nomineeMobile.short': return '${_root.common.nominee} Số ĐT.';
-			case 'common.nomineeMobile.full': return '${_root.common.nominee} ${_root.common.mobileNumber}';
-			case 'common.emergencyContact': return 'Liên hệ khẩn cấp';
-			case 'common.relation': return 'Quan hệ';
-			case 'common.relationWith': return '${_root.common.relation} Với';
-			case 'common.relationWithYou': return '${_root.common.relationWith} Bạn';
-			case 'common.company': return 'Công ty';
-			case 'common.companyName': return '${_root.common.company} ${_root.common.name}';
-			case 'common.companySSMNo': return '${_root.common.company} Số đăng ký';
-			case 'common.workplace': return 'Nơi làm việc';
-			case 'common.officePhoneNo': return 'Số điện thoại văn phòng';
-			case 'common.officeMobileNo': return '${_root.common.mobileNumber} văn phòng';
-			case 'common.vehicle': return 'Phương tiện';
-			case 'common.vehiclesInfo.plain': return 'Thông tin phương tiện';
-			case 'common.vehiclesInfo.optional': return 'Thông tin phương tiện (${_root.common.optional})';
-			case 'common.vehiclesType': return '${_root.common.vehicle} Loại';
-			case 'common.vehicleRegistrationNo.normal': return 'Số đăng ký phương tiện';
-			case 'common.vehicleRegistrationNo.short': return 'Số đăng ký';
-			case 'common.vehicleRegistrationNo.alt': return 'Biển số';
-			case 'common.vehicleBrand': return '${_root.common.vehicle} Thương hiệu';
-			case 'common.rentProperty': return 'Thuê bất động sản';
-			case 'common.propertyDetails': return 'Chi tiết bất động sản';
-			case 'common.propertyId': return 'Mã số bất động sản';
-			case 'common.propertyType': return 'Loại bất động sản';
-			case 'common.propertyName': return 'Tên bất động sản';
-			case 'common.paymentDetails': return 'Chi tiết thanh toán';
-			case 'common.monthlyRent': return 'Tiền thuê hàng tháng';
-			case 'common.thisMonthPayment': return 'Thanh toán tháng này';
-			case 'common.totalPaidRent': return 'Tổng tiền thuê đã trả';
-			case 'common.dueRent': return 'Tiền thuê đến hạn';
-			case 'common.rentStartDate': return '${_root.common.rent} ${_root.common.startDate}';
-			case 'common.rentEndDate': return '${_root.common.rent} ${_root.common.endDate}';
-			case 'common.status': return 'Trạng thái';
-			case 'common.rentAgreementPdf': return 'PDF hợp đồng thuê';
-			case 'common.noFile': return 'Không có tệp';
-			case 'common.tenantImageOp': return 'Hình ảnh người thuê ${_root.common.optional}';
-			case 'common.addNewVechicle': return 'Thêm phương tiện mới';
-			case 'common.uploadNidPassport': return 'Tải lên CMND/Hộ chiếu';
-			case 'common.nidPassportUploadNote': return 'Chỉ chấp nhận loại tệp hình ảnh. Giới hạn tệp lên đến 2.5 MB.';
-			case 'common.search': return 'Tìm kiếm';
-			case 'common.sortBy': return 'Sắp xếp theo';
-			case 'common.subscription': return 'Đăng ký';
-			case 'common.downloading': return 'Đang tải xuống...';
-			case 'common.downloadSuccess': return 'Tệp đã tải xuống thành công!';
-			case 'common.addPropertyBannerTitle': return 'Đang tìm cách cho thuê bất động sản của bạn?';
-			case 'common.application': return 'Đơn xin';
-			case 'common.tenantHasPaidDeposit': return 'Người thuê đã trả tiền đặt cọc.';
-			case 'common.askProcessingRentApplication': return 'Bạn có chắc chắn xử lý yêu cầu này để thuê bất động sản?';
-			case 'common.dateAndTime': return 'Ngày & Giờ';
-			case 'common.applicationDetails': return 'Chi tiết đơn xin';
-			case 'common.depositStatus': return 'Trạng thái đặt cọc';
-			case 'common.uploadRentAgreement': return 'Tải lên hợp đồng thuê';
-			case 'common.uploadFilePDF': return 'Tải lên tệp (PDF)';
-			case 'common.askSelectRentAgreement': return 'Vui lòng chọn tệp tài liệu hợp đồng.';
-			case 'common.landlordRentAgreementPDF': return 'PDF hợp đồng thuê của chủ nhà';
-			case 'common.tenantRentAgreementPDF': return 'PDF hợp đồng thuê của người thuê';
-			case 'common.landlordApplicationApproveNote': return ({required InlineSpanBuilder note}) => TextSpan(children: [
-				const TextSpan(text: 'Lưu ý: '),
-				note('Chỉ phê duyệt đơn xin sau khi người thuê thanh toán tiền đặt cọc.'),
-			]);
-			case 'common.reasonOfRejection': return 'Lý do từ chối';
-			case 'common.youveRejectedThisApplication': return 'Bạn đã từ chối đơn xin này';
-			case 'common.landlordDetails': return 'Chi tiết chủ nhà';
-			case 'common.landlordName': return 'Tên chủ nhà';
-			case 'common.downloadRentAgreement': return 'Tải xuống hợp đồng thuê';
-			case 'common.acceptTermsConditions': return ({required InlineSpanBuilder toc}) => TextSpan(children: [
-				const TextSpan(text: 'Chấp nhận '),
-				toc('Điều khoản & Điều kiện'),
-			]);
-			case 'common.tenantAgreementSignNote1': return ({required InlineSpanBuilder note}) => TextSpan(children: [
-				const TextSpan(text: 'Lưu ý: '),
-				note('Vui lòng tải xuống và đọc hợp đồng. Vui lòng gửi hợp đồng đã ký cho chủ nhà qua WhatsApp hoặc email.'),
-			]);
-			case 'common.tenantAgreementSignNote2': return ({required InlineSpanBuilder note}) => TextSpan(children: [
-				const TextSpan(text: 'Lưu ý: '),
-				note('Chủ nhà phê duyệt đơn xin khi người thuê thanh toán tiền đặt cọc, tiện ích và một tháng tiền thuê trả trước.'),
-			]);
-			case 'common.completeRentAgreementPdf': return ({required InlineSpanBuilder complete}) => TextSpan(children: [
-				const TextSpan(text: 'Hợp đồng thuê (PDF) '),
-				complete('Hợp đồng hoàn chỉnh'),
-			]);
-			case 'common.tenantApplicationDepositNote': return ({required InlineSpanBuilder note}) => TextSpan(children: [
-				const TextSpan(text: 'Lưu ý : '),
-				note('Chủ nhà phê duyệt đơn xin khi người thuê thanh toán tiền đặt cọc, tiện ích và một tháng tiền thuê trả trước.'),
-			]);
-			case 'common.whatsapp': return 'Whatsapp';
-			case 'common.applicationList': return 'Danh sách đơn xin';
-			case 'common.viewDetails': return 'Xem chi tiết';
-			case 'common.searchHint': return '${_root.common.search}...';
-			case 'common.home': return 'Trang chủ';
-			case 'common.dashboard': return 'Bảng điều khiển';
-			case 'common.tenants': return 'Người thuê';
-			case 'common.maintenance': return 'Bảo trì';
-			case 'common.maintenanceList': return 'Danh sách bảo trì';
-			case 'common.maintenanceReport': return 'Báo cáo bảo trì';
-			case 'common.labor': return 'Lao động';
-			case 'common.applications': return 'Đơn xin';
-			case 'common.rentInvitation': return 'Lời mời thuê';
-			case 'common.payment': return 'Thanh toán';
-			case 'common.rentPayment': return 'Thanh toán tiền thuê';
-			case 'common.depositUtilityPayment': return 'Đặt cọc & Thanh toán tiện ích';
-			case 'common.refundRequest': return 'Yêu cầu hoàn tiền';
-			case 'common.withdrawRequest': return 'Yêu cầu rút tiền';
-			case 'common.myProperty': return 'Bất động sản của tôi';
-			case 'common.myRent': return 'Tiền thuê của tôi';
-			case 'common.wishlist': return 'Danh sách yêu thích';
-			case 'common.properties': return 'Bất động sản';
-			case 'common.allProperties': return 'Tất cả bất động sản';
-			case 'common.totalPropery': return 'Tổng bất động sản';
-			case 'common.occupied': return 'Đã thuê';
-			case 'common.vacant': return 'Trống';
-			case 'common.accounting': return 'Kế toán';
-			case 'common.totalIncome': return 'Tổng thu nhập';
-			case 'common.totalExpense': return 'Tổng chi phí';
-			case 'common.currentBalance': return 'Số dư hiện tại';
-			case 'common.totalWithdrawal': return 'Tổng (Rút tiền)';
-			case 'common.totalProperties': return 'Tổng bất động sản';
-			case 'common.totalTenant': return 'Tổng người thuê';
-			case 'common.totalRentPaid': return 'Tổng tiền thuê đã trả';
-			case 'common.totalRentDue': return 'Tổng tiền thuê đến hạn';
-			case 'common.totalApplication': return 'Tổng đơn xin';
-			case 'common.pendingApplication': return 'Đơn xin đang chờ';
-			case 'common.processingApplication': return 'Đơn xin đang xử lý';
-			case 'common.approveApplication': return 'Phê duyệt đơn xin';
-			case 'common.rejectApplication': return 'Từ chối đơn xin';
-			case 'common.maintenanceCost': return 'Chi phí bảo trì';
-			case 'common.transactionSummary': return 'Tóm tắt giao dịch';
-			case 'common.maintenanceRequest': return 'Yêu cầu bảo trì';
-			case 'common.notifications': return 'Thông báo';
-			case 'common.myProperties': return 'Bất động sản của tôi';
-			case 'common.recommendationProperties': return 'Bất động sản đề xuất';
-			case 'common.laborList': return 'Danh sách lao động';
-			case 'common.addLabor': return 'Thêm lao động';
-			case 'common.laborDetails': return 'Chi tiết lao động';
-			case 'common.laborSalary': return 'Lương lao động';
-			case 'common.editLabor': return 'Chỉnh sửa lao động';
-			case 'common.addNewLabor': return 'Thêm lao động mới';
-			case 'common.enterAmount': return 'Nhập số tiền';
-			case 'common.maintenanceDetails': return 'Chi tiết bảo trì';
-			case 'common.laborName': return 'Tên lao động';
-			case 'common.comment': return 'Bình luận';
-			case 'common.image': return 'Hình ảnh';
-			case 'common.complete': return 'Hoàn thành';
-			case 'common.details': return 'Chi tiết';
-			case 'common.title': return 'Tiêu đề';
-			case 'common.date': return 'Ngày';
-			case 'common.reason': return 'Lý do';
-			case 'common.edit': return 'Chỉnh sửa';
-			case 'common.property': return 'Bất động sản';
-			case 'common.completeYourProfile': return 'Hoàn thành hồ sơ của bạn';
-			case 'common.profileImage': return 'Hình ảnh hồ sơ';
-			case 'common.imagePickHint': return 'Chỉ JPEG & PNG Hình ảnh với kích thước tối đa 120x120 pixel.';
-			case 'common.invoiceId': return 'Mã hóa đơn';
-			case 'common.depositAmount': return 'Số tiền đặt cọc';
-			case 'common.landlordPhone': return 'Số điện thoại chủ nhà';
-			case 'common.rentalAdvance': return 'Thuê (Trả trước)';
-			case 'common.totalAmount': return 'Tổng số tiền';
-			case 'common.rentAmount': return 'Số tiền thuê';
-			case 'common.adminCharge': return 'Phí quản trị';
-			case 'common.editAccount': return 'Chỉnh sửa tài khoản';
-			case 'common.addNewAccount': return 'Thêm tài khoản mới';
-			case 'common.transactionId': return 'Mã giao dịch';
-			case 'common.transactionType': return 'Loại giao dịch';
-			case 'common.requestDate': return 'Ngày yêu cầu';
-			case 'common.amount': return 'Số tiền';
-			case 'common.fee': return 'Phí';
-			case 'common.paymentStatus': return 'Trạng thái thanh toán';
-			case 'common.generatedTime': return 'Thời gian tạo';
-			case 'common.systemGeneratedReportHint': return ({required InlineSpan appName}) => TextSpan(children: [
-				const TextSpan(text: 'Đây là báo cáo được tạo bởi hệ thống của '),
-				appName,
-			]);
-			case 'common.withdrawHistory': return 'Lịch sử rút tiền';
-			case 'common.history': return 'Lịch sử';
-			case 'common.withdrawAmount': return 'Số tiền rút';
-			case 'common.availableBalance': return 'Số dư khả dụng';
-			case 'common.withdrawCharge': return 'Phí rút tiền';
-			case 'common.paymentMethod': return 'Phương thức thanh toán';
-			case 'common.requestSendSuccess': return 'Yêu cầu đã gửi thành công!';
-			case 'common.paymentReceiptSubmitSuccess': return 'Biên lai thanh toán đã gửi thành công.';
-			case 'common.refundReason': return 'Lý do hoàn tiền';
-			case 'common.note': return 'Lưu ý';
-			case 'common.refundReceiveSuccess': return 'Hoàn tiền đã nhận thành công.';
-			case 'common.downloadPaymentReceipt': return 'Tải xuống biên lai thanh toán';
-			case 'common.invoice': return 'Hóa đơn';
-			case 'common.selectPropertyToSeeInvoice': return 'Chọn bất động sản để xem số hóa đơn...';
-			case 'common.bankAccName': return 'Tên tài khoản ngân hàng';
-			case 'common.bankName': return 'Tên ngân hàng';
-			case 'common.bankAccNum': return 'Số tài khoản ngân hàng';
-			case 'common.thankYou': return 'Cảm ơn bạn!';
-			case 'common.basicInfo': return 'Thông tin cơ bản';
-			case 'common.descriptionPricing': return 'Mô tả & Giá cả';
-			case 'common.contact': return 'Liên hệ';
-			case 'common.photos': return 'Ảnh';
-			case 'common.successfullySubmitted': return 'Đã gửi thành công!';
-			case 'common.editProperty': return 'Chỉnh sửa bất động sản';
-			case 'common.addNewProperty': return 'Thêm bất động sản mới';
-			case 'common.propertyManageRequestSuccess': return 'Quảng cáo của bạn đã được gửi để xem xét.';
-			case 'common.postAnotherProperty': return 'Đăng bất động sản khác';
-			case 'common.browseYourProperty': return 'Duyệt bất động sản của bạn';
-			case 'common.stepIndicator': return ({required InlineSpan step, required InlineSpan totalSteps}) => TextSpan(children: [
-				const TextSpan(text: 'Bước '),
-				step,
-				const TextSpan(text: ' của '),
-				totalSteps,
-			]);
-			case 'common.whatWouldYouLikeToPost': return 'Bạn muốn đăng gì?';
-			case 'common.category': return 'Danh mục';
-			case 'common.invalidCategory': return 'Danh mục không hợp lệ';
-			case 'common.unitNumber': return 'Số đơn vị';
-			case 'common.sqft': return 'mét vuông';
-			case 'common.propertySizeMustBeGreaterThan0': return 'Kích thước bất động sản phải lớn hơn 0';
-			case 'common.whatAreTheFacility': return 'Những cơ sở vật chất là gì?';
-			case 'common.whatAreTheAmenity': return 'Những tiện nghi là gì?';
-			case 'common.parkingLot': return 'Bãi đậu xe';
-			case 'common.houseType': return 'Loại nhà';
-			case 'common.value': return 'Giá trị';
-			case 'common.unitLotSize': return 'Đơn vị / Kích thước lô';
-			case 'common.landSize': return 'Kích thước đất';
-			case 'common.acres': return 'mẫu Anh';
-			case 'common.roomSize': return 'Kích thước phòng';
-			case 'common.askTenantPreference': return 'Sở thích người thuê của bạn là gì?';
-			case 'common.couple': return 'Cặp đôi';
-			case 'common.describeTheProperty': return ({required String propertyType}) => 'Mô tả ${propertyType}';
-			case 'common.adTitle': return 'Tiêu đề quảng cáo';
-			case 'common.minimumRentalPeriod': return 'Thời gian thuê tối thiểu';
-			case 'common.whatsappNumber': return '${_root.common.whatsapp} Số';
-			case 'common.hideOrDisplayEmail': return 'Ẩn hoặc hiển thị địa chỉ email';
-			case 'common.thankYouForPostingProperty': return ({required String appName}) => 'Cảm ơn bạn đã đăng trên ${appName}!';
-			case 'common.propertyList': return 'Danh sách bất động sản';
-			case 'common.newInviteRent': return 'Lời mời thuê mới';
-			case 'common.rentAgreement': return 'Hợp đồng thuê';
-			case 'common.rentDetails': return 'Chi tiết thuê';
-			case 'common.landlordRentInvitationPendingNote': return ({required InlineSpanBuilder note}) => TextSpan(children: [
-				const TextSpan(text: 'Lưu ý: '),
-				note('Vui lòng đợi người thuê chấp nhận lời mời.'),
-			]);
-			case 'common.rent': return 'Thuê';
-			case 'common.editTenant': return 'Chỉnh sửa người thuê';
-			case 'common.addNewTenant': return 'Thêm người thuê mới';
-			case 'common.shareInstallLink': return 'Chia sẻ liên kết cài đặt';
-			case 'common.tenantList': return 'Danh sách người thuê';
-			case 'common.editMaintenanceRequest': return 'Chỉnh sửa yêu cầu bảo trì';
-			case 'common.addNewMaintenance': return 'Thêm bảo trì mới';
-			case 'common.landlordId': return 'Mã chủ nhà';
-			case 'common.tenantAgrementUnderReviewNote': return ({required InlineSpanBuilder note}) => TextSpan(children: [
-				const TextSpan(text: 'Lưu ý '),
-				note('Hợp đồng của bạn đang được xem xét. Vui lòng đợi chủ nhà phê duyệt thuê của bạn.'),
-			]);
-			case 'common.editReview': return 'Chỉnh sửa đánh giá';
-			case 'common.writeAReview': return 'Viết đánh giá';
-			case 'common.selectRating': return 'Chọn xếp hạng';
-			case 'common.enterYourOpinion': return 'Nhập ý kiến của bạn';
-			case 'common.askToEnterReviewMsg': return 'Vui lòng nhập tin nhắn đánh giá';
-			case 'common.pressBackAgainToExit': return 'Nhấn quay lại lần nữa để thoát.';
-			case 'common.selectPaymentMethod': return 'Chọn phương thức thanh toán';
-			case 'common.filter': return 'Lọc';
-			case 'common.perMonth': return '/1 Tháng';
-			case 'common.searchHintWithAppName': return ({required String appName}) => 'Tìm kiếm bất cứ thứ gì trong ${appName}...';
-			case 'common.propertyInfo': return 'Thông tin bất động sản';
-			case 'common.units': return 'Đơn vị';
-			case 'common.depositPeriod': return 'Thời gian đặt cọc';
-			case 'common.facilitiesList': return 'Danh sách cơ sở vật chất';
-			case 'common.facility': return 'Cơ sở vật chất';
-			case 'common.amenity': return 'Tiện nghi';
-			case 'common.amenitiesList': return 'Danh sách tiện nghi';
-			case 'common.addNewFacility': return 'Thêm cơ sở vật chất mới';
-			case 'common.editFacility': return 'Chỉnh sửa cơ sở vật chất';
-			case 'common.facilityName': return 'Tên cơ sở vật chất';
-			case 'common.amenityName': return 'Tên tiện nghi';
-			case 'common.addNewAmenity': return 'Thêm tiện nghi mới';
-			case 'common.editAmenity': return 'Chỉnh sửa tiện nghi';
-			case 'common.family': return 'Gia đình';
-			case 'common.lateFee': return 'Phí trễ';
-			case 'common.lateFeeAfterDays': return '${_root.common.lateFee} Sau (Ngày)';
-			case 'common.propertyPricing': return ({required String propertyType}) => '${propertyType} Giá';
-			case 'common.thankYouSoMuchYouHaveJustPublishedYourProperty': return 'Cảm ơn bạn rất nhiều, bạn vừa đăng tải tài sản của mình';
-			case 'common.titleAndDescription': return 'Tiêu đề & Mô tả';
-			case 'common.rentPricing': return 'Giá thuê';
-			case 'common.step': return 'Bước';
-			case 'common.of': return 'CỦA';
-			case 'common.pricing': return 'Giá cả';
-			case 'common.sameRentForAllUnit': return 'Cùng giá thuê cho tất cả các đơn vị';
-			case 'common.unit': return 'đơn vị';
-			case 'common.pleaseSelectAnUnitFirst': return 'Vui lòng chọn một đơn vị trước.';
-			case 'common.saleAmount': return 'Số tiền bán';
-			case 'common.selectCategory': return 'Chọn một danh mục';
-			case 'common.pleaseSelectACategory': return 'Vui lòng chọn một danh mục';
-			case 'common.pleaseEnterAdTitle': return 'Vui lòng nhập tiêu đề quảng cáo';
-			case 'common.addCoverPhoto': return 'Thêm ảnh bìa';
-			case 'common.findAProperty': return 'Tìm một tài sản';
-			case 'common.categories': return 'Danh mục';
-			case 'common.recmmendedProperties': return 'Tài sản đề xuất';
-			case 'common.recentSearch': return 'Tìm kiếm gần đây';
-			case 'common.pleaseEnterYourAccountNumber': return 'Vui lòng nhập số tài khoản của bạn.';
-			case 'common.pleaseSelectALanguageToContinue': return 'Vui lòng chọn một ngôn ngữ để tiếp tục.';
-			case 'common.subscribe': return 'Đăng ký';
-			case 'common.noFacilitiesFound': return 'Không tìm thấy tiện ích nào!';
-			case 'common.invalidLaborDetailsPleaseTryAgain': return 'Thông tin lao động không hợp lệ, vui lòng thử lại';
-			case 'common.maintenanceWork': return 'Công việc bảo trì';
-			case 'common.selectLabor': return 'Chọn nhân công';
-			case 'common.enterMaintenanceCost': return 'Nhập chi phí bảo trì';
-			case 'common.pleaseEnterMaintenanceCost': return 'Vui lòng nhập chi phí bảo trì';
-			case 'common.writeComment': return 'Viết bình luận';
-			case 'common.maintenancePending': return 'Bảo trì đang chờ xử lý';
-			case 'common.yourEarnings': return 'Thu nhập của bạn';
-			case 'common.totalPaid': return 'Tổng đã thanh toán';
-			case 'common.linkANewBankAccount': return 'Liên kết tài khoản ngân hàng mới';
-			case 'common.payoutRequest': return 'Yêu cầu thanh toán';
-			case 'exceptions.somethingWentWrong': return 'Đã xảy ra lỗi, vui lòng thử lại';
-			case 'exceptions.noNidPassport': return 'Không có hình ảnh CMND/Hộ chiếu.';
-			case 'exceptions.noRentPropertyFound': return 'Không tìm thấy bất động sản thuê cho người thuê này.';
-			case 'exceptions.noPropertyFoundWithKeyWord': return 'Không tìm thấy bất động sản!\nVui lòng thử với từ khóa khác';
-			case 'exceptions.noSubscriptionFoundRefreshPage': return 'Không tìm thấy gói đăng ký!\nVui lòng làm mới trang và thử lại.';
-			case 'exceptions.invalidApiDataRefreshPage': return ({required String dataType}) => 'Dữ liệu ${dataType} không hợp lệ! Vui lòng làm mới trang và thử lại.';
-			case 'exceptions.invalidDownloadUrl': return 'Url tải xuống không hợp lệ!';
-			case 'exceptions.failedToSaveFile': return ({required String error}) => 'Không lưu được tệp! ${error}';
-			case 'exceptions.errorOpeningFile': return ({required String error}) => 'Lỗi mở tệp! ${error}';
-			case 'exceptions.noVehicleInfoProvided': return 'Không cung cấp thông tin phương tiện.';
-			case 'exceptions.yourApplicationRejected': return 'Đơn xin của bạn đã bị từ chối';
-			case 'exceptions.noApplicationFoundHint.template': return ({required String subject}) => 'Không tìm thấy đơn xin!\n${subject} sẽ được hiển thị ở đây khi có sẵn.';
-			case 'exceptions.noApplicationFoundHint.subjects.tenant': return 'Đơn xin của bạn';
-			case 'exceptions.noApplicationFoundHint.subjects.landlord': return 'Đơn xin của người thuê';
-			case 'exceptions.noPropertyFoundHint.landlordHome': return 'Không tìm thấy bất động sản!\nVui lòng thử thêm bất động sản để xem ở đây.';
-			case 'exceptions.noPropertyFoundHint.tenantRecommended': return 'Không tìm thấy bất động sản đề xuất\nVui lòng thử lại sau.';
-			case 'exceptions.noPropertyFoundHint.tenantAllProperty': return 'Bất động sản không khả dụng\nVui lòng thử lại sau.';
-			case 'exceptions.noImageProvided': return 'Không cung cấp hình ảnh';
-			case 'exceptions.noStatusMaintenantFound.landlord': return ({required Object status}) => 'Không tìm thấy bảo trì ${status}';
-			case 'exceptions.noStatusMaintenantFound.tenant': return 'Không tìm thấy bảo trì! Bạn có thể tạo yêu cầu bảo trì để xem ở đây.';
-			case 'exceptions.noDepositFound': return 'Không tìm thấy tiền đặt cọc!\nBạn có thể xem tiền đặt cọc khi có sẵn';
-			case 'exceptions.noRentPaymentFound': return 'Không tìm thấy thanh toán tiền thuê!\nBạn có thể xem thanh toán tiền thuê khi có sẵn';
-			case 'exceptions.transactionSummaryApiException': return 'Không lấy được tóm tắt giao dịch.';
-			case 'exceptions.noWithdrawRequestFound': return 'Không tìm thấy yêu cầu!\nVui lòng thử tạo yêu cầu rút tiền để xem ở đây.';
-			case 'exceptions.withdrawRequestNotApproved': return 'Yêu cầu rút tiền này chưa được phê duyệt!.';
-			case 'exceptions.nonZeroError': return 'Vui lòng nhập số tiền hợp lệ lớn hơn 0.';
-			case 'exceptions.minAmountError': return ({required String minValue}) => 'Số tiền phải ít nhất ${minValue}.';
-			case 'exceptions.maxAmountError': return ({required String maxValue}) => 'Số tiền không được vượt quá ${maxValue}.';
-			case 'exceptions.selectPaymentMethodHint': return 'Vui lòng chọn phương thức thanh toán trước.';
-			case 'exceptions.noStatusRefundReqFound.landlord': return ({required Object status}) => 'Không tìm thấy yêu cầu hoàn tiền ${status}!\nBạn có thể xem yêu cầu hoàn tiền ở đây khi có sẵn.';
-			case 'exceptions.noStatusRefundReqFound.tenant': return 'Không tìm thấy yêu cầu hoàn tiền!\nBạn có thể tạo yêu cầu hoàn tiền để xem ở đây.';
-			case 'exceptions.refundRequestHint.inTenantList': return 'Người thuê sẽ phê duyệt hoàn tiền khi họ nhận lại tiền';
-			case 'exceptions.refundRequestHint.tenantReqSuccess': return 'Chúng tôi sẽ xem xét yêu cầu hoàn tiền & phê duyệt trong vòng 24 giờ.';
-			case 'exceptions.oneToTenRequiredField': return ({required String value}) => 'Vui lòng chọn số ${value}';
-			case 'exceptions.invalidDateRange': return 'Phạm vi ngày không hợp lệ.';
-			case 'exceptions.valueMustBeGreaterThanZero': return ({required String value}) => '${value} phải lớn hơn 0.';
-			case 'exceptions.editProperty.rentalChange': return 'Bất động sản cho thuê đang thay đổi. Nó phải chỉ hợp lệ (có hiệu lực) cho thanh toán tiền thuê tháng tiếp theo.';
-			case 'exceptions.editProperty.deleteOnRent': return 'Bất động sản của bạn đã được thuê bởi người thuê. Không thể xóa cho đến khi xóa người thuê trước';
-			case 'exceptions.editProperty.alreayRented': return 'Bất động sản này đã được thuê. Vui lòng thử lại sau.\nHoặc liên hệ chủ nhà để biết thêm thông tin.';
-			case 'exceptions.rentInvitation.landlordNoRentInvitation': return 'Không tìm thấy lời mời thuê!\nVui lòng thử tạo lời mời thuê để xem ở đây.';
-			case 'exceptions.rentInvitation.tenantNoRentInvitation': return 'Không tìm thấy lời mời thuê!\nBạn có thể xem lời mời thuê ở đây khi có sẵn.';
-			case 'exceptions.notenantFoundList': return 'Không có người thuê!\nVui lòng thử thêm người thuê để xem ở đây.';
-			case 'exceptions.noFeaturesProvided': return 'Không cung cấp tính năng.';
-			case 'exceptions.noNotificationFound': return 'Không có thông báo khả dụng.\nBạn có thể xem thông báo của mình ở đây khi có sẵn.';
-			case 'exceptions.noFacilitiesFound': return 'Không tìm thấy cơ sở vật chất.';
-			case 'exceptions.noAmenitiesFound': return 'Không tìm thấy tiện nghi nào!';
-			case 'exceptions.noLaborFound': return 'Không tìm thấy lao động\nVui lòng thử lại sau.';
-			case 'exceptions.areYouSureYouWantToRemoveThisUnit': return 'Bạn có chắc chắn muốn xóa đơn vị này không?';
-			case 'prompt.logout.title': return _root.common.logout;
-			case 'prompt.logout.message': return 'Bạn có chắc chắn đăng xuất?';
-			case 'prompt.application.rejectTitle': return 'Tại sao bạn từ chối đơn xin này?';
-			case 'prompt.application.applicationSent.successfully': return 'Đơn xin đã gửi thành công!';
-			case 'prompt.application.applicationSent.sucessDescription': return 'Bạn có thể xem đơn xin này trong danh sách đơn xin của mình';
-			case 'prompt.labor.delete.title': return 'Xóa lao động?';
-			case 'prompt.labor.delete.description': return 'Bạn có chắc chắn xóa lao động này?';
-			case 'prompt.maintenanceRequest.rejectTitle': return 'Tại sao yêu cầu này bị từ chối?';
-			case 'prompt.maintenanceRequest.processTitle': return 'Bạn có chắc chắn xử lý yêu cầu bảo trì này?';
-			case 'prompt.maintenanceRequest.completeTitle': return 'Công việc đã hoàn thành?';
-			case 'prompt.withdrawMethod.deleteTitle': return 'Xóa phương thức rút tiền?';
-			case 'prompt.withdrawMethod.deleteDescription': return 'Bạn có chắc chắn xóa phương thức rút tiền này?';
-			case 'prompt.unsavedChanges.title': return 'Bạn có chắc chắn quay lại?';
-			case 'prompt.unsavedChanges.message': return 'Các trường đã thay đổi sẽ không được lưu!';
-			case 'prompt.property.delete.title': return 'Xóa bất động sản?';
-			case 'prompt.property.delete.message': return 'Bạn có chắc chắn xóa bất động sản này?';
-			case 'prompt.rentInvitation.landlordApprove.title': return 'Bạn có chắc chắn phê duyệt thuê này?';
-			case 'prompt.rentInvitation.landlordApprove.description': return 'Hãy chắc chắn bạn đã xem xét hợp đồng được ký bởi người thuê.';
-			case 'prompt.rentInvitation.tenantAccept.title': return 'Bạn có chắc chắn chấp nhận lời mời này?';
-			case 'prompt.rentInvitation.tenantAccept.description': return 'Hãy chắc chắn bạn đã tải xuống tệp pdf hợp đồng!';
-			case 'prompt.sessionExpired.title': return 'Phiên đã hết hạn';
-			case 'prompt.sessionExpired.message': return 'Phiên của bạn đã hết hạn. Vui lòng đăng nhập lại';
-			case 'prompt.sessionExpired.action': return 'Đăng nhập';
-			case 'prompt.noInternet.title': return 'Không có kết nối internet';
-			case 'prompt.noInternet.message': return 'Vui lòng kiểm tra kết nối Wi-Fi hoặc mạng di động của bạn và thử lại';
-			case 'prompt.noInternet.action': return 'Thử lại';
-			case 'prompt.permissionHandler.title': return 'Cần quyền!';
-			case 'prompt.permissionHandler.message': return 'Bạn cần cấp quyền trong cài đặt ứng dụng. Bạn có muốn mở cài đặt ngay bây giờ?';
-			case 'prompt.imagePicker.title': return 'Chọn tùy chọn';
-			case 'prompt.imagePicker.gallery': return 'Thư viện';
-			case 'prompt.imagePicker.camera': return 'Máy ảnh';
-			case 'prompt.verificationDialog.title': return 'Xác minh email của bạn';
-			case 'prompt.verificationDialog.message': return 'Chúng tôi đã gửi mã xác minh email';
-			case 'prompt.verificationDialog.messageWithEmail': return ({required String? email}) => '${_root.prompt.verificationDialog.message} đến ${email}';
-			case 'prompt.notification.clearTitle': return 'Xóa thông báo?';
-			case 'prompt.notification.clearMessage': return 'Bạn có chắc chắn xóa tất cả thông báo?';
-			case 'prompt.genericDeletePrompt.title': return ({required String item}) => 'Bạn có muốn xóa ${item}';
-			case 'prompt.subscriptionModal.title': return 'Gói đăng ký đã hết hạn!';
-			case 'prompt.subscriptionModal.message': return 'Vui lòng đăng ký để tiếp tục.';
-			case 'form.fullName.label': return _root.common.fullName;
-			case 'form.fullName.hint': return 'Nhập ${_root.common.fullName}';
-			case 'form.fullName.errors.required': return 'Vui lòng nhập ${_root.common.fullName}';
-			case 'form.email.label': return _root.common.email;
-			case 'form.email.hint': return 'Nhập ${_root.common.email}';
-			case 'form.email.errors.required': return 'Vui lòng nhập địa chỉ ${_root.common.email}';
-			case 'form.email.errors.invalid': return '⦸ Email không hợp lệ, vui lòng thử lại';
-			case 'form.password.label': return _root.common.password;
-			case 'form.password.hint': return '* * * * * * * *';
-			case 'form.password.errors.required': return 'Vui lòng nhập ${_root.common.password}';
-			case 'form.password.errors.minLength': return ({required Object count}) => 'Mật khẩu phải ít nhất ${count} ký tự!';
-			case 'form.confirmPassword.label': return 'Xác nhận ${_root.common.password}';
-			case 'form.confirmPassword.hint': return '* * * * * * * *';
-			case 'form.confirmPassword.errors.required': return 'Vui lòng nhập ${_root.common.password}';
-			case 'form.confirmPassword.errors.notMatched': return 'Xác nhận mật khẩu không khớp!';
-			case 'form.mobileNumber.label': return _root.common.mobileNumber;
-			case 'form.mobileNumber.hint': return '(+60) 555-0123';
-			case 'form.mobileNumber.errors.required': return 'Vui lòng nhập ${_root.common.mobileNumber}';
-			case 'form.address1.label': return '${_root.common.address} 1';
-			case 'form.address1.hint': return 'Số nhà và tên đường';
-			case 'form.address1.errors.required': return 'Vui lòng nhập ${_root.form.address1.label}';
-			case 'form.address2.label': return '${_root.common.address} 2';
-			case 'form.address2.hint': return 'Căn hộ,suite,đơn vị,v.v';
-			case 'form.address2.errors.required': return 'Vui lòng nhập ${_root.form.address2.label}';
-			case 'form.postalCode.label': return _root.common.postalCode;
-			case 'form.postalCode.hint': return 'Nhập ${_root.common.postalCode}';
-			case 'form.postalCode.errors.required': return 'Vui lòng nhập ${_root.common.postalCode}';
-			case 'form.city.label': return _root.common.city;
-			case 'form.city.hint': return 'Nhập tên ${_root.common.city}.';
-			case 'form.city.errors.required': return 'Vui lòng nhập tên ${_root.common.city}.';
-			case 'form.state.label': return _root.common.state;
-			case 'form.state.hint': return 'Nhập tên ${_root.common.state}.';
-			case 'form.state.errors.required': return 'Vui lòng nhập tên ${_root.common.state}.';
-			case 'form.country.label': return _root.common.country;
-			case 'form.country.hint': return 'Chọn ${_root.common.country}.';
-			case 'form.country.errors.required': return 'Vui lòng chọn ${_root.common.country}';
-			case 'form.otp.errors.required': return 'Vui lòng nhập otp.';
-			case 'form.otp.errors.invalid': return 'Vui lòng nhập otp chính xác.';
-			case 'form.title.label': return 'Tiêu đề';
-			case 'form.title.hint': return 'Nhập tiêu đề';
-			case 'form.title.errors.required': return 'Vui lòng nhập tiêu đề';
-			case 'form.date.label': return ({required String label}) => '${label}';
-			case 'form.date.hint': return ({required String label}) => 'Chọn ${_root.form.date.label(label: label)}';
-			case 'form.date.errors.required': return ({required String label}) => 'Vui lòng chọn ${_root.form.date.label(label: label)}';
-			case 'form.reason.label': return 'Lý do';
-			case 'form.reason.hint': return 'Nhập lý do';
-			case 'form.reason.errors.required': return 'Vui lòng nhập lý do';
-			case 'form.withdrawMethod.label': return _root.common.withdrawMethod;
-			case 'form.withdrawMethod.hint': return 'Chọn ${_root.common.withdrawMethod}';
-			case 'form.withdrawMethod.errors.required': return 'Vui lòng chọn ${_root.common.withdrawMethod}';
-			case 'form.fileField.label': return ({required String label}) => '${label}';
-			case 'form.fileField.hint': return ({required String label}) => 'Tải lên ${label}';
-			case 'form.fileField.errors.required': return ({required String label}) => 'Vui lòng chọn ${label}';
-			case 'form.note.label': return ({required String note}) => '${note}';
-			case 'form.note.hint': return ({required String note}) => 'Nhập ${_root.form.note.label(note: note)}';
-			case 'form.note.errors.required': return ({required String note}) => 'Vui lòng nhập ${_root.form.note.label(note: note)}';
-			case 'form.gender.label': return _root.common.gender;
-			case 'form.gender.hint': return 'Chọn ${_root.common.gender}';
-			case 'form.gender.errors.required': return 'Vui lòng chọn ${_root.common.gender}';
-			case 'form.anyField.label': return ({required String label}) => '${label}';
-			case 'form.anyField.hint': return ({required String label}) => 'Nhập ${_root.form.anyField.label(label: label)}';
-			case 'form.anyField.errors.required': return ({required String label}) => 'Vui lòng nhập ${_root.form.anyField.label(label: label)}';
-			case 'form.anyField.errors.invalid': return ({required String label}) => 'Vui lòng nhập ${_root.form.anyField.label(label: label)} hợp lệ';
-			case 'form.anyDropdown.label': return ({required String label}) => '${label}';
-			case 'form.anyDropdown.hint': return ({required String label}) => 'Chọn ${_root.form.anyDropdown.label(label: label)}';
-			case 'form.anyDropdown.errors.required': return ({required String label}) => 'Vui lòng chọn ${_root.form.anyDropdown.label(label: label)}';
-			case 'form.anyDropdown.errors.invalid': return ({required String label}) => 'Vui lòng chọn ${_root.form.anyDropdown.label(label: label)} hợp lệ';
-			case 'action.next': return 'Tiếp theo';
-			case 'action.getStarted': return 'Bắt đầu';
-			case 'action.skip': return 'Bỏ qua';
-			case 'action.select': return 'Chọn';
-			case 'action.save': return 'Lưu';
-			case 'action.signIn': return 'Đăng nhập';
-			case 'action.signUp': return 'Đăng ký';
-			case 'action.kContinue': return 'Tiếp tục';
-			case 'action.clearAll': return 'Xóa tất cả';
-			case 'action.cancelRenting': return _root.common.cancelRenting;
-			case 'action.send': return 'Gửi';
-			case 'action.pay': return 'Thanh toán';
-			case 'action.remove': return 'Xóa';
-			case 'action.goBack': return 'Quay lại';
-			case 'action.buyNow': return 'Mua ngay';
-			case 'action.no': return 'Không';
-			case 'action.open': return 'Mở';
-			case 'action.addProperty': return 'Thêm bất động sản';
-			case 'action.process': return 'Xử lý';
-			case 'action.approve': return 'Phê duyệt';
-			case 'action.reject': return 'Từ chối';
-			case 'action.viewRent': return 'Xem thuê';
-			case 'action.openNavigationMenu': return 'Mở menu điều hướng';
-			case 'action.seeAll': return 'Xem tất cả';
-			case 'action.update': return 'Cập nhật';
-			case 'action.printTransaction': return 'In giao dịch';
-			case 'action.payoutRequest': return 'Yêu cầu thanh toán';
-			case 'action.addNew': return '+ Thêm mới';
-			case 'action.sendRequest': return 'Gửi yêu cầu';
-			case 'action.print': return 'In';
-			case 'action.requestForRefund': return 'Yêu cầu hoàn tiền';
-			case 'action.previous': return 'Trước';
-			case 'action.delete': return 'Xóa';
-			case 'action.applyProperty': return 'Áp dụng bất động sản';
-			case 'action.viewApplication': return 'Xem đơn xin';
-			case 'action.inviteTenant': return 'Mời người thuê';
-			case 'action.inviteRent': return 'Mời thuê';
-			case 'action.cancel': return 'Hủy';
-			case 'action.accept': return 'Chấp nhận';
-			case 'action.submit': return 'Gửi';
-			case 'action.yes': return 'Có';
-			case 'action.okay': return 'Được';
-			case 'action.confirm': return 'Xác nhận';
-			case 'action.apply': return 'Áp dụng';
-			case 'action.reset': return 'Đặt lại';
-			case 'action.retry': return 'Thử lại';
-			case 'action.viewAll': return 'Xem tất cả';
-			case 'action.addMore': return 'Thêm nữa';
-			case 'action.done': return 'Hoàn tất';
-			case 'pages.language.appbarTitle': return 'Chọn ${_root.common.language}';
-			case 'pages.onboard.onboardData.data1.title': return 'Tìm bất động sản của bạn';
-			case 'pages.onboard.onboardData.data1.description': return 'Chúng tôi đã làm cho việc tìm một nơi phù hợp với cuộc sống của bạn trở nên dễ dàng — cho dù đó là một phòng, căn hộ, hoặc nhà.';
-			case 'pages.onboard.onboardData.data2.title': return 'Căn hộ ở thị trấn';
-			case 'pages.onboard.onboardData.data2.description': return 'Chúng tôi tiết kiệm thời gian của bạn bằng cách nhanh chóng khớp bạn với bất động sản hoàn hảo trước khi nó biến mất để bạn có thể tận hưởng ngôi nhà mới của mình, hoặc liệt kê của riêng bạn miễn phí.';
-			case 'pages.onboard.onboardData.data3.title': return 'Ngôi nhà thoải mái của bạn';
-			case 'pages.onboard.onboardData.data3.description': return 'Nếu bạn đang tìm kiếm một nơi để sống thì hãy xem các ngôi nhà cho thuê của chúng tôi. Chúng tôi có nhiều ngôi nhà cho thuê để bạn lựa chọn trên toàn quốc.';
-			case 'pages.signIn.title': return 'Chào mừng trở lại';
-			case 'pages.signIn.subtitle': return 'Đăng nhập ngay để bắt đầu hành trình tuyệt vời.';
-			case 'pages.signIn.extra.rememberMe': return 'Ghi nhớ tôi';
-			case 'pages.signIn.extra.signUpNavigator': return ({required InlineSpanBuilder getStarted}) => TextSpan(children: [
-				const TextSpan(text: 'Không có tài khoản? '),
-				getStarted(_root.action.getStarted),
-			]);
-			case 'pages.signIn.extra.forgotPassword': return '${_root.common.forgotPassword}?';
-			case 'pages.forgotPassword.title': return 'Quên mật khẩu';
-			case 'pages.forgotPassword.subtitle': return 'Nhập địa chỉ email của bạn để khôi phục mật khẩu.';
-			case 'pages.otpVerification.title': return 'Xác minh';
-			case 'pages.otpVerification.subtitle': return ({required String email}) => 'Mã pin 6 chữ số đã được gửi đến địa chỉ email của bạn. ${email}';
-			case 'pages.otpVerification.extra.codeResend.codeSendIn': return ({required Object minutes, required Object seconds}) => 'Mã gửi trong ${minutes}:${seconds}';
-			case 'pages.otpVerification.extra.codeResend.resendCode': return ({required InlineSpanBuilder resendCode}) => TextSpan(children: [
-				const TextSpan(text: ' '),
-				resendCode('Gửi lại mã'),
-				const TextSpan(text: ' '),
-			]);
-			case 'pages.resetPassword.title': return 'Đặt lại mật khẩu';
-			case 'pages.resetPassword.subtitle': return 'Đặt lại mật khẩu của bạn để khôi phục và đăng nhập tài khoản';
-			case 'pages.resetPassword.extra.dialog.title': return 'Thay đổi thành công!';
-			case 'pages.resetPassword.extra.dialog.subtitle': return 'Đăng nhập bằng mật khẩu mới của bạn.\n Đang chuyển hướng bạn đến Đăng nhập...';
-			case 'pages.signUp.title': return 'Tạo tài khoản';
-			case 'pages.signUp.subtitle': return 'Đăng ký ngay để bắt đầu hành trình tuyệt vời';
-			case 'pages.signUp.extra.signInNavigator': return ({required InlineSpanBuilder signIn}) => TextSpan(children: [
-				const TextSpan(text: 'Có tài khoản? '),
-				signIn(_root.action.signIn),
-			]);
-			case 'pages.welcome.title': return 'Bạn là ai?';
-			case 'pages.welcome.subtitle': return 'Vui lòng chọn tùy chọn bên dưới.';
-			case 'pages.welcome.extra.landlordTag': return 'Quản lý bất động sản của riêng bạn';
-			case 'pages.welcome.extra.tenantTag': return 'Đăng nhập vào tài khoản thuê của bạn';
-			case 'pages.aboutUs.appbarTitle': return _root.common.aboutUs;
-			case 'pages.termsAndConditions.appbarTitle': return _root.common.termsAndConditions;
-			case 'pages.notificationList.appbarTitle': return 'Thông báo';
-			case 'pages.contactUs.appbarTitle': return _root.common.contactUs;
-			case 'pages.contactUs.extra.messageHint': return 'Tin nhắn...';
-			case 'pages.cancelRenting.appbarTitle': return _root.common.cancelRenting;
-			case 'pages.cancelRenting.title': return 'Tại sao bạn ${_root.common.cancelRenting}?';
-			case 'pages.cancelRenting.form.reason.hint': return 'Viết lý do';
-			case 'pages.cancelRenting.form.reason.errors.required': return 'Vui lòng nhập lý do hủy thuê';
-			case 'pages.invoiceDetails.appbarTitle': return _root.common.viewDetails;
-			case 'pages.offlinePayment.appbarTitle': return 'Thanh toán ngoại tuyến';
-			case 'pages.offlinePayment.form.paymentNote.label': return 'Lưu ý thanh toán (${_root.common.optional})';
-			case 'pages.offlinePayment.form.paymentNote.hint': return 'Nhập một số văn bản...';
-			case 'pages.offlinePayment.extra.payAmount': return ({required InlineSpan amount}) => TextSpan(children: [
-				const TextSpan(text: 'Số tiền thanh toán: '),
-				amount,
-			]);
-			case 'pages.offlinePayment.extra.accountHolderName': return 'Tên chủ tài khoản';
-			case 'pages.offlinePayment.extra.accountNumber': return 'Số tài khoản';
-			case 'pages.offlinePayment.extra.swiftCode': return 'Mã Swift';
-			case 'pages.offlinePayment.extra.branch': return 'Chi nhánh';
-			case 'pages.offlinePayment.extra.fileTypeHint': return ({required InlineSpanBuilder fileType, required InlineSpanBuilder fileSize}) => TextSpan(children: [
-				const TextSpan(text: 'Chọn '),
-				fileType('JPG, PNG,PDF'),
-				const TextSpan(text: ' Hoặc '),
-				fileType('DOC'),
-				const TextSpan(text: ' định dạng tệp chỉ. Kích thước tệp '),
-				fileSize('2000 KB'),
-			]);
-			case 'pages.paymentStatus.success.actionButton': return 'Xem hóa đơn';
-			case 'pages.paymentStatus.success.title': return _root.common.thankYou;
-			case 'pages.paymentStatus.success.description': return 'Chúng tôi sẽ xem xét thanh toán & phê duyệt trong vòng 24 giờ.';
-			case 'pages.paymentStatus.fail.actionButton': return 'Thử lại';
-			case 'pages.paymentStatus.fail.title': return 'Ối! Thanh toán thất bại';
-			case 'pages.paymentStatus.fail.description': return 'Giao dịch của bạn đã thất bại do lỗi kỹ thuật.';
-			case 'pages.propertyDetails.extra.landlord': return ({required InlineSpan landlordName}) => TextSpan(children: [
-				TextSpan(text: '${_root.common.landlord}: '),
-				landlordName,
-			]);
-			case 'pages.propertyDetails.extra.ratingReviews': return ({required InlineSpan rating, required InlineSpanBuilder reviews}) => TextSpan(children: [
-				rating,
-				const TextSpan(text: ' '),
-				reviews(_root.common.reviews),
-			]);
-			case 'pages.propertyDetails.extra.features': return ({required InlineSpanBuilder fa}) => TextSpan(children: [
-				const TextSpan(text: 'Tính năng '),
-				fa('(Cơ sở vật chất & Tiện nghi)'),
-			]);
-			case 'pages.propertyDetails.extra.selectRentalPeriod': return 'Chọn thời gian thuê';
-			case 'pages.propertyDetails.extra.writeAReview': return '+ Viết đánh giá';
-			case 'pages.search.appbarTitle': return 'Tìm kiếm';
-			case 'pages.search.extra.hint': return 'Tìm kiếm lô đất, căn hộ, phòng...';
-			case 'pages.search.extra.noRecentSearch': return 'Bạn không có tìm kiếm gần đây.';
-			case 'pages.subscriptionPlan.appbarTitle': return 'Chọn kế hoạch của bạn';
-			case 'pages.subscriptionPlan.extra.subscriptionPaymentSuccess': return 'Thanh toán đăng ký thành công.\nBạn có thể truy cập các tính năng đã đăng ký ngay bây giờ.';
-			case 'pages.landlordMaintenanceReport.totalMaintenanceCost': return ({required InlineSpan amount}) => TextSpan(children: [
-				const TextSpan(text: 'Tổng chi phí bảo trì: '),
-				amount,
-			]);
-			case 'pages.landlordMaintenanceReport.maintenancePending': return '${_root.common.maintenance} ${_root.enums.maintenanceStatus.pending}';
-			case 'pages.landlordMaintenanceReport.maintenanceProcessing': return '${_root.common.maintenance} ${_root.enums.maintenanceStatus.processing}';
-			case 'pages.landlordMaintenanceReport.maintenanceCompleted': return '${_root.common.maintenance} ${_root.enums.maintenanceStatus.completed}';
-			case 'pages.landlordMaintenanceReport.maintenanceRejected': return '${_root.common.maintenance} ${_root.enums.maintenanceStatus.rejected}';
-			case 'enums.propertyStatus.allProperty': return 'Tất cả bất động sản';
-			case 'enums.propertyStatus.pending': return 'Đang chờ';
-			case 'enums.propertyStatus.active': return 'Hoạt động';
-			case 'enums.propertyStatus.inactive': return 'Không hoạt động';
-			case 'enums.propertyStatus.rejected': return 'Bị từ chối';
-			case 'enums.propertyType.rent': return 'Thuê';
-			case 'enums.propertyType.sale': return 'Bán';
-			case 'enums.propertyCategory.apartment': return 'Căn hộ';
-			case 'enums.propertyCategory.house': return 'Nhà';
-			case 'enums.propertyCategory.commercial': return 'Thương mại';
-			case 'enums.propertyCategory.land': return 'Đất';
-			case 'enums.propertyCategory.room': return 'Phòng';
-			case 'enums.propertyCategory.unitOrFlat': return 'Đơn vị / Căn hộ';
-			case 'enums.propertyCategory.bungalow': return 'Biệt thự một tầng';
-			case 'enums.propertyCategory.plot': return 'Lô đất';
-			case 'enums.applicationStatus.all': return 'Tất cả';
-			case 'enums.applicationStatus.pending': return 'Đang chờ';
-			case 'enums.applicationStatus.processing': return 'Đang xử lý';
-			case 'enums.applicationStatus.approved': return 'Đã phê duyệt';
-			case 'enums.applicationStatus.rejected': return 'Bị từ chối';
-			case 'enums.myRentStatus.pending': return 'Đang chờ';
-			case 'enums.myRentStatus.processing': return 'Đang xử lý';
-			case 'enums.myRentStatus.active': return 'Hoạt động';
-			case 'enums.myRentStatus.expired': return 'Đã hết hạn';
-			case 'enums.myRentStatus.cancelled': return 'Đã hủy';
-			case 'enums.maintenanceStatus.pending': return 'Đang chờ';
-			case 'enums.maintenanceStatus.processing': return 'Đang xử lý';
-			case 'enums.maintenanceStatus.rejected': return 'Bị từ chối';
-			case 'enums.maintenanceStatus.completed': return 'Đã hoàn thành';
-			case 'enums.tenantProfileType.privateIndividual': return 'Cá nhân (Cá nhân)';
-			case 'enums.tenantProfileType.company': return 'Công ty';
-			case 'enums.tenantType.newTenant': return 'Người thuê mới';
-			case 'enums.tenantType.activeTenant': return 'Người thuê hoạt động';
-			case 'enums.tenantType.expiredTenant': return 'Người thuê hết hạn';
-			case 'enums.paymentStatus.all': return 'Tất cả';
-			case 'enums.paymentStatus.pending': return 'Đang chờ';
-			case 'enums.paymentStatus.paid': return 'Đã trả';
-			case 'enums.paymentStatus.unpaid': return 'Chưa trả';
-			case 'enums.paymentStatus.rejected': return 'Bị từ chối';
-			case 'enums.paymentStatus.refund': return 'Hoàn tiền';
-			case 'enums.paymentOptions.onlinePayment': return 'Thanh toán trực tuyến';
-			case 'enums.paymentOptions.offlinePayment': return 'Thanh toán ngoại tuyến';
-			case 'enums.paymentType.securityDeposit': return 'Tiền đặt cọc';
-			case 'enums.paymentType.rentPayment': return 'Thanh toán tiền thuê';
-			case 'enums.paymentType.subscription': return 'Đăng ký';
-			case 'enums.gender.male': return 'Nam';
-			case 'enums.gender.female': return 'Nữ';
-			case 'enums.gender.other': return 'Khác';
-			case 'enums.ecRelation.wife': return 'Vợ';
-			case 'enums.ecRelation.parent': return 'Phụ huynh';
-			case 'enums.ecRelation.friend': return 'Bạn';
-			case 'enums.ecRelation.brother': return 'Anh';
-			case 'enums.ecRelation.sister': return 'Chị';
-			case 'enums.ecRelation.child': return 'Con';
-			case 'enums.vehicleType.car': return 'Ô tô';
-			case 'enums.vehicleType.motorcycles': return 'Xe máy';
-			case 'enums.vehicleType.lorry': return 'Xe tải';
-			case 'enums.sortBy.lowToHigh': return 'Thấp đến cao';
-			case 'enums.sortBy.highToLow': return 'Cao đến thấp';
-			case 'enums.residentialType.flat': return 'Căn hộ';
-			case 'enums.residentialType.apartment': return 'Căn hộ';
-			case 'enums.residentialType.condominium': return 'Chung cư';
-			case 'enums.residentialType.serviceResidence': return 'Khu dân cư dịch vụ';
-			case 'enums.residentialType.studio': return 'Căn hộ studio';
-			case 'enums.residentialType.duplex': return 'Căn hộ song lập';
-			case 'enums.residentialType.townhouseCondo': return 'Townhouse Chung cư';
-			case 'enums.residentialType.condo': return 'Chung cư / Khu dân cư dịch vụ / Penthouse';
-			case 'enums.residentialType.house': return 'Nhà';
-			case 'enums.residentialType.shoplot': return 'Mặt bằng kinh doanh';
-			case 'enums.residentialType.sharing': return 'Chia sẻ nhà / Căn hộ';
-			case 'enums.residentialType.others': return 'Khác';
-			case 'enums.floorRange.high': return 'Cao';
-			case 'enums.floorRange.medium': return 'Trung bình';
-			case 'enums.floorRange.low': return 'Thấp';
-			case 'enums.furnishings.fullyFurnished': return 'Đầy đủ nội thất';
-			case 'enums.furnishings.partiallyFurnished': return 'Nội thất một phần';
-			case 'enums.furnishings.notFurnished': return 'Không nội thất';
-			case 'enums.commercialPropertyType.officeSpace': return 'Không gian văn phòng';
-			case 'enums.commercialPropertyType.retailSpace': return 'Không gian bán lẻ';
-			case 'enums.commercialPropertyType.shopLot': return 'Lô cửa hàng';
-			case 'enums.commercialPropertyType.warehouseFactory': return 'Kho / Nhà máy';
-			case 'enums.commercialPropertyType.hotelResort': return 'Khách sạn / Resort';
-			case 'enums.commercialPropertyType.sofo': return 'Sofo';
-			case 'enums.commercialPropertyType.soho': return 'Soho';
-			case 'enums.commercialPropertyType.sovo': return 'Sovo';
-			case 'enums.commercialPropertyType.others': return 'Khác';
-			case 'enums.landPropertyType.residential': return 'Nhà ở';
-			case 'enums.landPropertyType.industrial': return 'Công nghiệp';
-			case 'enums.landPropertyType.agricultural': return 'Nông nghiệp';
-			case 'enums.landPropertyType.commercial': return 'Thương mại';
-			case 'enums.landPropertyType.mixedDevelopment': return 'Phát triển hỗn hợp';
-			case 'enums.landPropertyType.others': return 'Khác';
-			case 'enums.minimumRentalPeriod.sixMonths': return '6 Tháng';
-			case 'enums.minimumRentalPeriod.oneYear': return '1 Năm';
-			case 'enums.minimumRentalPeriod.oneAndHalfYears': return '1.5 Năm';
-			case 'enums.minimumRentalPeriod.twoYears': return '2 Năm';
-			case 'enums.minimumRentalPeriod.twoAndHalfYears': return '2.5 Năm';
-			case 'enums.dropdownDateFilter.daily': return 'Hàng ngày';
-			case 'enums.dropdownDateFilter.weekly': return 'Hàng tuần';
-			case 'enums.dropdownDateFilter.monthly': return 'Hàng tháng';
-			case 'enums.dropdownDateFilter.yearly': return 'Hàng năm';
-			case 'enums.dropdownDateFilter.custom': return 'Tùy chỉnh';
-			case 'enums.bungalowType.modern': return 'Hiện đại';
-			case 'enums.bungalowType.cottage': return 'Nhà tranh';
-			case 'enums.bungalowType.luxury': return 'Sang trọng';
-			case 'enums.bungalowType.ecoSmart': return 'Eco / Thông minh';
-			case 'enums.bungalowType.beachSide': return 'Ven biển';
-			case 'enums.bungalowType.others': return 'Khác';
-			default: return null;
-		}
+		return switch (path) {
+			'common.profile' => 'Hồ sơ',
+			'common.language' => 'Ngôn ngữ',
+			'common.subscriptionPlan' => 'Gói đăng ký',
+			'common.contactUs' => 'Liên hệ chúng tôi',
+			'common.termsAndConditions' => 'Điều khoản & Điều kiện',
+			'common.aboutUs' => 'Về chúng tôi',
+			'common.logout' => 'Đăng xuất',
+			'common.editProfile' => 'Chỉnh sửa hồ sơ',
+			'common.fullName' => 'Tên đầy đủ',
+			'common.email' => 'Email',
+			'common.mobileNumber' => 'Số điện thoại',
+			'common.address' => 'Địa chỉ',
+			'common.postalCode' => 'Mã bưu chính',
+			'common.city' => 'Thành phố',
+			'common.country' => 'Quốc gia',
+			'common.state' => 'Tiểu bang',
+			'common.password' => 'Mật khẩu',
+			'common.forgotPassword' => 'Quên mật khẩu',
+			'common.tenant' => 'Người thuê',
+			'common.landlord' => 'Chủ nhà',
+			'common.cancelRenting' => 'Hủy thuê',
+			'common.startDate' => 'Ngày bắt đầu',
+			'common.endDate' => 'Ngày kết thúc',
+			'common.fromDate' => 'Từ ngày',
+			'common.toDate' => 'Đến ngày',
+			'common.online' => 'Trực tuyến',
+			'common.bankList' => 'Danh sách ngân hàng',
+			'common.withdrawMethod' => 'Phương thức rút tiền',
+			'common.uploadPaymentReceipt' => 'Tải lên biên lai thanh toán',
+			'common.offlinePaymentNote' => ({required InlineSpanBuilder note, required InlineSpanBuilder duraion}) => TextSpan(children: [ const TextSpan(text: 'Lưu ý: '), note('Thanh toán yêu cầu phê duyệt thủ công bởi quản trị viên trong vòng'), const TextSpan(text: ' '), duraion('24~48 giờ.'), ]), 
+			'common.reviews' => 'Đánh giá',
+			'common.description' => 'Mô tả',
+			'common.about' => 'Về',
+			'common.propertyTypes' => 'Loại bất động sản',
+			'common.features' => 'Tính năng',
+			'common.floorPlans' => 'Sơ đồ tầng',
+			'common.buildingDetails' => 'Chi tiết tòa nhà',
+			'common.buildingName' => 'Tên tòa nhà',
+			'common.propertyAddress' => 'Địa chỉ bất động sản',
+			'common.completionYear' => 'Năm hoàn thành',
+			'common.lotNumber' => 'Số lô',
+			'common.residentialType' => 'Loại nhà ở',
+			'common.furnishings' => 'Nội thất',
+			'common.floorRange' => 'Phạm vi tầng',
+			'common.bedrooms' => 'Phòng ngủ',
+			'common.bathrooms' => 'Phòng tắm',
+			'common.propertySize' => 'Kích thước bất động sản',
+			'common.rentalPeriod' => 'Thời gian thuê',
+			'common.securityDeposit' => 'Tiền đặt cọc',
+			'common.utilityBill' => 'Hóa đơn tiện ích',
+			'common.facilities' => 'Cơ sở vật chất',
+			'common.amenities' => 'Tiện nghi',
+			'common.expiringReason' => 'Lý do hết hạn',
+			'common.tenantDetails' => 'Chi tiết người thuê',
+			'common.typeOfTenant' => 'Loại người thuê',
+			'common.tenantName' => 'Tên người thuê',
+			'common.nidPassport' => 'CMND/Hộ chiếu',
+			'common.nidPassportId' => '${_root.common.nidPassport} mã số',
+			'common.tenantId' => 'Mã số người thuê',
+			'common.dateOfBirth' => 'Ngày sinh',
+			'common.gender' => 'Giới tính',
+			'common.nominee' => 'Người được chỉ định',
+			'common.name' => 'Tên',
+			'common.optional' => 'Tùy chọn',
+			'common.nomineeName' => '${_root.common.nominee} ${_root.common.name}',
+			'common.nomineeEmail' => '${_root.common.nominee} ${_root.common.email}',
+			'common.nomineeMobile.short' => '${_root.common.nominee} Số ĐT.',
+			'common.nomineeMobile.full' => '${_root.common.nominee} ${_root.common.mobileNumber}',
+			'common.emergencyContact' => 'Liên hệ khẩn cấp',
+			'common.relation' => 'Quan hệ',
+			'common.relationWith' => '${_root.common.relation} Với',
+			'common.relationWithYou' => '${_root.common.relationWith} Bạn',
+			'common.company' => 'Công ty',
+			'common.companyName' => '${_root.common.company} ${_root.common.name}',
+			'common.companySSMNo' => '${_root.common.company} Số đăng ký',
+			'common.workplace' => 'Nơi làm việc',
+			'common.officePhoneNo' => 'Số điện thoại văn phòng',
+			'common.officeMobileNo' => '${_root.common.mobileNumber} văn phòng',
+			'common.vehicle' => 'Phương tiện',
+			'common.vehiclesInfo.plain' => 'Thông tin phương tiện',
+			'common.vehiclesInfo.optional' => 'Thông tin phương tiện (${_root.common.optional})',
+			'common.vehiclesType' => '${_root.common.vehicle} Loại',
+			'common.vehicleRegistrationNo.normal' => 'Số đăng ký phương tiện',
+			'common.vehicleRegistrationNo.short' => 'Số đăng ký',
+			'common.vehicleRegistrationNo.alt' => 'Biển số',
+			'common.vehicleBrand' => '${_root.common.vehicle} Thương hiệu',
+			'common.rentProperty' => 'Thuê bất động sản',
+			'common.propertyDetails' => 'Chi tiết bất động sản',
+			'common.propertyId' => 'Mã số bất động sản',
+			'common.propertyType' => 'Loại bất động sản',
+			'common.propertyName' => 'Tên bất động sản',
+			'common.paymentDetails' => 'Chi tiết thanh toán',
+			'common.monthlyRent' => 'Tiền thuê hàng tháng',
+			'common.thisMonthPayment' => 'Thanh toán tháng này',
+			'common.totalPaidRent' => 'Tổng tiền thuê đã trả',
+			'common.dueRent' => 'Tiền thuê đến hạn',
+			'common.rentStartDate' => '${_root.common.rent} ${_root.common.startDate}',
+			'common.rentEndDate' => '${_root.common.rent} ${_root.common.endDate}',
+			'common.status' => 'Trạng thái',
+			'common.rentAgreementPdf' => 'PDF hợp đồng thuê',
+			'common.noFile' => 'Không có tệp',
+			'common.tenantImageOp' => 'Hình ảnh người thuê ${_root.common.optional}',
+			'common.addNewVechicle' => 'Thêm phương tiện mới',
+			'common.uploadNidPassport' => 'Tải lên CMND/Hộ chiếu',
+			'common.nidPassportUploadNote' => 'Chỉ chấp nhận loại tệp hình ảnh. Giới hạn tệp lên đến 2.5 MB.',
+			'common.search' => 'Tìm kiếm',
+			'common.sortBy' => 'Sắp xếp theo',
+			'common.subscription' => 'Đăng ký',
+			'common.downloading' => 'Đang tải xuống...',
+			'common.downloadSuccess' => 'Tệp đã tải xuống thành công!',
+			'common.addPropertyBannerTitle' => 'Đang tìm cách cho thuê bất động sản của bạn?',
+			'common.application' => 'Đơn xin',
+			'common.tenantHasPaidDeposit' => 'Người thuê đã trả tiền đặt cọc.',
+			'common.askProcessingRentApplication' => 'Bạn có chắc chắn xử lý yêu cầu này để thuê bất động sản?',
+			'common.dateAndTime' => 'Ngày & Giờ',
+			'common.applicationDetails' => 'Chi tiết đơn xin',
+			'common.depositStatus' => 'Trạng thái đặt cọc',
+			'common.uploadRentAgreement' => 'Tải lên hợp đồng thuê',
+			'common.uploadFilePDF' => 'Tải lên tệp (PDF)',
+			'common.askSelectRentAgreement' => 'Vui lòng chọn tệp tài liệu hợp đồng.',
+			'common.landlordRentAgreementPDF' => 'PDF hợp đồng thuê của chủ nhà',
+			'common.tenantRentAgreementPDF' => 'PDF hợp đồng thuê của người thuê',
+			'common.landlordApplicationApproveNote' => ({required InlineSpanBuilder note}) => TextSpan(children: [ const TextSpan(text: 'Lưu ý: '), note('Chỉ phê duyệt đơn xin sau khi người thuê thanh toán tiền đặt cọc.'), ]), 
+			'common.reasonOfRejection' => 'Lý do từ chối',
+			'common.youveRejectedThisApplication' => 'Bạn đã từ chối đơn xin này',
+			'common.landlordDetails' => 'Chi tiết chủ nhà',
+			'common.landlordName' => 'Tên chủ nhà',
+			'common.downloadRentAgreement' => 'Tải xuống hợp đồng thuê',
+			'common.acceptTermsConditions' => ({required InlineSpanBuilder toc}) => TextSpan(children: [ const TextSpan(text: 'Chấp nhận '), toc('Điều khoản & Điều kiện'), ]), 
+			'common.tenantAgreementSignNote1' => ({required InlineSpanBuilder note}) => TextSpan(children: [ const TextSpan(text: 'Lưu ý: '), note('Vui lòng tải xuống và đọc hợp đồng. Vui lòng gửi hợp đồng đã ký cho chủ nhà qua WhatsApp hoặc email.'), ]), 
+			'common.tenantAgreementSignNote2' => ({required InlineSpanBuilder note}) => TextSpan(children: [ const TextSpan(text: 'Lưu ý: '), note('Chủ nhà phê duyệt đơn xin khi người thuê thanh toán tiền đặt cọc, tiện ích và một tháng tiền thuê trả trước.'), ]), 
+			'common.completeRentAgreementPdf' => ({required InlineSpanBuilder complete}) => TextSpan(children: [ const TextSpan(text: 'Hợp đồng thuê (PDF) '), complete('Hợp đồng hoàn chỉnh'), ]), 
+			'common.tenantApplicationDepositNote' => ({required InlineSpanBuilder note}) => TextSpan(children: [ const TextSpan(text: 'Lưu ý : '), note('Chủ nhà phê duyệt đơn xin khi người thuê thanh toán tiền đặt cọc, tiện ích và một tháng tiền thuê trả trước.'), ]), 
+			'common.whatsapp' => 'Whatsapp',
+			'common.applicationList' => 'Danh sách đơn xin',
+			'common.viewDetails' => 'Xem chi tiết',
+			'common.searchHint' => '${_root.common.search}...',
+			'common.home' => 'Trang chủ',
+			'common.dashboard' => 'Bảng điều khiển',
+			'common.tenants' => 'Người thuê',
+			'common.maintenance' => 'Bảo trì',
+			'common.maintenanceList' => 'Danh sách bảo trì',
+			'common.maintenanceReport' => 'Báo cáo bảo trì',
+			'common.labor' => 'Lao động',
+			'common.applications' => 'Đơn xin',
+			'common.rentInvitation' => 'Lời mời thuê',
+			'common.payment' => 'Thanh toán',
+			'common.rentPayment' => 'Thanh toán tiền thuê',
+			'common.depositUtilityPayment' => 'Đặt cọc & Thanh toán tiện ích',
+			'common.refundRequest' => 'Yêu cầu hoàn tiền',
+			'common.withdrawRequest' => 'Yêu cầu rút tiền',
+			'common.myProperty' => 'Bất động sản của tôi',
+			'common.myRent' => 'Tiền thuê của tôi',
+			'common.wishlist' => 'Danh sách yêu thích',
+			'common.properties' => 'Bất động sản',
+			'common.allProperties' => 'Tất cả bất động sản',
+			'common.totalPropery' => 'Tổng bất động sản',
+			'common.occupied' => 'Đã thuê',
+			'common.vacant' => 'Trống',
+			'common.accounting' => 'Kế toán',
+			'common.totalIncome' => 'Tổng thu nhập',
+			'common.totalExpense' => 'Tổng chi phí',
+			'common.currentBalance' => 'Số dư hiện tại',
+			'common.totalWithdrawal' => 'Tổng (Rút tiền)',
+			'common.totalProperties' => 'Tổng bất động sản',
+			'common.totalTenant' => 'Tổng người thuê',
+			'common.totalRentPaid' => 'Tổng tiền thuê đã trả',
+			'common.totalRentDue' => 'Tổng tiền thuê đến hạn',
+			'common.totalApplication' => 'Tổng đơn xin',
+			'common.pendingApplication' => 'Đơn xin đang chờ',
+			'common.processingApplication' => 'Đơn xin đang xử lý',
+			'common.approveApplication' => 'Phê duyệt đơn xin',
+			'common.rejectApplication' => 'Từ chối đơn xin',
+			'common.maintenanceCost' => 'Chi phí bảo trì',
+			'common.transactionSummary' => 'Tóm tắt giao dịch',
+			'common.maintenanceRequest' => 'Yêu cầu bảo trì',
+			'common.notifications' => 'Thông báo',
+			'common.myProperties' => 'Bất động sản của tôi',
+			'common.recommendationProperties' => 'Bất động sản đề xuất',
+			'common.laborList' => 'Danh sách lao động',
+			'common.addLabor' => 'Thêm lao động',
+			'common.laborDetails' => 'Chi tiết lao động',
+			'common.laborSalary' => 'Lương lao động',
+			'common.editLabor' => 'Chỉnh sửa lao động',
+			'common.addNewLabor' => 'Thêm lao động mới',
+			'common.enterAmount' => 'Nhập số tiền',
+			'common.maintenanceDetails' => 'Chi tiết bảo trì',
+			'common.laborName' => 'Tên lao động',
+			'common.comment' => 'Bình luận',
+			'common.image' => 'Hình ảnh',
+			'common.complete' => 'Hoàn thành',
+			'common.details' => 'Chi tiết',
+			'common.title' => 'Tiêu đề',
+			'common.date' => 'Ngày',
+			'common.reason' => 'Lý do',
+			'common.edit' => 'Chỉnh sửa',
+			'common.property' => 'Bất động sản',
+			'common.completeYourProfile' => 'Hoàn thành hồ sơ của bạn',
+			'common.profileImage' => 'Hình ảnh hồ sơ',
+			'common.imagePickHint' => 'Chỉ JPEG & PNG Hình ảnh với kích thước tối đa 120x120 pixel.',
+			'common.invoiceId' => 'Mã hóa đơn',
+			'common.depositAmount' => 'Số tiền đặt cọc',
+			'common.landlordPhone' => 'Số điện thoại chủ nhà',
+			'common.rentalAdvance' => 'Thuê (Trả trước)',
+			'common.totalAmount' => 'Tổng số tiền',
+			'common.rentAmount' => 'Số tiền thuê',
+			'common.adminCharge' => 'Phí quản trị',
+			'common.editAccount' => 'Chỉnh sửa tài khoản',
+			'common.addNewAccount' => 'Thêm tài khoản mới',
+			'common.transactionId' => 'Mã giao dịch',
+			'common.transactionType' => 'Loại giao dịch',
+			'common.requestDate' => 'Ngày yêu cầu',
+			'common.amount' => 'Số tiền',
+			'common.fee' => 'Phí',
+			'common.paymentStatus' => 'Trạng thái thanh toán',
+			'common.generatedTime' => 'Thời gian tạo',
+			'common.systemGeneratedReportHint' => ({required InlineSpan appName}) => TextSpan(children: [ const TextSpan(text: 'Đây là báo cáo được tạo bởi hệ thống của '), appName, ]), 
+			'common.withdrawHistory' => 'Lịch sử rút tiền',
+			'common.history' => 'Lịch sử',
+			'common.withdrawAmount' => 'Số tiền rút',
+			'common.availableBalance' => 'Số dư khả dụng',
+			'common.withdrawCharge' => 'Phí rút tiền',
+			'common.paymentMethod' => 'Phương thức thanh toán',
+			'common.requestSendSuccess' => 'Yêu cầu đã gửi thành công!',
+			'common.paymentReceiptSubmitSuccess' => 'Biên lai thanh toán đã gửi thành công.',
+			'common.refundReason' => 'Lý do hoàn tiền',
+			'common.note' => 'Lưu ý',
+			'common.refundReceiveSuccess' => 'Hoàn tiền đã nhận thành công.',
+			'common.downloadPaymentReceipt' => 'Tải xuống biên lai thanh toán',
+			'common.invoice' => 'Hóa đơn',
+			'common.selectPropertyToSeeInvoice' => 'Chọn bất động sản để xem số hóa đơn...',
+			'common.bankAccName' => 'Tên tài khoản ngân hàng',
+			'common.bankName' => 'Tên ngân hàng',
+			'common.bankAccNum' => 'Số tài khoản ngân hàng',
+			'common.thankYou' => 'Cảm ơn bạn!',
+			'common.basicInfo' => 'Thông tin cơ bản',
+			'common.descriptionPricing' => 'Mô tả & Giá cả',
+			'common.contact' => 'Liên hệ',
+			'common.photos' => 'Ảnh',
+			'common.successfullySubmitted' => 'Đã gửi thành công!',
+			'common.editProperty' => 'Chỉnh sửa bất động sản',
+			'common.addNewProperty' => 'Thêm bất động sản mới',
+			'common.propertyManageRequestSuccess' => 'Quảng cáo của bạn đã được gửi để xem xét.',
+			'common.postAnotherProperty' => 'Đăng bất động sản khác',
+			'common.browseYourProperty' => 'Duyệt bất động sản của bạn',
+			'common.stepIndicator' => ({required InlineSpan step, required InlineSpan totalSteps}) => TextSpan(children: [ const TextSpan(text: 'Bước '), step, const TextSpan(text: ' của '), totalSteps, ]), 
+			'common.whatWouldYouLikeToPost' => 'Bạn muốn đăng gì?',
+			'common.category' => 'Danh mục',
+			'common.invalidCategory' => 'Danh mục không hợp lệ',
+			'common.unitNumber' => 'Số đơn vị',
+			'common.sqft' => 'mét vuông',
+			'common.propertySizeMustBeGreaterThan0' => 'Kích thước bất động sản phải lớn hơn 0',
+			'common.whatAreTheFacility' => 'Những cơ sở vật chất là gì?',
+			'common.whatAreTheAmenity' => 'Những tiện nghi là gì?',
+			'common.parkingLot' => 'Bãi đậu xe',
+			'common.houseType' => 'Loại nhà',
+			'common.value' => 'Giá trị',
+			'common.unitLotSize' => 'Đơn vị / Kích thước lô',
+			'common.landSize' => 'Kích thước đất',
+			'common.acres' => 'mẫu Anh',
+			'common.roomSize' => 'Kích thước phòng',
+			'common.askTenantPreference' => 'Sở thích người thuê của bạn là gì?',
+			'common.couple' => 'Cặp đôi',
+			'common.describeTheProperty' => ({required String propertyType}) => 'Mô tả ${propertyType}',
+			'common.adTitle' => 'Tiêu đề quảng cáo',
+			'common.minimumRentalPeriod' => 'Thời gian thuê tối thiểu',
+			'common.whatsappNumber' => '${_root.common.whatsapp} Số',
+			'common.hideOrDisplayEmail' => 'Ẩn hoặc hiển thị địa chỉ email',
+			'common.thankYouForPostingProperty' => ({required String appName}) => 'Cảm ơn bạn đã đăng trên ${appName}!',
+			'common.propertyList' => 'Danh sách bất động sản',
+			'common.newInviteRent' => 'Lời mời thuê mới',
+			'common.rentAgreement' => 'Hợp đồng thuê',
+			'common.rentDetails' => 'Chi tiết thuê',
+			'common.landlordRentInvitationPendingNote' => ({required InlineSpanBuilder note}) => TextSpan(children: [ const TextSpan(text: 'Lưu ý: '), note('Vui lòng đợi người thuê chấp nhận lời mời.'), ]), 
+			'common.rent' => 'Thuê',
+			'common.editTenant' => 'Chỉnh sửa người thuê',
+			'common.addNewTenant' => 'Thêm người thuê mới',
+			'common.shareInstallLink' => 'Chia sẻ liên kết cài đặt',
+			'common.tenantList' => 'Danh sách người thuê',
+			'common.editMaintenanceRequest' => 'Chỉnh sửa yêu cầu bảo trì',
+			'common.addNewMaintenance' => 'Thêm bảo trì mới',
+			'common.landlordId' => 'Mã chủ nhà',
+			'common.tenantAgrementUnderReviewNote' => ({required InlineSpanBuilder note}) => TextSpan(children: [ const TextSpan(text: 'Lưu ý '), note('Hợp đồng của bạn đang được xem xét. Vui lòng đợi chủ nhà phê duyệt thuê của bạn.'), ]), 
+			'common.editReview' => 'Chỉnh sửa đánh giá',
+			'common.writeAReview' => 'Viết đánh giá',
+			'common.selectRating' => 'Chọn xếp hạng',
+			'common.enterYourOpinion' => 'Nhập ý kiến của bạn',
+			'common.askToEnterReviewMsg' => 'Vui lòng nhập tin nhắn đánh giá',
+			'common.pressBackAgainToExit' => 'Nhấn quay lại lần nữa để thoát.',
+			'common.selectPaymentMethod' => 'Chọn phương thức thanh toán',
+			'common.filter' => 'Lọc',
+			'common.perMonth' => '/1 Tháng',
+			'common.searchHintWithAppName' => ({required String appName}) => 'Tìm kiếm bất cứ thứ gì trong ${appName}...',
+			'common.propertyInfo' => 'Thông tin bất động sản',
+			'common.units' => 'Đơn vị',
+			'common.depositPeriod' => 'Thời gian đặt cọc',
+			'common.facilitiesList' => 'Danh sách cơ sở vật chất',
+			'common.facility' => 'Cơ sở vật chất',
+			'common.amenity' => 'Tiện nghi',
+			'common.amenitiesList' => 'Danh sách tiện nghi',
+			'common.addNewFacility' => 'Thêm cơ sở vật chất mới',
+			'common.editFacility' => 'Chỉnh sửa cơ sở vật chất',
+			'common.facilityName' => 'Tên cơ sở vật chất',
+			'common.amenityName' => 'Tên tiện nghi',
+			'common.addNewAmenity' => 'Thêm tiện nghi mới',
+			'common.editAmenity' => 'Chỉnh sửa tiện nghi',
+			'common.family' => 'Gia đình',
+			'common.lateFee' => 'Phí trễ',
+			'common.lateFeeAfterDays' => '${_root.common.lateFee} Sau (Ngày)',
+			'common.propertyPricing' => ({required String propertyType}) => '${propertyType} Giá',
+			'common.thankYouSoMuchYouHaveJustPublishedYourProperty' => 'Cảm ơn bạn rất nhiều, bạn vừa đăng tải tài sản của mình',
+			'common.titleAndDescription' => 'Tiêu đề & Mô tả',
+			'common.rentPricing' => 'Giá thuê',
+			'common.step' => 'Bước',
+			'common.of' => 'CỦA',
+			'common.pricing' => 'Giá cả',
+			'common.sameRentForAllUnit' => 'Cùng giá thuê cho tất cả các đơn vị',
+			'common.unit' => 'đơn vị',
+			'common.pleaseSelectAnUnitFirst' => 'Vui lòng chọn một đơn vị trước.',
+			'common.saleAmount' => 'Số tiền bán',
+			'common.selectCategory' => 'Chọn một danh mục',
+			'common.pleaseSelectACategory' => 'Vui lòng chọn một danh mục',
+			'common.pleaseEnterAdTitle' => 'Vui lòng nhập tiêu đề quảng cáo',
+			'common.addCoverPhoto' => 'Thêm ảnh bìa',
+			'common.findAProperty' => 'Tìm một tài sản',
+			'common.categories' => 'Danh mục',
+			'common.recmmendedProperties' => 'Tài sản đề xuất',
+			'common.recentSearch' => 'Tìm kiếm gần đây',
+			'common.pleaseEnterYourAccountNumber' => 'Vui lòng nhập số tài khoản của bạn.',
+			'common.pleaseSelectALanguageToContinue' => 'Vui lòng chọn một ngôn ngữ để tiếp tục.',
+			'common.subscribe' => 'Đăng ký',
+			'common.noFacilitiesFound' => 'Không tìm thấy tiện ích nào!',
+			'common.invalidLaborDetailsPleaseTryAgain' => 'Thông tin lao động không hợp lệ, vui lòng thử lại',
+			'common.maintenanceWork' => 'Công việc bảo trì',
+			'common.selectLabor' => 'Chọn nhân công',
+			'common.enterMaintenanceCost' => 'Nhập chi phí bảo trì',
+			'common.pleaseEnterMaintenanceCost' => 'Vui lòng nhập chi phí bảo trì',
+			'common.writeComment' => 'Viết bình luận',
+			'common.maintenancePending' => 'Bảo trì đang chờ xử lý',
+			'common.yourEarnings' => 'Thu nhập của bạn',
+			'common.totalPaid' => 'Tổng đã thanh toán',
+			'common.linkANewBankAccount' => 'Liên kết tài khoản ngân hàng mới',
+			'common.payoutRequest' => 'Yêu cầu thanh toán',
+			'exceptions.somethingWentWrong' => 'Đã xảy ra lỗi, vui lòng thử lại',
+			'exceptions.noNidPassport' => 'Không có hình ảnh CMND/Hộ chiếu.',
+			'exceptions.noRentPropertyFound' => 'Không tìm thấy bất động sản thuê cho người thuê này.',
+			'exceptions.noPropertyFoundWithKeyWord' => 'Không tìm thấy bất động sản!\nVui lòng thử với từ khóa khác',
+			'exceptions.noSubscriptionFoundRefreshPage' => 'Không tìm thấy gói đăng ký!\nVui lòng làm mới trang và thử lại.',
+			'exceptions.invalidApiDataRefreshPage' => ({required String dataType}) => 'Dữ liệu ${dataType} không hợp lệ! Vui lòng làm mới trang và thử lại.',
+			'exceptions.invalidDownloadUrl' => 'Url tải xuống không hợp lệ!',
+			'exceptions.failedToSaveFile' => ({required String error}) => 'Không lưu được tệp! ${error}',
+			'exceptions.errorOpeningFile' => ({required String error}) => 'Lỗi mở tệp! ${error}',
+			'exceptions.noVehicleInfoProvided' => 'Không cung cấp thông tin phương tiện.',
+			'exceptions.yourApplicationRejected' => 'Đơn xin của bạn đã bị từ chối',
+			'exceptions.noApplicationFoundHint.template' => ({required String subject}) => 'Không tìm thấy đơn xin!\n${subject} sẽ được hiển thị ở đây khi có sẵn.',
+			'exceptions.noApplicationFoundHint.subjects.tenant' => 'Đơn xin của bạn',
+			'exceptions.noApplicationFoundHint.subjects.landlord' => 'Đơn xin của người thuê',
+			'exceptions.noPropertyFoundHint.landlordHome' => 'Không tìm thấy bất động sản!\nVui lòng thử thêm bất động sản để xem ở đây.',
+			'exceptions.noPropertyFoundHint.tenantRecommended' => 'Không tìm thấy bất động sản đề xuất\nVui lòng thử lại sau.',
+			'exceptions.noPropertyFoundHint.tenantAllProperty' => 'Bất động sản không khả dụng\nVui lòng thử lại sau.',
+			'exceptions.noImageProvided' => 'Không cung cấp hình ảnh',
+			'exceptions.noStatusMaintenantFound.landlord' => ({required Object status}) => 'Không tìm thấy bảo trì ${status}',
+			'exceptions.noStatusMaintenantFound.tenant' => 'Không tìm thấy bảo trì! Bạn có thể tạo yêu cầu bảo trì để xem ở đây.',
+			'exceptions.noDepositFound' => 'Không tìm thấy tiền đặt cọc!\nBạn có thể xem tiền đặt cọc khi có sẵn',
+			'exceptions.noRentPaymentFound' => 'Không tìm thấy thanh toán tiền thuê!\nBạn có thể xem thanh toán tiền thuê khi có sẵn',
+			'exceptions.transactionSummaryApiException' => 'Không lấy được tóm tắt giao dịch.',
+			'exceptions.noWithdrawRequestFound' => 'Không tìm thấy yêu cầu!\nVui lòng thử tạo yêu cầu rút tiền để xem ở đây.',
+			'exceptions.withdrawRequestNotApproved' => 'Yêu cầu rút tiền này chưa được phê duyệt!.',
+			'exceptions.nonZeroError' => 'Vui lòng nhập số tiền hợp lệ lớn hơn 0.',
+			'exceptions.minAmountError' => ({required String minValue}) => 'Số tiền phải ít nhất ${minValue}.',
+			'exceptions.maxAmountError' => ({required String maxValue}) => 'Số tiền không được vượt quá ${maxValue}.',
+			'exceptions.selectPaymentMethodHint' => 'Vui lòng chọn phương thức thanh toán trước.',
+			'exceptions.noStatusRefundReqFound.landlord' => ({required Object status}) => 'Không tìm thấy yêu cầu hoàn tiền ${status}!\nBạn có thể xem yêu cầu hoàn tiền ở đây khi có sẵn.',
+			'exceptions.noStatusRefundReqFound.tenant' => 'Không tìm thấy yêu cầu hoàn tiền!\nBạn có thể tạo yêu cầu hoàn tiền để xem ở đây.',
+			'exceptions.refundRequestHint.inTenantList' => 'Người thuê sẽ phê duyệt hoàn tiền khi họ nhận lại tiền',
+			'exceptions.refundRequestHint.tenantReqSuccess' => 'Chúng tôi sẽ xem xét yêu cầu hoàn tiền & phê duyệt trong vòng 24 giờ.',
+			'exceptions.oneToTenRequiredField' => ({required String value}) => 'Vui lòng chọn số ${value}',
+			'exceptions.invalidDateRange' => 'Phạm vi ngày không hợp lệ.',
+			'exceptions.valueMustBeGreaterThanZero' => ({required String value}) => '${value} phải lớn hơn 0.',
+			'exceptions.editProperty.rentalChange' => 'Bất động sản cho thuê đang thay đổi. Nó phải chỉ hợp lệ (có hiệu lực) cho thanh toán tiền thuê tháng tiếp theo.',
+			'exceptions.editProperty.deleteOnRent' => 'Bất động sản của bạn đã được thuê bởi người thuê. Không thể xóa cho đến khi xóa người thuê trước',
+			'exceptions.editProperty.alreayRented' => 'Bất động sản này đã được thuê. Vui lòng thử lại sau.\nHoặc liên hệ chủ nhà để biết thêm thông tin.',
+			'exceptions.rentInvitation.landlordNoRentInvitation' => 'Không tìm thấy lời mời thuê!\nVui lòng thử tạo lời mời thuê để xem ở đây.',
+			'exceptions.rentInvitation.tenantNoRentInvitation' => 'Không tìm thấy lời mời thuê!\nBạn có thể xem lời mời thuê ở đây khi có sẵn.',
+			'exceptions.notenantFoundList' => 'Không có người thuê!\nVui lòng thử thêm người thuê để xem ở đây.',
+			'exceptions.noFeaturesProvided' => 'Không cung cấp tính năng.',
+			'exceptions.noNotificationFound' => 'Không có thông báo khả dụng.\nBạn có thể xem thông báo của mình ở đây khi có sẵn.',
+			'exceptions.noFacilitiesFound' => 'Không tìm thấy cơ sở vật chất.',
+			'exceptions.noAmenitiesFound' => 'Không tìm thấy tiện nghi nào!',
+			'exceptions.noLaborFound' => 'Không tìm thấy lao động\nVui lòng thử lại sau.',
+			'exceptions.areYouSureYouWantToRemoveThisUnit' => 'Bạn có chắc chắn muốn xóa đơn vị này không?',
+			'prompt.logout.title' => _root.common.logout,
+			'prompt.logout.message' => 'Bạn có chắc chắn đăng xuất?',
+			'prompt.application.rejectTitle' => 'Tại sao bạn từ chối đơn xin này?',
+			'prompt.application.applicationSent.successfully' => 'Đơn xin đã gửi thành công!',
+			'prompt.application.applicationSent.sucessDescription' => 'Bạn có thể xem đơn xin này trong danh sách đơn xin của mình',
+			'prompt.labor.delete.title' => 'Xóa lao động?',
+			'prompt.labor.delete.description' => 'Bạn có chắc chắn xóa lao động này?',
+			'prompt.maintenanceRequest.rejectTitle' => 'Tại sao yêu cầu này bị từ chối?',
+			'prompt.maintenanceRequest.processTitle' => 'Bạn có chắc chắn xử lý yêu cầu bảo trì này?',
+			'prompt.maintenanceRequest.completeTitle' => 'Công việc đã hoàn thành?',
+			'prompt.withdrawMethod.deleteTitle' => 'Xóa phương thức rút tiền?',
+			'prompt.withdrawMethod.deleteDescription' => 'Bạn có chắc chắn xóa phương thức rút tiền này?',
+			'prompt.unsavedChanges.title' => 'Bạn có chắc chắn quay lại?',
+			'prompt.unsavedChanges.message' => 'Các trường đã thay đổi sẽ không được lưu!',
+			'prompt.property.delete.title' => 'Xóa bất động sản?',
+			'prompt.property.delete.message' => 'Bạn có chắc chắn xóa bất động sản này?',
+			'prompt.rentInvitation.landlordApprove.title' => 'Bạn có chắc chắn phê duyệt thuê này?',
+			'prompt.rentInvitation.landlordApprove.description' => 'Hãy chắc chắn bạn đã xem xét hợp đồng được ký bởi người thuê.',
+			'prompt.rentInvitation.tenantAccept.title' => 'Bạn có chắc chắn chấp nhận lời mời này?',
+			'prompt.rentInvitation.tenantAccept.description' => 'Hãy chắc chắn bạn đã tải xuống tệp pdf hợp đồng!',
+			'prompt.sessionExpired.title' => 'Phiên đã hết hạn',
+			'prompt.sessionExpired.message' => 'Phiên của bạn đã hết hạn. Vui lòng đăng nhập lại',
+			'prompt.sessionExpired.action' => 'Đăng nhập',
+			'prompt.noInternet.title' => 'Không có kết nối internet',
+			'prompt.noInternet.message' => 'Vui lòng kiểm tra kết nối Wi-Fi hoặc mạng di động của bạn và thử lại',
+			'prompt.noInternet.action' => 'Thử lại',
+			'prompt.permissionHandler.title' => 'Cần quyền!',
+			'prompt.permissionHandler.message' => 'Bạn cần cấp quyền trong cài đặt ứng dụng. Bạn có muốn mở cài đặt ngay bây giờ?',
+			'prompt.imagePicker.title' => 'Chọn tùy chọn',
+			'prompt.imagePicker.gallery' => 'Thư viện',
+			'prompt.imagePicker.camera' => 'Máy ảnh',
+			'prompt.verificationDialog.title' => 'Xác minh email của bạn',
+			'prompt.verificationDialog.message' => 'Chúng tôi đã gửi mã xác minh email',
+			'prompt.verificationDialog.messageWithEmail' => ({required String? email}) => '${_root.prompt.verificationDialog.message} đến ${email}',
+			'prompt.notification.clearTitle' => 'Xóa thông báo?',
+			'prompt.notification.clearMessage' => 'Bạn có chắc chắn xóa tất cả thông báo?',
+			'prompt.genericDeletePrompt.title' => ({required String item}) => 'Bạn có muốn xóa ${item}',
+			'prompt.subscriptionModal.title' => 'Gói đăng ký đã hết hạn!',
+			'prompt.subscriptionModal.message' => 'Vui lòng đăng ký để tiếp tục.',
+			'form.fullName.label' => _root.common.fullName,
+			'form.fullName.hint' => 'Nhập ${_root.common.fullName}',
+			'form.fullName.errors.required' => 'Vui lòng nhập ${_root.common.fullName}',
+			'form.email.label' => _root.common.email,
+			'form.email.hint' => 'Nhập ${_root.common.email}',
+			'form.email.errors.required' => 'Vui lòng nhập địa chỉ ${_root.common.email}',
+			'form.email.errors.invalid' => '⦸ Email không hợp lệ, vui lòng thử lại',
+			'form.password.label' => _root.common.password,
+			'form.password.hint' => '* * * * * * * *',
+			'form.password.errors.required' => 'Vui lòng nhập ${_root.common.password}',
+			'form.password.errors.minLength' => ({required Object count}) => 'Mật khẩu phải ít nhất ${count} ký tự!',
+			'form.confirmPassword.label' => 'Xác nhận ${_root.common.password}',
+			'form.confirmPassword.hint' => '* * * * * * * *',
+			'form.confirmPassword.errors.required' => 'Vui lòng nhập ${_root.common.password}',
+			'form.confirmPassword.errors.notMatched' => 'Xác nhận mật khẩu không khớp!',
+			'form.mobileNumber.label' => _root.common.mobileNumber,
+			'form.mobileNumber.hint' => '(+60) 555-0123',
+			'form.mobileNumber.errors.required' => 'Vui lòng nhập ${_root.common.mobileNumber}',
+			'form.address1.label' => '${_root.common.address} 1',
+			'form.address1.hint' => 'Số nhà và tên đường',
+			'form.address1.errors.required' => 'Vui lòng nhập ${_root.form.address1.label}',
+			'form.address2.label' => '${_root.common.address} 2',
+			'form.address2.hint' => 'Căn hộ,suite,đơn vị,v.v',
+			'form.address2.errors.required' => 'Vui lòng nhập ${_root.form.address2.label}',
+			'form.postalCode.label' => _root.common.postalCode,
+			'form.postalCode.hint' => 'Nhập ${_root.common.postalCode}',
+			'form.postalCode.errors.required' => 'Vui lòng nhập ${_root.common.postalCode}',
+			'form.city.label' => _root.common.city,
+			'form.city.hint' => 'Nhập tên ${_root.common.city}.',
+			'form.city.errors.required' => 'Vui lòng nhập tên ${_root.common.city}.',
+			'form.state.label' => _root.common.state,
+			'form.state.hint' => 'Nhập tên ${_root.common.state}.',
+			'form.state.errors.required' => 'Vui lòng nhập tên ${_root.common.state}.',
+			'form.country.label' => _root.common.country,
+			'form.country.hint' => 'Chọn ${_root.common.country}.',
+			'form.country.errors.required' => 'Vui lòng chọn ${_root.common.country}',
+			'form.otp.errors.required' => 'Vui lòng nhập otp.',
+			'form.otp.errors.invalid' => 'Vui lòng nhập otp chính xác.',
+			'form.title.label' => 'Tiêu đề',
+			'form.title.hint' => 'Nhập tiêu đề',
+			'form.title.errors.required' => 'Vui lòng nhập tiêu đề',
+			'form.date.label' => ({required String label}) => '${label}',
+			'form.date.hint' => ({required String label}) => 'Chọn ${_root.form.date.label(label: label)}',
+			'form.date.errors.required' => ({required String label}) => 'Vui lòng chọn ${_root.form.date.label(label: label)}',
+			'form.reason.label' => 'Lý do',
+			'form.reason.hint' => 'Nhập lý do',
+			'form.reason.errors.required' => 'Vui lòng nhập lý do',
+			'form.withdrawMethod.label' => _root.common.withdrawMethod,
+			'form.withdrawMethod.hint' => 'Chọn ${_root.common.withdrawMethod}',
+			'form.withdrawMethod.errors.required' => 'Vui lòng chọn ${_root.common.withdrawMethod}',
+			'form.fileField.label' => ({required String label}) => '${label}',
+			'form.fileField.hint' => ({required String label}) => 'Tải lên ${label}',
+			'form.fileField.errors.required' => ({required String label}) => 'Vui lòng chọn ${label}',
+			'form.note.label' => ({required String note}) => '${note}',
+			'form.note.hint' => ({required String note}) => 'Nhập ${_root.form.note.label(note: note)}',
+			'form.note.errors.required' => ({required String note}) => 'Vui lòng nhập ${_root.form.note.label(note: note)}',
+			'form.gender.label' => _root.common.gender,
+			'form.gender.hint' => 'Chọn ${_root.common.gender}',
+			'form.gender.errors.required' => 'Vui lòng chọn ${_root.common.gender}',
+			'form.anyField.label' => ({required String label}) => '${label}',
+			'form.anyField.hint' => ({required String label}) => 'Nhập ${_root.form.anyField.label(label: label)}',
+			'form.anyField.errors.required' => ({required String label}) => 'Vui lòng nhập ${_root.form.anyField.label(label: label)}',
+			'form.anyField.errors.invalid' => ({required String label}) => 'Vui lòng nhập ${_root.form.anyField.label(label: label)} hợp lệ',
+			'form.anyDropdown.label' => ({required String label}) => '${label}',
+			'form.anyDropdown.hint' => ({required String label}) => 'Chọn ${_root.form.anyDropdown.label(label: label)}',
+			'form.anyDropdown.errors.required' => ({required String label}) => 'Vui lòng chọn ${_root.form.anyDropdown.label(label: label)}',
+			'form.anyDropdown.errors.invalid' => ({required String label}) => 'Vui lòng chọn ${_root.form.anyDropdown.label(label: label)} hợp lệ',
+			'action.next' => 'Tiếp theo',
+			'action.getStarted' => 'Bắt đầu',
+			'action.skip' => 'Bỏ qua',
+			'action.select' => 'Chọn',
+			'action.save' => 'Lưu',
+			'action.signIn' => 'Đăng nhập',
+			'action.signUp' => 'Đăng ký',
+			'action.kContinue' => 'Tiếp tục',
+			'action.clearAll' => 'Xóa tất cả',
+			'action.cancelRenting' => _root.common.cancelRenting,
+			'action.send' => 'Gửi',
+			'action.pay' => 'Thanh toán',
+			'action.remove' => 'Xóa',
+			'action.goBack' => 'Quay lại',
+			'action.buyNow' => 'Mua ngay',
+			_ => null,
+		} ?? switch (path) {
+			'action.no' => 'Không',
+			'action.open' => 'Mở',
+			'action.addProperty' => 'Thêm bất động sản',
+			'action.process' => 'Xử lý',
+			'action.approve' => 'Phê duyệt',
+			'action.reject' => 'Từ chối',
+			'action.viewRent' => 'Xem thuê',
+			'action.openNavigationMenu' => 'Mở menu điều hướng',
+			'action.seeAll' => 'Xem tất cả',
+			'action.update' => 'Cập nhật',
+			'action.printTransaction' => 'In giao dịch',
+			'action.payoutRequest' => 'Yêu cầu thanh toán',
+			'action.addNew' => '+ Thêm mới',
+			'action.sendRequest' => 'Gửi yêu cầu',
+			'action.print' => 'In',
+			'action.requestForRefund' => 'Yêu cầu hoàn tiền',
+			'action.previous' => 'Trước',
+			'action.delete' => 'Xóa',
+			'action.applyProperty' => 'Áp dụng bất động sản',
+			'action.viewApplication' => 'Xem đơn xin',
+			'action.inviteTenant' => 'Mời người thuê',
+			'action.inviteRent' => 'Mời thuê',
+			'action.cancel' => 'Hủy',
+			'action.accept' => 'Chấp nhận',
+			'action.submit' => 'Gửi',
+			'action.yes' => 'Có',
+			'action.okay' => 'Được',
+			'action.confirm' => 'Xác nhận',
+			'action.apply' => 'Áp dụng',
+			'action.reset' => 'Đặt lại',
+			'action.retry' => 'Thử lại',
+			'action.viewAll' => 'Xem tất cả',
+			'action.addMore' => 'Thêm nữa',
+			'action.done' => 'Hoàn tất',
+			'pages.language.appbarTitle' => 'Chọn ${_root.common.language}',
+			'pages.onboard.onboardData.data1.title' => 'Tìm bất động sản của bạn',
+			'pages.onboard.onboardData.data1.description' => 'Chúng tôi đã làm cho việc tìm một nơi phù hợp với cuộc sống của bạn trở nên dễ dàng — cho dù đó là một phòng, căn hộ, hoặc nhà.',
+			'pages.onboard.onboardData.data2.title' => 'Căn hộ ở thị trấn',
+			'pages.onboard.onboardData.data2.description' => 'Chúng tôi tiết kiệm thời gian của bạn bằng cách nhanh chóng khớp bạn với bất động sản hoàn hảo trước khi nó biến mất để bạn có thể tận hưởng ngôi nhà mới của mình, hoặc liệt kê của riêng bạn miễn phí.',
+			'pages.onboard.onboardData.data3.title' => 'Ngôi nhà thoải mái của bạn',
+			'pages.onboard.onboardData.data3.description' => 'Nếu bạn đang tìm kiếm một nơi để sống thì hãy xem các ngôi nhà cho thuê của chúng tôi. Chúng tôi có nhiều ngôi nhà cho thuê để bạn lựa chọn trên toàn quốc.',
+			'pages.signIn.title' => 'Chào mừng trở lại',
+			'pages.signIn.subtitle' => 'Đăng nhập ngay để bắt đầu hành trình tuyệt vời.',
+			'pages.signIn.extra.rememberMe' => 'Ghi nhớ tôi',
+			'pages.signIn.extra.signUpNavigator' => ({required InlineSpanBuilder getStarted}) => TextSpan(children: [ const TextSpan(text: 'Không có tài khoản? '), getStarted(_root.action.getStarted), ]), 
+			'pages.signIn.extra.forgotPassword' => '${_root.common.forgotPassword}?',
+			'pages.forgotPassword.title' => 'Quên mật khẩu',
+			'pages.forgotPassword.subtitle' => 'Nhập địa chỉ email của bạn để khôi phục mật khẩu.',
+			'pages.otpVerification.title' => 'Xác minh',
+			'pages.otpVerification.subtitle' => ({required String email}) => 'Mã pin 6 chữ số đã được gửi đến địa chỉ email của bạn. ${email}',
+			'pages.otpVerification.extra.codeResend.codeSendIn' => ({required Object minutes, required Object seconds}) => 'Mã gửi trong ${minutes}:${seconds}',
+			'pages.otpVerification.extra.codeResend.resendCode' => ({required InlineSpanBuilder resendCode}) => TextSpan(children: [ const TextSpan(text: ' '), resendCode('Gửi lại mã'), const TextSpan(text: ' '), ]), 
+			'pages.resetPassword.title' => 'Đặt lại mật khẩu',
+			'pages.resetPassword.subtitle' => 'Đặt lại mật khẩu của bạn để khôi phục và đăng nhập tài khoản',
+			'pages.resetPassword.extra.dialog.title' => 'Thay đổi thành công!',
+			'pages.resetPassword.extra.dialog.subtitle' => 'Đăng nhập bằng mật khẩu mới của bạn.\n Đang chuyển hướng bạn đến Đăng nhập...',
+			'pages.signUp.title' => 'Tạo tài khoản',
+			'pages.signUp.subtitle' => 'Đăng ký ngay để bắt đầu hành trình tuyệt vời',
+			'pages.signUp.extra.signInNavigator' => ({required InlineSpanBuilder signIn}) => TextSpan(children: [ const TextSpan(text: 'Có tài khoản? '), signIn(_root.action.signIn), ]), 
+			'pages.welcome.title' => 'Bạn là ai?',
+			'pages.welcome.subtitle' => 'Vui lòng chọn tùy chọn bên dưới.',
+			'pages.welcome.extra.landlordTag' => 'Quản lý bất động sản của riêng bạn',
+			'pages.welcome.extra.tenantTag' => 'Đăng nhập vào tài khoản thuê của bạn',
+			'pages.aboutUs.appbarTitle' => _root.common.aboutUs,
+			'pages.termsAndConditions.appbarTitle' => _root.common.termsAndConditions,
+			'pages.notificationList.appbarTitle' => 'Thông báo',
+			'pages.contactUs.appbarTitle' => _root.common.contactUs,
+			'pages.contactUs.extra.messageHint' => 'Tin nhắn...',
+			'pages.cancelRenting.appbarTitle' => _root.common.cancelRenting,
+			'pages.cancelRenting.title' => 'Tại sao bạn ${_root.common.cancelRenting}?',
+			'pages.cancelRenting.form.reason.hint' => 'Viết lý do',
+			'pages.cancelRenting.form.reason.errors.required' => 'Vui lòng nhập lý do hủy thuê',
+			'pages.invoiceDetails.appbarTitle' => _root.common.viewDetails,
+			'pages.offlinePayment.appbarTitle' => 'Thanh toán ngoại tuyến',
+			'pages.offlinePayment.form.paymentNote.label' => 'Lưu ý thanh toán (${_root.common.optional})',
+			'pages.offlinePayment.form.paymentNote.hint' => 'Nhập một số văn bản...',
+			'pages.offlinePayment.extra.payAmount' => ({required InlineSpan amount}) => TextSpan(children: [ const TextSpan(text: 'Số tiền thanh toán: '), amount, ]), 
+			'pages.offlinePayment.extra.accountHolderName' => 'Tên chủ tài khoản',
+			'pages.offlinePayment.extra.accountNumber' => 'Số tài khoản',
+			'pages.offlinePayment.extra.swiftCode' => 'Mã Swift',
+			'pages.offlinePayment.extra.branch' => 'Chi nhánh',
+			'pages.offlinePayment.extra.fileTypeHint' => ({required InlineSpanBuilder fileType, required InlineSpanBuilder fileSize}) => TextSpan(children: [ const TextSpan(text: 'Chọn '), fileType('JPG, PNG,PDF'), const TextSpan(text: ' Hoặc '), fileType('DOC'), const TextSpan(text: ' định dạng tệp chỉ. Kích thước tệp '), fileSize('2000 KB'), ]), 
+			'pages.paymentStatus.success.actionButton' => 'Xem hóa đơn',
+			'pages.paymentStatus.success.title' => _root.common.thankYou,
+			'pages.paymentStatus.success.description' => 'Chúng tôi sẽ xem xét thanh toán & phê duyệt trong vòng 24 giờ.',
+			'pages.paymentStatus.fail.actionButton' => 'Thử lại',
+			'pages.paymentStatus.fail.title' => 'Ối! Thanh toán thất bại',
+			'pages.paymentStatus.fail.description' => 'Giao dịch của bạn đã thất bại do lỗi kỹ thuật.',
+			'pages.propertyDetails.extra.landlord' => ({required InlineSpan landlordName}) => TextSpan(children: [ TextSpan(text: '${_root.common.landlord}: '), landlordName, ]), 
+			'pages.propertyDetails.extra.ratingReviews' => ({required InlineSpan rating, required InlineSpanBuilder reviews}) => TextSpan(children: [ rating, const TextSpan(text: ' '), reviews(_root.common.reviews), ]), 
+			'pages.propertyDetails.extra.features' => ({required InlineSpanBuilder fa}) => TextSpan(children: [ const TextSpan(text: 'Tính năng '), fa('(Cơ sở vật chất & Tiện nghi)'), ]), 
+			'pages.propertyDetails.extra.selectRentalPeriod' => 'Chọn thời gian thuê',
+			'pages.propertyDetails.extra.writeAReview' => '+ Viết đánh giá',
+			'pages.search.appbarTitle' => 'Tìm kiếm',
+			'pages.search.extra.hint' => 'Tìm kiếm lô đất, căn hộ, phòng...',
+			'pages.search.extra.noRecentSearch' => 'Bạn không có tìm kiếm gần đây.',
+			'pages.subscriptionPlan.appbarTitle' => 'Chọn kế hoạch của bạn',
+			'pages.subscriptionPlan.extra.subscriptionPaymentSuccess' => 'Thanh toán đăng ký thành công.\nBạn có thể truy cập các tính năng đã đăng ký ngay bây giờ.',
+			'pages.landlordMaintenanceReport.totalMaintenanceCost' => ({required InlineSpan amount}) => TextSpan(children: [ const TextSpan(text: 'Tổng chi phí bảo trì: '), amount, ]), 
+			'pages.landlordMaintenanceReport.maintenancePending' => '${_root.common.maintenance} ${_root.enums.maintenanceStatus.pending}',
+			'pages.landlordMaintenanceReport.maintenanceProcessing' => '${_root.common.maintenance} ${_root.enums.maintenanceStatus.processing}',
+			'pages.landlordMaintenanceReport.maintenanceCompleted' => '${_root.common.maintenance} ${_root.enums.maintenanceStatus.completed}',
+			'pages.landlordMaintenanceReport.maintenanceRejected' => '${_root.common.maintenance} ${_root.enums.maintenanceStatus.rejected}',
+			'enums.propertyStatus.allProperty' => 'Tất cả bất động sản',
+			'enums.propertyStatus.pending' => 'Đang chờ',
+			'enums.propertyStatus.active' => 'Hoạt động',
+			'enums.propertyStatus.inactive' => 'Không hoạt động',
+			'enums.propertyStatus.rejected' => 'Bị từ chối',
+			'enums.propertyType.rent' => 'Thuê',
+			'enums.propertyType.sale' => 'Bán',
+			'enums.propertyCategory.apartment' => 'Căn hộ',
+			'enums.propertyCategory.house' => 'Nhà',
+			'enums.propertyCategory.commercial' => 'Thương mại',
+			'enums.propertyCategory.land' => 'Đất',
+			'enums.propertyCategory.room' => 'Phòng',
+			'enums.propertyCategory.unitOrFlat' => 'Đơn vị / Căn hộ',
+			'enums.propertyCategory.bungalow' => 'Biệt thự một tầng',
+			'enums.propertyCategory.plot' => 'Lô đất',
+			'enums.applicationStatus.all' => 'Tất cả',
+			'enums.applicationStatus.pending' => 'Đang chờ',
+			'enums.applicationStatus.processing' => 'Đang xử lý',
+			'enums.applicationStatus.approved' => 'Đã phê duyệt',
+			'enums.applicationStatus.rejected' => 'Bị từ chối',
+			'enums.myRentStatus.pending' => 'Đang chờ',
+			'enums.myRentStatus.processing' => 'Đang xử lý',
+			'enums.myRentStatus.active' => 'Hoạt động',
+			'enums.myRentStatus.expired' => 'Đã hết hạn',
+			'enums.myRentStatus.cancelled' => 'Đã hủy',
+			'enums.maintenanceStatus.pending' => 'Đang chờ',
+			'enums.maintenanceStatus.processing' => 'Đang xử lý',
+			'enums.maintenanceStatus.rejected' => 'Bị từ chối',
+			'enums.maintenanceStatus.completed' => 'Đã hoàn thành',
+			'enums.tenantProfileType.privateIndividual' => 'Cá nhân (Cá nhân)',
+			'enums.tenantProfileType.company' => 'Công ty',
+			'enums.tenantType.newTenant' => 'Người thuê mới',
+			'enums.tenantType.activeTenant' => 'Người thuê hoạt động',
+			'enums.tenantType.expiredTenant' => 'Người thuê hết hạn',
+			'enums.paymentStatus.all' => 'Tất cả',
+			'enums.paymentStatus.pending' => 'Đang chờ',
+			'enums.paymentStatus.paid' => 'Đã trả',
+			'enums.paymentStatus.unpaid' => 'Chưa trả',
+			'enums.paymentStatus.rejected' => 'Bị từ chối',
+			'enums.paymentStatus.refund' => 'Hoàn tiền',
+			'enums.paymentOptions.onlinePayment' => 'Thanh toán trực tuyến',
+			'enums.paymentOptions.offlinePayment' => 'Thanh toán ngoại tuyến',
+			'enums.paymentType.securityDeposit' => 'Tiền đặt cọc',
+			'enums.paymentType.rentPayment' => 'Thanh toán tiền thuê',
+			'enums.paymentType.subscription' => 'Đăng ký',
+			'enums.gender.male' => 'Nam',
+			'enums.gender.female' => 'Nữ',
+			'enums.gender.other' => 'Khác',
+			'enums.ecRelation.wife' => 'Vợ',
+			'enums.ecRelation.parent' => 'Phụ huynh',
+			'enums.ecRelation.friend' => 'Bạn',
+			'enums.ecRelation.brother' => 'Anh',
+			'enums.ecRelation.sister' => 'Chị',
+			'enums.ecRelation.child' => 'Con',
+			'enums.vehicleType.car' => 'Ô tô',
+			'enums.vehicleType.motorcycles' => 'Xe máy',
+			'enums.vehicleType.lorry' => 'Xe tải',
+			'enums.sortBy.lowToHigh' => 'Thấp đến cao',
+			'enums.sortBy.highToLow' => 'Cao đến thấp',
+			'enums.residentialType.flat' => 'Căn hộ',
+			'enums.residentialType.apartment' => 'Căn hộ',
+			'enums.residentialType.condominium' => 'Chung cư',
+			'enums.residentialType.serviceResidence' => 'Khu dân cư dịch vụ',
+			'enums.residentialType.studio' => 'Căn hộ studio',
+			'enums.residentialType.duplex' => 'Căn hộ song lập',
+			'enums.residentialType.townhouseCondo' => 'Townhouse Chung cư',
+			'enums.residentialType.condo' => 'Chung cư / Khu dân cư dịch vụ / Penthouse',
+			'enums.residentialType.house' => 'Nhà',
+			'enums.residentialType.shoplot' => 'Mặt bằng kinh doanh',
+			'enums.residentialType.sharing' => 'Chia sẻ nhà / Căn hộ',
+			'enums.residentialType.others' => 'Khác',
+			'enums.floorRange.high' => 'Cao',
+			'enums.floorRange.medium' => 'Trung bình',
+			'enums.floorRange.low' => 'Thấp',
+			'enums.furnishings.fullyFurnished' => 'Đầy đủ nội thất',
+			'enums.furnishings.partiallyFurnished' => 'Nội thất một phần',
+			'enums.furnishings.notFurnished' => 'Không nội thất',
+			'enums.commercialPropertyType.officeSpace' => 'Không gian văn phòng',
+			'enums.commercialPropertyType.retailSpace' => 'Không gian bán lẻ',
+			'enums.commercialPropertyType.shopLot' => 'Lô cửa hàng',
+			'enums.commercialPropertyType.warehouseFactory' => 'Kho / Nhà máy',
+			'enums.commercialPropertyType.hotelResort' => 'Khách sạn / Resort',
+			'enums.commercialPropertyType.sofo' => 'Sofo',
+			'enums.commercialPropertyType.soho' => 'Soho',
+			'enums.commercialPropertyType.sovo' => 'Sovo',
+			'enums.commercialPropertyType.others' => 'Khác',
+			'enums.landPropertyType.residential' => 'Nhà ở',
+			'enums.landPropertyType.industrial' => 'Công nghiệp',
+			'enums.landPropertyType.agricultural' => 'Nông nghiệp',
+			'enums.landPropertyType.commercial' => 'Thương mại',
+			'enums.landPropertyType.mixedDevelopment' => 'Phát triển hỗn hợp',
+			'enums.landPropertyType.others' => 'Khác',
+			'enums.minimumRentalPeriod.sixMonths' => '6 Tháng',
+			'enums.minimumRentalPeriod.oneYear' => '1 Năm',
+			'enums.minimumRentalPeriod.oneAndHalfYears' => '1.5 Năm',
+			'enums.minimumRentalPeriod.twoYears' => '2 Năm',
+			'enums.minimumRentalPeriod.twoAndHalfYears' => '2.5 Năm',
+			'enums.dropdownDateFilter.daily' => 'Hàng ngày',
+			'enums.dropdownDateFilter.weekly' => 'Hàng tuần',
+			'enums.dropdownDateFilter.monthly' => 'Hàng tháng',
+			'enums.dropdownDateFilter.yearly' => 'Hàng năm',
+			'enums.dropdownDateFilter.custom' => 'Tùy chỉnh',
+			'enums.bungalowType.modern' => 'Hiện đại',
+			'enums.bungalowType.cottage' => 'Nhà tranh',
+			'enums.bungalowType.luxury' => 'Sang trọng',
+			'enums.bungalowType.ecoSmart' => 'Eco / Thông minh',
+			'enums.bungalowType.beachSide' => 'Ven biển',
+			'enums.bungalowType.others' => 'Khác',
+			_ => null,
+		};
 	}
 }
-

@@ -3,6 +3,7 @@
 ///
 // coverage:ignore-file
 // ignore_for_file: type=lint, unused_import
+// dart format off
 
 import 'package:flutter/widgets.dart';
 import 'package:intl/intl.dart';
@@ -10,25 +11,26 @@ import 'package:slang/generated.dart';
 import 'strings.g.dart';
 
 // Path: <root>
-class TranslationsLv implements Translations {
+class TranslationsLv with BaseTranslations<AppLocale, Translations> implements Translations {
 	/// You can call this constructor and build your own translation instance of this locale.
 	/// Constructing via the enum [AppLocale.build] is preferred.
 	TranslationsLv({Map<String, Node>? overrides, PluralResolver? cardinalResolver, PluralResolver? ordinalResolver, TranslationMetadata<AppLocale, Translations>? meta})
 		: assert(overrides == null, 'Set "translation_overrides: true" in order to enable this feature.'),
-		  $meta = meta ?? TranslationMetadata(
+		  _meta = meta ?? TranslationMetadata(
 		    locale: AppLocale.lv,
 		    overrides: overrides ?? {},
 		    cardinalResolver: cardinalResolver,
 		    ordinalResolver: ordinalResolver,
 		  ) {
-		$meta.setFlatMapFunction(_flatMapFunction);
+		_meta.setFlatMapFunction(_flatMapFunction);
 	}
 
 	/// Metadata for the translations of <lv>.
-	@override final TranslationMetadata<AppLocale, Translations> $meta;
+	final TranslationMetadata<AppLocale, Translations> _meta;
+	@override TranslationMetadata<AppLocale, Translations> get $meta => _meta;
 
 	/// Access flat map
-	@override dynamic operator[](String key) => $meta.getTranslation(key);
+	@override dynamic operator[](String key) => _meta.getTranslation(key);
 
 	late final TranslationsLv _root = this; // ignore: unused_field
 
@@ -36,18 +38,18 @@ class TranslationsLv implements Translations {
 	TranslationsLv $copyWith({TranslationMetadata<AppLocale, Translations>? meta}) => TranslationsLv(meta: meta ?? this.$meta);
 
 	// Translations
-	@override late final _TranslationsCommonLv common = _TranslationsCommonLv._(_root);
-	@override late final _TranslationsExceptionsLv exceptions = _TranslationsExceptionsLv._(_root);
-	@override late final _TranslationsPromptLv prompt = _TranslationsPromptLv._(_root);
-	@override late final _TranslationsFormLv form = _TranslationsFormLv._(_root);
-	@override late final _TranslationsActionLv action = _TranslationsActionLv._(_root);
-	@override late final _TranslationsPagesLv pages = _TranslationsPagesLv._(_root);
-	@override late final _TranslationsEnumsLv enums = _TranslationsEnumsLv._(_root);
+	@override late final _Translations$common$lv common = _Translations$common$lv._(_root);
+	@override late final _Translations$exceptions$lv exceptions = _Translations$exceptions$lv._(_root);
+	@override late final _Translations$prompt$lv prompt = _Translations$prompt$lv._(_root);
+	@override late final _Translations$form$lv form = _Translations$form$lv._(_root);
+	@override late final _Translations$action$lv action = _Translations$action$lv._(_root);
+	@override late final _Translations$pages$lv pages = _Translations$pages$lv._(_root);
+	@override late final _Translations$enums$lv enums = _Translations$enums$lv._(_root);
 }
 
 // Path: common
-class _TranslationsCommonLv implements TranslationsCommonEn {
-	_TranslationsCommonLv._(this._root);
+class _Translations$common$lv implements Translations$common$en {
+	_Translations$common$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
@@ -123,7 +125,7 @@ class _TranslationsCommonLv implements TranslationsCommonEn {
 	@override String get optional => 'Izvēles';
 	@override String get nomineeName => '${_root.common.nominee} ${_root.common.name}';
 	@override String get nomineeEmail => '${_root.common.nominee} ${_root.common.email}';
-	@override late final _TranslationsCommonNomineeMobileLv nomineeMobile = _TranslationsCommonNomineeMobileLv._(_root);
+	@override late final _Translations$common$nomineeMobile$lv nomineeMobile = _Translations$common$nomineeMobile$lv._(_root);
 	@override String get emergencyContact => 'Ārkārtas kontakts';
 	@override String get relation => 'Attiecības';
 	@override String get relationWith => '${_root.common.relation} Ar';
@@ -135,9 +137,9 @@ class _TranslationsCommonLv implements TranslationsCommonEn {
 	@override String get officePhoneNo => 'Biroja tālruņa numurs';
 	@override String get officeMobileNo => 'Biroja ${_root.common.mobileNumber}';
 	@override String get vehicle => 'Transportlīdzeklis';
-	@override late final _TranslationsCommonVehiclesInfoLv vehiclesInfo = _TranslationsCommonVehiclesInfoLv._(_root);
+	@override late final _Translations$common$vehiclesInfo$lv vehiclesInfo = _Translations$common$vehiclesInfo$lv._(_root);
 	@override String get vehiclesType => '${_root.common.vehicle} Tips';
-	@override late final _TranslationsCommonVehicleRegistrationNoLv vehicleRegistrationNo = _TranslationsCommonVehicleRegistrationNoLv._(_root);
+	@override late final _Translations$common$vehicleRegistrationNo$lv vehicleRegistrationNo = _Translations$common$vehicleRegistrationNo$lv._(_root);
 	@override String get vehicleBrand => '${_root.common.vehicle} Zīmols';
 	@override String get rentProperty => 'Īpašuma īre';
 	@override String get propertyDetails => 'Īpašuma detaļas';
@@ -431,8 +433,8 @@ class _TranslationsCommonLv implements TranslationsCommonEn {
 }
 
 // Path: exceptions
-class _TranslationsExceptionsLv implements TranslationsExceptionsEn {
-	_TranslationsExceptionsLv._(this._root);
+class _Translations$exceptions$lv implements Translations$exceptions$en {
+	_Translations$exceptions$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
@@ -448,10 +450,10 @@ class _TranslationsExceptionsLv implements TranslationsExceptionsEn {
 	@override String errorOpeningFile({required String error}) => 'Kļūda atverot failu! ${error}';
 	@override String get noVehicleInfoProvided => 'Nav nodrošināta transportlīdzekļa informācija.';
 	@override String get yourApplicationRejected => 'Jūsu pieteikums ir noraidīts';
-	@override late final _TranslationsExceptionsNoApplicationFoundHintLv noApplicationFoundHint = _TranslationsExceptionsNoApplicationFoundHintLv._(_root);
-	@override late final _TranslationsExceptionsNoPropertyFoundHintLv noPropertyFoundHint = _TranslationsExceptionsNoPropertyFoundHintLv._(_root);
+	@override late final _Translations$exceptions$noApplicationFoundHint$lv noApplicationFoundHint = _Translations$exceptions$noApplicationFoundHint$lv._(_root);
+	@override late final _Translations$exceptions$noPropertyFoundHint$lv noPropertyFoundHint = _Translations$exceptions$noPropertyFoundHint$lv._(_root);
 	@override String get noImageProvided => 'Nav nodrošināts attēls';
-	@override late final _TranslationsExceptionsNoStatusMaintenantFoundLv noStatusMaintenantFound = _TranslationsExceptionsNoStatusMaintenantFoundLv._(_root);
+	@override late final _Translations$exceptions$noStatusMaintenantFound$lv noStatusMaintenantFound = _Translations$exceptions$noStatusMaintenantFound$lv._(_root);
 	@override String get noDepositFound => 'Nav atrasts drošības depozīts!\nLūdzu, varat redzēt drošības depozītus, kad tie būs pieejami';
 	@override String get noRentPaymentFound => 'Nav atrasts īres maksājums!\nLūdzu, varat redzēt īres maksājumus, kad tie būs pieejami';
 	@override String get transactionSummaryApiException => 'Neizdevās iegūt darījumu kopsavilkumu.';
@@ -461,13 +463,13 @@ class _TranslationsExceptionsLv implements TranslationsExceptionsEn {
 	@override String minAmountError({required String minValue}) => 'Summai jābūt vismaz ${minValue}.';
 	@override String maxAmountError({required String maxValue}) => 'Summa nedrīkst pārsniegt ${maxValue}.';
 	@override String get selectPaymentMethodHint => 'Lūdzu, vispirms izvēlieties maksājuma metodi.';
-	@override late final _TranslationsExceptionsNoStatusRefundReqFoundLv noStatusRefundReqFound = _TranslationsExceptionsNoStatusRefundReqFoundLv._(_root);
-	@override late final _TranslationsExceptionsRefundRequestHintLv refundRequestHint = _TranslationsExceptionsRefundRequestHintLv._(_root);
+	@override late final _Translations$exceptions$noStatusRefundReqFound$lv noStatusRefundReqFound = _Translations$exceptions$noStatusRefundReqFound$lv._(_root);
+	@override late final _Translations$exceptions$refundRequestHint$lv refundRequestHint = _Translations$exceptions$refundRequestHint$lv._(_root);
 	@override String oneToTenRequiredField({required String value}) => 'Lūdzu, izvēlieties ${value} skaitu';
 	@override String get invalidDateRange => 'Nederīgs datumu diapazons.';
 	@override String valueMustBeGreaterThanZero({required String value}) => '${value} jābūt lielākam par nulli.';
-	@override late final _TranslationsExceptionsEditPropertyLv editProperty = _TranslationsExceptionsEditPropertyLv._(_root);
-	@override late final _TranslationsExceptionsRentInvitationLv rentInvitation = _TranslationsExceptionsRentInvitationLv._(_root);
+	@override late final _Translations$exceptions$editProperty$lv editProperty = _Translations$exceptions$editProperty$lv._(_root);
+	@override late final _Translations$exceptions$rentInvitation$lv rentInvitation = _Translations$exceptions$rentInvitation$lv._(_root);
 	@override String get notenantFoundList => 'Nav īrnieku!\nLūdzu, mēģiniet pievienot īrnieku, lai to redzētu šeit.';
 	@override String get noFeaturesProvided => 'Nav nodrošinātas funkcijas.';
 	@override String get noNotificationFound => 'Nav pieejams neviens paziņojums.\nJūs varat redzēt savu paziņojumu šeit, kad būs pieejams.';
@@ -478,63 +480,63 @@ class _TranslationsExceptionsLv implements TranslationsExceptionsEn {
 }
 
 // Path: prompt
-class _TranslationsPromptLv implements TranslationsPromptEn {
-	_TranslationsPromptLv._(this._root);
+class _Translations$prompt$lv implements Translations$prompt$en {
+	_Translations$prompt$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsPromptLogoutLv logout = _TranslationsPromptLogoutLv._(_root);
-	@override late final _TranslationsPromptApplicationLv application = _TranslationsPromptApplicationLv._(_root);
-	@override late final _TranslationsPromptLaborLv labor = _TranslationsPromptLaborLv._(_root);
-	@override late final _TranslationsPromptMaintenanceRequestLv maintenanceRequest = _TranslationsPromptMaintenanceRequestLv._(_root);
-	@override late final _TranslationsPromptWithdrawMethodLv withdrawMethod = _TranslationsPromptWithdrawMethodLv._(_root);
-	@override late final _TranslationsPromptUnsavedChangesLv unsavedChanges = _TranslationsPromptUnsavedChangesLv._(_root);
-	@override late final _TranslationsPromptPropertyLv property = _TranslationsPromptPropertyLv._(_root);
-	@override late final _TranslationsPromptRentInvitationLv rentInvitation = _TranslationsPromptRentInvitationLv._(_root);
-	@override late final _TranslationsPromptSessionExpiredLv sessionExpired = _TranslationsPromptSessionExpiredLv._(_root);
-	@override late final _TranslationsPromptNoInternetLv noInternet = _TranslationsPromptNoInternetLv._(_root);
-	@override late final _TranslationsPromptPermissionHandlerLv permissionHandler = _TranslationsPromptPermissionHandlerLv._(_root);
-	@override late final _TranslationsPromptImagePickerLv imagePicker = _TranslationsPromptImagePickerLv._(_root);
-	@override late final _TranslationsPromptVerificationDialogLv verificationDialog = _TranslationsPromptVerificationDialogLv._(_root);
-	@override late final _TranslationsPromptNotificationLv notification = _TranslationsPromptNotificationLv._(_root);
-	@override late final _TranslationsPromptGenericDeletePromptLv genericDeletePrompt = _TranslationsPromptGenericDeletePromptLv._(_root);
-	@override late final _TranslationsPromptSubscriptionModalLv subscriptionModal = _TranslationsPromptSubscriptionModalLv._(_root);
+	@override late final _Translations$prompt$logout$lv logout = _Translations$prompt$logout$lv._(_root);
+	@override late final _Translations$prompt$application$lv application = _Translations$prompt$application$lv._(_root);
+	@override late final _Translations$prompt$labor$lv labor = _Translations$prompt$labor$lv._(_root);
+	@override late final _Translations$prompt$maintenanceRequest$lv maintenanceRequest = _Translations$prompt$maintenanceRequest$lv._(_root);
+	@override late final _Translations$prompt$withdrawMethod$lv withdrawMethod = _Translations$prompt$withdrawMethod$lv._(_root);
+	@override late final _Translations$prompt$unsavedChanges$lv unsavedChanges = _Translations$prompt$unsavedChanges$lv._(_root);
+	@override late final _Translations$prompt$property$lv property = _Translations$prompt$property$lv._(_root);
+	@override late final _Translations$prompt$rentInvitation$lv rentInvitation = _Translations$prompt$rentInvitation$lv._(_root);
+	@override late final _Translations$prompt$sessionExpired$lv sessionExpired = _Translations$prompt$sessionExpired$lv._(_root);
+	@override late final _Translations$prompt$noInternet$lv noInternet = _Translations$prompt$noInternet$lv._(_root);
+	@override late final _Translations$prompt$permissionHandler$lv permissionHandler = _Translations$prompt$permissionHandler$lv._(_root);
+	@override late final _Translations$prompt$imagePicker$lv imagePicker = _Translations$prompt$imagePicker$lv._(_root);
+	@override late final _Translations$prompt$verificationDialog$lv verificationDialog = _Translations$prompt$verificationDialog$lv._(_root);
+	@override late final _Translations$prompt$notification$lv notification = _Translations$prompt$notification$lv._(_root);
+	@override late final _Translations$prompt$genericDeletePrompt$lv genericDeletePrompt = _Translations$prompt$genericDeletePrompt$lv._(_root);
+	@override late final _Translations$prompt$subscriptionModal$lv subscriptionModal = _Translations$prompt$subscriptionModal$lv._(_root);
 }
 
 // Path: form
-class _TranslationsFormLv implements TranslationsFormEn {
-	_TranslationsFormLv._(this._root);
+class _Translations$form$lv implements Translations$form$en {
+	_Translations$form$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsFormFullNameLv fullName = _TranslationsFormFullNameLv._(_root);
-	@override late final _TranslationsFormEmailLv email = _TranslationsFormEmailLv._(_root);
-	@override late final _TranslationsFormPasswordLv password = _TranslationsFormPasswordLv._(_root);
-	@override late final _TranslationsFormConfirmPasswordLv confirmPassword = _TranslationsFormConfirmPasswordLv._(_root);
-	@override late final _TranslationsFormMobileNumberLv mobileNumber = _TranslationsFormMobileNumberLv._(_root);
-	@override late final _TranslationsFormAddress1Lv address1 = _TranslationsFormAddress1Lv._(_root);
-	@override late final _TranslationsFormAddress2Lv address2 = _TranslationsFormAddress2Lv._(_root);
-	@override late final _TranslationsFormPostalCodeLv postalCode = _TranslationsFormPostalCodeLv._(_root);
-	@override late final _TranslationsFormCityLv city = _TranslationsFormCityLv._(_root);
-	@override late final _TranslationsFormStateLv state = _TranslationsFormStateLv._(_root);
-	@override late final _TranslationsFormCountryLv country = _TranslationsFormCountryLv._(_root);
-	@override late final _TranslationsFormOtpLv otp = _TranslationsFormOtpLv._(_root);
-	@override late final _TranslationsFormTitleLv title = _TranslationsFormTitleLv._(_root);
-	@override late final _TranslationsFormDateLv date = _TranslationsFormDateLv._(_root);
-	@override late final _TranslationsFormReasonLv reason = _TranslationsFormReasonLv._(_root);
-	@override late final _TranslationsFormWithdrawMethodLv withdrawMethod = _TranslationsFormWithdrawMethodLv._(_root);
-	@override late final _TranslationsFormFileFieldLv fileField = _TranslationsFormFileFieldLv._(_root);
-	@override late final _TranslationsFormNoteLv note = _TranslationsFormNoteLv._(_root);
-	@override late final _TranslationsFormGenderLv gender = _TranslationsFormGenderLv._(_root);
-	@override late final _TranslationsFormAnyFieldLv anyField = _TranslationsFormAnyFieldLv._(_root);
-	@override late final _TranslationsFormAnyDropdownLv anyDropdown = _TranslationsFormAnyDropdownLv._(_root);
+	@override late final _Translations$form$fullName$lv fullName = _Translations$form$fullName$lv._(_root);
+	@override late final _Translations$form$email$lv email = _Translations$form$email$lv._(_root);
+	@override late final _Translations$form$password$lv password = _Translations$form$password$lv._(_root);
+	@override late final _Translations$form$confirmPassword$lv confirmPassword = _Translations$form$confirmPassword$lv._(_root);
+	@override late final _Translations$form$mobileNumber$lv mobileNumber = _Translations$form$mobileNumber$lv._(_root);
+	@override late final _Translations$form$address1$lv address1 = _Translations$form$address1$lv._(_root);
+	@override late final _Translations$form$address2$lv address2 = _Translations$form$address2$lv._(_root);
+	@override late final _Translations$form$postalCode$lv postalCode = _Translations$form$postalCode$lv._(_root);
+	@override late final _Translations$form$city$lv city = _Translations$form$city$lv._(_root);
+	@override late final _Translations$form$state$lv state = _Translations$form$state$lv._(_root);
+	@override late final _Translations$form$country$lv country = _Translations$form$country$lv._(_root);
+	@override late final _Translations$form$otp$lv otp = _Translations$form$otp$lv._(_root);
+	@override late final _Translations$form$title$lv title = _Translations$form$title$lv._(_root);
+	@override late final _Translations$form$date$lv date = _Translations$form$date$lv._(_root);
+	@override late final _Translations$form$reason$lv reason = _Translations$form$reason$lv._(_root);
+	@override late final _Translations$form$withdrawMethod$lv withdrawMethod = _Translations$form$withdrawMethod$lv._(_root);
+	@override late final _Translations$form$fileField$lv fileField = _Translations$form$fileField$lv._(_root);
+	@override late final _Translations$form$note$lv note = _Translations$form$note$lv._(_root);
+	@override late final _Translations$form$gender$lv gender = _Translations$form$gender$lv._(_root);
+	@override late final _Translations$form$anyField$lv anyField = _Translations$form$anyField$lv._(_root);
+	@override late final _Translations$form$anyDropdown$lv anyDropdown = _Translations$form$anyDropdown$lv._(_root);
 }
 
 // Path: action
-class _TranslationsActionLv implements TranslationsActionEn {
-	_TranslationsActionLv._(this._root);
+class _Translations$action$lv implements Translations$action$en {
+	_Translations$action$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
@@ -591,69 +593,69 @@ class _TranslationsActionLv implements TranslationsActionEn {
 }
 
 // Path: pages
-class _TranslationsPagesLv implements TranslationsPagesEn {
-	_TranslationsPagesLv._(this._root);
+class _Translations$pages$lv implements Translations$pages$en {
+	_Translations$pages$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsPagesLanguageLv language = _TranslationsPagesLanguageLv._(_root);
-	@override late final _TranslationsPagesOnboardLv onboard = _TranslationsPagesOnboardLv._(_root);
-	@override late final _TranslationsPagesSignInLv signIn = _TranslationsPagesSignInLv._(_root);
-	@override late final _TranslationsPagesForgotPasswordLv forgotPassword = _TranslationsPagesForgotPasswordLv._(_root);
-	@override late final _TranslationsPagesOtpVerificationLv otpVerification = _TranslationsPagesOtpVerificationLv._(_root);
-	@override late final _TranslationsPagesResetPasswordLv resetPassword = _TranslationsPagesResetPasswordLv._(_root);
-	@override late final _TranslationsPagesSignUpLv signUp = _TranslationsPagesSignUpLv._(_root);
-	@override late final _TranslationsPagesWelcomeLv welcome = _TranslationsPagesWelcomeLv._(_root);
-	@override late final _TranslationsPagesAboutUsLv aboutUs = _TranslationsPagesAboutUsLv._(_root);
-	@override late final _TranslationsPagesTermsAndConditionsLv termsAndConditions = _TranslationsPagesTermsAndConditionsLv._(_root);
-	@override late final _TranslationsPagesNotificationListLv notificationList = _TranslationsPagesNotificationListLv._(_root);
-	@override late final _TranslationsPagesContactUsLv contactUs = _TranslationsPagesContactUsLv._(_root);
-	@override late final _TranslationsPagesCancelRentingLv cancelRenting = _TranslationsPagesCancelRentingLv._(_root);
-	@override late final _TranslationsPagesInvoiceDetailsLv invoiceDetails = _TranslationsPagesInvoiceDetailsLv._(_root);
-	@override late final _TranslationsPagesOfflinePaymentLv offlinePayment = _TranslationsPagesOfflinePaymentLv._(_root);
-	@override late final _TranslationsPagesPaymentStatusLv paymentStatus = _TranslationsPagesPaymentStatusLv._(_root);
-	@override late final _TranslationsPagesPropertyDetailsLv propertyDetails = _TranslationsPagesPropertyDetailsLv._(_root);
-	@override late final _TranslationsPagesSearchLv search = _TranslationsPagesSearchLv._(_root);
-	@override late final _TranslationsPagesSubscriptionPlanLv subscriptionPlan = _TranslationsPagesSubscriptionPlanLv._(_root);
-	@override late final _TranslationsPagesLandlordMaintenanceReportLv landlordMaintenanceReport = _TranslationsPagesLandlordMaintenanceReportLv._(_root);
+	@override late final _Translations$pages$language$lv language = _Translations$pages$language$lv._(_root);
+	@override late final _Translations$pages$onboard$lv onboard = _Translations$pages$onboard$lv._(_root);
+	@override late final _Translations$pages$signIn$lv signIn = _Translations$pages$signIn$lv._(_root);
+	@override late final _Translations$pages$forgotPassword$lv forgotPassword = _Translations$pages$forgotPassword$lv._(_root);
+	@override late final _Translations$pages$otpVerification$lv otpVerification = _Translations$pages$otpVerification$lv._(_root);
+	@override late final _Translations$pages$resetPassword$lv resetPassword = _Translations$pages$resetPassword$lv._(_root);
+	@override late final _Translations$pages$signUp$lv signUp = _Translations$pages$signUp$lv._(_root);
+	@override late final _Translations$pages$welcome$lv welcome = _Translations$pages$welcome$lv._(_root);
+	@override late final _Translations$pages$aboutUs$lv aboutUs = _Translations$pages$aboutUs$lv._(_root);
+	@override late final _Translations$pages$termsAndConditions$lv termsAndConditions = _Translations$pages$termsAndConditions$lv._(_root);
+	@override late final _Translations$pages$notificationList$lv notificationList = _Translations$pages$notificationList$lv._(_root);
+	@override late final _Translations$pages$contactUs$lv contactUs = _Translations$pages$contactUs$lv._(_root);
+	@override late final _Translations$pages$cancelRenting$lv cancelRenting = _Translations$pages$cancelRenting$lv._(_root);
+	@override late final _Translations$pages$invoiceDetails$lv invoiceDetails = _Translations$pages$invoiceDetails$lv._(_root);
+	@override late final _Translations$pages$offlinePayment$lv offlinePayment = _Translations$pages$offlinePayment$lv._(_root);
+	@override late final _Translations$pages$paymentStatus$lv paymentStatus = _Translations$pages$paymentStatus$lv._(_root);
+	@override late final _Translations$pages$propertyDetails$lv propertyDetails = _Translations$pages$propertyDetails$lv._(_root);
+	@override late final _Translations$pages$search$lv search = _Translations$pages$search$lv._(_root);
+	@override late final _Translations$pages$subscriptionPlan$lv subscriptionPlan = _Translations$pages$subscriptionPlan$lv._(_root);
+	@override late final _Translations$pages$landlordMaintenanceReport$lv landlordMaintenanceReport = _Translations$pages$landlordMaintenanceReport$lv._(_root);
 }
 
 // Path: enums
-class _TranslationsEnumsLv implements TranslationsEnumsEn {
-	_TranslationsEnumsLv._(this._root);
+class _Translations$enums$lv implements Translations$enums$en {
+	_Translations$enums$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsEnumsPropertyStatusLv propertyStatus = _TranslationsEnumsPropertyStatusLv._(_root);
-	@override late final _TranslationsEnumsPropertyTypeLv propertyType = _TranslationsEnumsPropertyTypeLv._(_root);
-	@override late final _TranslationsEnumsPropertyCategoryLv propertyCategory = _TranslationsEnumsPropertyCategoryLv._(_root);
-	@override late final _TranslationsEnumsApplicationStatusLv applicationStatus = _TranslationsEnumsApplicationStatusLv._(_root);
-	@override late final _TranslationsEnumsMyRentStatusLv myRentStatus = _TranslationsEnumsMyRentStatusLv._(_root);
-	@override late final _TranslationsEnumsMaintenanceStatusLv maintenanceStatus = _TranslationsEnumsMaintenanceStatusLv._(_root);
-	@override late final _TranslationsEnumsTenantProfileTypeLv tenantProfileType = _TranslationsEnumsTenantProfileTypeLv._(_root);
-	@override late final _TranslationsEnumsTenantTypeLv tenantType = _TranslationsEnumsTenantTypeLv._(_root);
-	@override late final _TranslationsEnumsPaymentStatusLv paymentStatus = _TranslationsEnumsPaymentStatusLv._(_root);
-	@override late final _TranslationsEnumsPaymentOptionsLv paymentOptions = _TranslationsEnumsPaymentOptionsLv._(_root);
-	@override late final _TranslationsEnumsPaymentTypeLv paymentType = _TranslationsEnumsPaymentTypeLv._(_root);
-	@override late final _TranslationsEnumsGenderLv gender = _TranslationsEnumsGenderLv._(_root);
-	@override late final _TranslationsEnumsEcRelationLv ecRelation = _TranslationsEnumsEcRelationLv._(_root);
-	@override late final _TranslationsEnumsVehicleTypeLv vehicleType = _TranslationsEnumsVehicleTypeLv._(_root);
-	@override late final _TranslationsEnumsSortByLv sortBy = _TranslationsEnumsSortByLv._(_root);
-	@override late final _TranslationsEnumsResidentialTypeLv residentialType = _TranslationsEnumsResidentialTypeLv._(_root);
-	@override late final _TranslationsEnumsFloorRangeLv floorRange = _TranslationsEnumsFloorRangeLv._(_root);
-	@override late final _TranslationsEnumsFurnishingsLv furnishings = _TranslationsEnumsFurnishingsLv._(_root);
-	@override late final _TranslationsEnumsCommercialPropertyTypeLv commercialPropertyType = _TranslationsEnumsCommercialPropertyTypeLv._(_root);
-	@override late final _TranslationsEnumsLandPropertyTypeLv landPropertyType = _TranslationsEnumsLandPropertyTypeLv._(_root);
-	@override late final _TranslationsEnumsMinimumRentalPeriodLv minimumRentalPeriod = _TranslationsEnumsMinimumRentalPeriodLv._(_root);
-	@override late final _TranslationsEnumsDropdownDateFilterLv dropdownDateFilter = _TranslationsEnumsDropdownDateFilterLv._(_root);
-	@override late final _TranslationsEnumsBungalowTypeLv bungalowType = _TranslationsEnumsBungalowTypeLv._(_root);
+	@override late final _Translations$enums$propertyStatus$lv propertyStatus = _Translations$enums$propertyStatus$lv._(_root);
+	@override late final _Translations$enums$propertyType$lv propertyType = _Translations$enums$propertyType$lv._(_root);
+	@override late final _Translations$enums$propertyCategory$lv propertyCategory = _Translations$enums$propertyCategory$lv._(_root);
+	@override late final _Translations$enums$applicationStatus$lv applicationStatus = _Translations$enums$applicationStatus$lv._(_root);
+	@override late final _Translations$enums$myRentStatus$lv myRentStatus = _Translations$enums$myRentStatus$lv._(_root);
+	@override late final _Translations$enums$maintenanceStatus$lv maintenanceStatus = _Translations$enums$maintenanceStatus$lv._(_root);
+	@override late final _Translations$enums$tenantProfileType$lv tenantProfileType = _Translations$enums$tenantProfileType$lv._(_root);
+	@override late final _Translations$enums$tenantType$lv tenantType = _Translations$enums$tenantType$lv._(_root);
+	@override late final _Translations$enums$paymentStatus$lv paymentStatus = _Translations$enums$paymentStatus$lv._(_root);
+	@override late final _Translations$enums$paymentOptions$lv paymentOptions = _Translations$enums$paymentOptions$lv._(_root);
+	@override late final _Translations$enums$paymentType$lv paymentType = _Translations$enums$paymentType$lv._(_root);
+	@override late final _Translations$enums$gender$lv gender = _Translations$enums$gender$lv._(_root);
+	@override late final _Translations$enums$ecRelation$lv ecRelation = _Translations$enums$ecRelation$lv._(_root);
+	@override late final _Translations$enums$vehicleType$lv vehicleType = _Translations$enums$vehicleType$lv._(_root);
+	@override late final _Translations$enums$sortBy$lv sortBy = _Translations$enums$sortBy$lv._(_root);
+	@override late final _Translations$enums$residentialType$lv residentialType = _Translations$enums$residentialType$lv._(_root);
+	@override late final _Translations$enums$floorRange$lv floorRange = _Translations$enums$floorRange$lv._(_root);
+	@override late final _Translations$enums$furnishings$lv furnishings = _Translations$enums$furnishings$lv._(_root);
+	@override late final _Translations$enums$commercialPropertyType$lv commercialPropertyType = _Translations$enums$commercialPropertyType$lv._(_root);
+	@override late final _Translations$enums$landPropertyType$lv landPropertyType = _Translations$enums$landPropertyType$lv._(_root);
+	@override late final _Translations$enums$minimumRentalPeriod$lv minimumRentalPeriod = _Translations$enums$minimumRentalPeriod$lv._(_root);
+	@override late final _Translations$enums$dropdownDateFilter$lv dropdownDateFilter = _Translations$enums$dropdownDateFilter$lv._(_root);
+	@override late final _Translations$enums$bungalowType$lv bungalowType = _Translations$enums$bungalowType$lv._(_root);
 }
 
 // Path: common.nomineeMobile
-class _TranslationsCommonNomineeMobileLv implements TranslationsCommonNomineeMobileEn {
-	_TranslationsCommonNomineeMobileLv._(this._root);
+class _Translations$common$nomineeMobile$lv implements Translations$common$nomineeMobile$en {
+	_Translations$common$nomineeMobile$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
@@ -663,8 +665,8 @@ class _TranslationsCommonNomineeMobileLv implements TranslationsCommonNomineeMob
 }
 
 // Path: common.vehiclesInfo
-class _TranslationsCommonVehiclesInfoLv implements TranslationsCommonVehiclesInfoEn {
-	_TranslationsCommonVehiclesInfoLv._(this._root);
+class _Translations$common$vehiclesInfo$lv implements Translations$common$vehiclesInfo$en {
+	_Translations$common$vehiclesInfo$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
@@ -674,8 +676,8 @@ class _TranslationsCommonVehiclesInfoLv implements TranslationsCommonVehiclesInf
 }
 
 // Path: common.vehicleRegistrationNo
-class _TranslationsCommonVehicleRegistrationNoLv implements TranslationsCommonVehicleRegistrationNoEn {
-	_TranslationsCommonVehicleRegistrationNoLv._(this._root);
+class _Translations$common$vehicleRegistrationNo$lv implements Translations$common$vehicleRegistrationNo$en {
+	_Translations$common$vehicleRegistrationNo$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
@@ -686,19 +688,19 @@ class _TranslationsCommonVehicleRegistrationNoLv implements TranslationsCommonVe
 }
 
 // Path: exceptions.noApplicationFoundHint
-class _TranslationsExceptionsNoApplicationFoundHintLv implements TranslationsExceptionsNoApplicationFoundHintEn {
-	_TranslationsExceptionsNoApplicationFoundHintLv._(this._root);
+class _Translations$exceptions$noApplicationFoundHint$lv implements Translations$exceptions$noApplicationFoundHint$en {
+	_Translations$exceptions$noApplicationFoundHint$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
 	// Translations
 	@override String template({required String subject}) => 'Neviens pieteikums nav atrasts!\n${subject} tiks parādīts šeit, kad būs pieejams.';
-	@override late final _TranslationsExceptionsNoApplicationFoundHintSubjectsLv subjects = _TranslationsExceptionsNoApplicationFoundHintSubjectsLv._(_root);
+	@override late final _Translations$exceptions$noApplicationFoundHint$subjects$lv subjects = _Translations$exceptions$noApplicationFoundHint$subjects$lv._(_root);
 }
 
 // Path: exceptions.noPropertyFoundHint
-class _TranslationsExceptionsNoPropertyFoundHintLv implements TranslationsExceptionsNoPropertyFoundHintEn {
-	_TranslationsExceptionsNoPropertyFoundHintLv._(this._root);
+class _Translations$exceptions$noPropertyFoundHint$lv implements Translations$exceptions$noPropertyFoundHint$en {
+	_Translations$exceptions$noPropertyFoundHint$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
@@ -709,8 +711,8 @@ class _TranslationsExceptionsNoPropertyFoundHintLv implements TranslationsExcept
 }
 
 // Path: exceptions.noStatusMaintenantFound
-class _TranslationsExceptionsNoStatusMaintenantFoundLv implements TranslationsExceptionsNoStatusMaintenantFoundEn {
-	_TranslationsExceptionsNoStatusMaintenantFoundLv._(this._root);
+class _Translations$exceptions$noStatusMaintenantFound$lv implements Translations$exceptions$noStatusMaintenantFound$en {
+	_Translations$exceptions$noStatusMaintenantFound$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
@@ -720,8 +722,8 @@ class _TranslationsExceptionsNoStatusMaintenantFoundLv implements TranslationsEx
 }
 
 // Path: exceptions.noStatusRefundReqFound
-class _TranslationsExceptionsNoStatusRefundReqFoundLv implements TranslationsExceptionsNoStatusRefundReqFoundEn {
-	_TranslationsExceptionsNoStatusRefundReqFoundLv._(this._root);
+class _Translations$exceptions$noStatusRefundReqFound$lv implements Translations$exceptions$noStatusRefundReqFound$en {
+	_Translations$exceptions$noStatusRefundReqFound$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
@@ -731,8 +733,8 @@ class _TranslationsExceptionsNoStatusRefundReqFoundLv implements TranslationsExc
 }
 
 // Path: exceptions.refundRequestHint
-class _TranslationsExceptionsRefundRequestHintLv implements TranslationsExceptionsRefundRequestHintEn {
-	_TranslationsExceptionsRefundRequestHintLv._(this._root);
+class _Translations$exceptions$refundRequestHint$lv implements Translations$exceptions$refundRequestHint$en {
+	_Translations$exceptions$refundRequestHint$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
@@ -742,8 +744,8 @@ class _TranslationsExceptionsRefundRequestHintLv implements TranslationsExceptio
 }
 
 // Path: exceptions.editProperty
-class _TranslationsExceptionsEditPropertyLv implements TranslationsExceptionsEditPropertyEn {
-	_TranslationsExceptionsEditPropertyLv._(this._root);
+class _Translations$exceptions$editProperty$lv implements Translations$exceptions$editProperty$en {
+	_Translations$exceptions$editProperty$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
@@ -754,8 +756,8 @@ class _TranslationsExceptionsEditPropertyLv implements TranslationsExceptionsEdi
 }
 
 // Path: exceptions.rentInvitation
-class _TranslationsExceptionsRentInvitationLv implements TranslationsExceptionsRentInvitationEn {
-	_TranslationsExceptionsRentInvitationLv._(this._root);
+class _Translations$exceptions$rentInvitation$lv implements Translations$exceptions$rentInvitation$en {
+	_Translations$exceptions$rentInvitation$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
@@ -765,8 +767,8 @@ class _TranslationsExceptionsRentInvitationLv implements TranslationsExceptionsR
 }
 
 // Path: prompt.logout
-class _TranslationsPromptLogoutLv implements TranslationsPromptLogoutEn {
-	_TranslationsPromptLogoutLv._(this._root);
+class _Translations$prompt$logout$lv implements Translations$prompt$logout$en {
+	_Translations$prompt$logout$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
@@ -776,29 +778,29 @@ class _TranslationsPromptLogoutLv implements TranslationsPromptLogoutEn {
 }
 
 // Path: prompt.application
-class _TranslationsPromptApplicationLv implements TranslationsPromptApplicationEn {
-	_TranslationsPromptApplicationLv._(this._root);
+class _Translations$prompt$application$lv implements Translations$prompt$application$en {
+	_Translations$prompt$application$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
 	// Translations
 	@override String get rejectTitle => 'Kāpēc jūs noraidāt šo pieteikumu?';
-	@override late final _TranslationsPromptApplicationApplicationSentLv applicationSent = _TranslationsPromptApplicationApplicationSentLv._(_root);
+	@override late final _Translations$prompt$application$applicationSent$lv applicationSent = _Translations$prompt$application$applicationSent$lv._(_root);
 }
 
 // Path: prompt.labor
-class _TranslationsPromptLaborLv implements TranslationsPromptLaborEn {
-	_TranslationsPromptLaborLv._(this._root);
+class _Translations$prompt$labor$lv implements Translations$prompt$labor$en {
+	_Translations$prompt$labor$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsPromptLaborDeleteLv delete = _TranslationsPromptLaborDeleteLv._(_root);
+	@override late final _Translations$prompt$labor$delete$lv delete = _Translations$prompt$labor$delete$lv._(_root);
 }
 
 // Path: prompt.maintenanceRequest
-class _TranslationsPromptMaintenanceRequestLv implements TranslationsPromptMaintenanceRequestEn {
-	_TranslationsPromptMaintenanceRequestLv._(this._root);
+class _Translations$prompt$maintenanceRequest$lv implements Translations$prompt$maintenanceRequest$en {
+	_Translations$prompt$maintenanceRequest$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
@@ -809,8 +811,8 @@ class _TranslationsPromptMaintenanceRequestLv implements TranslationsPromptMaint
 }
 
 // Path: prompt.withdrawMethod
-class _TranslationsPromptWithdrawMethodLv implements TranslationsPromptWithdrawMethodEn {
-	_TranslationsPromptWithdrawMethodLv._(this._root);
+class _Translations$prompt$withdrawMethod$lv implements Translations$prompt$withdrawMethod$en {
+	_Translations$prompt$withdrawMethod$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
@@ -820,8 +822,8 @@ class _TranslationsPromptWithdrawMethodLv implements TranslationsPromptWithdrawM
 }
 
 // Path: prompt.unsavedChanges
-class _TranslationsPromptUnsavedChangesLv implements TranslationsPromptUnsavedChangesEn {
-	_TranslationsPromptUnsavedChangesLv._(this._root);
+class _Translations$prompt$unsavedChanges$lv implements Translations$prompt$unsavedChanges$en {
+	_Translations$prompt$unsavedChanges$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
@@ -831,29 +833,29 @@ class _TranslationsPromptUnsavedChangesLv implements TranslationsPromptUnsavedCh
 }
 
 // Path: prompt.property
-class _TranslationsPromptPropertyLv implements TranslationsPromptPropertyEn {
-	_TranslationsPromptPropertyLv._(this._root);
+class _Translations$prompt$property$lv implements Translations$prompt$property$en {
+	_Translations$prompt$property$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsPromptPropertyDeleteLv delete = _TranslationsPromptPropertyDeleteLv._(_root);
+	@override late final _Translations$prompt$property$delete$lv delete = _Translations$prompt$property$delete$lv._(_root);
 }
 
 // Path: prompt.rentInvitation
-class _TranslationsPromptRentInvitationLv implements TranslationsPromptRentInvitationEn {
-	_TranslationsPromptRentInvitationLv._(this._root);
+class _Translations$prompt$rentInvitation$lv implements Translations$prompt$rentInvitation$en {
+	_Translations$prompt$rentInvitation$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsPromptRentInvitationLandlordApproveLv landlordApprove = _TranslationsPromptRentInvitationLandlordApproveLv._(_root);
-	@override late final _TranslationsPromptRentInvitationTenantAcceptLv tenantAccept = _TranslationsPromptRentInvitationTenantAcceptLv._(_root);
+	@override late final _Translations$prompt$rentInvitation$landlordApprove$lv landlordApprove = _Translations$prompt$rentInvitation$landlordApprove$lv._(_root);
+	@override late final _Translations$prompt$rentInvitation$tenantAccept$lv tenantAccept = _Translations$prompt$rentInvitation$tenantAccept$lv._(_root);
 }
 
 // Path: prompt.sessionExpired
-class _TranslationsPromptSessionExpiredLv implements TranslationsPromptSessionExpiredEn {
-	_TranslationsPromptSessionExpiredLv._(this._root);
+class _Translations$prompt$sessionExpired$lv implements Translations$prompt$sessionExpired$en {
+	_Translations$prompt$sessionExpired$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
@@ -864,8 +866,8 @@ class _TranslationsPromptSessionExpiredLv implements TranslationsPromptSessionEx
 }
 
 // Path: prompt.noInternet
-class _TranslationsPromptNoInternetLv implements TranslationsPromptNoInternetEn {
-	_TranslationsPromptNoInternetLv._(this._root);
+class _Translations$prompt$noInternet$lv implements Translations$prompt$noInternet$en {
+	_Translations$prompt$noInternet$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
@@ -876,8 +878,8 @@ class _TranslationsPromptNoInternetLv implements TranslationsPromptNoInternetEn 
 }
 
 // Path: prompt.permissionHandler
-class _TranslationsPromptPermissionHandlerLv implements TranslationsPromptPermissionHandlerEn {
-	_TranslationsPromptPermissionHandlerLv._(this._root);
+class _Translations$prompt$permissionHandler$lv implements Translations$prompt$permissionHandler$en {
+	_Translations$prompt$permissionHandler$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
@@ -887,8 +889,8 @@ class _TranslationsPromptPermissionHandlerLv implements TranslationsPromptPermis
 }
 
 // Path: prompt.imagePicker
-class _TranslationsPromptImagePickerLv implements TranslationsPromptImagePickerEn {
-	_TranslationsPromptImagePickerLv._(this._root);
+class _Translations$prompt$imagePicker$lv implements Translations$prompt$imagePicker$en {
+	_Translations$prompt$imagePicker$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
@@ -899,8 +901,8 @@ class _TranslationsPromptImagePickerLv implements TranslationsPromptImagePickerE
 }
 
 // Path: prompt.verificationDialog
-class _TranslationsPromptVerificationDialogLv implements TranslationsPromptVerificationDialogEn {
-	_TranslationsPromptVerificationDialogLv._(this._root);
+class _Translations$prompt$verificationDialog$lv implements Translations$prompt$verificationDialog$en {
+	_Translations$prompt$verificationDialog$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
@@ -911,8 +913,8 @@ class _TranslationsPromptVerificationDialogLv implements TranslationsPromptVerif
 }
 
 // Path: prompt.notification
-class _TranslationsPromptNotificationLv implements TranslationsPromptNotificationEn {
-	_TranslationsPromptNotificationLv._(this._root);
+class _Translations$prompt$notification$lv implements Translations$prompt$notification$en {
+	_Translations$prompt$notification$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
@@ -922,8 +924,8 @@ class _TranslationsPromptNotificationLv implements TranslationsPromptNotificatio
 }
 
 // Path: prompt.genericDeletePrompt
-class _TranslationsPromptGenericDeletePromptLv implements TranslationsPromptGenericDeletePromptEn {
-	_TranslationsPromptGenericDeletePromptLv._(this._root);
+class _Translations$prompt$genericDeletePrompt$lv implements Translations$prompt$genericDeletePrompt$en {
+	_Translations$prompt$genericDeletePrompt$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
@@ -932,8 +934,8 @@ class _TranslationsPromptGenericDeletePromptLv implements TranslationsPromptGene
 }
 
 // Path: prompt.subscriptionModal
-class _TranslationsPromptSubscriptionModalLv implements TranslationsPromptSubscriptionModalEn {
-	_TranslationsPromptSubscriptionModalLv._(this._root);
+class _Translations$prompt$subscriptionModal$lv implements Translations$prompt$subscriptionModal$en {
+	_Translations$prompt$subscriptionModal$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
@@ -943,258 +945,258 @@ class _TranslationsPromptSubscriptionModalLv implements TranslationsPromptSubscr
 }
 
 // Path: form.fullName
-class _TranslationsFormFullNameLv implements TranslationsFormFullNameEn {
-	_TranslationsFormFullNameLv._(this._root);
+class _Translations$form$fullName$lv implements Translations$form$fullName$en {
+	_Translations$form$fullName$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => _root.common.fullName;
 	@override String get hint => 'Ievadiet ${_root.common.fullName}';
-	@override late final _TranslationsFormFullNameErrorsLv errors = _TranslationsFormFullNameErrorsLv._(_root);
+	@override late final _Translations$form$fullName$errors$lv errors = _Translations$form$fullName$errors$lv._(_root);
 }
 
 // Path: form.email
-class _TranslationsFormEmailLv implements TranslationsFormEmailEn {
-	_TranslationsFormEmailLv._(this._root);
+class _Translations$form$email$lv implements Translations$form$email$en {
+	_Translations$form$email$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => _root.common.email;
 	@override String get hint => 'Ievadiet savu ${_root.common.email}';
-	@override late final _TranslationsFormEmailErrorsLv errors = _TranslationsFormEmailErrorsLv._(_root);
+	@override late final _Translations$form$email$errors$lv errors = _Translations$form$email$errors$lv._(_root);
 }
 
 // Path: form.password
-class _TranslationsFormPasswordLv implements TranslationsFormPasswordEn {
-	_TranslationsFormPasswordLv._(this._root);
+class _Translations$form$password$lv implements Translations$form$password$en {
+	_Translations$form$password$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => _root.common.password;
 	@override String get hint => '* * * * * * * *';
-	@override late final _TranslationsFormPasswordErrorsLv errors = _TranslationsFormPasswordErrorsLv._(_root);
+	@override late final _Translations$form$password$errors$lv errors = _Translations$form$password$errors$lv._(_root);
 }
 
 // Path: form.confirmPassword
-class _TranslationsFormConfirmPasswordLv implements TranslationsFormConfirmPasswordEn {
-	_TranslationsFormConfirmPasswordLv._(this._root);
+class _Translations$form$confirmPassword$lv implements Translations$form$confirmPassword$en {
+	_Translations$form$confirmPassword$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => 'Apstiprināt ${_root.common.password}';
 	@override String get hint => '* * * * * * * *';
-	@override late final _TranslationsFormConfirmPasswordErrorsLv errors = _TranslationsFormConfirmPasswordErrorsLv._(_root);
+	@override late final _Translations$form$confirmPassword$errors$lv errors = _Translations$form$confirmPassword$errors$lv._(_root);
 }
 
 // Path: form.mobileNumber
-class _TranslationsFormMobileNumberLv implements TranslationsFormMobileNumberEn {
-	_TranslationsFormMobileNumberLv._(this._root);
+class _Translations$form$mobileNumber$lv implements Translations$form$mobileNumber$en {
+	_Translations$form$mobileNumber$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => _root.common.mobileNumber;
 	@override String get hint => '(+60) 555-0123';
-	@override late final _TranslationsFormMobileNumberErrorsLv errors = _TranslationsFormMobileNumberErrorsLv._(_root);
+	@override late final _Translations$form$mobileNumber$errors$lv errors = _Translations$form$mobileNumber$errors$lv._(_root);
 }
 
 // Path: form.address1
-class _TranslationsFormAddress1Lv implements TranslationsFormAddress1En {
-	_TranslationsFormAddress1Lv._(this._root);
+class _Translations$form$address1$lv implements Translations$form$address1$en {
+	_Translations$form$address1$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => '${_root.common.address} 1';
 	@override String get hint => 'Mājas numurs un ielas nosaukums';
-	@override late final _TranslationsFormAddress1ErrorsLv errors = _TranslationsFormAddress1ErrorsLv._(_root);
+	@override late final _Translations$form$address1$errors$lv errors = _Translations$form$address1$errors$lv._(_root);
 }
 
 // Path: form.address2
-class _TranslationsFormAddress2Lv implements TranslationsFormAddress2En {
-	_TranslationsFormAddress2Lv._(this._root);
+class _Translations$form$address2$lv implements Translations$form$address2$en {
+	_Translations$form$address2$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => '${_root.common.address} 2';
 	@override String get hint => 'Dzīvoklis, komplekts, vienība, utt.';
-	@override late final _TranslationsFormAddress2ErrorsLv errors = _TranslationsFormAddress2ErrorsLv._(_root);
+	@override late final _Translations$form$address2$errors$lv errors = _Translations$form$address2$errors$lv._(_root);
 }
 
 // Path: form.postalCode
-class _TranslationsFormPostalCodeLv implements TranslationsFormPostalCodeEn {
-	_TranslationsFormPostalCodeLv._(this._root);
+class _Translations$form$postalCode$lv implements Translations$form$postalCode$en {
+	_Translations$form$postalCode$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => _root.common.postalCode;
 	@override String get hint => 'Ievadiet ${_root.common.postalCode}';
-	@override late final _TranslationsFormPostalCodeErrorsLv errors = _TranslationsFormPostalCodeErrorsLv._(_root);
+	@override late final _Translations$form$postalCode$errors$lv errors = _Translations$form$postalCode$errors$lv._(_root);
 }
 
 // Path: form.city
-class _TranslationsFormCityLv implements TranslationsFormCityEn {
-	_TranslationsFormCityLv._(this._root);
+class _Translations$form$city$lv implements Translations$form$city$en {
+	_Translations$form$city$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => _root.common.city;
 	@override String get hint => 'Ievadiet ${_root.common.city} nosaukumu.';
-	@override late final _TranslationsFormCityErrorsLv errors = _TranslationsFormCityErrorsLv._(_root);
+	@override late final _Translations$form$city$errors$lv errors = _Translations$form$city$errors$lv._(_root);
 }
 
 // Path: form.state
-class _TranslationsFormStateLv implements TranslationsFormStateEn {
-	_TranslationsFormStateLv._(this._root);
+class _Translations$form$state$lv implements Translations$form$state$en {
+	_Translations$form$state$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => _root.common.state;
 	@override String get hint => 'Ievadiet ${_root.common.state} nosaukumu.';
-	@override late final _TranslationsFormStateErrorsLv errors = _TranslationsFormStateErrorsLv._(_root);
+	@override late final _Translations$form$state$errors$lv errors = _Translations$form$state$errors$lv._(_root);
 }
 
 // Path: form.country
-class _TranslationsFormCountryLv implements TranslationsFormCountryEn {
-	_TranslationsFormCountryLv._(this._root);
+class _Translations$form$country$lv implements Translations$form$country$en {
+	_Translations$form$country$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => _root.common.country;
 	@override String get hint => 'Izvēlieties ${_root.common.country}.';
-	@override late final _TranslationsFormCountryErrorsLv errors = _TranslationsFormCountryErrorsLv._(_root);
+	@override late final _Translations$form$country$errors$lv errors = _Translations$form$country$errors$lv._(_root);
 }
 
 // Path: form.otp
-class _TranslationsFormOtpLv implements TranslationsFormOtpEn {
-	_TranslationsFormOtpLv._(this._root);
+class _Translations$form$otp$lv implements Translations$form$otp$en {
+	_Translations$form$otp$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsFormOtpErrorsLv errors = _TranslationsFormOtpErrorsLv._(_root);
+	@override late final _Translations$form$otp$errors$lv errors = _Translations$form$otp$errors$lv._(_root);
 }
 
 // Path: form.title
-class _TranslationsFormTitleLv implements TranslationsFormTitleEn {
-	_TranslationsFormTitleLv._(this._root);
+class _Translations$form$title$lv implements Translations$form$title$en {
+	_Translations$form$title$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => 'Virsraksts';
 	@override String get hint => 'Ievadiet virsrakstu';
-	@override late final _TranslationsFormTitleErrorsLv errors = _TranslationsFormTitleErrorsLv._(_root);
+	@override late final _Translations$form$title$errors$lv errors = _Translations$form$title$errors$lv._(_root);
 }
 
 // Path: form.date
-class _TranslationsFormDateLv implements TranslationsFormDateEn {
-	_TranslationsFormDateLv._(this._root);
+class _Translations$form$date$lv implements Translations$form$date$en {
+	_Translations$form$date$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
 	// Translations
 	@override String label({required String label}) => '${label}';
 	@override String hint({required String label}) => 'Izvēlieties ${_root.form.date.label(label: label)}';
-	@override late final _TranslationsFormDateErrorsLv errors = _TranslationsFormDateErrorsLv._(_root);
+	@override late final _Translations$form$date$errors$lv errors = _Translations$form$date$errors$lv._(_root);
 }
 
 // Path: form.reason
-class _TranslationsFormReasonLv implements TranslationsFormReasonEn {
-	_TranslationsFormReasonLv._(this._root);
+class _Translations$form$reason$lv implements Translations$form$reason$en {
+	_Translations$form$reason$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => 'Iemesls';
 	@override String get hint => 'Ievadiet iemeslu';
-	@override late final _TranslationsFormReasonErrorsLv errors = _TranslationsFormReasonErrorsLv._(_root);
+	@override late final _Translations$form$reason$errors$lv errors = _Translations$form$reason$errors$lv._(_root);
 }
 
 // Path: form.withdrawMethod
-class _TranslationsFormWithdrawMethodLv implements TranslationsFormWithdrawMethodEn {
-	_TranslationsFormWithdrawMethodLv._(this._root);
+class _Translations$form$withdrawMethod$lv implements Translations$form$withdrawMethod$en {
+	_Translations$form$withdrawMethod$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => _root.common.withdrawMethod;
 	@override String get hint => 'Izvēlieties ${_root.common.withdrawMethod}';
-	@override late final _TranslationsFormWithdrawMethodErrorsLv errors = _TranslationsFormWithdrawMethodErrorsLv._(_root);
+	@override late final _Translations$form$withdrawMethod$errors$lv errors = _Translations$form$withdrawMethod$errors$lv._(_root);
 }
 
 // Path: form.fileField
-class _TranslationsFormFileFieldLv implements TranslationsFormFileFieldEn {
-	_TranslationsFormFileFieldLv._(this._root);
+class _Translations$form$fileField$lv implements Translations$form$fileField$en {
+	_Translations$form$fileField$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
 	// Translations
 	@override String label({required String label}) => '${label}';
 	@override String hint({required String label}) => 'Augšupielādēt ${label}';
-	@override late final _TranslationsFormFileFieldErrorsLv errors = _TranslationsFormFileFieldErrorsLv._(_root);
+	@override late final _Translations$form$fileField$errors$lv errors = _Translations$form$fileField$errors$lv._(_root);
 }
 
 // Path: form.note
-class _TranslationsFormNoteLv implements TranslationsFormNoteEn {
-	_TranslationsFormNoteLv._(this._root);
+class _Translations$form$note$lv implements Translations$form$note$en {
+	_Translations$form$note$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
 	// Translations
 	@override String label({required String note}) => '${note}';
 	@override String hint({required String note}) => 'Ievadiet ${_root.form.note.label(note: note)}';
-	@override late final _TranslationsFormNoteErrorsLv errors = _TranslationsFormNoteErrorsLv._(_root);
+	@override late final _Translations$form$note$errors$lv errors = _Translations$form$note$errors$lv._(_root);
 }
 
 // Path: form.gender
-class _TranslationsFormGenderLv implements TranslationsFormGenderEn {
-	_TranslationsFormGenderLv._(this._root);
+class _Translations$form$gender$lv implements Translations$form$gender$en {
+	_Translations$form$gender$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
 	// Translations
 	@override String get label => _root.common.gender;
 	@override String get hint => 'Izvēlieties ${_root.common.gender}';
-	@override late final _TranslationsFormGenderErrorsLv errors = _TranslationsFormGenderErrorsLv._(_root);
+	@override late final _Translations$form$gender$errors$lv errors = _Translations$form$gender$errors$lv._(_root);
 }
 
 // Path: form.anyField
-class _TranslationsFormAnyFieldLv implements TranslationsFormAnyFieldEn {
-	_TranslationsFormAnyFieldLv._(this._root);
+class _Translations$form$anyField$lv implements Translations$form$anyField$en {
+	_Translations$form$anyField$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
 	// Translations
 	@override String label({required String label}) => '${label}';
 	@override String hint({required String label}) => 'Ievadiet ${_root.form.anyField.label(label: label)}';
-	@override late final _TranslationsFormAnyFieldErrorsLv errors = _TranslationsFormAnyFieldErrorsLv._(_root);
+	@override late final _Translations$form$anyField$errors$lv errors = _Translations$form$anyField$errors$lv._(_root);
 }
 
 // Path: form.anyDropdown
-class _TranslationsFormAnyDropdownLv implements TranslationsFormAnyDropdownEn {
-	_TranslationsFormAnyDropdownLv._(this._root);
+class _Translations$form$anyDropdown$lv implements Translations$form$anyDropdown$en {
+	_Translations$form$anyDropdown$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
 	// Translations
 	@override String label({required String label}) => '${label}';
 	@override String hint({required String label}) => 'Izvēlieties ${_root.form.anyDropdown.label(label: label)}';
-	@override late final _TranslationsFormAnyDropdownErrorsLv errors = _TranslationsFormAnyDropdownErrorsLv._(_root);
+	@override late final _Translations$form$anyDropdown$errors$lv errors = _Translations$form$anyDropdown$errors$lv._(_root);
 }
 
 // Path: pages.language
-class _TranslationsPagesLanguageLv implements TranslationsPagesLanguageEn {
-	_TranslationsPagesLanguageLv._(this._root);
+class _Translations$pages$language$lv implements Translations$pages$language$en {
+	_Translations$pages$language$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
@@ -1203,30 +1205,30 @@ class _TranslationsPagesLanguageLv implements TranslationsPagesLanguageEn {
 }
 
 // Path: pages.onboard
-class _TranslationsPagesOnboardLv implements TranslationsPagesOnboardEn {
-	_TranslationsPagesOnboardLv._(this._root);
+class _Translations$pages$onboard$lv implements Translations$pages$onboard$en {
+	_Translations$pages$onboard$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsPagesOnboardOnboardDataLv onboardData = _TranslationsPagesOnboardOnboardDataLv._(_root);
+	@override late final _Translations$pages$onboard$onboardData$lv onboardData = _Translations$pages$onboard$onboardData$lv._(_root);
 }
 
 // Path: pages.signIn
-class _TranslationsPagesSignInLv implements TranslationsPagesSignInEn {
-	_TranslationsPagesSignInLv._(this._root);
+class _Translations$pages$signIn$lv implements Translations$pages$signIn$en {
+	_Translations$pages$signIn$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
 	// Translations
 	@override String get title => 'Laipni lūgti atpakaļ';
 	@override String get subtitle => 'Pierakstieties tūlīt, lai sāktu pārsteidzošu ceļojumu.';
-	@override late final _TranslationsPagesSignInExtraLv extra = _TranslationsPagesSignInExtraLv._(_root);
+	@override late final _Translations$pages$signIn$extra$lv extra = _Translations$pages$signIn$extra$lv._(_root);
 }
 
 // Path: pages.forgotPassword
-class _TranslationsPagesForgotPasswordLv implements TranslationsPagesForgotPasswordEn {
-	_TranslationsPagesForgotPasswordLv._(this._root);
+class _Translations$pages$forgotPassword$lv implements Translations$pages$forgotPassword$en {
+	_Translations$pages$forgotPassword$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
@@ -1236,56 +1238,56 @@ class _TranslationsPagesForgotPasswordLv implements TranslationsPagesForgotPassw
 }
 
 // Path: pages.otpVerification
-class _TranslationsPagesOtpVerificationLv implements TranslationsPagesOtpVerificationEn {
-	_TranslationsPagesOtpVerificationLv._(this._root);
+class _Translations$pages$otpVerification$lv implements Translations$pages$otpVerification$en {
+	_Translations$pages$otpVerification$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
 	// Translations
 	@override String get title => 'Verifikācija';
 	@override String subtitle({required String email}) => '6 ciparu PIN ir nosūtīts uz jūsu e-pasta adresi. ${email}';
-	@override late final _TranslationsPagesOtpVerificationExtraLv extra = _TranslationsPagesOtpVerificationExtraLv._(_root);
+	@override late final _Translations$pages$otpVerification$extra$lv extra = _Translations$pages$otpVerification$extra$lv._(_root);
 }
 
 // Path: pages.resetPassword
-class _TranslationsPagesResetPasswordLv implements TranslationsPagesResetPasswordEn {
-	_TranslationsPagesResetPasswordLv._(this._root);
+class _Translations$pages$resetPassword$lv implements Translations$pages$resetPassword$en {
+	_Translations$pages$resetPassword$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
 	// Translations
 	@override String get title => 'Atiestatīt paroli';
 	@override String get subtitle => 'Atiestatiet savu paroli, lai atgūtu un pieteiktos savā kontā';
-	@override late final _TranslationsPagesResetPasswordExtraLv extra = _TranslationsPagesResetPasswordExtraLv._(_root);
+	@override late final _Translations$pages$resetPassword$extra$lv extra = _Translations$pages$resetPassword$extra$lv._(_root);
 }
 
 // Path: pages.signUp
-class _TranslationsPagesSignUpLv implements TranslationsPagesSignUpEn {
-	_TranslationsPagesSignUpLv._(this._root);
+class _Translations$pages$signUp$lv implements Translations$pages$signUp$en {
+	_Translations$pages$signUp$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
 	// Translations
 	@override String get title => 'Izveidot kontu';
 	@override String get subtitle => 'Reģistrējieties tūlīt, lai sāktu pārsteidzošu ceļojumu';
-	@override late final _TranslationsPagesSignUpExtraLv extra = _TranslationsPagesSignUpExtraLv._(_root);
+	@override late final _Translations$pages$signUp$extra$lv extra = _Translations$pages$signUp$extra$lv._(_root);
 }
 
 // Path: pages.welcome
-class _TranslationsPagesWelcomeLv implements TranslationsPagesWelcomeEn {
-	_TranslationsPagesWelcomeLv._(this._root);
+class _Translations$pages$welcome$lv implements Translations$pages$welcome$en {
+	_Translations$pages$welcome$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
 	// Translations
 	@override String get title => 'Kas tu esi?';
 	@override String get subtitle => 'Lūdzu, izvēlieties zemāk esošo opciju.';
-	@override late final _TranslationsPagesWelcomeExtraLv extra = _TranslationsPagesWelcomeExtraLv._(_root);
+	@override late final _Translations$pages$welcome$extra$lv extra = _Translations$pages$welcome$extra$lv._(_root);
 }
 
 // Path: pages.aboutUs
-class _TranslationsPagesAboutUsLv implements TranslationsPagesAboutUsEn {
-	_TranslationsPagesAboutUsLv._(this._root);
+class _Translations$pages$aboutUs$lv implements Translations$pages$aboutUs$en {
+	_Translations$pages$aboutUs$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
@@ -1294,8 +1296,8 @@ class _TranslationsPagesAboutUsLv implements TranslationsPagesAboutUsEn {
 }
 
 // Path: pages.termsAndConditions
-class _TranslationsPagesTermsAndConditionsLv implements TranslationsPagesTermsAndConditionsEn {
-	_TranslationsPagesTermsAndConditionsLv._(this._root);
+class _Translations$pages$termsAndConditions$lv implements Translations$pages$termsAndConditions$en {
+	_Translations$pages$termsAndConditions$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
@@ -1304,8 +1306,8 @@ class _TranslationsPagesTermsAndConditionsLv implements TranslationsPagesTermsAn
 }
 
 // Path: pages.notificationList
-class _TranslationsPagesNotificationListLv implements TranslationsPagesNotificationListEn {
-	_TranslationsPagesNotificationListLv._(this._root);
+class _Translations$pages$notificationList$lv implements Translations$pages$notificationList$en {
+	_Translations$pages$notificationList$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
@@ -1314,31 +1316,31 @@ class _TranslationsPagesNotificationListLv implements TranslationsPagesNotificat
 }
 
 // Path: pages.contactUs
-class _TranslationsPagesContactUsLv implements TranslationsPagesContactUsEn {
-	_TranslationsPagesContactUsLv._(this._root);
+class _Translations$pages$contactUs$lv implements Translations$pages$contactUs$en {
+	_Translations$pages$contactUs$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
 	// Translations
 	@override String get appbarTitle => _root.common.contactUs;
-	@override late final _TranslationsPagesContactUsExtraLv extra = _TranslationsPagesContactUsExtraLv._(_root);
+	@override late final _Translations$pages$contactUs$extra$lv extra = _Translations$pages$contactUs$extra$lv._(_root);
 }
 
 // Path: pages.cancelRenting
-class _TranslationsPagesCancelRentingLv implements TranslationsPagesCancelRentingEn {
-	_TranslationsPagesCancelRentingLv._(this._root);
+class _Translations$pages$cancelRenting$lv implements Translations$pages$cancelRenting$en {
+	_Translations$pages$cancelRenting$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
 	// Translations
 	@override String get appbarTitle => _root.common.cancelRenting;
 	@override String get title => 'Kāpēc jūs ${_root.common.cancelRenting}?';
-	@override late final _TranslationsPagesCancelRentingFormLv form = _TranslationsPagesCancelRentingFormLv._(_root);
+	@override late final _Translations$pages$cancelRenting$form$lv form = _Translations$pages$cancelRenting$form$lv._(_root);
 }
 
 // Path: pages.invoiceDetails
-class _TranslationsPagesInvoiceDetailsLv implements TranslationsPagesInvoiceDetailsEn {
-	_TranslationsPagesInvoiceDetailsLv._(this._root);
+class _Translations$pages$invoiceDetails$lv implements Translations$pages$invoiceDetails$en {
+	_Translations$pages$invoiceDetails$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
@@ -1347,63 +1349,63 @@ class _TranslationsPagesInvoiceDetailsLv implements TranslationsPagesInvoiceDeta
 }
 
 // Path: pages.offlinePayment
-class _TranslationsPagesOfflinePaymentLv implements TranslationsPagesOfflinePaymentEn {
-	_TranslationsPagesOfflinePaymentLv._(this._root);
+class _Translations$pages$offlinePayment$lv implements Translations$pages$offlinePayment$en {
+	_Translations$pages$offlinePayment$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
 	// Translations
 	@override String get appbarTitle => 'Bezsaistes maksājums';
-	@override late final _TranslationsPagesOfflinePaymentFormLv form = _TranslationsPagesOfflinePaymentFormLv._(_root);
-	@override late final _TranslationsPagesOfflinePaymentExtraLv extra = _TranslationsPagesOfflinePaymentExtraLv._(_root);
+	@override late final _Translations$pages$offlinePayment$form$lv form = _Translations$pages$offlinePayment$form$lv._(_root);
+	@override late final _Translations$pages$offlinePayment$extra$lv extra = _Translations$pages$offlinePayment$extra$lv._(_root);
 }
 
 // Path: pages.paymentStatus
-class _TranslationsPagesPaymentStatusLv implements TranslationsPagesPaymentStatusEn {
-	_TranslationsPagesPaymentStatusLv._(this._root);
+class _Translations$pages$paymentStatus$lv implements Translations$pages$paymentStatus$en {
+	_Translations$pages$paymentStatus$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsPagesPaymentStatusSuccessLv success = _TranslationsPagesPaymentStatusSuccessLv._(_root);
-	@override late final _TranslationsPagesPaymentStatusFailLv fail = _TranslationsPagesPaymentStatusFailLv._(_root);
+	@override late final _Translations$pages$paymentStatus$success$lv success = _Translations$pages$paymentStatus$success$lv._(_root);
+	@override late final _Translations$pages$paymentStatus$fail$lv fail = _Translations$pages$paymentStatus$fail$lv._(_root);
 }
 
 // Path: pages.propertyDetails
-class _TranslationsPagesPropertyDetailsLv implements TranslationsPagesPropertyDetailsEn {
-	_TranslationsPagesPropertyDetailsLv._(this._root);
+class _Translations$pages$propertyDetails$lv implements Translations$pages$propertyDetails$en {
+	_Translations$pages$propertyDetails$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsPagesPropertyDetailsExtraLv extra = _TranslationsPagesPropertyDetailsExtraLv._(_root);
+	@override late final _Translations$pages$propertyDetails$extra$lv extra = _Translations$pages$propertyDetails$extra$lv._(_root);
 }
 
 // Path: pages.search
-class _TranslationsPagesSearchLv implements TranslationsPagesSearchEn {
-	_TranslationsPagesSearchLv._(this._root);
+class _Translations$pages$search$lv implements Translations$pages$search$en {
+	_Translations$pages$search$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
 	// Translations
 	@override String get appbarTitle => 'Meklēt';
-	@override late final _TranslationsPagesSearchExtraLv extra = _TranslationsPagesSearchExtraLv._(_root);
+	@override late final _Translations$pages$search$extra$lv extra = _Translations$pages$search$extra$lv._(_root);
 }
 
 // Path: pages.subscriptionPlan
-class _TranslationsPagesSubscriptionPlanLv implements TranslationsPagesSubscriptionPlanEn {
-	_TranslationsPagesSubscriptionPlanLv._(this._root);
+class _Translations$pages$subscriptionPlan$lv implements Translations$pages$subscriptionPlan$en {
+	_Translations$pages$subscriptionPlan$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
 	// Translations
 	@override String get appbarTitle => 'Izvēlieties savu plānu';
-	@override late final _TranslationsPagesSubscriptionPlanExtraLv extra = _TranslationsPagesSubscriptionPlanExtraLv._(_root);
+	@override late final _Translations$pages$subscriptionPlan$extra$lv extra = _Translations$pages$subscriptionPlan$extra$lv._(_root);
 }
 
 // Path: pages.landlordMaintenanceReport
-class _TranslationsPagesLandlordMaintenanceReportLv implements TranslationsPagesLandlordMaintenanceReportEn {
-	_TranslationsPagesLandlordMaintenanceReportLv._(this._root);
+class _Translations$pages$landlordMaintenanceReport$lv implements Translations$pages$landlordMaintenanceReport$en {
+	_Translations$pages$landlordMaintenanceReport$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
@@ -1419,8 +1421,8 @@ class _TranslationsPagesLandlordMaintenanceReportLv implements TranslationsPages
 }
 
 // Path: enums.propertyStatus
-class _TranslationsEnumsPropertyStatusLv implements TranslationsEnumsPropertyStatusEn {
-	_TranslationsEnumsPropertyStatusLv._(this._root);
+class _Translations$enums$propertyStatus$lv implements Translations$enums$propertyStatus$en {
+	_Translations$enums$propertyStatus$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
@@ -1433,8 +1435,8 @@ class _TranslationsEnumsPropertyStatusLv implements TranslationsEnumsPropertySta
 }
 
 // Path: enums.propertyType
-class _TranslationsEnumsPropertyTypeLv implements TranslationsEnumsPropertyTypeEn {
-	_TranslationsEnumsPropertyTypeLv._(this._root);
+class _Translations$enums$propertyType$lv implements Translations$enums$propertyType$en {
+	_Translations$enums$propertyType$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
@@ -1444,8 +1446,8 @@ class _TranslationsEnumsPropertyTypeLv implements TranslationsEnumsPropertyTypeE
 }
 
 // Path: enums.propertyCategory
-class _TranslationsEnumsPropertyCategoryLv implements TranslationsEnumsPropertyCategoryEn {
-	_TranslationsEnumsPropertyCategoryLv._(this._root);
+class _Translations$enums$propertyCategory$lv implements Translations$enums$propertyCategory$en {
+	_Translations$enums$propertyCategory$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
@@ -1461,8 +1463,8 @@ class _TranslationsEnumsPropertyCategoryLv implements TranslationsEnumsPropertyC
 }
 
 // Path: enums.applicationStatus
-class _TranslationsEnumsApplicationStatusLv implements TranslationsEnumsApplicationStatusEn {
-	_TranslationsEnumsApplicationStatusLv._(this._root);
+class _Translations$enums$applicationStatus$lv implements Translations$enums$applicationStatus$en {
+	_Translations$enums$applicationStatus$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
@@ -1475,8 +1477,8 @@ class _TranslationsEnumsApplicationStatusLv implements TranslationsEnumsApplicat
 }
 
 // Path: enums.myRentStatus
-class _TranslationsEnumsMyRentStatusLv implements TranslationsEnumsMyRentStatusEn {
-	_TranslationsEnumsMyRentStatusLv._(this._root);
+class _Translations$enums$myRentStatus$lv implements Translations$enums$myRentStatus$en {
+	_Translations$enums$myRentStatus$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
@@ -1489,8 +1491,8 @@ class _TranslationsEnumsMyRentStatusLv implements TranslationsEnumsMyRentStatusE
 }
 
 // Path: enums.maintenanceStatus
-class _TranslationsEnumsMaintenanceStatusLv implements TranslationsEnumsMaintenanceStatusEn {
-	_TranslationsEnumsMaintenanceStatusLv._(this._root);
+class _Translations$enums$maintenanceStatus$lv implements Translations$enums$maintenanceStatus$en {
+	_Translations$enums$maintenanceStatus$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
@@ -1502,8 +1504,8 @@ class _TranslationsEnumsMaintenanceStatusLv implements TranslationsEnumsMaintena
 }
 
 // Path: enums.tenantProfileType
-class _TranslationsEnumsTenantProfileTypeLv implements TranslationsEnumsTenantProfileTypeEn {
-	_TranslationsEnumsTenantProfileTypeLv._(this._root);
+class _Translations$enums$tenantProfileType$lv implements Translations$enums$tenantProfileType$en {
+	_Translations$enums$tenantProfileType$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
@@ -1513,8 +1515,8 @@ class _TranslationsEnumsTenantProfileTypeLv implements TranslationsEnumsTenantPr
 }
 
 // Path: enums.tenantType
-class _TranslationsEnumsTenantTypeLv implements TranslationsEnumsTenantTypeEn {
-	_TranslationsEnumsTenantTypeLv._(this._root);
+class _Translations$enums$tenantType$lv implements Translations$enums$tenantType$en {
+	_Translations$enums$tenantType$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
@@ -1525,8 +1527,8 @@ class _TranslationsEnumsTenantTypeLv implements TranslationsEnumsTenantTypeEn {
 }
 
 // Path: enums.paymentStatus
-class _TranslationsEnumsPaymentStatusLv implements TranslationsEnumsPaymentStatusEn {
-	_TranslationsEnumsPaymentStatusLv._(this._root);
+class _Translations$enums$paymentStatus$lv implements Translations$enums$paymentStatus$en {
+	_Translations$enums$paymentStatus$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
@@ -1540,8 +1542,8 @@ class _TranslationsEnumsPaymentStatusLv implements TranslationsEnumsPaymentStatu
 }
 
 // Path: enums.paymentOptions
-class _TranslationsEnumsPaymentOptionsLv implements TranslationsEnumsPaymentOptionsEn {
-	_TranslationsEnumsPaymentOptionsLv._(this._root);
+class _Translations$enums$paymentOptions$lv implements Translations$enums$paymentOptions$en {
+	_Translations$enums$paymentOptions$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
@@ -1551,8 +1553,8 @@ class _TranslationsEnumsPaymentOptionsLv implements TranslationsEnumsPaymentOpti
 }
 
 // Path: enums.paymentType
-class _TranslationsEnumsPaymentTypeLv implements TranslationsEnumsPaymentTypeEn {
-	_TranslationsEnumsPaymentTypeLv._(this._root);
+class _Translations$enums$paymentType$lv implements Translations$enums$paymentType$en {
+	_Translations$enums$paymentType$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
@@ -1563,8 +1565,8 @@ class _TranslationsEnumsPaymentTypeLv implements TranslationsEnumsPaymentTypeEn 
 }
 
 // Path: enums.gender
-class _TranslationsEnumsGenderLv implements TranslationsEnumsGenderEn {
-	_TranslationsEnumsGenderLv._(this._root);
+class _Translations$enums$gender$lv implements Translations$enums$gender$en {
+	_Translations$enums$gender$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
@@ -1575,8 +1577,8 @@ class _TranslationsEnumsGenderLv implements TranslationsEnumsGenderEn {
 }
 
 // Path: enums.ecRelation
-class _TranslationsEnumsEcRelationLv implements TranslationsEnumsEcRelationEn {
-	_TranslationsEnumsEcRelationLv._(this._root);
+class _Translations$enums$ecRelation$lv implements Translations$enums$ecRelation$en {
+	_Translations$enums$ecRelation$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
@@ -1590,8 +1592,8 @@ class _TranslationsEnumsEcRelationLv implements TranslationsEnumsEcRelationEn {
 }
 
 // Path: enums.vehicleType
-class _TranslationsEnumsVehicleTypeLv implements TranslationsEnumsVehicleTypeEn {
-	_TranslationsEnumsVehicleTypeLv._(this._root);
+class _Translations$enums$vehicleType$lv implements Translations$enums$vehicleType$en {
+	_Translations$enums$vehicleType$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
@@ -1602,8 +1604,8 @@ class _TranslationsEnumsVehicleTypeLv implements TranslationsEnumsVehicleTypeEn 
 }
 
 // Path: enums.sortBy
-class _TranslationsEnumsSortByLv implements TranslationsEnumsSortByEn {
-	_TranslationsEnumsSortByLv._(this._root);
+class _Translations$enums$sortBy$lv implements Translations$enums$sortBy$en {
+	_Translations$enums$sortBy$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
@@ -1613,8 +1615,8 @@ class _TranslationsEnumsSortByLv implements TranslationsEnumsSortByEn {
 }
 
 // Path: enums.residentialType
-class _TranslationsEnumsResidentialTypeLv implements TranslationsEnumsResidentialTypeEn {
-	_TranslationsEnumsResidentialTypeLv._(this._root);
+class _Translations$enums$residentialType$lv implements Translations$enums$residentialType$en {
+	_Translations$enums$residentialType$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
@@ -1634,8 +1636,8 @@ class _TranslationsEnumsResidentialTypeLv implements TranslationsEnumsResidentia
 }
 
 // Path: enums.floorRange
-class _TranslationsEnumsFloorRangeLv implements TranslationsEnumsFloorRangeEn {
-	_TranslationsEnumsFloorRangeLv._(this._root);
+class _Translations$enums$floorRange$lv implements Translations$enums$floorRange$en {
+	_Translations$enums$floorRange$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
@@ -1646,8 +1648,8 @@ class _TranslationsEnumsFloorRangeLv implements TranslationsEnumsFloorRangeEn {
 }
 
 // Path: enums.furnishings
-class _TranslationsEnumsFurnishingsLv implements TranslationsEnumsFurnishingsEn {
-	_TranslationsEnumsFurnishingsLv._(this._root);
+class _Translations$enums$furnishings$lv implements Translations$enums$furnishings$en {
+	_Translations$enums$furnishings$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
@@ -1658,8 +1660,8 @@ class _TranslationsEnumsFurnishingsLv implements TranslationsEnumsFurnishingsEn 
 }
 
 // Path: enums.commercialPropertyType
-class _TranslationsEnumsCommercialPropertyTypeLv implements TranslationsEnumsCommercialPropertyTypeEn {
-	_TranslationsEnumsCommercialPropertyTypeLv._(this._root);
+class _Translations$enums$commercialPropertyType$lv implements Translations$enums$commercialPropertyType$en {
+	_Translations$enums$commercialPropertyType$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
@@ -1676,8 +1678,8 @@ class _TranslationsEnumsCommercialPropertyTypeLv implements TranslationsEnumsCom
 }
 
 // Path: enums.landPropertyType
-class _TranslationsEnumsLandPropertyTypeLv implements TranslationsEnumsLandPropertyTypeEn {
-	_TranslationsEnumsLandPropertyTypeLv._(this._root);
+class _Translations$enums$landPropertyType$lv implements Translations$enums$landPropertyType$en {
+	_Translations$enums$landPropertyType$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
@@ -1691,8 +1693,8 @@ class _TranslationsEnumsLandPropertyTypeLv implements TranslationsEnumsLandPrope
 }
 
 // Path: enums.minimumRentalPeriod
-class _TranslationsEnumsMinimumRentalPeriodLv implements TranslationsEnumsMinimumRentalPeriodEn {
-	_TranslationsEnumsMinimumRentalPeriodLv._(this._root);
+class _Translations$enums$minimumRentalPeriod$lv implements Translations$enums$minimumRentalPeriod$en {
+	_Translations$enums$minimumRentalPeriod$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
@@ -1705,8 +1707,8 @@ class _TranslationsEnumsMinimumRentalPeriodLv implements TranslationsEnumsMinimu
 }
 
 // Path: enums.dropdownDateFilter
-class _TranslationsEnumsDropdownDateFilterLv implements TranslationsEnumsDropdownDateFilterEn {
-	_TranslationsEnumsDropdownDateFilterLv._(this._root);
+class _Translations$enums$dropdownDateFilter$lv implements Translations$enums$dropdownDateFilter$en {
+	_Translations$enums$dropdownDateFilter$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
@@ -1719,8 +1721,8 @@ class _TranslationsEnumsDropdownDateFilterLv implements TranslationsEnumsDropdow
 }
 
 // Path: enums.bungalowType
-class _TranslationsEnumsBungalowTypeLv implements TranslationsEnumsBungalowTypeEn {
-	_TranslationsEnumsBungalowTypeLv._(this._root);
+class _Translations$enums$bungalowType$lv implements Translations$enums$bungalowType$en {
+	_Translations$enums$bungalowType$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
@@ -1734,8 +1736,8 @@ class _TranslationsEnumsBungalowTypeLv implements TranslationsEnumsBungalowTypeE
 }
 
 // Path: exceptions.noApplicationFoundHint.subjects
-class _TranslationsExceptionsNoApplicationFoundHintSubjectsLv implements TranslationsExceptionsNoApplicationFoundHintSubjectsEn {
-	_TranslationsExceptionsNoApplicationFoundHintSubjectsLv._(this._root);
+class _Translations$exceptions$noApplicationFoundHint$subjects$lv implements Translations$exceptions$noApplicationFoundHint$subjects$en {
+	_Translations$exceptions$noApplicationFoundHint$subjects$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
@@ -1745,8 +1747,8 @@ class _TranslationsExceptionsNoApplicationFoundHintSubjectsLv implements Transla
 }
 
 // Path: prompt.application.applicationSent
-class _TranslationsPromptApplicationApplicationSentLv implements TranslationsPromptApplicationApplicationSentEn {
-	_TranslationsPromptApplicationApplicationSentLv._(this._root);
+class _Translations$prompt$application$applicationSent$lv implements Translations$prompt$application$applicationSent$en {
+	_Translations$prompt$application$applicationSent$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
@@ -1756,8 +1758,8 @@ class _TranslationsPromptApplicationApplicationSentLv implements TranslationsPro
 }
 
 // Path: prompt.labor.delete
-class _TranslationsPromptLaborDeleteLv implements TranslationsPromptLaborDeleteEn {
-	_TranslationsPromptLaborDeleteLv._(this._root);
+class _Translations$prompt$labor$delete$lv implements Translations$prompt$labor$delete$en {
+	_Translations$prompt$labor$delete$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
@@ -1767,8 +1769,8 @@ class _TranslationsPromptLaborDeleteLv implements TranslationsPromptLaborDeleteE
 }
 
 // Path: prompt.property.delete
-class _TranslationsPromptPropertyDeleteLv implements TranslationsPromptPropertyDeleteEn {
-	_TranslationsPromptPropertyDeleteLv._(this._root);
+class _Translations$prompt$property$delete$lv implements Translations$prompt$property$delete$en {
+	_Translations$prompt$property$delete$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
@@ -1778,8 +1780,8 @@ class _TranslationsPromptPropertyDeleteLv implements TranslationsPromptPropertyD
 }
 
 // Path: prompt.rentInvitation.landlordApprove
-class _TranslationsPromptRentInvitationLandlordApproveLv implements TranslationsPromptRentInvitationLandlordApproveEn {
-	_TranslationsPromptRentInvitationLandlordApproveLv._(this._root);
+class _Translations$prompt$rentInvitation$landlordApprove$lv implements Translations$prompt$rentInvitation$landlordApprove$en {
+	_Translations$prompt$rentInvitation$landlordApprove$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
@@ -1789,8 +1791,8 @@ class _TranslationsPromptRentInvitationLandlordApproveLv implements Translations
 }
 
 // Path: prompt.rentInvitation.tenantAccept
-class _TranslationsPromptRentInvitationTenantAcceptLv implements TranslationsPromptRentInvitationTenantAcceptEn {
-	_TranslationsPromptRentInvitationTenantAcceptLv._(this._root);
+class _Translations$prompt$rentInvitation$tenantAccept$lv implements Translations$prompt$rentInvitation$tenantAccept$en {
+	_Translations$prompt$rentInvitation$tenantAccept$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
@@ -1800,8 +1802,8 @@ class _TranslationsPromptRentInvitationTenantAcceptLv implements TranslationsPro
 }
 
 // Path: form.fullName.errors
-class _TranslationsFormFullNameErrorsLv implements TranslationsFormFullNameErrorsEn {
-	_TranslationsFormFullNameErrorsLv._(this._root);
+class _Translations$form$fullName$errors$lv implements Translations$form$fullName$errors$en {
+	_Translations$form$fullName$errors$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
@@ -1810,8 +1812,8 @@ class _TranslationsFormFullNameErrorsLv implements TranslationsFormFullNameError
 }
 
 // Path: form.email.errors
-class _TranslationsFormEmailErrorsLv implements TranslationsFormEmailErrorsEn {
-	_TranslationsFormEmailErrorsLv._(this._root);
+class _Translations$form$email$errors$lv implements Translations$form$email$errors$en {
+	_Translations$form$email$errors$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
@@ -1821,8 +1823,8 @@ class _TranslationsFormEmailErrorsLv implements TranslationsFormEmailErrorsEn {
 }
 
 // Path: form.password.errors
-class _TranslationsFormPasswordErrorsLv implements TranslationsFormPasswordErrorsEn {
-	_TranslationsFormPasswordErrorsLv._(this._root);
+class _Translations$form$password$errors$lv implements Translations$form$password$errors$en {
+	_Translations$form$password$errors$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
@@ -1832,8 +1834,8 @@ class _TranslationsFormPasswordErrorsLv implements TranslationsFormPasswordError
 }
 
 // Path: form.confirmPassword.errors
-class _TranslationsFormConfirmPasswordErrorsLv implements TranslationsFormConfirmPasswordErrorsEn {
-	_TranslationsFormConfirmPasswordErrorsLv._(this._root);
+class _Translations$form$confirmPassword$errors$lv implements Translations$form$confirmPassword$errors$en {
+	_Translations$form$confirmPassword$errors$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
@@ -1843,8 +1845,8 @@ class _TranslationsFormConfirmPasswordErrorsLv implements TranslationsFormConfir
 }
 
 // Path: form.mobileNumber.errors
-class _TranslationsFormMobileNumberErrorsLv implements TranslationsFormMobileNumberErrorsEn {
-	_TranslationsFormMobileNumberErrorsLv._(this._root);
+class _Translations$form$mobileNumber$errors$lv implements Translations$form$mobileNumber$errors$en {
+	_Translations$form$mobileNumber$errors$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
@@ -1853,8 +1855,8 @@ class _TranslationsFormMobileNumberErrorsLv implements TranslationsFormMobileNum
 }
 
 // Path: form.address1.errors
-class _TranslationsFormAddress1ErrorsLv implements TranslationsFormAddress1ErrorsEn {
-	_TranslationsFormAddress1ErrorsLv._(this._root);
+class _Translations$form$address1$errors$lv implements Translations$form$address1$errors$en {
+	_Translations$form$address1$errors$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
@@ -1863,8 +1865,8 @@ class _TranslationsFormAddress1ErrorsLv implements TranslationsFormAddress1Error
 }
 
 // Path: form.address2.errors
-class _TranslationsFormAddress2ErrorsLv implements TranslationsFormAddress2ErrorsEn {
-	_TranslationsFormAddress2ErrorsLv._(this._root);
+class _Translations$form$address2$errors$lv implements Translations$form$address2$errors$en {
+	_Translations$form$address2$errors$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
@@ -1873,8 +1875,8 @@ class _TranslationsFormAddress2ErrorsLv implements TranslationsFormAddress2Error
 }
 
 // Path: form.postalCode.errors
-class _TranslationsFormPostalCodeErrorsLv implements TranslationsFormPostalCodeErrorsEn {
-	_TranslationsFormPostalCodeErrorsLv._(this._root);
+class _Translations$form$postalCode$errors$lv implements Translations$form$postalCode$errors$en {
+	_Translations$form$postalCode$errors$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
@@ -1883,8 +1885,8 @@ class _TranslationsFormPostalCodeErrorsLv implements TranslationsFormPostalCodeE
 }
 
 // Path: form.city.errors
-class _TranslationsFormCityErrorsLv implements TranslationsFormCityErrorsEn {
-	_TranslationsFormCityErrorsLv._(this._root);
+class _Translations$form$city$errors$lv implements Translations$form$city$errors$en {
+	_Translations$form$city$errors$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
@@ -1893,8 +1895,8 @@ class _TranslationsFormCityErrorsLv implements TranslationsFormCityErrorsEn {
 }
 
 // Path: form.state.errors
-class _TranslationsFormStateErrorsLv implements TranslationsFormStateErrorsEn {
-	_TranslationsFormStateErrorsLv._(this._root);
+class _Translations$form$state$errors$lv implements Translations$form$state$errors$en {
+	_Translations$form$state$errors$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
@@ -1903,8 +1905,8 @@ class _TranslationsFormStateErrorsLv implements TranslationsFormStateErrorsEn {
 }
 
 // Path: form.country.errors
-class _TranslationsFormCountryErrorsLv implements TranslationsFormCountryErrorsEn {
-	_TranslationsFormCountryErrorsLv._(this._root);
+class _Translations$form$country$errors$lv implements Translations$form$country$errors$en {
+	_Translations$form$country$errors$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
@@ -1913,8 +1915,8 @@ class _TranslationsFormCountryErrorsLv implements TranslationsFormCountryErrorsE
 }
 
 // Path: form.otp.errors
-class _TranslationsFormOtpErrorsLv implements TranslationsFormOtpErrorsEn {
-	_TranslationsFormOtpErrorsLv._(this._root);
+class _Translations$form$otp$errors$lv implements Translations$form$otp$errors$en {
+	_Translations$form$otp$errors$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
@@ -1924,8 +1926,8 @@ class _TranslationsFormOtpErrorsLv implements TranslationsFormOtpErrorsEn {
 }
 
 // Path: form.title.errors
-class _TranslationsFormTitleErrorsLv implements TranslationsFormTitleErrorsEn {
-	_TranslationsFormTitleErrorsLv._(this._root);
+class _Translations$form$title$errors$lv implements Translations$form$title$errors$en {
+	_Translations$form$title$errors$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
@@ -1934,8 +1936,8 @@ class _TranslationsFormTitleErrorsLv implements TranslationsFormTitleErrorsEn {
 }
 
 // Path: form.date.errors
-class _TranslationsFormDateErrorsLv implements TranslationsFormDateErrorsEn {
-	_TranslationsFormDateErrorsLv._(this._root);
+class _Translations$form$date$errors$lv implements Translations$form$date$errors$en {
+	_Translations$form$date$errors$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
@@ -1944,8 +1946,8 @@ class _TranslationsFormDateErrorsLv implements TranslationsFormDateErrorsEn {
 }
 
 // Path: form.reason.errors
-class _TranslationsFormReasonErrorsLv implements TranslationsFormReasonErrorsEn {
-	_TranslationsFormReasonErrorsLv._(this._root);
+class _Translations$form$reason$errors$lv implements Translations$form$reason$errors$en {
+	_Translations$form$reason$errors$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
@@ -1954,8 +1956,8 @@ class _TranslationsFormReasonErrorsLv implements TranslationsFormReasonErrorsEn 
 }
 
 // Path: form.withdrawMethod.errors
-class _TranslationsFormWithdrawMethodErrorsLv implements TranslationsFormWithdrawMethodErrorsEn {
-	_TranslationsFormWithdrawMethodErrorsLv._(this._root);
+class _Translations$form$withdrawMethod$errors$lv implements Translations$form$withdrawMethod$errors$en {
+	_Translations$form$withdrawMethod$errors$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
@@ -1964,8 +1966,8 @@ class _TranslationsFormWithdrawMethodErrorsLv implements TranslationsFormWithdra
 }
 
 // Path: form.fileField.errors
-class _TranslationsFormFileFieldErrorsLv implements TranslationsFormFileFieldErrorsEn {
-	_TranslationsFormFileFieldErrorsLv._(this._root);
+class _Translations$form$fileField$errors$lv implements Translations$form$fileField$errors$en {
+	_Translations$form$fileField$errors$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
@@ -1974,8 +1976,8 @@ class _TranslationsFormFileFieldErrorsLv implements TranslationsFormFileFieldErr
 }
 
 // Path: form.note.errors
-class _TranslationsFormNoteErrorsLv implements TranslationsFormNoteErrorsEn {
-	_TranslationsFormNoteErrorsLv._(this._root);
+class _Translations$form$note$errors$lv implements Translations$form$note$errors$en {
+	_Translations$form$note$errors$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
@@ -1984,8 +1986,8 @@ class _TranslationsFormNoteErrorsLv implements TranslationsFormNoteErrorsEn {
 }
 
 // Path: form.gender.errors
-class _TranslationsFormGenderErrorsLv implements TranslationsFormGenderErrorsEn {
-	_TranslationsFormGenderErrorsLv._(this._root);
+class _Translations$form$gender$errors$lv implements Translations$form$gender$errors$en {
+	_Translations$form$gender$errors$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
@@ -1994,8 +1996,8 @@ class _TranslationsFormGenderErrorsLv implements TranslationsFormGenderErrorsEn 
 }
 
 // Path: form.anyField.errors
-class _TranslationsFormAnyFieldErrorsLv implements TranslationsFormAnyFieldErrorsEn {
-	_TranslationsFormAnyFieldErrorsLv._(this._root);
+class _Translations$form$anyField$errors$lv implements Translations$form$anyField$errors$en {
+	_Translations$form$anyField$errors$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
@@ -2005,8 +2007,8 @@ class _TranslationsFormAnyFieldErrorsLv implements TranslationsFormAnyFieldError
 }
 
 // Path: form.anyDropdown.errors
-class _TranslationsFormAnyDropdownErrorsLv implements TranslationsFormAnyDropdownErrorsEn {
-	_TranslationsFormAnyDropdownErrorsLv._(this._root);
+class _Translations$form$anyDropdown$errors$lv implements Translations$form$anyDropdown$errors$en {
+	_Translations$form$anyDropdown$errors$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
@@ -2016,20 +2018,20 @@ class _TranslationsFormAnyDropdownErrorsLv implements TranslationsFormAnyDropdow
 }
 
 // Path: pages.onboard.onboardData
-class _TranslationsPagesOnboardOnboardDataLv implements TranslationsPagesOnboardOnboardDataEn {
-	_TranslationsPagesOnboardOnboardDataLv._(this._root);
+class _Translations$pages$onboard$onboardData$lv implements Translations$pages$onboard$onboardData$en {
+	_Translations$pages$onboard$onboardData$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsPagesOnboardOnboardDataData1Lv data1 = _TranslationsPagesOnboardOnboardDataData1Lv._(_root);
-	@override late final _TranslationsPagesOnboardOnboardDataData2Lv data2 = _TranslationsPagesOnboardOnboardDataData2Lv._(_root);
-	@override late final _TranslationsPagesOnboardOnboardDataData3Lv data3 = _TranslationsPagesOnboardOnboardDataData3Lv._(_root);
+	@override late final _Translations$pages$onboard$onboardData$data1$lv data1 = _Translations$pages$onboard$onboardData$data1$lv._(_root);
+	@override late final _Translations$pages$onboard$onboardData$data2$lv data2 = _Translations$pages$onboard$onboardData$data2$lv._(_root);
+	@override late final _Translations$pages$onboard$onboardData$data3$lv data3 = _Translations$pages$onboard$onboardData$data3$lv._(_root);
 }
 
 // Path: pages.signIn.extra
-class _TranslationsPagesSignInExtraLv implements TranslationsPagesSignInExtraEn {
-	_TranslationsPagesSignInExtraLv._(this._root);
+class _Translations$pages$signIn$extra$lv implements Translations$pages$signIn$extra$en {
+	_Translations$pages$signIn$extra$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
@@ -2043,28 +2045,28 @@ class _TranslationsPagesSignInExtraLv implements TranslationsPagesSignInExtraEn 
 }
 
 // Path: pages.otpVerification.extra
-class _TranslationsPagesOtpVerificationExtraLv implements TranslationsPagesOtpVerificationExtraEn {
-	_TranslationsPagesOtpVerificationExtraLv._(this._root);
+class _Translations$pages$otpVerification$extra$lv implements Translations$pages$otpVerification$extra$en {
+	_Translations$pages$otpVerification$extra$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsPagesOtpVerificationExtraCodeResendLv codeResend = _TranslationsPagesOtpVerificationExtraCodeResendLv._(_root);
+	@override late final _Translations$pages$otpVerification$extra$codeResend$lv codeResend = _Translations$pages$otpVerification$extra$codeResend$lv._(_root);
 }
 
 // Path: pages.resetPassword.extra
-class _TranslationsPagesResetPasswordExtraLv implements TranslationsPagesResetPasswordExtraEn {
-	_TranslationsPagesResetPasswordExtraLv._(this._root);
+class _Translations$pages$resetPassword$extra$lv implements Translations$pages$resetPassword$extra$en {
+	_Translations$pages$resetPassword$extra$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsPagesResetPasswordExtraDialogLv dialog = _TranslationsPagesResetPasswordExtraDialogLv._(_root);
+	@override late final _Translations$pages$resetPassword$extra$dialog$lv dialog = _Translations$pages$resetPassword$extra$dialog$lv._(_root);
 }
 
 // Path: pages.signUp.extra
-class _TranslationsPagesSignUpExtraLv implements TranslationsPagesSignUpExtraEn {
-	_TranslationsPagesSignUpExtraLv._(this._root);
+class _Translations$pages$signUp$extra$lv implements Translations$pages$signUp$extra$en {
+	_Translations$pages$signUp$extra$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
@@ -2076,8 +2078,8 @@ class _TranslationsPagesSignUpExtraLv implements TranslationsPagesSignUpExtraEn 
 }
 
 // Path: pages.welcome.extra
-class _TranslationsPagesWelcomeExtraLv implements TranslationsPagesWelcomeExtraEn {
-	_TranslationsPagesWelcomeExtraLv._(this._root);
+class _Translations$pages$welcome$extra$lv implements Translations$pages$welcome$extra$en {
+	_Translations$pages$welcome$extra$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
@@ -2087,8 +2089,8 @@ class _TranslationsPagesWelcomeExtraLv implements TranslationsPagesWelcomeExtraE
 }
 
 // Path: pages.contactUs.extra
-class _TranslationsPagesContactUsExtraLv implements TranslationsPagesContactUsExtraEn {
-	_TranslationsPagesContactUsExtraLv._(this._root);
+class _Translations$pages$contactUs$extra$lv implements Translations$pages$contactUs$extra$en {
+	_Translations$pages$contactUs$extra$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
@@ -2097,28 +2099,28 @@ class _TranslationsPagesContactUsExtraLv implements TranslationsPagesContactUsEx
 }
 
 // Path: pages.cancelRenting.form
-class _TranslationsPagesCancelRentingFormLv implements TranslationsPagesCancelRentingFormEn {
-	_TranslationsPagesCancelRentingFormLv._(this._root);
+class _Translations$pages$cancelRenting$form$lv implements Translations$pages$cancelRenting$form$en {
+	_Translations$pages$cancelRenting$form$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsPagesCancelRentingFormReasonLv reason = _TranslationsPagesCancelRentingFormReasonLv._(_root);
+	@override late final _Translations$pages$cancelRenting$form$reason$lv reason = _Translations$pages$cancelRenting$form$reason$lv._(_root);
 }
 
 // Path: pages.offlinePayment.form
-class _TranslationsPagesOfflinePaymentFormLv implements TranslationsPagesOfflinePaymentFormEn {
-	_TranslationsPagesOfflinePaymentFormLv._(this._root);
+class _Translations$pages$offlinePayment$form$lv implements Translations$pages$offlinePayment$form$en {
+	_Translations$pages$offlinePayment$form$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsPagesOfflinePaymentFormPaymentNoteLv paymentNote = _TranslationsPagesOfflinePaymentFormPaymentNoteLv._(_root);
+	@override late final _Translations$pages$offlinePayment$form$paymentNote$lv paymentNote = _Translations$pages$offlinePayment$form$paymentNote$lv._(_root);
 }
 
 // Path: pages.offlinePayment.extra
-class _TranslationsPagesOfflinePaymentExtraLv implements TranslationsPagesOfflinePaymentExtraEn {
-	_TranslationsPagesOfflinePaymentExtraLv._(this._root);
+class _Translations$pages$offlinePayment$extra$lv implements Translations$pages$offlinePayment$extra$en {
+	_Translations$pages$offlinePayment$extra$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
@@ -2142,8 +2144,8 @@ class _TranslationsPagesOfflinePaymentExtraLv implements TranslationsPagesOfflin
 }
 
 // Path: pages.paymentStatus.success
-class _TranslationsPagesPaymentStatusSuccessLv implements TranslationsPagesPaymentStatusSuccessEn {
-	_TranslationsPagesPaymentStatusSuccessLv._(this._root);
+class _Translations$pages$paymentStatus$success$lv implements Translations$pages$paymentStatus$success$en {
+	_Translations$pages$paymentStatus$success$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
@@ -2154,8 +2156,8 @@ class _TranslationsPagesPaymentStatusSuccessLv implements TranslationsPagesPayme
 }
 
 // Path: pages.paymentStatus.fail
-class _TranslationsPagesPaymentStatusFailLv implements TranslationsPagesPaymentStatusFailEn {
-	_TranslationsPagesPaymentStatusFailLv._(this._root);
+class _Translations$pages$paymentStatus$fail$lv implements Translations$pages$paymentStatus$fail$en {
+	_Translations$pages$paymentStatus$fail$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
@@ -2166,8 +2168,8 @@ class _TranslationsPagesPaymentStatusFailLv implements TranslationsPagesPaymentS
 }
 
 // Path: pages.propertyDetails.extra
-class _TranslationsPagesPropertyDetailsExtraLv implements TranslationsPagesPropertyDetailsExtraEn {
-	_TranslationsPagesPropertyDetailsExtraLv._(this._root);
+class _Translations$pages$propertyDetails$extra$lv implements Translations$pages$propertyDetails$extra$en {
+	_Translations$pages$propertyDetails$extra$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
@@ -2190,8 +2192,8 @@ class _TranslationsPagesPropertyDetailsExtraLv implements TranslationsPagesPrope
 }
 
 // Path: pages.search.extra
-class _TranslationsPagesSearchExtraLv implements TranslationsPagesSearchExtraEn {
-	_TranslationsPagesSearchExtraLv._(this._root);
+class _Translations$pages$search$extra$lv implements Translations$pages$search$extra$en {
+	_Translations$pages$search$extra$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
@@ -2201,8 +2203,8 @@ class _TranslationsPagesSearchExtraLv implements TranslationsPagesSearchExtraEn 
 }
 
 // Path: pages.subscriptionPlan.extra
-class _TranslationsPagesSubscriptionPlanExtraLv implements TranslationsPagesSubscriptionPlanExtraEn {
-	_TranslationsPagesSubscriptionPlanExtraLv._(this._root);
+class _Translations$pages$subscriptionPlan$extra$lv implements Translations$pages$subscriptionPlan$extra$en {
+	_Translations$pages$subscriptionPlan$extra$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
@@ -2211,8 +2213,8 @@ class _TranslationsPagesSubscriptionPlanExtraLv implements TranslationsPagesSubs
 }
 
 // Path: pages.onboard.onboardData.data1
-class _TranslationsPagesOnboardOnboardDataData1Lv implements TranslationsPagesOnboardOnboardDataData1En {
-	_TranslationsPagesOnboardOnboardDataData1Lv._(this._root);
+class _Translations$pages$onboard$onboardData$data1$lv implements Translations$pages$onboard$onboardData$data1$en {
+	_Translations$pages$onboard$onboardData$data1$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
@@ -2222,8 +2224,8 @@ class _TranslationsPagesOnboardOnboardDataData1Lv implements TranslationsPagesOn
 }
 
 // Path: pages.onboard.onboardData.data2
-class _TranslationsPagesOnboardOnboardDataData2Lv implements TranslationsPagesOnboardOnboardDataData2En {
-	_TranslationsPagesOnboardOnboardDataData2Lv._(this._root);
+class _Translations$pages$onboard$onboardData$data2$lv implements Translations$pages$onboard$onboardData$data2$en {
+	_Translations$pages$onboard$onboardData$data2$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
@@ -2233,8 +2235,8 @@ class _TranslationsPagesOnboardOnboardDataData2Lv implements TranslationsPagesOn
 }
 
 // Path: pages.onboard.onboardData.data3
-class _TranslationsPagesOnboardOnboardDataData3Lv implements TranslationsPagesOnboardOnboardDataData3En {
-	_TranslationsPagesOnboardOnboardDataData3Lv._(this._root);
+class _Translations$pages$onboard$onboardData$data3$lv implements Translations$pages$onboard$onboardData$data3$en {
+	_Translations$pages$onboard$onboardData$data3$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
@@ -2244,8 +2246,8 @@ class _TranslationsPagesOnboardOnboardDataData3Lv implements TranslationsPagesOn
 }
 
 // Path: pages.otpVerification.extra.codeResend
-class _TranslationsPagesOtpVerificationExtraCodeResendLv implements TranslationsPagesOtpVerificationExtraCodeResendEn {
-	_TranslationsPagesOtpVerificationExtraCodeResendLv._(this._root);
+class _Translations$pages$otpVerification$extra$codeResend$lv implements Translations$pages$otpVerification$extra$codeResend$en {
+	_Translations$pages$otpVerification$extra$codeResend$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
@@ -2259,8 +2261,8 @@ class _TranslationsPagesOtpVerificationExtraCodeResendLv implements Translations
 }
 
 // Path: pages.resetPassword.extra.dialog
-class _TranslationsPagesResetPasswordExtraDialogLv implements TranslationsPagesResetPasswordExtraDialogEn {
-	_TranslationsPagesResetPasswordExtraDialogLv._(this._root);
+class _Translations$pages$resetPassword$extra$dialog$lv implements Translations$pages$resetPassword$extra$dialog$en {
+	_Translations$pages$resetPassword$extra$dialog$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
@@ -2270,19 +2272,19 @@ class _TranslationsPagesResetPasswordExtraDialogLv implements TranslationsPagesR
 }
 
 // Path: pages.cancelRenting.form.reason
-class _TranslationsPagesCancelRentingFormReasonLv implements TranslationsPagesCancelRentingFormReasonEn {
-	_TranslationsPagesCancelRentingFormReasonLv._(this._root);
+class _Translations$pages$cancelRenting$form$reason$lv implements Translations$pages$cancelRenting$form$reason$en {
+	_Translations$pages$cancelRenting$form$reason$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
 	// Translations
 	@override String get hint => 'Uzrakstiet iemeslu';
-	@override late final _TranslationsPagesCancelRentingFormReasonErrorsLv errors = _TranslationsPagesCancelRentingFormReasonErrorsLv._(_root);
+	@override late final _Translations$pages$cancelRenting$form$reason$errors$lv errors = _Translations$pages$cancelRenting$form$reason$errors$lv._(_root);
 }
 
 // Path: pages.offlinePayment.form.paymentNote
-class _TranslationsPagesOfflinePaymentFormPaymentNoteLv implements TranslationsPagesOfflinePaymentFormPaymentNoteEn {
-	_TranslationsPagesOfflinePaymentFormPaymentNoteLv._(this._root);
+class _Translations$pages$offlinePayment$form$paymentNote$lv implements Translations$pages$offlinePayment$form$paymentNote$en {
+	_Translations$pages$offlinePayment$form$paymentNote$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
@@ -2292,8 +2294,8 @@ class _TranslationsPagesOfflinePaymentFormPaymentNoteLv implements TranslationsP
 }
 
 // Path: pages.cancelRenting.form.reason.errors
-class _TranslationsPagesCancelRentingFormReasonErrorsLv implements TranslationsPagesCancelRentingFormReasonErrorsEn {
-	_TranslationsPagesCancelRentingFormReasonErrorsLv._(this._root);
+class _Translations$pages$cancelRenting$form$reason$errors$lv implements Translations$pages$cancelRenting$form$reason$errors$en {
+	_Translations$pages$cancelRenting$form$reason$errors$lv._(this._root);
 
 	final TranslationsLv _root; // ignore: unused_field
 
@@ -2301,806 +2303,740 @@ class _TranslationsPagesCancelRentingFormReasonErrorsLv implements TranslationsP
 	@override String get required => 'Lūdzu, ievadiet īres atcelšanas iemeslu';
 }
 
-/// Flat map(s) containing all translations.
+/// The flat map containing all translations for locale <lv>.
 /// Only for edge cases! For simple maps, use the map function of this library.
+///
+/// The Dart AOT compiler has issues with very large switch statements,
+/// so the map is split into smaller functions (512 entries each).
 extension on TranslationsLv {
 	dynamic _flatMapFunction(String path) {
-		switch (path) {
-			case 'common.profile': return 'Profils';
-			case 'common.language': return 'Valoda';
-			case 'common.subscriptionPlan': return 'Abonēšanas plāns';
-			case 'common.contactUs': return 'Sazinieties ar mums';
-			case 'common.termsAndConditions': return 'Noteikumi un nosacījumi';
-			case 'common.aboutUs': return 'Par mums';
-			case 'common.logout': return 'Atteikties';
-			case 'common.editProfile': return 'Rediģēt profilu';
-			case 'common.fullName': return 'Pilns vārds';
-			case 'common.email': return 'E-pasts';
-			case 'common.mobileNumber': return 'Mobilais numurs';
-			case 'common.address': return 'Adrese';
-			case 'common.postalCode': return 'Pasta indekss';
-			case 'common.city': return 'Pilsēta';
-			case 'common.country': return 'Valsts';
-			case 'common.state': return 'Štats';
-			case 'common.password': return 'Parole';
-			case 'common.forgotPassword': return 'Aizmirsāt paroli';
-			case 'common.tenant': return 'Īrnieks';
-			case 'common.landlord': return 'Izīrētājs';
-			case 'common.cancelRenting': return 'Atcelt īri';
-			case 'common.startDate': return 'Sākuma datums';
-			case 'common.endDate': return 'Beigu datums';
-			case 'common.fromDate': return 'No datuma';
-			case 'common.toDate': return 'Līdz datumam';
-			case 'common.online': return 'Tiešsaistē';
-			case 'common.bankList': return 'Banku saraksts';
-			case 'common.withdrawMethod': return 'Izņemšanas metode';
-			case 'common.uploadPaymentReceipt': return 'Augšupielādēt maksājuma kvīti';
-			case 'common.offlinePaymentNote': return ({required InlineSpanBuilder note, required InlineSpanBuilder duraion}) => TextSpan(children: [
-				const TextSpan(text: 'Piezīme: '),
-				note('Maksājumam nepieciešams manuāls apstiprinājums no administratora puses'),
-				const TextSpan(text: ' '),
-				duraion('24~48 stundu laikā.'),
-			]);
-			case 'common.reviews': return 'Atsauksmes';
-			case 'common.description': return 'Apraksts';
-			case 'common.about': return 'Par';
-			case 'common.propertyTypes': return 'Īpašumu veidi';
-			case 'common.features': return 'Funkcijas';
-			case 'common.floorPlans': return 'Stāvu plāni';
-			case 'common.buildingDetails': return 'Ēkas detaļas';
-			case 'common.buildingName': return 'Ēkas nosaukums';
-			case 'common.propertyAddress': return 'Īpašuma adrese';
-			case 'common.completionYear': return 'Pabeigšanas gads';
-			case 'common.lotNumber': return 'Zemesgabala numurs';
-			case 'common.residentialType': return 'Dzīvojamais veids';
-			case 'common.furnishings': return 'Mēbeles';
-			case 'common.floorRange': return 'Stāvu diapazons';
-			case 'common.bedrooms': return 'Guļamistabas';
-			case 'common.bathrooms': return 'Vannas istabas';
-			case 'common.propertySize': return 'Īpašuma izmērs';
-			case 'common.rentalPeriod': return 'Īres periods';
-			case 'common.securityDeposit': return 'Drošības depozīts';
-			case 'common.utilityBill': return 'Komunālie maksājumi';
-			case 'common.facilities': return 'Iekārtas';
-			case 'common.amenities': return 'Ērtības';
-			case 'common.expiringReason': return 'Termiņa beigu iemesls';
-			case 'common.tenantDetails': return 'Īrnieka detaļas';
-			case 'common.typeOfTenant': return 'Īrnieka tips';
-			case 'common.tenantName': return 'Īrnieka vārds';
-			case 'common.nidPassport': return 'NID/Pase';
-			case 'common.nidPassportId': return '${_root.common.nidPassport} ID';
-			case 'common.tenantId': return 'Īrnieka ID';
-			case 'common.dateOfBirth': return 'Dzimšanas datums';
-			case 'common.gender': return 'Dzimums';
-			case 'common.nominee': return 'Nominants';
-			case 'common.name': return 'Vārds';
-			case 'common.optional': return 'Izvēles';
-			case 'common.nomineeName': return '${_root.common.nominee} ${_root.common.name}';
-			case 'common.nomineeEmail': return '${_root.common.nominee} ${_root.common.email}';
-			case 'common.nomineeMobile.short': return '${_root.common.nominee} Mob. Nr.';
-			case 'common.nomineeMobile.full': return '${_root.common.nominee} ${_root.common.mobileNumber}';
-			case 'common.emergencyContact': return 'Ārkārtas kontakts';
-			case 'common.relation': return 'Attiecības';
-			case 'common.relationWith': return '${_root.common.relation} Ar';
-			case 'common.relationWithYou': return '${_root.common.relationWith} Jums';
-			case 'common.company': return 'Uzņēmums';
-			case 'common.companyName': return '${_root.common.company} ${_root.common.name}';
-			case 'common.companySSMNo': return '${_root.common.company} SSM Nr.';
-			case 'common.workplace': return 'Darba vieta';
-			case 'common.officePhoneNo': return 'Biroja tālruņa numurs';
-			case 'common.officeMobileNo': return 'Biroja ${_root.common.mobileNumber}';
-			case 'common.vehicle': return 'Transportlīdzeklis';
-			case 'common.vehiclesInfo.plain': return 'Transportlīdzekļu informācija';
-			case 'common.vehiclesInfo.optional': return 'Transportlīdzekļu informācija (${_root.common.optional})';
-			case 'common.vehiclesType': return '${_root.common.vehicle} Tips';
-			case 'common.vehicleRegistrationNo.normal': return 'Transportlīdzekļa reģistrācijas Nr.';
-			case 'common.vehicleRegistrationNo.short': return 'Reģistrācijas Nr.';
-			case 'common.vehicleRegistrationNo.alt': return 'Valsts numurs';
-			case 'common.vehicleBrand': return '${_root.common.vehicle} Zīmols';
-			case 'common.rentProperty': return 'Īpašuma īre';
-			case 'common.propertyDetails': return 'Īpašuma detaļas';
-			case 'common.propertyId': return 'Īpašuma ID';
-			case 'common.propertyType': return 'Īpašuma veids';
-			case 'common.propertyName': return 'Īpašuma nosaukums';
-			case 'common.paymentDetails': return 'Maksājuma detaļas';
-			case 'common.monthlyRent': return 'Ikmēneša īre';
-			case 'common.thisMonthPayment': return 'Šī mēneša maksājums';
-			case 'common.totalPaidRent': return 'Kopējā samaksātā īre';
-			case 'common.dueRent': return 'Parādā esošā īre';
-			case 'common.rentStartDate': return 'Īres ${_root.common.startDate}';
-			case 'common.rentEndDate': return 'Īres ${_root.common.endDate}';
-			case 'common.status': return 'Statuss';
-			case 'common.rentAgreementPdf': return 'Īres līgums PDF';
-			case 'common.noFile': return 'Nav faila';
-			case 'common.tenantImageOp': return 'Īrnieka attēls ${_root.common.optional}';
-			case 'common.addNewVechicle': return 'Pievienot jaunus transportlīdzekļus';
-			case 'common.uploadNidPassport': return 'Augšupielādēt NID/Pasi';
-			case 'common.nidPassportUploadNote': return 'Tiks pieņemti tikai attēla tipa faili. Failu ierobežojums līdz 2.5 MB.';
-			case 'common.search': return 'Meklēt';
-			case 'common.sortBy': return 'Kārtot pēc';
-			case 'common.subscription': return 'Abonements';
-			case 'common.downloading': return 'Lejupielādē...';
-			case 'common.downloadSuccess': return 'Fails veiksmīgi lejupielādēts!';
-			case 'common.addPropertyBannerTitle': return 'Vēlaties izīrēt savu īpašumu?';
-			case 'common.application': return 'Pieteikums';
-			case 'common.tenantHasPaidDeposit': return 'Īrnieks ir samaksājis depozītu.';
-			case 'common.askProcessingRentApplication': return 'Vai esat pārliecināts, ka apstrādājat šo pieprasījumu par īpašuma īri?';
-			case 'common.dateAndTime': return 'Datums un laiks';
-			case 'common.applicationDetails': return 'Pieteikuma detaļas';
-			case 'common.depositStatus': return 'Depozīta statuss';
-			case 'common.uploadRentAgreement': return 'Augšupielādēt īres līgumu';
-			case 'common.uploadFilePDF': return 'Augšupielādēt failu (PDF)';
-			case 'common.askSelectRentAgreement': return 'Lūdzu, izvēlieties līguma dokumentu failu.';
-			case 'common.landlordRentAgreementPDF': return 'Izīrētāja īres līgums PDF';
-			case 'common.tenantRentAgreementPDF': return 'Īrnieka īres līgums PDF';
-			case 'common.landlordApplicationApproveNote': return ({required InlineSpanBuilder note}) => TextSpan(children: [
-				const TextSpan(text: 'Piezīme: '),
-				note('Apstipriniet pieteikumu tikai pēc tam, kad īrnieks ir veicis depozīta maksājumu.'),
-			]);
-			case 'common.reasonOfRejection': return 'Noraidīšanas iemesls';
-			case 'common.youveRejectedThisApplication': return 'Jūs esat noraidījis šo pieteikumu';
-			case 'common.landlordDetails': return 'Izīrētāja detaļas';
-			case 'common.landlordName': return 'Izīrētāja vārds';
-			case 'common.downloadRentAgreement': return 'Lejupielādēt īres līgumu';
-			case 'common.acceptTermsConditions': return ({required InlineSpanBuilder toc}) => TextSpan(children: [
-				const TextSpan(text: 'Pieņemt '),
-				toc('Noteikumus un nosacījumus'),
-			]);
-			case 'common.tenantAgreementSignNote1': return ({required InlineSpanBuilder note}) => TextSpan(children: [
-				const TextSpan(text: 'Piezīme: '),
-				note('Lūdzu, lejupielādējiet un izlasiet līgumu. Lūdzu, nosūtiet parakstīto līgumu izīrētājam, izmantojot WhatsApp vai e-pastu.'),
-			]);
-			case 'common.tenantAgreementSignNote2': return ({required InlineSpanBuilder note}) => TextSpan(children: [
-				const TextSpan(text: 'Piezīme: '),
-				note('Izīrētājs apstiprina pieteikumu, kad īrnieks ir samaksājis drošības, komunālos pakalpojumus un viena mēneša avansa īres maksājumu.'),
-			]);
-			case 'common.completeRentAgreementPdf': return ({required InlineSpanBuilder complete}) => TextSpan(children: [
-				const TextSpan(text: 'Īres līgums (PDF) '),
-				complete('Pabeigt līgumu'),
-			]);
-			case 'common.tenantApplicationDepositNote': return ({required InlineSpanBuilder note}) => TextSpan(children: [
-				const TextSpan(text: 'Piezīme : '),
-				note('Izīrētājs apstiprina pieteikumu, kad īrnieks ir samaksājis drošības, komunālos pakalpojumus un viena mēneša avansa īres maksājumu.'),
-			]);
-			case 'common.whatsapp': return 'Whatsapp';
-			case 'common.applicationList': return 'Pieteikumu saraksts';
-			case 'common.viewDetails': return 'Skatīt detaļas';
-			case 'common.searchHint': return '${_root.common.search}...';
-			case 'common.home': return 'Sākums';
-			case 'common.dashboard': return 'Vadības panelis';
-			case 'common.tenants': return 'Īrnieki';
-			case 'common.maintenance': return 'Apkope';
-			case 'common.maintenanceList': return 'Apkopes saraksts';
-			case 'common.maintenanceReport': return 'Apkopes atskaite';
-			case 'common.labor': return 'Darbaspēks';
-			case 'common.applications': return 'Pieteikumi';
-			case 'common.rentInvitation': return 'Īres uzaicinājums';
-			case 'common.payment': return 'Maksājums';
-			case 'common.rentPayment': return 'Īres maksājums';
-			case 'common.depositUtilityPayment': return 'Depozīta un komunālo pakalpojumu maksājums';
-			case 'common.refundRequest': return 'Atmaksa pieprasījums';
-			case 'common.withdrawRequest': return 'Izņemšanas pieprasījums';
-			case 'common.myProperty': return 'Mans īpašums';
-			case 'common.myRent': return 'Mana īre';
-			case 'common.wishlist': return 'Vēlmju saraksts';
-			case 'common.properties': return 'Īpašumi';
-			case 'common.allProperties': return 'Visi īpašumi';
-			case 'common.totalPropery': return 'Kopējais īpašumu skaits';
-			case 'common.occupied': return 'Aizņemts';
-			case 'common.vacant': return 'Brīvs';
-			case 'common.accounting': return 'Grāmatvedība';
-			case 'common.totalIncome': return 'Kopējie ienākumi';
-			case 'common.totalExpense': return 'Kopējie izdevumi';
-			case 'common.currentBalance': return 'Pašreizējais atlikums';
-			case 'common.totalWithdrawal': return 'Kopā (Izņemšana)';
-			case 'common.totalProperties': return 'Kopējais īpašumu skaits';
-			case 'common.totalTenant': return 'Kopējais īrnieku skaits';
-			case 'common.totalRentPaid': return 'Kopējā samaksātā īre';
-			case 'common.totalRentDue': return 'Kopējā parādā esošā īre';
-			case 'common.totalApplication': return 'Kopējais pieteikumu skaits';
-			case 'common.pendingApplication': return 'Gaidošais pieteikums';
-			case 'common.processingApplication': return 'Apstrādā pieteikumu';
-			case 'common.approveApplication': return 'Apstiprināt pieteikumu';
-			case 'common.rejectApplication': return 'Noraidīt pieteikumu';
-			case 'common.maintenanceCost': return 'Apkopes izmaksas';
-			case 'common.transactionSummary': return 'Darījumu kopsavilkums';
-			case 'common.maintenanceRequest': return 'Apkopes pieprasījums';
-			case 'common.notifications': return 'Paziņojumi';
-			case 'common.myProperties': return 'Mani īpašumi';
-			case 'common.recommendationProperties': return 'Ieteicamie īpašumi';
-			case 'common.laborList': return 'Darbaspēka saraksts';
-			case 'common.addLabor': return 'Pievienot darbaspēku';
-			case 'common.laborDetails': return 'Darbaspēka detaļas';
-			case 'common.laborSalary': return 'Darbaspēka alga';
-			case 'common.editLabor': return 'Rediģēt darbaspēku';
-			case 'common.addNewLabor': return 'Pievienot jaunu darbaspēku';
-			case 'common.enterAmount': return 'Ievadiet summu';
-			case 'common.maintenanceDetails': return 'Apkopes detaļas';
-			case 'common.laborName': return 'Darbaspēka vārds';
-			case 'common.comment': return 'Komentārs';
-			case 'common.image': return 'Attēls';
-			case 'common.complete': return 'Pabeigt';
-			case 'common.details': return 'Detaļas';
-			case 'common.title': return 'Virsraksts';
-			case 'common.date': return 'Datums';
-			case 'common.reason': return 'Iemesls';
-			case 'common.edit': return 'Rediģēt';
-			case 'common.property': return 'Īpašums';
-			case 'common.completeYourProfile': return 'Pabeidziet savu profilu';
-			case 'common.profileImage': return 'Profila attēls';
-			case 'common.imagePickHint': return 'Tikai JPEG un PNG attēli ar maksimālo izmēru 120x120 pikseļi.';
-			case 'common.invoiceId': return 'Rēķina ID';
-			case 'common.depositAmount': return 'Depozīta summa';
-			case 'common.landlordPhone': return 'Izīrētāja tālrunis';
-			case 'common.rentalAdvance': return 'Īre (Avansa)';
-			case 'common.totalAmount': return 'Kopējā summa';
-			case 'common.rentAmount': return 'Īres summa';
-			case 'common.adminCharge': return 'Administrācijas maksa';
-			case 'common.editAccount': return 'Rediģēt kontu';
-			case 'common.addNewAccount': return 'Pievienot jaunu kontu';
-			case 'common.transactionId': return 'Darījuma ID';
-			case 'common.transactionType': return 'Darījuma veids';
-			case 'common.requestDate': return 'Pieprasījuma datums';
-			case 'common.amount': return 'Summa';
-			case 'common.fee': return 'Maksa';
-			case 'common.paymentStatus': return 'Maksājuma statuss';
-			case 'common.generatedTime': return 'Ģenerēšanas laiks';
-			case 'common.systemGeneratedReportHint': return ({required InlineSpan appName}) => TextSpan(children: [
-				const TextSpan(text: 'Šis ir sistēmas ģenerēts atskaite no '),
-				appName,
-			]);
-			case 'common.withdrawHistory': return 'Izņemšanas vēsture';
-			case 'common.history': return 'Vēsture';
-			case 'common.withdrawAmount': return 'Izņemšanas summa';
-			case 'common.availableBalance': return 'Pieejamais atlikums';
-			case 'common.withdrawCharge': return 'Izņemšanas maksa';
-			case 'common.paymentMethod': return 'Maksājuma metode';
-			case 'common.requestSendSuccess': return 'Pieprasījums veiksmīgi nosūtīts!';
-			case 'common.paymentReceiptSubmitSuccess': return 'Maksājuma kvīts veiksmīgi iesniegta.';
-			case 'common.refundReason': return 'Atmaksa iemesls';
-			case 'common.note': return 'Piezīme';
-			case 'common.refundReceiveSuccess': return 'Atmaksa veiksmīgi saņemta.';
-			case 'common.downloadPaymentReceipt': return 'Lejupielādēt maksājuma kvīti';
-			case 'common.invoice': return 'Rēķins';
-			case 'common.selectPropertyToSeeInvoice': return 'Izvēlieties īpašumu, lai redzētu rēķina numuru...';
-			case 'common.bankAccName': return 'Bankas konta nosaukums';
-			case 'common.bankName': return 'Bankas nosaukums';
-			case 'common.bankAccNum': return 'Bankas konta numurs';
-			case 'common.thankYou': return 'Paldies!';
-			case 'common.basicInfo': return 'Pamatinformācija';
-			case 'common.descriptionPricing': return 'Apraksts un cenas';
-			case 'common.contact': return 'Kontakti';
-			case 'common.photos': return 'Foto';
-			case 'common.successfullySubmitted': return 'Veiksmīgi iesniegts!';
-			case 'common.editProperty': return 'Rediģēt īpašumu';
-			case 'common.addNewProperty': return 'Pievienot jaunu īpašumu';
-			case 'common.propertyManageRequestSuccess': return 'Jūsu sludinājums ir iesniegts pārskatīšanai.';
-			case 'common.postAnotherProperty': return 'Publicēt citu īpašumu';
-			case 'common.browseYourProperty': return 'Pārlūkot jūsu īpašumu';
-			case 'common.stepIndicator': return ({required InlineSpan step, required InlineSpan totalSteps}) => TextSpan(children: [
-				const TextSpan(text: 'Solis '),
-				step,
-				const TextSpan(text: ' no '),
-				totalSteps,
-			]);
-			case 'common.whatWouldYouLikeToPost': return 'Ko vēlaties publicēt?';
-			case 'common.category': return 'Kategorija';
-			case 'common.invalidCategory': return 'Nederīga kategorija';
-			case 'common.unitNumber': return 'Vienības numurs';
-			case 'common.sqft': return 'kv.pēdas.';
-			case 'common.propertySizeMustBeGreaterThan0': return 'Īpašuma izmēram jābūt lielākam par nulli';
-			case 'common.whatAreTheFacility': return 'Kādas ir iekārtas?';
-			case 'common.whatAreTheAmenity': return 'Kādas ir ērtības?';
-			case 'common.parkingLot': return 'Autostāvvieta';
-			case 'common.houseType': return 'Mājas tips';
-			case 'common.value': return 'Vērtība';
-			case 'common.unitLotSize': return 'Vienības / Zemesgabala izmērs';
-			case 'common.landSize': return 'Zemes izmērs';
-			case 'common.acres': return 'akrs(i)';
-			case 'common.roomSize': return 'Telpas izmērs';
-			case 'common.askTenantPreference': return 'Kādas ir jūsu īrnieka preferences?';
-			case 'common.couple': return 'Pāris';
-			case 'common.describeTheProperty': return ({required String propertyType}) => 'Aprakstiet ${propertyType}';
-			case 'common.adTitle': return 'Sludinājuma virsraksts';
-			case 'common.minimumRentalPeriod': return 'Minimālais īres periods';
-			case 'common.whatsappNumber': return '${_root.common.whatsapp} Numurs';
-			case 'common.hideOrDisplayEmail': return 'Paslēpt vai parādīt e-pasta adresi';
-			case 'common.thankYouForPostingProperty': return ({required String appName}) => 'Paldies par publicēšanu vietnē ${appName}!';
-			case 'common.propertyList': return 'Īpašumu saraksts';
-			case 'common.newInviteRent': return 'Jauns īres uzaicinājums';
-			case 'common.rentAgreement': return 'Īres līgums';
-			case 'common.rentDetails': return 'Īres detaļas';
-			case 'common.landlordRentInvitationPendingNote': return ({required InlineSpanBuilder note}) => TextSpan(children: [
-				const TextSpan(text: 'Piezīme: '),
-				note('Lūdzu, pagaidiet, kamēr īrnieks pieņems uzaicinājumu.'),
-			]);
-			case 'common.rent': return 'Īre';
-			case 'common.editTenant': return 'Rediģēt īrnieku';
-			case 'common.addNewTenant': return 'Pievienot jaunu īrnieku';
-			case 'common.shareInstallLink': return 'Kopīgot instalācijas saiti';
-			case 'common.tenantList': return 'Īrnieku saraksts';
-			case 'common.editMaintenanceRequest': return 'Rediģēt apkopes pieprasījumu';
-			case 'common.addNewMaintenance': return 'Pievienot jaunu apkopi';
-			case 'common.landlordId': return 'Izīrētāja ID';
-			case 'common.tenantAgrementUnderReviewNote': return ({required InlineSpanBuilder note}) => TextSpan(children: [
-				const TextSpan(text: 'Piezīme '),
-				note('Jūsu līgums tiek pārskatīts. Lūdzu, pagaidiet, kamēr izīrētājs apstiprinās jūsu īri.'),
-			]);
-			case 'common.editReview': return 'Rediģēt atsauksmi';
-			case 'common.writeAReview': return 'Rakstīt atsauksmi';
-			case 'common.selectRating': return 'Izvēlēties vērtējumu';
-			case 'common.enterYourOpinion': return 'Ievadiet savu viedokli';
-			case 'common.askToEnterReviewMsg': return 'Lūdzu, ievadiet atsauksmes ziņojumu';
-			case 'common.pressBackAgainToExit': return 'Nospiediet atpakaļ vēlreiz, lai izietu.';
-			case 'common.selectPaymentMethod': return 'Izvēlēties maksājuma metodi';
-			case 'common.filter': return 'Filtrs';
-			case 'common.perMonth': return '/1 Mēnesis';
-			case 'common.searchHintWithAppName': return ({required String appName}) => 'Meklēt jebko vietnē ${appName}...';
-			case 'common.propertyInfo': return 'Īpašuma info';
-			case 'common.units': return 'Vienības';
-			case 'common.depositPeriod': return 'Depozīta periods';
-			case 'common.facilitiesList': return 'Iekārtu saraksts';
-			case 'common.facility': return 'Iekārta';
-			case 'common.amenity': return 'Ērtība';
-			case 'common.amenitiesList': return 'Ērtību saraksts';
-			case 'common.addNewFacility': return 'Pievienot jaunu iekārtu';
-			case 'common.editFacility': return 'Rediģēt iekārtu';
-			case 'common.facilityName': return 'Iekārtas nosaukums';
-			case 'common.amenityName': return 'Ērtības nosaukums';
-			case 'common.addNewAmenity': return 'Pievienot jaunu ērtību';
-			case 'common.editAmenity': return 'Rediģēt ērtību';
-			case 'common.family': return 'Ģimene';
-			case 'common.lateFee': return 'Novēlots maksājums';
-			case 'common.lateFeeAfterDays': return '${_root.common.lateFee} Pēc (Dienām)';
-			case 'common.propertyPricing': return ({required String propertyType}) => '${propertyType} Cenas';
-			case 'common.thankYouSoMuchYouHaveJustPublishedYourProperty': return 'Liels paldies, jūs tikko publicējāt savu īpašumu';
-			case 'common.titleAndDescription': return 'Virsraksts un apraksts';
-			case 'common.rentPricing': return 'Īres cenas';
-			case 'common.step': return 'Solis';
-			case 'common.of': return 'NO';
-			case 'common.pricing': return 'Cenas';
-			case 'common.sameRentForAllUnit': return 'Vienāda īre visām vienībām';
-			case 'common.unit': return 'vienība';
-			case 'common.pleaseSelectAnUnitFirst': return 'Lūdzu, vispirms izvēlieties vienību.';
-			case 'common.saleAmount': return 'Pārdošanas summa';
-			case 'common.selectCategory': return 'Izvēlēties kategoriju';
-			case 'common.pleaseSelectACategory': return 'Lūdzu, izvēlieties kategoriju';
-			case 'common.pleaseEnterAdTitle': return 'Lūdzu, ievadiet sludinājuma virsrakstu';
-			case 'common.addCoverPhoto': return 'Pievienot vāka foto';
-			case 'common.findAProperty': return 'Atrast īpašumu';
-			case 'common.categories': return 'Kategorijas';
-			case 'common.recmmendedProperties': return 'Ieteicamie īpašumi';
-			case 'common.recentSearch': return 'Jaunākā meklēšana';
-			case 'common.pleaseEnterYourAccountNumber': return 'Lūdzu, ievadiet savu konta numuru.';
-			case 'common.pleaseSelectALanguageToContinue': return 'Lūdzu, izvēlieties valodu, lai turpinātu.';
-			case 'common.subscribe': return 'Abonēt';
-			case 'common.noFacilitiesFound': return 'Nav atrasta neviena iekārta!';
-			case 'common.invalidLaborDetailsPleaseTryAgain': return 'Nederīga darbaspēka informācija, lūdzu, mēģiniet vēlreiz';
-			case 'common.maintenanceWork': return 'Apkopes darbi';
-			case 'common.selectLabor': return 'Izvēlēties darbaspēku';
-			case 'common.enterMaintenanceCost': return 'Ievadiet apkopes izmaksas';
-			case 'common.pleaseEnterMaintenanceCost': return 'Lūdzu, ievadiet apkopes izmaksas';
-			case 'common.writeComment': return 'Rakstīt komentāru';
-			case 'common.maintenancePending': return 'Apkope gaida';
-			case 'common.yourEarnings': return 'Jūsu ienākumi';
-			case 'common.totalPaid': return 'Kopā samaksāts';
-			case 'common.linkANewBankAccount': return 'Pievienot jaunu bankas kontu';
-			case 'common.payoutRequest': return 'Izmaksas pieprasījums';
-			case 'exceptions.somethingWentWrong': return 'Radās kļūda, lūdzu mēģiniet vēlreiz';
-			case 'exceptions.noNidPassport': return 'Nav nodrošināts NID/Pases attēls.';
-			case 'exceptions.noRentPropertyFound': return 'Šim īrniekam nav atrasts īpašums īrei.';
-			case 'exceptions.noPropertyFoundWithKeyWord': return 'Īpašums nav atrasts!\nLūdzu, mēģiniet ar citiem atslēgvārdiem';
-			case 'exceptions.noSubscriptionFoundRefreshPage': return 'Nav atrasts neviens abonēšanas plāns!\nLūdzu, atsvaidziniet lapu un mēģiniet vēlreiz.';
-			case 'exceptions.invalidApiDataRefreshPage': return ({required String dataType}) => 'Nederīga ${dataType} informācija! Lūdzu, atsvaidziniet lapu un mēģiniet vēlreiz.';
-			case 'exceptions.invalidDownloadUrl': return 'Nederīga lejupielādes saite!';
-			case 'exceptions.failedToSaveFile': return ({required String error}) => 'Neizdevās saglabāt failu! ${error}';
-			case 'exceptions.errorOpeningFile': return ({required String error}) => 'Kļūda atverot failu! ${error}';
-			case 'exceptions.noVehicleInfoProvided': return 'Nav nodrošināta transportlīdzekļa informācija.';
-			case 'exceptions.yourApplicationRejected': return 'Jūsu pieteikums ir noraidīts';
-			case 'exceptions.noApplicationFoundHint.template': return ({required String subject}) => 'Neviens pieteikums nav atrasts!\n${subject} tiks parādīts šeit, kad būs pieejams.';
-			case 'exceptions.noApplicationFoundHint.subjects.tenant': return 'Jūsu pieteikums';
-			case 'exceptions.noApplicationFoundHint.subjects.landlord': return 'Īrnieka pieteikums';
-			case 'exceptions.noPropertyFoundHint.landlordHome': return 'Īpašums nav atrasts!\nLūdzu, mēģiniet pievienot īpašumu, lai to redzētu šeit.';
-			case 'exceptions.noPropertyFoundHint.tenantRecommended': return 'Nav atrasti ieteicamie īpašumi\nLūdzu, mēģiniet vēlreiz vēlāk.';
-			case 'exceptions.noPropertyFoundHint.tenantAllProperty': return 'Īpašumi nav pieejami\nLūdzu, mēģiniet vēlreiz vēlāk.';
-			case 'exceptions.noImageProvided': return 'Nav nodrošināts attēls';
-			case 'exceptions.noStatusMaintenantFound.landlord': return ({required Object status}) => 'Nav atrasta neviena ${status} apkope.';
-			case 'exceptions.noStatusMaintenantFound.tenant': return 'Nav atrasta neviena apkope! Jūs varat izveidot apkopes pieprasījumu, lai to redzētu šeit.';
-			case 'exceptions.noDepositFound': return 'Nav atrasts drošības depozīts!\nLūdzu, varat redzēt drošības depozītus, kad tie būs pieejami';
-			case 'exceptions.noRentPaymentFound': return 'Nav atrasts īres maksājums!\nLūdzu, varat redzēt īres maksājumus, kad tie būs pieejami';
-			case 'exceptions.transactionSummaryApiException': return 'Neizdevās iegūt darījumu kopsavilkumu.';
-			case 'exceptions.noWithdrawRequestFound': return 'Nav atrasts neviens pieprasījums!\nLūdzu, mēģiniet izveidot izņemšanas pieprasījumu, lai to redzētu šeit.';
-			case 'exceptions.withdrawRequestNotApproved': return 'Šis izņemšanas pieprasījums nav apstiprināts!.';
-			case 'exceptions.nonZeroError': return 'Lūdzu, ievadiet derīgu summu, kas ir lielāka par nulli.';
-			case 'exceptions.minAmountError': return ({required String minValue}) => 'Summai jābūt vismaz ${minValue}.';
-			case 'exceptions.maxAmountError': return ({required String maxValue}) => 'Summa nedrīkst pārsniegt ${maxValue}.';
-			case 'exceptions.selectPaymentMethodHint': return 'Lūdzu, vispirms izvēlieties maksājuma metodi.';
-			case 'exceptions.noStatusRefundReqFound.landlord': return ({required Object status}) => 'Nav atrasts neviens ${status} atmaksas pieprasījums!\nJūs varat redzēt atmaksas pieprasījumu šeit, kad būs pieejams.';
-			case 'exceptions.noStatusRefundReqFound.tenant': return 'Nav atrasts neviens atmaksas pieprasījums!\nJūs varat izveidot atmaksas pieprasījumu, lai to redzētu šeit.';
-			case 'exceptions.refundRequestHint.inTenantList': return 'Īrnieks apstiprinās atmaksu, kad saņems naudu atpakaļ';
-			case 'exceptions.refundRequestHint.tenantReqSuccess': return 'Mēs pārskatīsim atmaksas pieprasījumu un apstiprināsim to 24 stundu laikā.';
-			case 'exceptions.oneToTenRequiredField': return ({required String value}) => 'Lūdzu, izvēlieties ${value} skaitu';
-			case 'exceptions.invalidDateRange': return 'Nederīgs datumu diapazons.';
-			case 'exceptions.valueMustBeGreaterThanZero': return ({required String value}) => '${value} jābūt lielākam par nulli.';
-			case 'exceptions.editProperty.rentalChange': return 'Īres īpašums mainās. Tam jābūt derīgam (spēkā esošam) tikai nākamā mēneša īres maksājumam.';
-			case 'exceptions.editProperty.deleteOnRent': return 'Jūsu īpašums jau ir izīrēts īrniekam. Nevar to dzēst, pirms neesat atcēlis īrnieku';
-			case 'exceptions.editProperty.alreayRented': return 'Šis īpašums jau ir izīrēts. Lūdzu, mēģiniet vēlreiz vēlāk.\nVai arī varat sazināties ar izīrētāju, lai iegūtu vairāk informācijas.';
-			case 'exceptions.rentInvitation.landlordNoRentInvitation': return 'Nav atrasts īres uzaicinājums!\nLūdzu, mēģiniet izveidot īres uzaicinājumu, lai to redzētu šeit.';
-			case 'exceptions.rentInvitation.tenantNoRentInvitation': return 'Nav atrasts īres uzaicinājums!\nJūs varat redzēt īres uzaicinājumu šeit, kad būs pieejams.';
-			case 'exceptions.notenantFoundList': return 'Nav īrnieku!\nLūdzu, mēģiniet pievienot īrnieku, lai to redzētu šeit.';
-			case 'exceptions.noFeaturesProvided': return 'Nav nodrošinātas funkcijas.';
-			case 'exceptions.noNotificationFound': return 'Nav pieejams neviens paziņojums.\nJūs varat redzēt savu paziņojumu šeit, kad būs pieejams.';
-			case 'exceptions.noFacilitiesFound': return 'Nav atrastas iekārtas.';
-			case 'exceptions.noAmenitiesFound': return 'Nav atrastas ērtības!';
-			case 'exceptions.noLaborFound': return 'Nav atrasts darbaspēks\nLūdzu, mēģiniet vēlreiz vēlāk.';
-			case 'exceptions.areYouSureYouWantToRemoveThisUnit': return 'Vai esat pārliecināts, ka vēlaties noņemt šo vienību?';
-			case 'prompt.logout.title': return _root.common.logout;
-			case 'prompt.logout.message': return 'Vai esat pārliecināts, ka vēlaties atteikties?';
-			case 'prompt.application.rejectTitle': return 'Kāpēc jūs noraidāt šo pieteikumu?';
-			case 'prompt.application.applicationSent.successfully': return 'Pieteikums veiksmīgi nosūtīts!';
-			case 'prompt.application.applicationSent.sucessDescription': return 'Jūs varat redzēt šo pieteikumu savā pieteikumu sarakstā';
-			case 'prompt.labor.delete.title': return 'Dzēst darbaspēku?';
-			case 'prompt.labor.delete.description': return 'Vai esat pārliecināts, ka vēlaties dzēst šo darbaspēku?';
-			case 'prompt.maintenanceRequest.rejectTitle': return 'Kāpēc šis pieprasījums tiek noraidīts?';
-			case 'prompt.maintenanceRequest.processTitle': return 'Vai esat pārliecināts, ka apstrādājat šo apkopes pieprasījumu?';
-			case 'prompt.maintenanceRequest.completeTitle': return 'Darbs pabeigts?';
-			case 'prompt.withdrawMethod.deleteTitle': return 'Dzēst izņemšanas metodi?';
-			case 'prompt.withdrawMethod.deleteDescription': return 'Vai esat pārliecināts, ka vēlaties dzēst šo izņemšanas metodi?';
-			case 'prompt.unsavedChanges.title': return 'Vai esat pārliecināts, ka vēlaties atgriezties?';
-			case 'prompt.unsavedChanges.message': return 'Mainītie lauki netiks saglabāti!';
-			case 'prompt.property.delete.title': return 'Dzēst īpašumu?';
-			case 'prompt.property.delete.message': return 'Vai esat pārliecināts, ka vēlaties dzēst šo īpašumu?';
-			case 'prompt.rentInvitation.landlordApprove.title': return 'Vai esat pārliecināts, ka vēlaties apstiprināt šo īri?';
-			case 'prompt.rentInvitation.landlordApprove.description': return 'Pārliecinieties, ka esat pārskatījis īrnieka parakstīto līgumu.';
-			case 'prompt.rentInvitation.tenantAccept.title': return 'Vai esat pārliecināts, ka vēlaties pieņemt šo uzaicinājumu?';
-			case 'prompt.rentInvitation.tenantAccept.description': return 'Pārliecinieties, ka esat lejupielādējis līguma PDF failu!';
-			case 'prompt.sessionExpired.title': return 'Sesija beigusies';
-			case 'prompt.sessionExpired.message': return 'Jūsu sesija ir beigusies. Lūdzu, pierakstieties vēlreiz';
-			case 'prompt.sessionExpired.action': return 'Pierakstīties';
-			case 'prompt.noInternet.title': return 'Nav interneta savienojuma';
-			case 'prompt.noInternet.message': return 'Lūdzu, pārbaudiet savu Wi-Fi/mobilo tīklu savienojumu un mēģiniet vēlreiz';
-			case 'prompt.noInternet.action': return 'Mēģināt vēlreiz';
-			case 'prompt.permissionHandler.title': return 'Nepieciešama atļauja!';
-			case 'prompt.permissionHandler.message': return 'Jums ir jāpiešķir atļaujas lietotnes iestatījumos. Vai vēlaties atvērt iestatījumus tagad?';
-			case 'prompt.imagePicker.title': return 'Izvēlēties iespēju';
-			case 'prompt.imagePicker.gallery': return 'Galerija';
-			case 'prompt.imagePicker.camera': return 'Kamera';
-			case 'prompt.verificationDialog.title': return 'Pārbaudiet savu e-pastu';
-			case 'prompt.verificationDialog.message': return 'Mēs esam nosūtījuši pārbaudes koda e-pastu';
-			case 'prompt.verificationDialog.messageWithEmail': return ({required String? email}) => '${_root.prompt.verificationDialog.message} uz ${email}';
-			case 'prompt.notification.clearTitle': return 'Notīrīt paziņojumus?';
-			case 'prompt.notification.clearMessage': return 'Vai esat pārliecināts, ka vēlaties notīrīt visus paziņojumus?';
-			case 'prompt.genericDeletePrompt.title': return ({required String item}) => 'Vai vēlaties dzēst šo ${item}';
-			case 'prompt.subscriptionModal.title': return 'Abonements beidzies!';
-			case 'prompt.subscriptionModal.message': return 'Lūdzu, abonējiet, lai turpinātu.';
-			case 'form.fullName.label': return _root.common.fullName;
-			case 'form.fullName.hint': return 'Ievadiet ${_root.common.fullName}';
-			case 'form.fullName.errors.required': return 'Lūdzu, ievadiet savu ${_root.common.fullName}';
-			case 'form.email.label': return _root.common.email;
-			case 'form.email.hint': return 'Ievadiet savu ${_root.common.email}';
-			case 'form.email.errors.required': return 'Lūdzu, ievadiet savu ${_root.common.email} adresi';
-			case 'form.email.errors.invalid': return '⦸ Nederīgs e-pasts, lūdzu, mēģiniet vēlreiz';
-			case 'form.password.label': return _root.common.password;
-			case 'form.password.hint': return '* * * * * * * *';
-			case 'form.password.errors.required': return 'Lūdzu, ievadiet savu ${_root.common.password}';
-			case 'form.password.errors.minLength': return ({required Object count}) => 'Parolei jābūt vismaz ${count} rakstzīmes garai!';
-			case 'form.confirmPassword.label': return 'Apstiprināt ${_root.common.password}';
-			case 'form.confirmPassword.hint': return '* * * * * * * *';
-			case 'form.confirmPassword.errors.required': return 'Lūdzu, ievadiet savu ${_root.common.password}';
-			case 'form.confirmPassword.errors.notMatched': return 'Apstiprinājuma parole nesakrīt!';
-			case 'form.mobileNumber.label': return _root.common.mobileNumber;
-			case 'form.mobileNumber.hint': return '(+60) 555-0123';
-			case 'form.mobileNumber.errors.required': return 'Lūdzu, ievadiet savu ${_root.common.mobileNumber}';
-			case 'form.address1.label': return '${_root.common.address} 1';
-			case 'form.address1.hint': return 'Mājas numurs un ielas nosaukums';
-			case 'form.address1.errors.required': return 'Lūdzu, ievadiet savu ${_root.form.address1.label}';
-			case 'form.address2.label': return '${_root.common.address} 2';
-			case 'form.address2.hint': return 'Dzīvoklis, komplekts, vienība, utt.';
-			case 'form.address2.errors.required': return 'Lūdzu, ievadiet savu ${_root.form.address2.label}';
-			case 'form.postalCode.label': return _root.common.postalCode;
-			case 'form.postalCode.hint': return 'Ievadiet ${_root.common.postalCode}';
-			case 'form.postalCode.errors.required': return 'Lūdzu, ievadiet savu ${_root.common.postalCode}';
-			case 'form.city.label': return _root.common.city;
-			case 'form.city.hint': return 'Ievadiet ${_root.common.city} nosaukumu.';
-			case 'form.city.errors.required': return 'Lūdzu, ievadiet savu ${_root.common.city} nosaukumu.';
-			case 'form.state.label': return _root.common.state;
-			case 'form.state.hint': return 'Ievadiet ${_root.common.state} nosaukumu.';
-			case 'form.state.errors.required': return 'Lūdzu, ievadiet savu ${_root.common.state} nosaukumu.';
-			case 'form.country.label': return _root.common.country;
-			case 'form.country.hint': return 'Izvēlieties ${_root.common.country}.';
-			case 'form.country.errors.required': return 'Lūdzu, izvēlieties savu ${_root.common.country}';
-			case 'form.otp.errors.required': return 'Lūdzu, ievadiet OTP.';
-			case 'form.otp.errors.invalid': return 'Lūdzu, ievadiet pareizu OTP.';
-			case 'form.title.label': return 'Virsraksts';
-			case 'form.title.hint': return 'Ievadiet virsrakstu';
-			case 'form.title.errors.required': return 'Lūdzu, ievadiet virsrakstu';
-			case 'form.date.label': return ({required String label}) => '${label}';
-			case 'form.date.hint': return ({required String label}) => 'Izvēlieties ${_root.form.date.label(label: label)}';
-			case 'form.date.errors.required': return ({required String label}) => 'Lūdzu, izvēlieties ${_root.form.date.label(label: label)}';
-			case 'form.reason.label': return 'Iemesls';
-			case 'form.reason.hint': return 'Ievadiet iemeslu';
-			case 'form.reason.errors.required': return 'Lūdzu, ievadiet iemeslu';
-			case 'form.withdrawMethod.label': return _root.common.withdrawMethod;
-			case 'form.withdrawMethod.hint': return 'Izvēlieties ${_root.common.withdrawMethod}';
-			case 'form.withdrawMethod.errors.required': return 'Lūdzu, izvēlieties ${_root.common.withdrawMethod}';
-			case 'form.fileField.label': return ({required String label}) => '${label}';
-			case 'form.fileField.hint': return ({required String label}) => 'Augšupielādēt ${label}';
-			case 'form.fileField.errors.required': return ({required String label}) => 'Lūdzu, izvēlieties ${label}';
-			case 'form.note.label': return ({required String note}) => '${note}';
-			case 'form.note.hint': return ({required String note}) => 'Ievadiet ${_root.form.note.label(note: note)}';
-			case 'form.note.errors.required': return ({required String note}) => 'Lūdzu, ievadiet ${_root.form.note.label(note: note)}';
-			case 'form.gender.label': return _root.common.gender;
-			case 'form.gender.hint': return 'Izvēlieties ${_root.common.gender}';
-			case 'form.gender.errors.required': return 'Lūdzu, izvēlieties ${_root.common.gender}';
-			case 'form.anyField.label': return ({required String label}) => '${label}';
-			case 'form.anyField.hint': return ({required String label}) => 'Ievadiet ${_root.form.anyField.label(label: label)}';
-			case 'form.anyField.errors.required': return ({required String label}) => 'Lūdzu, ievadiet ${_root.form.anyField.label(label: label)}';
-			case 'form.anyField.errors.invalid': return ({required String label}) => 'Lūdzu, ievadiet derīgu ${_root.form.anyField.label(label: label)}';
-			case 'form.anyDropdown.label': return ({required String label}) => '${label}';
-			case 'form.anyDropdown.hint': return ({required String label}) => 'Izvēlieties ${_root.form.anyDropdown.label(label: label)}';
-			case 'form.anyDropdown.errors.required': return ({required String label}) => 'Lūdzu, izvēlieties ${_root.form.anyDropdown.label(label: label)}';
-			case 'form.anyDropdown.errors.invalid': return ({required String label}) => 'Lūdzu, izvēlieties derīgu ${_root.form.anyDropdown.label(label: label)}';
-			case 'action.next': return 'Tālāk';
-			case 'action.getStarted': return 'Sākt';
-			case 'action.skip': return 'Izlaist';
-			case 'action.select': return 'Izvēlēties';
-			case 'action.save': return 'Saglabāt';
-			case 'action.signIn': return 'Pierakstīties';
-			case 'action.signUp': return 'Reģistrēties';
-			case 'action.kContinue': return 'Turpināt';
-			case 'action.clearAll': return 'Notīrīt visu';
-			case 'action.cancelRenting': return _root.common.cancelRenting;
-			case 'action.send': return 'Sūtīt';
-			case 'action.pay': return 'Maksāt';
-			case 'action.remove': return 'Noņemt';
-			case 'action.goBack': return 'Atgriezties';
-			case 'action.buyNow': return 'Pirkt tagad';
-			case 'action.no': return 'Nē';
-			case 'action.open': return 'Atvērt';
-			case 'action.addProperty': return 'Pievienot īpašumu';
-			case 'action.process': return 'Apstrādāt';
-			case 'action.approve': return 'Apstiprināt';
-			case 'action.reject': return 'Noraidīt';
-			case 'action.viewRent': return 'Skatīt īri';
-			case 'action.openNavigationMenu': return 'Atvērt navigācijas izvēlni';
-			case 'action.seeAll': return 'Skatīt visu';
-			case 'action.update': return 'Atjaunināt';
-			case 'action.printTransaction': return 'Drukāt darījumu';
-			case 'action.payoutRequest': return 'Izmaksas pieprasījums';
-			case 'action.addNew': return '+ Pievienot jaunu';
-			case 'action.sendRequest': return 'Nosūtīt pieprasījumu';
-			case 'action.print': return 'Drukāt';
-			case 'action.requestForRefund': return 'Pieprasīt atmaksu';
-			case 'action.previous': return 'Iepriekšējais';
-			case 'action.delete': return 'Dzēst';
-			case 'action.applyProperty': return 'Pieteikties īpašumam';
-			case 'action.viewApplication': return 'Skatīt pieteikumu';
-			case 'action.inviteTenant': return 'Uzaicināt īrnieku';
-			case 'action.inviteRent': return 'Uzaicināt uz īri';
-			case 'action.cancel': return 'Atcelt';
-			case 'action.accept': return 'Pieņemt';
-			case 'action.submit': return 'Iesniegt';
-			case 'action.yes': return 'Jā';
-			case 'action.okay': return 'Labi';
-			case 'action.confirm': return 'Apstiprināt';
-			case 'action.apply': return 'Lietot';
-			case 'action.reset': return 'Atiestatīt';
-			case 'action.retry': return 'Mēģināt vēlreiz';
-			case 'action.viewAll': return 'Skatīt visu';
-			case 'action.addMore': return 'Pievienot vairāk';
-			case 'action.done': return 'Gatavs';
-			case 'pages.language.appbarTitle': return '${_root.action.select} ${_root.common.language}';
-			case 'pages.onboard.onboardData.data1.title': return 'Atrodiet savu īpašumu';
-			case 'pages.onboard.onboardData.data1.description': return 'Mēs esam padarījuši to vieglu atrast vietu, kas atbilst jūsu dzīvei — vai tas būtu istaba, dzīvoklis vai māja.';
-			case 'pages.onboard.onboardData.data2.title': return 'Dzīvoklis pilsētā';
-			case 'pages.onboard.onboardData.data2.description': return 'Mēs ietaupām jūsu laiku, ātri saskaņojot jūs ar perfektu īpašumu, pirms tas ir pazudis, lai jūs varētu baudīt savu jauno mājokli vai bez maksas ievietot savu.';
-			case 'pages.onboard.onboardData.data3.title': return 'Jūsu ērtā māja';
-			case 'pages.onboard.onboardData.data3.description': return 'Ja meklējat vietu, kur dzīvot, apskatiet mūsu īres mājas. Mums ir plašs māju klāsts, no kuriem izvēlēties visā valstī.';
-			case 'pages.signIn.title': return 'Laipni lūgti atpakaļ';
-			case 'pages.signIn.subtitle': return 'Pierakstieties tūlīt, lai sāktu pārsteidzošu ceļojumu.';
-			case 'pages.signIn.extra.rememberMe': return 'Atcerēties mani';
-			case 'pages.signIn.extra.signUpNavigator': return ({required InlineSpanBuilder getStarted}) => TextSpan(children: [
-				const TextSpan(text: 'Nav konta? '),
-				getStarted(_root.action.getStarted),
-			]);
-			case 'pages.signIn.extra.forgotPassword': return '${_root.common.forgotPassword}?';
-			case 'pages.forgotPassword.title': return 'Aizmirsāt paroli';
-			case 'pages.forgotPassword.subtitle': return 'Ievadiet savu e-pasta adresi, lai atgūtu paroli.';
-			case 'pages.otpVerification.title': return 'Verifikācija';
-			case 'pages.otpVerification.subtitle': return ({required String email}) => '6 ciparu PIN ir nosūtīts uz jūsu e-pasta adresi. ${email}';
-			case 'pages.otpVerification.extra.codeResend.codeSendIn': return ({required Object minutes, required Object seconds}) => 'Kods nosūtīts pēc ${minutes}:${seconds}';
-			case 'pages.otpVerification.extra.codeResend.resendCode': return ({required InlineSpanBuilder resendCode}) => TextSpan(children: [
-				const TextSpan(text: ' '),
-				resendCode('Atkārtoti nosūtīt kodu'),
-				const TextSpan(text: ' '),
-			]);
-			case 'pages.resetPassword.title': return 'Atiestatīt paroli';
-			case 'pages.resetPassword.subtitle': return 'Atiestatiet savu paroli, lai atgūtu un pieteiktos savā kontā';
-			case 'pages.resetPassword.extra.dialog.title': return 'Veiksmīgi mainīts!';
-			case 'pages.resetPassword.extra.dialog.subtitle': return 'Pierakstieties ar savu jauno paroli.\n Pārvirzām jūs uz Pierakstīšanās...';
-			case 'pages.signUp.title': return 'Izveidot kontu';
-			case 'pages.signUp.subtitle': return 'Reģistrējieties tūlīt, lai sāktu pārsteidzošu ceļojumu';
-			case 'pages.signUp.extra.signInNavigator': return ({required InlineSpanBuilder signIn}) => TextSpan(children: [
-				const TextSpan(text: 'Ir konts? '),
-				signIn(_root.action.signIn),
-			]);
-			case 'pages.welcome.title': return 'Kas tu esi?';
-			case 'pages.welcome.subtitle': return 'Lūdzu, izvēlieties zemāk esošo opciju.';
-			case 'pages.welcome.extra.landlordTag': return 'Pārvaldiet savus īpašumus';
-			case 'pages.welcome.extra.tenantTag': return 'Piesakieties savā īres kontā';
-			case 'pages.aboutUs.appbarTitle': return _root.common.aboutUs;
-			case 'pages.termsAndConditions.appbarTitle': return _root.common.termsAndConditions;
-			case 'pages.notificationList.appbarTitle': return 'Paziņojumi';
-			case 'pages.contactUs.appbarTitle': return _root.common.contactUs;
-			case 'pages.contactUs.extra.messageHint': return 'Ziņojums...';
-			case 'pages.cancelRenting.appbarTitle': return _root.common.cancelRenting;
-			case 'pages.cancelRenting.title': return 'Kāpēc jūs ${_root.common.cancelRenting}?';
-			case 'pages.cancelRenting.form.reason.hint': return 'Uzrakstiet iemeslu';
-			case 'pages.cancelRenting.form.reason.errors.required': return 'Lūdzu, ievadiet īres atcelšanas iemeslu';
-			case 'pages.invoiceDetails.appbarTitle': return _root.common.viewDetails;
-			case 'pages.offlinePayment.appbarTitle': return 'Bezsaistes maksājums';
-			case 'pages.offlinePayment.form.paymentNote.label': return 'Maksājuma piezīme (${_root.common.optional})';
-			case 'pages.offlinePayment.form.paymentNote.hint': return 'Ievadiet tekstu...';
-			case 'pages.offlinePayment.extra.payAmount': return ({required InlineSpan amount}) => TextSpan(children: [
-				const TextSpan(text: 'Maksājuma summa: '),
-				amount,
-			]);
-			case 'pages.offlinePayment.extra.accountHolderName': return 'Konta īpašnieka vārds';
-			case 'pages.offlinePayment.extra.accountNumber': return 'Konta numurs';
-			case 'pages.offlinePayment.extra.swiftCode': return 'Swift kods';
-			case 'pages.offlinePayment.extra.branch': return 'Filiāle';
-			case 'pages.offlinePayment.extra.fileTypeHint': return ({required InlineSpanBuilder fileType, required InlineSpanBuilder fileSize}) => TextSpan(children: [
-				const TextSpan(text: 'Izvēlieties tikai '),
-				fileType('JPG, PNG,PDF'),
-				const TextSpan(text: ' Vai '),
-				fileType('DOC'),
-				const TextSpan(text: ' formāta failus. Failu izmērs '),
-				fileSize('2000 KB'),
-			]);
-			case 'pages.paymentStatus.success.actionButton': return 'Skatīt rēķinu';
-			case 'pages.paymentStatus.success.title': return _root.common.thankYou;
-			case 'pages.paymentStatus.success.description': return 'Mēs pārskatīsim maksājumu un apstiprināsim to 24 stundu laikā.';
-			case 'pages.paymentStatus.fail.actionButton': return 'Mēģināt vēlreiz';
-			case 'pages.paymentStatus.fail.title': return 'Ak! Maksājums neizdevās';
-			case 'pages.paymentStatus.fail.description': return 'Jūsu darījums neizdevās tehnisku kļūdu dēļ.';
-			case 'pages.propertyDetails.extra.landlord': return ({required InlineSpan landlordName}) => TextSpan(children: [
-				TextSpan(text: '${_root.common.landlord}: '),
-				landlordName,
-			]);
-			case 'pages.propertyDetails.extra.ratingReviews': return ({required InlineSpan rating, required InlineSpanBuilder reviews}) => TextSpan(children: [
-				rating,
-				const TextSpan(text: ' '),
-				reviews(_root.common.reviews),
-			]);
-			case 'pages.propertyDetails.extra.features': return ({required InlineSpanBuilder fa}) => TextSpan(children: [
-				const TextSpan(text: 'Funkcijas '),
-				fa('(Iekārtas un ērtības)'),
-			]);
-			case 'pages.propertyDetails.extra.selectRentalPeriod': return 'Izvēlēties īres periodu';
-			case 'pages.propertyDetails.extra.writeAReview': return '+ Rakstīt atsauksmi';
-			case 'pages.search.appbarTitle': return 'Meklēt';
-			case 'pages.search.extra.hint': return 'Meklēt zemes gabalus, dzīvokļus, istabas...';
-			case 'pages.search.extra.noRecentSearch': return 'Jums nav nesenu meklējumu.';
-			case 'pages.subscriptionPlan.appbarTitle': return 'Izvēlieties savu plānu';
-			case 'pages.subscriptionPlan.extra.subscriptionPaymentSuccess': return 'Abonēšanas maksājums veiksmīgi veikts.\nTagad varat piekļūt abonētajām funkcijām.';
-			case 'pages.landlordMaintenanceReport.totalMaintenanceCost': return ({required InlineSpan amount}) => TextSpan(children: [
-				const TextSpan(text: 'Kopējās apkopes izmaksas: '),
-				amount,
-			]);
-			case 'pages.landlordMaintenanceReport.maintenancePending': return '${_root.common.maintenance} ${_root.enums.maintenanceStatus.pending}';
-			case 'pages.landlordMaintenanceReport.maintenanceProcessing': return '${_root.common.maintenance} ${_root.enums.maintenanceStatus.processing}';
-			case 'pages.landlordMaintenanceReport.maintenanceCompleted': return '${_root.common.maintenance} ${_root.enums.maintenanceStatus.completed}';
-			case 'pages.landlordMaintenanceReport.maintenanceRejected': return '${_root.common.maintenance} ${_root.enums.maintenanceStatus.rejected}';
-			case 'enums.propertyStatus.allProperty': return 'Visi īpašumi';
-			case 'enums.propertyStatus.pending': return 'Gaida';
-			case 'enums.propertyStatus.active': return 'Aktīvs';
-			case 'enums.propertyStatus.inactive': return 'Neaktīvs';
-			case 'enums.propertyStatus.rejected': return 'Noraidīts';
-			case 'enums.propertyType.rent': return 'Īre';
-			case 'enums.propertyType.sale': return 'Pārdošana';
-			case 'enums.propertyCategory.apartment': return 'Dzīvoklis';
-			case 'enums.propertyCategory.house': return 'Māja';
-			case 'enums.propertyCategory.commercial': return 'Komerciāls';
-			case 'enums.propertyCategory.land': return 'Zeme';
-			case 'enums.propertyCategory.room': return 'Istaba';
-			case 'enums.propertyCategory.unitOrFlat': return 'Vienība / Dzīvoklis';
-			case 'enums.propertyCategory.bungalow': return 'Bungalo';
-			case 'enums.propertyCategory.plot': return 'Zemes gabals';
-			case 'enums.applicationStatus.all': return 'Viss';
-			case 'enums.applicationStatus.pending': return 'Gaida';
-			case 'enums.applicationStatus.processing': return 'Apstrādā';
-			case 'enums.applicationStatus.approved': return 'Apstiprināts';
-			case 'enums.applicationStatus.rejected': return 'Noraidīts';
-			case 'enums.myRentStatus.pending': return 'Gaida';
-			case 'enums.myRentStatus.processing': return 'Apstrādā';
-			case 'enums.myRentStatus.active': return 'Aktīvs';
-			case 'enums.myRentStatus.expired': return 'Termiņš beidzies';
-			case 'enums.myRentStatus.cancelled': return 'Atcelts';
-			case 'enums.maintenanceStatus.pending': return 'Gaida';
-			case 'enums.maintenanceStatus.processing': return 'Apstrādā';
-			case 'enums.maintenanceStatus.rejected': return 'Noraidīts';
-			case 'enums.maintenanceStatus.completed': return 'Pabeigts';
-			case 'enums.tenantProfileType.privateIndividual': return 'Privāts (Individuāls)';
-			case 'enums.tenantProfileType.company': return 'Uzņēmums';
-			case 'enums.tenantType.newTenant': return 'Jauns īrnieks';
-			case 'enums.tenantType.activeTenant': return 'Aktīvs īrnieks';
-			case 'enums.tenantType.expiredTenant': return 'Īrnieks ar beigušos termiņu';
-			case 'enums.paymentStatus.all': return 'Viss';
-			case 'enums.paymentStatus.pending': return 'Gaida';
-			case 'enums.paymentStatus.paid': return 'Apmaksāts';
-			case 'enums.paymentStatus.unpaid': return 'Neapmaksāts';
-			case 'enums.paymentStatus.rejected': return 'Noraidīts';
-			case 'enums.paymentStatus.refund': return 'Atmaksa';
-			case 'enums.paymentOptions.onlinePayment': return 'Tiešsaistes maksājums';
-			case 'enums.paymentOptions.offlinePayment': return 'Bezsaistes maksājums';
-			case 'enums.paymentType.securityDeposit': return 'Drošības depozīts';
-			case 'enums.paymentType.rentPayment': return 'Īres maksājums';
-			case 'enums.paymentType.subscription': return 'Abonements';
-			case 'enums.gender.male': return 'Vīrietis';
-			case 'enums.gender.female': return 'Sieviete';
-			case 'enums.gender.other': return 'Cits';
-			case 'enums.ecRelation.wife': return 'Sieva';
-			case 'enums.ecRelation.parent': return 'Vecāks';
-			case 'enums.ecRelation.friend': return 'Draugs';
-			case 'enums.ecRelation.brother': return 'Brālis';
-			case 'enums.ecRelation.sister': return 'Māsa';
-			case 'enums.ecRelation.child': return 'Bērns';
-			case 'enums.vehicleType.car': return 'Automašīna';
-			case 'enums.vehicleType.motorcycles': return 'Motocikli';
-			case 'enums.vehicleType.lorry': return 'Kravas automašīna';
-			case 'enums.sortBy.lowToHigh': return 'No zemākā uz augstāko';
-			case 'enums.sortBy.highToLow': return 'No augstākā uz zemāko';
-			case 'enums.residentialType.flat': return 'Dzīvoklis';
-			case 'enums.residentialType.apartment': return 'Apartaments';
-			case 'enums.residentialType.condominium': return 'Kondominijs';
-			case 'enums.residentialType.serviceResidence': return 'Servisa rezidence';
-			case 'enums.residentialType.studio': return 'Studija';
-			case 'enums.residentialType.duplex': return 'Duplekss';
-			case 'enums.residentialType.townhouseCondo': return 'Rindu mājas kondominijs';
-			case 'enums.residentialType.condo': return 'Kondominijs / Servisa rezidence / Penthauss';
-			case 'enums.residentialType.house': return 'Mājas';
-			case 'enums.residentialType.shoplot': return 'Veikalu telpas';
-			case 'enums.residentialType.sharing': return 'Kopīga māja / Dzīvoklis';
-			case 'enums.residentialType.others': return 'Citi';
-			case 'enums.floorRange.high': return 'Augsts';
-			case 'enums.floorRange.medium': return 'Vidējs';
-			case 'enums.floorRange.low': return 'Zems';
-			case 'enums.furnishings.fullyFurnished': return 'Pilnībā mēbelēts';
-			case 'enums.furnishings.partiallyFurnished': return 'Daļēji mēbelēts';
-			case 'enums.furnishings.notFurnished': return 'Nav mēbelēts';
-			case 'enums.commercialPropertyType.officeSpace': return 'Biroja telpas';
-			case 'enums.commercialPropertyType.retailSpace': return 'Mazumtirdzniecības telpas';
-			case 'enums.commercialPropertyType.shopLot': return 'Veikalu telpas';
-			case 'enums.commercialPropertyType.warehouseFactory': return 'Noliktava / Rūpnīca';
-			case 'enums.commercialPropertyType.hotelResort': return 'Viesnīca / Kūrorts';
-			case 'enums.commercialPropertyType.sofo': return 'SOFO';
-			case 'enums.commercialPropertyType.soho': return 'SOHO';
-			case 'enums.commercialPropertyType.sovo': return 'SOVO';
-			case 'enums.commercialPropertyType.others': return 'Citi';
-			case 'enums.landPropertyType.residential': return 'Dzīvojamais';
-			case 'enums.landPropertyType.industrial': return 'Rūpnieciskais';
-			case 'enums.landPropertyType.agricultural': return 'Lauksaimniecības';
-			case 'enums.landPropertyType.commercial': return 'Komerciālais';
-			case 'enums.landPropertyType.mixedDevelopment': return 'Jauktas attīstības';
-			case 'enums.landPropertyType.others': return 'Citi';
-			case 'enums.minimumRentalPeriod.sixMonths': return '6 Mēneši';
-			case 'enums.minimumRentalPeriod.oneYear': return '1 Gads';
-			case 'enums.minimumRentalPeriod.oneAndHalfYears': return '1.5 Gadi';
-			case 'enums.minimumRentalPeriod.twoYears': return '2 Gadi';
-			case 'enums.minimumRentalPeriod.twoAndHalfYears': return '2.5 Gadi';
-			case 'enums.dropdownDateFilter.daily': return 'Katru dienu';
-			case 'enums.dropdownDateFilter.weekly': return 'Katru nedēļu';
-			case 'enums.dropdownDateFilter.monthly': return 'Katru mēnesi';
-			case 'enums.dropdownDateFilter.yearly': return 'Katru gadu';
-			case 'enums.dropdownDateFilter.custom': return 'Pielāgots';
-			case 'enums.bungalowType.modern': return 'Moderns';
-			case 'enums.bungalowType.cottage': return 'Kotedža';
-			case 'enums.bungalowType.luxury': return 'Luksusa';
-			case 'enums.bungalowType.ecoSmart': return 'Eko / Gudrs';
-			case 'enums.bungalowType.beachSide': return 'Pludmales';
-			case 'enums.bungalowType.others': return 'Citi';
-			default: return null;
-		}
+		return switch (path) {
+			'common.profile' => 'Profils',
+			'common.language' => 'Valoda',
+			'common.subscriptionPlan' => 'Abonēšanas plāns',
+			'common.contactUs' => 'Sazinieties ar mums',
+			'common.termsAndConditions' => 'Noteikumi un nosacījumi',
+			'common.aboutUs' => 'Par mums',
+			'common.logout' => 'Atteikties',
+			'common.editProfile' => 'Rediģēt profilu',
+			'common.fullName' => 'Pilns vārds',
+			'common.email' => 'E-pasts',
+			'common.mobileNumber' => 'Mobilais numurs',
+			'common.address' => 'Adrese',
+			'common.postalCode' => 'Pasta indekss',
+			'common.city' => 'Pilsēta',
+			'common.country' => 'Valsts',
+			'common.state' => 'Štats',
+			'common.password' => 'Parole',
+			'common.forgotPassword' => 'Aizmirsāt paroli',
+			'common.tenant' => 'Īrnieks',
+			'common.landlord' => 'Izīrētājs',
+			'common.cancelRenting' => 'Atcelt īri',
+			'common.startDate' => 'Sākuma datums',
+			'common.endDate' => 'Beigu datums',
+			'common.fromDate' => 'No datuma',
+			'common.toDate' => 'Līdz datumam',
+			'common.online' => 'Tiešsaistē',
+			'common.bankList' => 'Banku saraksts',
+			'common.withdrawMethod' => 'Izņemšanas metode',
+			'common.uploadPaymentReceipt' => 'Augšupielādēt maksājuma kvīti',
+			'common.offlinePaymentNote' => ({required InlineSpanBuilder note, required InlineSpanBuilder duraion}) => TextSpan(children: [ const TextSpan(text: 'Piezīme: '), note('Maksājumam nepieciešams manuāls apstiprinājums no administratora puses'), const TextSpan(text: ' '), duraion('24~48 stundu laikā.'), ]), 
+			'common.reviews' => 'Atsauksmes',
+			'common.description' => 'Apraksts',
+			'common.about' => 'Par',
+			'common.propertyTypes' => 'Īpašumu veidi',
+			'common.features' => 'Funkcijas',
+			'common.floorPlans' => 'Stāvu plāni',
+			'common.buildingDetails' => 'Ēkas detaļas',
+			'common.buildingName' => 'Ēkas nosaukums',
+			'common.propertyAddress' => 'Īpašuma adrese',
+			'common.completionYear' => 'Pabeigšanas gads',
+			'common.lotNumber' => 'Zemesgabala numurs',
+			'common.residentialType' => 'Dzīvojamais veids',
+			'common.furnishings' => 'Mēbeles',
+			'common.floorRange' => 'Stāvu diapazons',
+			'common.bedrooms' => 'Guļamistabas',
+			'common.bathrooms' => 'Vannas istabas',
+			'common.propertySize' => 'Īpašuma izmērs',
+			'common.rentalPeriod' => 'Īres periods',
+			'common.securityDeposit' => 'Drošības depozīts',
+			'common.utilityBill' => 'Komunālie maksājumi',
+			'common.facilities' => 'Iekārtas',
+			'common.amenities' => 'Ērtības',
+			'common.expiringReason' => 'Termiņa beigu iemesls',
+			'common.tenantDetails' => 'Īrnieka detaļas',
+			'common.typeOfTenant' => 'Īrnieka tips',
+			'common.tenantName' => 'Īrnieka vārds',
+			'common.nidPassport' => 'NID/Pase',
+			'common.nidPassportId' => '${_root.common.nidPassport} ID',
+			'common.tenantId' => 'Īrnieka ID',
+			'common.dateOfBirth' => 'Dzimšanas datums',
+			'common.gender' => 'Dzimums',
+			'common.nominee' => 'Nominants',
+			'common.name' => 'Vārds',
+			'common.optional' => 'Izvēles',
+			'common.nomineeName' => '${_root.common.nominee} ${_root.common.name}',
+			'common.nomineeEmail' => '${_root.common.nominee} ${_root.common.email}',
+			'common.nomineeMobile.short' => '${_root.common.nominee} Mob. Nr.',
+			'common.nomineeMobile.full' => '${_root.common.nominee} ${_root.common.mobileNumber}',
+			'common.emergencyContact' => 'Ārkārtas kontakts',
+			'common.relation' => 'Attiecības',
+			'common.relationWith' => '${_root.common.relation} Ar',
+			'common.relationWithYou' => '${_root.common.relationWith} Jums',
+			'common.company' => 'Uzņēmums',
+			'common.companyName' => '${_root.common.company} ${_root.common.name}',
+			'common.companySSMNo' => '${_root.common.company} SSM Nr.',
+			'common.workplace' => 'Darba vieta',
+			'common.officePhoneNo' => 'Biroja tālruņa numurs',
+			'common.officeMobileNo' => 'Biroja ${_root.common.mobileNumber}',
+			'common.vehicle' => 'Transportlīdzeklis',
+			'common.vehiclesInfo.plain' => 'Transportlīdzekļu informācija',
+			'common.vehiclesInfo.optional' => 'Transportlīdzekļu informācija (${_root.common.optional})',
+			'common.vehiclesType' => '${_root.common.vehicle} Tips',
+			'common.vehicleRegistrationNo.normal' => 'Transportlīdzekļa reģistrācijas Nr.',
+			'common.vehicleRegistrationNo.short' => 'Reģistrācijas Nr.',
+			'common.vehicleRegistrationNo.alt' => 'Valsts numurs',
+			'common.vehicleBrand' => '${_root.common.vehicle} Zīmols',
+			'common.rentProperty' => 'Īpašuma īre',
+			'common.propertyDetails' => 'Īpašuma detaļas',
+			'common.propertyId' => 'Īpašuma ID',
+			'common.propertyType' => 'Īpašuma veids',
+			'common.propertyName' => 'Īpašuma nosaukums',
+			'common.paymentDetails' => 'Maksājuma detaļas',
+			'common.monthlyRent' => 'Ikmēneša īre',
+			'common.thisMonthPayment' => 'Šī mēneša maksājums',
+			'common.totalPaidRent' => 'Kopējā samaksātā īre',
+			'common.dueRent' => 'Parādā esošā īre',
+			'common.rentStartDate' => 'Īres ${_root.common.startDate}',
+			'common.rentEndDate' => 'Īres ${_root.common.endDate}',
+			'common.status' => 'Statuss',
+			'common.rentAgreementPdf' => 'Īres līgums PDF',
+			'common.noFile' => 'Nav faila',
+			'common.tenantImageOp' => 'Īrnieka attēls ${_root.common.optional}',
+			'common.addNewVechicle' => 'Pievienot jaunus transportlīdzekļus',
+			'common.uploadNidPassport' => 'Augšupielādēt NID/Pasi',
+			'common.nidPassportUploadNote' => 'Tiks pieņemti tikai attēla tipa faili. Failu ierobežojums līdz 2.5 MB.',
+			'common.search' => 'Meklēt',
+			'common.sortBy' => 'Kārtot pēc',
+			'common.subscription' => 'Abonements',
+			'common.downloading' => 'Lejupielādē...',
+			'common.downloadSuccess' => 'Fails veiksmīgi lejupielādēts!',
+			'common.addPropertyBannerTitle' => 'Vēlaties izīrēt savu īpašumu?',
+			'common.application' => 'Pieteikums',
+			'common.tenantHasPaidDeposit' => 'Īrnieks ir samaksājis depozītu.',
+			'common.askProcessingRentApplication' => 'Vai esat pārliecināts, ka apstrādājat šo pieprasījumu par īpašuma īri?',
+			'common.dateAndTime' => 'Datums un laiks',
+			'common.applicationDetails' => 'Pieteikuma detaļas',
+			'common.depositStatus' => 'Depozīta statuss',
+			'common.uploadRentAgreement' => 'Augšupielādēt īres līgumu',
+			'common.uploadFilePDF' => 'Augšupielādēt failu (PDF)',
+			'common.askSelectRentAgreement' => 'Lūdzu, izvēlieties līguma dokumentu failu.',
+			'common.landlordRentAgreementPDF' => 'Izīrētāja īres līgums PDF',
+			'common.tenantRentAgreementPDF' => 'Īrnieka īres līgums PDF',
+			'common.landlordApplicationApproveNote' => ({required InlineSpanBuilder note}) => TextSpan(children: [ const TextSpan(text: 'Piezīme: '), note('Apstipriniet pieteikumu tikai pēc tam, kad īrnieks ir veicis depozīta maksājumu.'), ]), 
+			'common.reasonOfRejection' => 'Noraidīšanas iemesls',
+			'common.youveRejectedThisApplication' => 'Jūs esat noraidījis šo pieteikumu',
+			'common.landlordDetails' => 'Izīrētāja detaļas',
+			'common.landlordName' => 'Izīrētāja vārds',
+			'common.downloadRentAgreement' => 'Lejupielādēt īres līgumu',
+			'common.acceptTermsConditions' => ({required InlineSpanBuilder toc}) => TextSpan(children: [ const TextSpan(text: 'Pieņemt '), toc('Noteikumus un nosacījumus'), ]), 
+			'common.tenantAgreementSignNote1' => ({required InlineSpanBuilder note}) => TextSpan(children: [ const TextSpan(text: 'Piezīme: '), note('Lūdzu, lejupielādējiet un izlasiet līgumu. Lūdzu, nosūtiet parakstīto līgumu izīrētājam, izmantojot WhatsApp vai e-pastu.'), ]), 
+			'common.tenantAgreementSignNote2' => ({required InlineSpanBuilder note}) => TextSpan(children: [ const TextSpan(text: 'Piezīme: '), note('Izīrētājs apstiprina pieteikumu, kad īrnieks ir samaksājis drošības, komunālos pakalpojumus un viena mēneša avansa īres maksājumu.'), ]), 
+			'common.completeRentAgreementPdf' => ({required InlineSpanBuilder complete}) => TextSpan(children: [ const TextSpan(text: 'Īres līgums (PDF) '), complete('Pabeigt līgumu'), ]), 
+			'common.tenantApplicationDepositNote' => ({required InlineSpanBuilder note}) => TextSpan(children: [ const TextSpan(text: 'Piezīme : '), note('Izīrētājs apstiprina pieteikumu, kad īrnieks ir samaksājis drošības, komunālos pakalpojumus un viena mēneša avansa īres maksājumu.'), ]), 
+			'common.whatsapp' => 'Whatsapp',
+			'common.applicationList' => 'Pieteikumu saraksts',
+			'common.viewDetails' => 'Skatīt detaļas',
+			'common.searchHint' => '${_root.common.search}...',
+			'common.home' => 'Sākums',
+			'common.dashboard' => 'Vadības panelis',
+			'common.tenants' => 'Īrnieki',
+			'common.maintenance' => 'Apkope',
+			'common.maintenanceList' => 'Apkopes saraksts',
+			'common.maintenanceReport' => 'Apkopes atskaite',
+			'common.labor' => 'Darbaspēks',
+			'common.applications' => 'Pieteikumi',
+			'common.rentInvitation' => 'Īres uzaicinājums',
+			'common.payment' => 'Maksājums',
+			'common.rentPayment' => 'Īres maksājums',
+			'common.depositUtilityPayment' => 'Depozīta un komunālo pakalpojumu maksājums',
+			'common.refundRequest' => 'Atmaksa pieprasījums',
+			'common.withdrawRequest' => 'Izņemšanas pieprasījums',
+			'common.myProperty' => 'Mans īpašums',
+			'common.myRent' => 'Mana īre',
+			'common.wishlist' => 'Vēlmju saraksts',
+			'common.properties' => 'Īpašumi',
+			'common.allProperties' => 'Visi īpašumi',
+			'common.totalPropery' => 'Kopējais īpašumu skaits',
+			'common.occupied' => 'Aizņemts',
+			'common.vacant' => 'Brīvs',
+			'common.accounting' => 'Grāmatvedība',
+			'common.totalIncome' => 'Kopējie ienākumi',
+			'common.totalExpense' => 'Kopējie izdevumi',
+			'common.currentBalance' => 'Pašreizējais atlikums',
+			'common.totalWithdrawal' => 'Kopā (Izņemšana)',
+			'common.totalProperties' => 'Kopējais īpašumu skaits',
+			'common.totalTenant' => 'Kopējais īrnieku skaits',
+			'common.totalRentPaid' => 'Kopējā samaksātā īre',
+			'common.totalRentDue' => 'Kopējā parādā esošā īre',
+			'common.totalApplication' => 'Kopējais pieteikumu skaits',
+			'common.pendingApplication' => 'Gaidošais pieteikums',
+			'common.processingApplication' => 'Apstrādā pieteikumu',
+			'common.approveApplication' => 'Apstiprināt pieteikumu',
+			'common.rejectApplication' => 'Noraidīt pieteikumu',
+			'common.maintenanceCost' => 'Apkopes izmaksas',
+			'common.transactionSummary' => 'Darījumu kopsavilkums',
+			'common.maintenanceRequest' => 'Apkopes pieprasījums',
+			'common.notifications' => 'Paziņojumi',
+			'common.myProperties' => 'Mani īpašumi',
+			'common.recommendationProperties' => 'Ieteicamie īpašumi',
+			'common.laborList' => 'Darbaspēka saraksts',
+			'common.addLabor' => 'Pievienot darbaspēku',
+			'common.laborDetails' => 'Darbaspēka detaļas',
+			'common.laborSalary' => 'Darbaspēka alga',
+			'common.editLabor' => 'Rediģēt darbaspēku',
+			'common.addNewLabor' => 'Pievienot jaunu darbaspēku',
+			'common.enterAmount' => 'Ievadiet summu',
+			'common.maintenanceDetails' => 'Apkopes detaļas',
+			'common.laborName' => 'Darbaspēka vārds',
+			'common.comment' => 'Komentārs',
+			'common.image' => 'Attēls',
+			'common.complete' => 'Pabeigt',
+			'common.details' => 'Detaļas',
+			'common.title' => 'Virsraksts',
+			'common.date' => 'Datums',
+			'common.reason' => 'Iemesls',
+			'common.edit' => 'Rediģēt',
+			'common.property' => 'Īpašums',
+			'common.completeYourProfile' => 'Pabeidziet savu profilu',
+			'common.profileImage' => 'Profila attēls',
+			'common.imagePickHint' => 'Tikai JPEG un PNG attēli ar maksimālo izmēru 120x120 pikseļi.',
+			'common.invoiceId' => 'Rēķina ID',
+			'common.depositAmount' => 'Depozīta summa',
+			'common.landlordPhone' => 'Izīrētāja tālrunis',
+			'common.rentalAdvance' => 'Īre (Avansa)',
+			'common.totalAmount' => 'Kopējā summa',
+			'common.rentAmount' => 'Īres summa',
+			'common.adminCharge' => 'Administrācijas maksa',
+			'common.editAccount' => 'Rediģēt kontu',
+			'common.addNewAccount' => 'Pievienot jaunu kontu',
+			'common.transactionId' => 'Darījuma ID',
+			'common.transactionType' => 'Darījuma veids',
+			'common.requestDate' => 'Pieprasījuma datums',
+			'common.amount' => 'Summa',
+			'common.fee' => 'Maksa',
+			'common.paymentStatus' => 'Maksājuma statuss',
+			'common.generatedTime' => 'Ģenerēšanas laiks',
+			'common.systemGeneratedReportHint' => ({required InlineSpan appName}) => TextSpan(children: [ const TextSpan(text: 'Šis ir sistēmas ģenerēts atskaite no '), appName, ]), 
+			'common.withdrawHistory' => 'Izņemšanas vēsture',
+			'common.history' => 'Vēsture',
+			'common.withdrawAmount' => 'Izņemšanas summa',
+			'common.availableBalance' => 'Pieejamais atlikums',
+			'common.withdrawCharge' => 'Izņemšanas maksa',
+			'common.paymentMethod' => 'Maksājuma metode',
+			'common.requestSendSuccess' => 'Pieprasījums veiksmīgi nosūtīts!',
+			'common.paymentReceiptSubmitSuccess' => 'Maksājuma kvīts veiksmīgi iesniegta.',
+			'common.refundReason' => 'Atmaksa iemesls',
+			'common.note' => 'Piezīme',
+			'common.refundReceiveSuccess' => 'Atmaksa veiksmīgi saņemta.',
+			'common.downloadPaymentReceipt' => 'Lejupielādēt maksājuma kvīti',
+			'common.invoice' => 'Rēķins',
+			'common.selectPropertyToSeeInvoice' => 'Izvēlieties īpašumu, lai redzētu rēķina numuru...',
+			'common.bankAccName' => 'Bankas konta nosaukums',
+			'common.bankName' => 'Bankas nosaukums',
+			'common.bankAccNum' => 'Bankas konta numurs',
+			'common.thankYou' => 'Paldies!',
+			'common.basicInfo' => 'Pamatinformācija',
+			'common.descriptionPricing' => 'Apraksts un cenas',
+			'common.contact' => 'Kontakti',
+			'common.photos' => 'Foto',
+			'common.successfullySubmitted' => 'Veiksmīgi iesniegts!',
+			'common.editProperty' => 'Rediģēt īpašumu',
+			'common.addNewProperty' => 'Pievienot jaunu īpašumu',
+			'common.propertyManageRequestSuccess' => 'Jūsu sludinājums ir iesniegts pārskatīšanai.',
+			'common.postAnotherProperty' => 'Publicēt citu īpašumu',
+			'common.browseYourProperty' => 'Pārlūkot jūsu īpašumu',
+			'common.stepIndicator' => ({required InlineSpan step, required InlineSpan totalSteps}) => TextSpan(children: [ const TextSpan(text: 'Solis '), step, const TextSpan(text: ' no '), totalSteps, ]), 
+			'common.whatWouldYouLikeToPost' => 'Ko vēlaties publicēt?',
+			'common.category' => 'Kategorija',
+			'common.invalidCategory' => 'Nederīga kategorija',
+			'common.unitNumber' => 'Vienības numurs',
+			'common.sqft' => 'kv.pēdas.',
+			'common.propertySizeMustBeGreaterThan0' => 'Īpašuma izmēram jābūt lielākam par nulli',
+			'common.whatAreTheFacility' => 'Kādas ir iekārtas?',
+			'common.whatAreTheAmenity' => 'Kādas ir ērtības?',
+			'common.parkingLot' => 'Autostāvvieta',
+			'common.houseType' => 'Mājas tips',
+			'common.value' => 'Vērtība',
+			'common.unitLotSize' => 'Vienības / Zemesgabala izmērs',
+			'common.landSize' => 'Zemes izmērs',
+			'common.acres' => 'akrs(i)',
+			'common.roomSize' => 'Telpas izmērs',
+			'common.askTenantPreference' => 'Kādas ir jūsu īrnieka preferences?',
+			'common.couple' => 'Pāris',
+			'common.describeTheProperty' => ({required String propertyType}) => 'Aprakstiet ${propertyType}',
+			'common.adTitle' => 'Sludinājuma virsraksts',
+			'common.minimumRentalPeriod' => 'Minimālais īres periods',
+			'common.whatsappNumber' => '${_root.common.whatsapp} Numurs',
+			'common.hideOrDisplayEmail' => 'Paslēpt vai parādīt e-pasta adresi',
+			'common.thankYouForPostingProperty' => ({required String appName}) => 'Paldies par publicēšanu vietnē ${appName}!',
+			'common.propertyList' => 'Īpašumu saraksts',
+			'common.newInviteRent' => 'Jauns īres uzaicinājums',
+			'common.rentAgreement' => 'Īres līgums',
+			'common.rentDetails' => 'Īres detaļas',
+			'common.landlordRentInvitationPendingNote' => ({required InlineSpanBuilder note}) => TextSpan(children: [ const TextSpan(text: 'Piezīme: '), note('Lūdzu, pagaidiet, kamēr īrnieks pieņems uzaicinājumu.'), ]), 
+			'common.rent' => 'Īre',
+			'common.editTenant' => 'Rediģēt īrnieku',
+			'common.addNewTenant' => 'Pievienot jaunu īrnieku',
+			'common.shareInstallLink' => 'Kopīgot instalācijas saiti',
+			'common.tenantList' => 'Īrnieku saraksts',
+			'common.editMaintenanceRequest' => 'Rediģēt apkopes pieprasījumu',
+			'common.addNewMaintenance' => 'Pievienot jaunu apkopi',
+			'common.landlordId' => 'Izīrētāja ID',
+			'common.tenantAgrementUnderReviewNote' => ({required InlineSpanBuilder note}) => TextSpan(children: [ const TextSpan(text: 'Piezīme '), note('Jūsu līgums tiek pārskatīts. Lūdzu, pagaidiet, kamēr izīrētājs apstiprinās jūsu īri.'), ]), 
+			'common.editReview' => 'Rediģēt atsauksmi',
+			'common.writeAReview' => 'Rakstīt atsauksmi',
+			'common.selectRating' => 'Izvēlēties vērtējumu',
+			'common.enterYourOpinion' => 'Ievadiet savu viedokli',
+			'common.askToEnterReviewMsg' => 'Lūdzu, ievadiet atsauksmes ziņojumu',
+			'common.pressBackAgainToExit' => 'Nospiediet atpakaļ vēlreiz, lai izietu.',
+			'common.selectPaymentMethod' => 'Izvēlēties maksājuma metodi',
+			'common.filter' => 'Filtrs',
+			'common.perMonth' => '/1 Mēnesis',
+			'common.searchHintWithAppName' => ({required String appName}) => 'Meklēt jebko vietnē ${appName}...',
+			'common.propertyInfo' => 'Īpašuma info',
+			'common.units' => 'Vienības',
+			'common.depositPeriod' => 'Depozīta periods',
+			'common.facilitiesList' => 'Iekārtu saraksts',
+			'common.facility' => 'Iekārta',
+			'common.amenity' => 'Ērtība',
+			'common.amenitiesList' => 'Ērtību saraksts',
+			'common.addNewFacility' => 'Pievienot jaunu iekārtu',
+			'common.editFacility' => 'Rediģēt iekārtu',
+			'common.facilityName' => 'Iekārtas nosaukums',
+			'common.amenityName' => 'Ērtības nosaukums',
+			'common.addNewAmenity' => 'Pievienot jaunu ērtību',
+			'common.editAmenity' => 'Rediģēt ērtību',
+			'common.family' => 'Ģimene',
+			'common.lateFee' => 'Novēlots maksājums',
+			'common.lateFeeAfterDays' => '${_root.common.lateFee} Pēc (Dienām)',
+			'common.propertyPricing' => ({required String propertyType}) => '${propertyType} Cenas',
+			'common.thankYouSoMuchYouHaveJustPublishedYourProperty' => 'Liels paldies, jūs tikko publicējāt savu īpašumu',
+			'common.titleAndDescription' => 'Virsraksts un apraksts',
+			'common.rentPricing' => 'Īres cenas',
+			'common.step' => 'Solis',
+			'common.of' => 'NO',
+			'common.pricing' => 'Cenas',
+			'common.sameRentForAllUnit' => 'Vienāda īre visām vienībām',
+			'common.unit' => 'vienība',
+			'common.pleaseSelectAnUnitFirst' => 'Lūdzu, vispirms izvēlieties vienību.',
+			'common.saleAmount' => 'Pārdošanas summa',
+			'common.selectCategory' => 'Izvēlēties kategoriju',
+			'common.pleaseSelectACategory' => 'Lūdzu, izvēlieties kategoriju',
+			'common.pleaseEnterAdTitle' => 'Lūdzu, ievadiet sludinājuma virsrakstu',
+			'common.addCoverPhoto' => 'Pievienot vāka foto',
+			'common.findAProperty' => 'Atrast īpašumu',
+			'common.categories' => 'Kategorijas',
+			'common.recmmendedProperties' => 'Ieteicamie īpašumi',
+			'common.recentSearch' => 'Jaunākā meklēšana',
+			'common.pleaseEnterYourAccountNumber' => 'Lūdzu, ievadiet savu konta numuru.',
+			'common.pleaseSelectALanguageToContinue' => 'Lūdzu, izvēlieties valodu, lai turpinātu.',
+			'common.subscribe' => 'Abonēt',
+			'common.noFacilitiesFound' => 'Nav atrasta neviena iekārta!',
+			'common.invalidLaborDetailsPleaseTryAgain' => 'Nederīga darbaspēka informācija, lūdzu, mēģiniet vēlreiz',
+			'common.maintenanceWork' => 'Apkopes darbi',
+			'common.selectLabor' => 'Izvēlēties darbaspēku',
+			'common.enterMaintenanceCost' => 'Ievadiet apkopes izmaksas',
+			'common.pleaseEnterMaintenanceCost' => 'Lūdzu, ievadiet apkopes izmaksas',
+			'common.writeComment' => 'Rakstīt komentāru',
+			'common.maintenancePending' => 'Apkope gaida',
+			'common.yourEarnings' => 'Jūsu ienākumi',
+			'common.totalPaid' => 'Kopā samaksāts',
+			'common.linkANewBankAccount' => 'Pievienot jaunu bankas kontu',
+			'common.payoutRequest' => 'Izmaksas pieprasījums',
+			'exceptions.somethingWentWrong' => 'Radās kļūda, lūdzu mēģiniet vēlreiz',
+			'exceptions.noNidPassport' => 'Nav nodrošināts NID/Pases attēls.',
+			'exceptions.noRentPropertyFound' => 'Šim īrniekam nav atrasts īpašums īrei.',
+			'exceptions.noPropertyFoundWithKeyWord' => 'Īpašums nav atrasts!\nLūdzu, mēģiniet ar citiem atslēgvārdiem',
+			'exceptions.noSubscriptionFoundRefreshPage' => 'Nav atrasts neviens abonēšanas plāns!\nLūdzu, atsvaidziniet lapu un mēģiniet vēlreiz.',
+			'exceptions.invalidApiDataRefreshPage' => ({required String dataType}) => 'Nederīga ${dataType} informācija! Lūdzu, atsvaidziniet lapu un mēģiniet vēlreiz.',
+			'exceptions.invalidDownloadUrl' => 'Nederīga lejupielādes saite!',
+			'exceptions.failedToSaveFile' => ({required String error}) => 'Neizdevās saglabāt failu! ${error}',
+			'exceptions.errorOpeningFile' => ({required String error}) => 'Kļūda atverot failu! ${error}',
+			'exceptions.noVehicleInfoProvided' => 'Nav nodrošināta transportlīdzekļa informācija.',
+			'exceptions.yourApplicationRejected' => 'Jūsu pieteikums ir noraidīts',
+			'exceptions.noApplicationFoundHint.template' => ({required String subject}) => 'Neviens pieteikums nav atrasts!\n${subject} tiks parādīts šeit, kad būs pieejams.',
+			'exceptions.noApplicationFoundHint.subjects.tenant' => 'Jūsu pieteikums',
+			'exceptions.noApplicationFoundHint.subjects.landlord' => 'Īrnieka pieteikums',
+			'exceptions.noPropertyFoundHint.landlordHome' => 'Īpašums nav atrasts!\nLūdzu, mēģiniet pievienot īpašumu, lai to redzētu šeit.',
+			'exceptions.noPropertyFoundHint.tenantRecommended' => 'Nav atrasti ieteicamie īpašumi\nLūdzu, mēģiniet vēlreiz vēlāk.',
+			'exceptions.noPropertyFoundHint.tenantAllProperty' => 'Īpašumi nav pieejami\nLūdzu, mēģiniet vēlreiz vēlāk.',
+			'exceptions.noImageProvided' => 'Nav nodrošināts attēls',
+			'exceptions.noStatusMaintenantFound.landlord' => ({required Object status}) => 'Nav atrasta neviena ${status} apkope.',
+			'exceptions.noStatusMaintenantFound.tenant' => 'Nav atrasta neviena apkope! Jūs varat izveidot apkopes pieprasījumu, lai to redzētu šeit.',
+			'exceptions.noDepositFound' => 'Nav atrasts drošības depozīts!\nLūdzu, varat redzēt drošības depozītus, kad tie būs pieejami',
+			'exceptions.noRentPaymentFound' => 'Nav atrasts īres maksājums!\nLūdzu, varat redzēt īres maksājumus, kad tie būs pieejami',
+			'exceptions.transactionSummaryApiException' => 'Neizdevās iegūt darījumu kopsavilkumu.',
+			'exceptions.noWithdrawRequestFound' => 'Nav atrasts neviens pieprasījums!\nLūdzu, mēģiniet izveidot izņemšanas pieprasījumu, lai to redzētu šeit.',
+			'exceptions.withdrawRequestNotApproved' => 'Šis izņemšanas pieprasījums nav apstiprināts!.',
+			'exceptions.nonZeroError' => 'Lūdzu, ievadiet derīgu summu, kas ir lielāka par nulli.',
+			'exceptions.minAmountError' => ({required String minValue}) => 'Summai jābūt vismaz ${minValue}.',
+			'exceptions.maxAmountError' => ({required String maxValue}) => 'Summa nedrīkst pārsniegt ${maxValue}.',
+			'exceptions.selectPaymentMethodHint' => 'Lūdzu, vispirms izvēlieties maksājuma metodi.',
+			'exceptions.noStatusRefundReqFound.landlord' => ({required Object status}) => 'Nav atrasts neviens ${status} atmaksas pieprasījums!\nJūs varat redzēt atmaksas pieprasījumu šeit, kad būs pieejams.',
+			'exceptions.noStatusRefundReqFound.tenant' => 'Nav atrasts neviens atmaksas pieprasījums!\nJūs varat izveidot atmaksas pieprasījumu, lai to redzētu šeit.',
+			'exceptions.refundRequestHint.inTenantList' => 'Īrnieks apstiprinās atmaksu, kad saņems naudu atpakaļ',
+			'exceptions.refundRequestHint.tenantReqSuccess' => 'Mēs pārskatīsim atmaksas pieprasījumu un apstiprināsim to 24 stundu laikā.',
+			'exceptions.oneToTenRequiredField' => ({required String value}) => 'Lūdzu, izvēlieties ${value} skaitu',
+			'exceptions.invalidDateRange' => 'Nederīgs datumu diapazons.',
+			'exceptions.valueMustBeGreaterThanZero' => ({required String value}) => '${value} jābūt lielākam par nulli.',
+			'exceptions.editProperty.rentalChange' => 'Īres īpašums mainās. Tam jābūt derīgam (spēkā esošam) tikai nākamā mēneša īres maksājumam.',
+			'exceptions.editProperty.deleteOnRent' => 'Jūsu īpašums jau ir izīrēts īrniekam. Nevar to dzēst, pirms neesat atcēlis īrnieku',
+			'exceptions.editProperty.alreayRented' => 'Šis īpašums jau ir izīrēts. Lūdzu, mēģiniet vēlreiz vēlāk.\nVai arī varat sazināties ar izīrētāju, lai iegūtu vairāk informācijas.',
+			'exceptions.rentInvitation.landlordNoRentInvitation' => 'Nav atrasts īres uzaicinājums!\nLūdzu, mēģiniet izveidot īres uzaicinājumu, lai to redzētu šeit.',
+			'exceptions.rentInvitation.tenantNoRentInvitation' => 'Nav atrasts īres uzaicinājums!\nJūs varat redzēt īres uzaicinājumu šeit, kad būs pieejams.',
+			'exceptions.notenantFoundList' => 'Nav īrnieku!\nLūdzu, mēģiniet pievienot īrnieku, lai to redzētu šeit.',
+			'exceptions.noFeaturesProvided' => 'Nav nodrošinātas funkcijas.',
+			'exceptions.noNotificationFound' => 'Nav pieejams neviens paziņojums.\nJūs varat redzēt savu paziņojumu šeit, kad būs pieejams.',
+			'exceptions.noFacilitiesFound' => 'Nav atrastas iekārtas.',
+			'exceptions.noAmenitiesFound' => 'Nav atrastas ērtības!',
+			'exceptions.noLaborFound' => 'Nav atrasts darbaspēks\nLūdzu, mēģiniet vēlreiz vēlāk.',
+			'exceptions.areYouSureYouWantToRemoveThisUnit' => 'Vai esat pārliecināts, ka vēlaties noņemt šo vienību?',
+			'prompt.logout.title' => _root.common.logout,
+			'prompt.logout.message' => 'Vai esat pārliecināts, ka vēlaties atteikties?',
+			'prompt.application.rejectTitle' => 'Kāpēc jūs noraidāt šo pieteikumu?',
+			'prompt.application.applicationSent.successfully' => 'Pieteikums veiksmīgi nosūtīts!',
+			'prompt.application.applicationSent.sucessDescription' => 'Jūs varat redzēt šo pieteikumu savā pieteikumu sarakstā',
+			'prompt.labor.delete.title' => 'Dzēst darbaspēku?',
+			'prompt.labor.delete.description' => 'Vai esat pārliecināts, ka vēlaties dzēst šo darbaspēku?',
+			'prompt.maintenanceRequest.rejectTitle' => 'Kāpēc šis pieprasījums tiek noraidīts?',
+			'prompt.maintenanceRequest.processTitle' => 'Vai esat pārliecināts, ka apstrādājat šo apkopes pieprasījumu?',
+			'prompt.maintenanceRequest.completeTitle' => 'Darbs pabeigts?',
+			'prompt.withdrawMethod.deleteTitle' => 'Dzēst izņemšanas metodi?',
+			'prompt.withdrawMethod.deleteDescription' => 'Vai esat pārliecināts, ka vēlaties dzēst šo izņemšanas metodi?',
+			'prompt.unsavedChanges.title' => 'Vai esat pārliecināts, ka vēlaties atgriezties?',
+			'prompt.unsavedChanges.message' => 'Mainītie lauki netiks saglabāti!',
+			'prompt.property.delete.title' => 'Dzēst īpašumu?',
+			'prompt.property.delete.message' => 'Vai esat pārliecināts, ka vēlaties dzēst šo īpašumu?',
+			'prompt.rentInvitation.landlordApprove.title' => 'Vai esat pārliecināts, ka vēlaties apstiprināt šo īri?',
+			'prompt.rentInvitation.landlordApprove.description' => 'Pārliecinieties, ka esat pārskatījis īrnieka parakstīto līgumu.',
+			'prompt.rentInvitation.tenantAccept.title' => 'Vai esat pārliecināts, ka vēlaties pieņemt šo uzaicinājumu?',
+			'prompt.rentInvitation.tenantAccept.description' => 'Pārliecinieties, ka esat lejupielādējis līguma PDF failu!',
+			'prompt.sessionExpired.title' => 'Sesija beigusies',
+			'prompt.sessionExpired.message' => 'Jūsu sesija ir beigusies. Lūdzu, pierakstieties vēlreiz',
+			'prompt.sessionExpired.action' => 'Pierakstīties',
+			'prompt.noInternet.title' => 'Nav interneta savienojuma',
+			'prompt.noInternet.message' => 'Lūdzu, pārbaudiet savu Wi-Fi/mobilo tīklu savienojumu un mēģiniet vēlreiz',
+			'prompt.noInternet.action' => 'Mēģināt vēlreiz',
+			'prompt.permissionHandler.title' => 'Nepieciešama atļauja!',
+			'prompt.permissionHandler.message' => 'Jums ir jāpiešķir atļaujas lietotnes iestatījumos. Vai vēlaties atvērt iestatījumus tagad?',
+			'prompt.imagePicker.title' => 'Izvēlēties iespēju',
+			'prompt.imagePicker.gallery' => 'Galerija',
+			'prompt.imagePicker.camera' => 'Kamera',
+			'prompt.verificationDialog.title' => 'Pārbaudiet savu e-pastu',
+			'prompt.verificationDialog.message' => 'Mēs esam nosūtījuši pārbaudes koda e-pastu',
+			'prompt.verificationDialog.messageWithEmail' => ({required String? email}) => '${_root.prompt.verificationDialog.message} uz ${email}',
+			'prompt.notification.clearTitle' => 'Notīrīt paziņojumus?',
+			'prompt.notification.clearMessage' => 'Vai esat pārliecināts, ka vēlaties notīrīt visus paziņojumus?',
+			'prompt.genericDeletePrompt.title' => ({required String item}) => 'Vai vēlaties dzēst šo ${item}',
+			'prompt.subscriptionModal.title' => 'Abonements beidzies!',
+			'prompt.subscriptionModal.message' => 'Lūdzu, abonējiet, lai turpinātu.',
+			'form.fullName.label' => _root.common.fullName,
+			'form.fullName.hint' => 'Ievadiet ${_root.common.fullName}',
+			'form.fullName.errors.required' => 'Lūdzu, ievadiet savu ${_root.common.fullName}',
+			'form.email.label' => _root.common.email,
+			'form.email.hint' => 'Ievadiet savu ${_root.common.email}',
+			'form.email.errors.required' => 'Lūdzu, ievadiet savu ${_root.common.email} adresi',
+			'form.email.errors.invalid' => '⦸ Nederīgs e-pasts, lūdzu, mēģiniet vēlreiz',
+			'form.password.label' => _root.common.password,
+			'form.password.hint' => '* * * * * * * *',
+			'form.password.errors.required' => 'Lūdzu, ievadiet savu ${_root.common.password}',
+			'form.password.errors.minLength' => ({required Object count}) => 'Parolei jābūt vismaz ${count} rakstzīmes garai!',
+			'form.confirmPassword.label' => 'Apstiprināt ${_root.common.password}',
+			'form.confirmPassword.hint' => '* * * * * * * *',
+			'form.confirmPassword.errors.required' => 'Lūdzu, ievadiet savu ${_root.common.password}',
+			'form.confirmPassword.errors.notMatched' => 'Apstiprinājuma parole nesakrīt!',
+			'form.mobileNumber.label' => _root.common.mobileNumber,
+			'form.mobileNumber.hint' => '(+60) 555-0123',
+			'form.mobileNumber.errors.required' => 'Lūdzu, ievadiet savu ${_root.common.mobileNumber}',
+			'form.address1.label' => '${_root.common.address} 1',
+			'form.address1.hint' => 'Mājas numurs un ielas nosaukums',
+			'form.address1.errors.required' => 'Lūdzu, ievadiet savu ${_root.form.address1.label}',
+			'form.address2.label' => '${_root.common.address} 2',
+			'form.address2.hint' => 'Dzīvoklis, komplekts, vienība, utt.',
+			'form.address2.errors.required' => 'Lūdzu, ievadiet savu ${_root.form.address2.label}',
+			'form.postalCode.label' => _root.common.postalCode,
+			'form.postalCode.hint' => 'Ievadiet ${_root.common.postalCode}',
+			'form.postalCode.errors.required' => 'Lūdzu, ievadiet savu ${_root.common.postalCode}',
+			'form.city.label' => _root.common.city,
+			'form.city.hint' => 'Ievadiet ${_root.common.city} nosaukumu.',
+			'form.city.errors.required' => 'Lūdzu, ievadiet savu ${_root.common.city} nosaukumu.',
+			'form.state.label' => _root.common.state,
+			'form.state.hint' => 'Ievadiet ${_root.common.state} nosaukumu.',
+			'form.state.errors.required' => 'Lūdzu, ievadiet savu ${_root.common.state} nosaukumu.',
+			'form.country.label' => _root.common.country,
+			'form.country.hint' => 'Izvēlieties ${_root.common.country}.',
+			'form.country.errors.required' => 'Lūdzu, izvēlieties savu ${_root.common.country}',
+			'form.otp.errors.required' => 'Lūdzu, ievadiet OTP.',
+			'form.otp.errors.invalid' => 'Lūdzu, ievadiet pareizu OTP.',
+			'form.title.label' => 'Virsraksts',
+			'form.title.hint' => 'Ievadiet virsrakstu',
+			'form.title.errors.required' => 'Lūdzu, ievadiet virsrakstu',
+			'form.date.label' => ({required String label}) => '${label}',
+			'form.date.hint' => ({required String label}) => 'Izvēlieties ${_root.form.date.label(label: label)}',
+			'form.date.errors.required' => ({required String label}) => 'Lūdzu, izvēlieties ${_root.form.date.label(label: label)}',
+			'form.reason.label' => 'Iemesls',
+			'form.reason.hint' => 'Ievadiet iemeslu',
+			'form.reason.errors.required' => 'Lūdzu, ievadiet iemeslu',
+			'form.withdrawMethod.label' => _root.common.withdrawMethod,
+			'form.withdrawMethod.hint' => 'Izvēlieties ${_root.common.withdrawMethod}',
+			'form.withdrawMethod.errors.required' => 'Lūdzu, izvēlieties ${_root.common.withdrawMethod}',
+			'form.fileField.label' => ({required String label}) => '${label}',
+			'form.fileField.hint' => ({required String label}) => 'Augšupielādēt ${label}',
+			'form.fileField.errors.required' => ({required String label}) => 'Lūdzu, izvēlieties ${label}',
+			'form.note.label' => ({required String note}) => '${note}',
+			'form.note.hint' => ({required String note}) => 'Ievadiet ${_root.form.note.label(note: note)}',
+			'form.note.errors.required' => ({required String note}) => 'Lūdzu, ievadiet ${_root.form.note.label(note: note)}',
+			'form.gender.label' => _root.common.gender,
+			'form.gender.hint' => 'Izvēlieties ${_root.common.gender}',
+			'form.gender.errors.required' => 'Lūdzu, izvēlieties ${_root.common.gender}',
+			'form.anyField.label' => ({required String label}) => '${label}',
+			'form.anyField.hint' => ({required String label}) => 'Ievadiet ${_root.form.anyField.label(label: label)}',
+			'form.anyField.errors.required' => ({required String label}) => 'Lūdzu, ievadiet ${_root.form.anyField.label(label: label)}',
+			'form.anyField.errors.invalid' => ({required String label}) => 'Lūdzu, ievadiet derīgu ${_root.form.anyField.label(label: label)}',
+			'form.anyDropdown.label' => ({required String label}) => '${label}',
+			'form.anyDropdown.hint' => ({required String label}) => 'Izvēlieties ${_root.form.anyDropdown.label(label: label)}',
+			'form.anyDropdown.errors.required' => ({required String label}) => 'Lūdzu, izvēlieties ${_root.form.anyDropdown.label(label: label)}',
+			'form.anyDropdown.errors.invalid' => ({required String label}) => 'Lūdzu, izvēlieties derīgu ${_root.form.anyDropdown.label(label: label)}',
+			'action.next' => 'Tālāk',
+			'action.getStarted' => 'Sākt',
+			'action.skip' => 'Izlaist',
+			'action.select' => 'Izvēlēties',
+			'action.save' => 'Saglabāt',
+			'action.signIn' => 'Pierakstīties',
+			'action.signUp' => 'Reģistrēties',
+			'action.kContinue' => 'Turpināt',
+			'action.clearAll' => 'Notīrīt visu',
+			'action.cancelRenting' => _root.common.cancelRenting,
+			'action.send' => 'Sūtīt',
+			'action.pay' => 'Maksāt',
+			'action.remove' => 'Noņemt',
+			'action.goBack' => 'Atgriezties',
+			'action.buyNow' => 'Pirkt tagad',
+			_ => null,
+		} ?? switch (path) {
+			'action.no' => 'Nē',
+			'action.open' => 'Atvērt',
+			'action.addProperty' => 'Pievienot īpašumu',
+			'action.process' => 'Apstrādāt',
+			'action.approve' => 'Apstiprināt',
+			'action.reject' => 'Noraidīt',
+			'action.viewRent' => 'Skatīt īri',
+			'action.openNavigationMenu' => 'Atvērt navigācijas izvēlni',
+			'action.seeAll' => 'Skatīt visu',
+			'action.update' => 'Atjaunināt',
+			'action.printTransaction' => 'Drukāt darījumu',
+			'action.payoutRequest' => 'Izmaksas pieprasījums',
+			'action.addNew' => '+ Pievienot jaunu',
+			'action.sendRequest' => 'Nosūtīt pieprasījumu',
+			'action.print' => 'Drukāt',
+			'action.requestForRefund' => 'Pieprasīt atmaksu',
+			'action.previous' => 'Iepriekšējais',
+			'action.delete' => 'Dzēst',
+			'action.applyProperty' => 'Pieteikties īpašumam',
+			'action.viewApplication' => 'Skatīt pieteikumu',
+			'action.inviteTenant' => 'Uzaicināt īrnieku',
+			'action.inviteRent' => 'Uzaicināt uz īri',
+			'action.cancel' => 'Atcelt',
+			'action.accept' => 'Pieņemt',
+			'action.submit' => 'Iesniegt',
+			'action.yes' => 'Jā',
+			'action.okay' => 'Labi',
+			'action.confirm' => 'Apstiprināt',
+			'action.apply' => 'Lietot',
+			'action.reset' => 'Atiestatīt',
+			'action.retry' => 'Mēģināt vēlreiz',
+			'action.viewAll' => 'Skatīt visu',
+			'action.addMore' => 'Pievienot vairāk',
+			'action.done' => 'Gatavs',
+			'pages.language.appbarTitle' => '${_root.action.select} ${_root.common.language}',
+			'pages.onboard.onboardData.data1.title' => 'Atrodiet savu īpašumu',
+			'pages.onboard.onboardData.data1.description' => 'Mēs esam padarījuši to vieglu atrast vietu, kas atbilst jūsu dzīvei — vai tas būtu istaba, dzīvoklis vai māja.',
+			'pages.onboard.onboardData.data2.title' => 'Dzīvoklis pilsētā',
+			'pages.onboard.onboardData.data2.description' => 'Mēs ietaupām jūsu laiku, ātri saskaņojot jūs ar perfektu īpašumu, pirms tas ir pazudis, lai jūs varētu baudīt savu jauno mājokli vai bez maksas ievietot savu.',
+			'pages.onboard.onboardData.data3.title' => 'Jūsu ērtā māja',
+			'pages.onboard.onboardData.data3.description' => 'Ja meklējat vietu, kur dzīvot, apskatiet mūsu īres mājas. Mums ir plašs māju klāsts, no kuriem izvēlēties visā valstī.',
+			'pages.signIn.title' => 'Laipni lūgti atpakaļ',
+			'pages.signIn.subtitle' => 'Pierakstieties tūlīt, lai sāktu pārsteidzošu ceļojumu.',
+			'pages.signIn.extra.rememberMe' => 'Atcerēties mani',
+			'pages.signIn.extra.signUpNavigator' => ({required InlineSpanBuilder getStarted}) => TextSpan(children: [ const TextSpan(text: 'Nav konta? '), getStarted(_root.action.getStarted), ]), 
+			'pages.signIn.extra.forgotPassword' => '${_root.common.forgotPassword}?',
+			'pages.forgotPassword.title' => 'Aizmirsāt paroli',
+			'pages.forgotPassword.subtitle' => 'Ievadiet savu e-pasta adresi, lai atgūtu paroli.',
+			'pages.otpVerification.title' => 'Verifikācija',
+			'pages.otpVerification.subtitle' => ({required String email}) => '6 ciparu PIN ir nosūtīts uz jūsu e-pasta adresi. ${email}',
+			'pages.otpVerification.extra.codeResend.codeSendIn' => ({required Object minutes, required Object seconds}) => 'Kods nosūtīts pēc ${minutes}:${seconds}',
+			'pages.otpVerification.extra.codeResend.resendCode' => ({required InlineSpanBuilder resendCode}) => TextSpan(children: [ const TextSpan(text: ' '), resendCode('Atkārtoti nosūtīt kodu'), const TextSpan(text: ' '), ]), 
+			'pages.resetPassword.title' => 'Atiestatīt paroli',
+			'pages.resetPassword.subtitle' => 'Atiestatiet savu paroli, lai atgūtu un pieteiktos savā kontā',
+			'pages.resetPassword.extra.dialog.title' => 'Veiksmīgi mainīts!',
+			'pages.resetPassword.extra.dialog.subtitle' => 'Pierakstieties ar savu jauno paroli.\n Pārvirzām jūs uz Pierakstīšanās...',
+			'pages.signUp.title' => 'Izveidot kontu',
+			'pages.signUp.subtitle' => 'Reģistrējieties tūlīt, lai sāktu pārsteidzošu ceļojumu',
+			'pages.signUp.extra.signInNavigator' => ({required InlineSpanBuilder signIn}) => TextSpan(children: [ const TextSpan(text: 'Ir konts? '), signIn(_root.action.signIn), ]), 
+			'pages.welcome.title' => 'Kas tu esi?',
+			'pages.welcome.subtitle' => 'Lūdzu, izvēlieties zemāk esošo opciju.',
+			'pages.welcome.extra.landlordTag' => 'Pārvaldiet savus īpašumus',
+			'pages.welcome.extra.tenantTag' => 'Piesakieties savā īres kontā',
+			'pages.aboutUs.appbarTitle' => _root.common.aboutUs,
+			'pages.termsAndConditions.appbarTitle' => _root.common.termsAndConditions,
+			'pages.notificationList.appbarTitle' => 'Paziņojumi',
+			'pages.contactUs.appbarTitle' => _root.common.contactUs,
+			'pages.contactUs.extra.messageHint' => 'Ziņojums...',
+			'pages.cancelRenting.appbarTitle' => _root.common.cancelRenting,
+			'pages.cancelRenting.title' => 'Kāpēc jūs ${_root.common.cancelRenting}?',
+			'pages.cancelRenting.form.reason.hint' => 'Uzrakstiet iemeslu',
+			'pages.cancelRenting.form.reason.errors.required' => 'Lūdzu, ievadiet īres atcelšanas iemeslu',
+			'pages.invoiceDetails.appbarTitle' => _root.common.viewDetails,
+			'pages.offlinePayment.appbarTitle' => 'Bezsaistes maksājums',
+			'pages.offlinePayment.form.paymentNote.label' => 'Maksājuma piezīme (${_root.common.optional})',
+			'pages.offlinePayment.form.paymentNote.hint' => 'Ievadiet tekstu...',
+			'pages.offlinePayment.extra.payAmount' => ({required InlineSpan amount}) => TextSpan(children: [ const TextSpan(text: 'Maksājuma summa: '), amount, ]), 
+			'pages.offlinePayment.extra.accountHolderName' => 'Konta īpašnieka vārds',
+			'pages.offlinePayment.extra.accountNumber' => 'Konta numurs',
+			'pages.offlinePayment.extra.swiftCode' => 'Swift kods',
+			'pages.offlinePayment.extra.branch' => 'Filiāle',
+			'pages.offlinePayment.extra.fileTypeHint' => ({required InlineSpanBuilder fileType, required InlineSpanBuilder fileSize}) => TextSpan(children: [ const TextSpan(text: 'Izvēlieties tikai '), fileType('JPG, PNG,PDF'), const TextSpan(text: ' Vai '), fileType('DOC'), const TextSpan(text: ' formāta failus. Failu izmērs '), fileSize('2000 KB'), ]), 
+			'pages.paymentStatus.success.actionButton' => 'Skatīt rēķinu',
+			'pages.paymentStatus.success.title' => _root.common.thankYou,
+			'pages.paymentStatus.success.description' => 'Mēs pārskatīsim maksājumu un apstiprināsim to 24 stundu laikā.',
+			'pages.paymentStatus.fail.actionButton' => 'Mēģināt vēlreiz',
+			'pages.paymentStatus.fail.title' => 'Ak! Maksājums neizdevās',
+			'pages.paymentStatus.fail.description' => 'Jūsu darījums neizdevās tehnisku kļūdu dēļ.',
+			'pages.propertyDetails.extra.landlord' => ({required InlineSpan landlordName}) => TextSpan(children: [ TextSpan(text: '${_root.common.landlord}: '), landlordName, ]), 
+			'pages.propertyDetails.extra.ratingReviews' => ({required InlineSpan rating, required InlineSpanBuilder reviews}) => TextSpan(children: [ rating, const TextSpan(text: ' '), reviews(_root.common.reviews), ]), 
+			'pages.propertyDetails.extra.features' => ({required InlineSpanBuilder fa}) => TextSpan(children: [ const TextSpan(text: 'Funkcijas '), fa('(Iekārtas un ērtības)'), ]), 
+			'pages.propertyDetails.extra.selectRentalPeriod' => 'Izvēlēties īres periodu',
+			'pages.propertyDetails.extra.writeAReview' => '+ Rakstīt atsauksmi',
+			'pages.search.appbarTitle' => 'Meklēt',
+			'pages.search.extra.hint' => 'Meklēt zemes gabalus, dzīvokļus, istabas...',
+			'pages.search.extra.noRecentSearch' => 'Jums nav nesenu meklējumu.',
+			'pages.subscriptionPlan.appbarTitle' => 'Izvēlieties savu plānu',
+			'pages.subscriptionPlan.extra.subscriptionPaymentSuccess' => 'Abonēšanas maksājums veiksmīgi veikts.\nTagad varat piekļūt abonētajām funkcijām.',
+			'pages.landlordMaintenanceReport.totalMaintenanceCost' => ({required InlineSpan amount}) => TextSpan(children: [ const TextSpan(text: 'Kopējās apkopes izmaksas: '), amount, ]), 
+			'pages.landlordMaintenanceReport.maintenancePending' => '${_root.common.maintenance} ${_root.enums.maintenanceStatus.pending}',
+			'pages.landlordMaintenanceReport.maintenanceProcessing' => '${_root.common.maintenance} ${_root.enums.maintenanceStatus.processing}',
+			'pages.landlordMaintenanceReport.maintenanceCompleted' => '${_root.common.maintenance} ${_root.enums.maintenanceStatus.completed}',
+			'pages.landlordMaintenanceReport.maintenanceRejected' => '${_root.common.maintenance} ${_root.enums.maintenanceStatus.rejected}',
+			'enums.propertyStatus.allProperty' => 'Visi īpašumi',
+			'enums.propertyStatus.pending' => 'Gaida',
+			'enums.propertyStatus.active' => 'Aktīvs',
+			'enums.propertyStatus.inactive' => 'Neaktīvs',
+			'enums.propertyStatus.rejected' => 'Noraidīts',
+			'enums.propertyType.rent' => 'Īre',
+			'enums.propertyType.sale' => 'Pārdošana',
+			'enums.propertyCategory.apartment' => 'Dzīvoklis',
+			'enums.propertyCategory.house' => 'Māja',
+			'enums.propertyCategory.commercial' => 'Komerciāls',
+			'enums.propertyCategory.land' => 'Zeme',
+			'enums.propertyCategory.room' => 'Istaba',
+			'enums.propertyCategory.unitOrFlat' => 'Vienība / Dzīvoklis',
+			'enums.propertyCategory.bungalow' => 'Bungalo',
+			'enums.propertyCategory.plot' => 'Zemes gabals',
+			'enums.applicationStatus.all' => 'Viss',
+			'enums.applicationStatus.pending' => 'Gaida',
+			'enums.applicationStatus.processing' => 'Apstrādā',
+			'enums.applicationStatus.approved' => 'Apstiprināts',
+			'enums.applicationStatus.rejected' => 'Noraidīts',
+			'enums.myRentStatus.pending' => 'Gaida',
+			'enums.myRentStatus.processing' => 'Apstrādā',
+			'enums.myRentStatus.active' => 'Aktīvs',
+			'enums.myRentStatus.expired' => 'Termiņš beidzies',
+			'enums.myRentStatus.cancelled' => 'Atcelts',
+			'enums.maintenanceStatus.pending' => 'Gaida',
+			'enums.maintenanceStatus.processing' => 'Apstrādā',
+			'enums.maintenanceStatus.rejected' => 'Noraidīts',
+			'enums.maintenanceStatus.completed' => 'Pabeigts',
+			'enums.tenantProfileType.privateIndividual' => 'Privāts (Individuāls)',
+			'enums.tenantProfileType.company' => 'Uzņēmums',
+			'enums.tenantType.newTenant' => 'Jauns īrnieks',
+			'enums.tenantType.activeTenant' => 'Aktīvs īrnieks',
+			'enums.tenantType.expiredTenant' => 'Īrnieks ar beigušos termiņu',
+			'enums.paymentStatus.all' => 'Viss',
+			'enums.paymentStatus.pending' => 'Gaida',
+			'enums.paymentStatus.paid' => 'Apmaksāts',
+			'enums.paymentStatus.unpaid' => 'Neapmaksāts',
+			'enums.paymentStatus.rejected' => 'Noraidīts',
+			'enums.paymentStatus.refund' => 'Atmaksa',
+			'enums.paymentOptions.onlinePayment' => 'Tiešsaistes maksājums',
+			'enums.paymentOptions.offlinePayment' => 'Bezsaistes maksājums',
+			'enums.paymentType.securityDeposit' => 'Drošības depozīts',
+			'enums.paymentType.rentPayment' => 'Īres maksājums',
+			'enums.paymentType.subscription' => 'Abonements',
+			'enums.gender.male' => 'Vīrietis',
+			'enums.gender.female' => 'Sieviete',
+			'enums.gender.other' => 'Cits',
+			'enums.ecRelation.wife' => 'Sieva',
+			'enums.ecRelation.parent' => 'Vecāks',
+			'enums.ecRelation.friend' => 'Draugs',
+			'enums.ecRelation.brother' => 'Brālis',
+			'enums.ecRelation.sister' => 'Māsa',
+			'enums.ecRelation.child' => 'Bērns',
+			'enums.vehicleType.car' => 'Automašīna',
+			'enums.vehicleType.motorcycles' => 'Motocikli',
+			'enums.vehicleType.lorry' => 'Kravas automašīna',
+			'enums.sortBy.lowToHigh' => 'No zemākā uz augstāko',
+			'enums.sortBy.highToLow' => 'No augstākā uz zemāko',
+			'enums.residentialType.flat' => 'Dzīvoklis',
+			'enums.residentialType.apartment' => 'Apartaments',
+			'enums.residentialType.condominium' => 'Kondominijs',
+			'enums.residentialType.serviceResidence' => 'Servisa rezidence',
+			'enums.residentialType.studio' => 'Studija',
+			'enums.residentialType.duplex' => 'Duplekss',
+			'enums.residentialType.townhouseCondo' => 'Rindu mājas kondominijs',
+			'enums.residentialType.condo' => 'Kondominijs / Servisa rezidence / Penthauss',
+			'enums.residentialType.house' => 'Mājas',
+			'enums.residentialType.shoplot' => 'Veikalu telpas',
+			'enums.residentialType.sharing' => 'Kopīga māja / Dzīvoklis',
+			'enums.residentialType.others' => 'Citi',
+			'enums.floorRange.high' => 'Augsts',
+			'enums.floorRange.medium' => 'Vidējs',
+			'enums.floorRange.low' => 'Zems',
+			'enums.furnishings.fullyFurnished' => 'Pilnībā mēbelēts',
+			'enums.furnishings.partiallyFurnished' => 'Daļēji mēbelēts',
+			'enums.furnishings.notFurnished' => 'Nav mēbelēts',
+			'enums.commercialPropertyType.officeSpace' => 'Biroja telpas',
+			'enums.commercialPropertyType.retailSpace' => 'Mazumtirdzniecības telpas',
+			'enums.commercialPropertyType.shopLot' => 'Veikalu telpas',
+			'enums.commercialPropertyType.warehouseFactory' => 'Noliktava / Rūpnīca',
+			'enums.commercialPropertyType.hotelResort' => 'Viesnīca / Kūrorts',
+			'enums.commercialPropertyType.sofo' => 'SOFO',
+			'enums.commercialPropertyType.soho' => 'SOHO',
+			'enums.commercialPropertyType.sovo' => 'SOVO',
+			'enums.commercialPropertyType.others' => 'Citi',
+			'enums.landPropertyType.residential' => 'Dzīvojamais',
+			'enums.landPropertyType.industrial' => 'Rūpnieciskais',
+			'enums.landPropertyType.agricultural' => 'Lauksaimniecības',
+			'enums.landPropertyType.commercial' => 'Komerciālais',
+			'enums.landPropertyType.mixedDevelopment' => 'Jauktas attīstības',
+			'enums.landPropertyType.others' => 'Citi',
+			'enums.minimumRentalPeriod.sixMonths' => '6 Mēneši',
+			'enums.minimumRentalPeriod.oneYear' => '1 Gads',
+			'enums.minimumRentalPeriod.oneAndHalfYears' => '1.5 Gadi',
+			'enums.minimumRentalPeriod.twoYears' => '2 Gadi',
+			'enums.minimumRentalPeriod.twoAndHalfYears' => '2.5 Gadi',
+			'enums.dropdownDateFilter.daily' => 'Katru dienu',
+			'enums.dropdownDateFilter.weekly' => 'Katru nedēļu',
+			'enums.dropdownDateFilter.monthly' => 'Katru mēnesi',
+			'enums.dropdownDateFilter.yearly' => 'Katru gadu',
+			'enums.dropdownDateFilter.custom' => 'Pielāgots',
+			'enums.bungalowType.modern' => 'Moderns',
+			'enums.bungalowType.cottage' => 'Kotedža',
+			'enums.bungalowType.luxury' => 'Luksusa',
+			'enums.bungalowType.ecoSmart' => 'Eko / Gudrs',
+			'enums.bungalowType.beachSide' => 'Pludmales',
+			'enums.bungalowType.others' => 'Citi',
+			_ => null,
+		};
 	}
 }
-

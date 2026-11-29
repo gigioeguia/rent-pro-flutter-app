@@ -6,10 +6,11 @@
 /// Locales: 45
 /// Strings: 32535 (723 per locale)
 ///
-/// Built on 2025-11-02 at 08:50 UTC
+/// Built on 2026-11-29 at 20:56 UTC
 
 // coverage:ignore-file
 // ignore_for_file: type=lint, unused_import
+// dart format off
 
 import 'package:flutter/widgets.dart';
 import 'package:intl/intl.dart';
