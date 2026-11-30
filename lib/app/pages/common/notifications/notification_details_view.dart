@@ -47,7 +47,7 @@ class _NotificationDetailsViewState
 
   @override
   Widget build(BuildContext context) {
-    final user = ref.watch(userRepositoryProvider).valueOrNull;
+    final user = ref.watch(userRepositoryProvider).value;
     final isTenant = user?.role?.trim().toLowerCase() == 'tenant';
     final message = NotificationDetailsView.resolveMessage(
           widget.notification,

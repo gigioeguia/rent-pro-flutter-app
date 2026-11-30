@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart' as fm;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/legacy.dart';
 
 import '../../../../i18n/strings.g.dart';
 import '../../../core/core.dart';

@@ -165,7 +165,7 @@ class _LandlordMaintenanceReportViewState extends ConsumerState<LandlordMaintena
                               ),
                             );
                           }
-                          final _properties = [...?_propertyList.valueOrNull?.data?.data];
+                          final _properties = [...?_propertyList.value?.data?.data];
 
                           return Skeletonizer(
                             enabled: _propertyList.isAnyLoading,

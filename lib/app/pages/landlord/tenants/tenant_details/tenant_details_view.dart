@@ -59,15 +59,15 @@ class _TenantDetailsViewState extends ConsumerState<TenantDetailsView> {
             leading: SizedBox.square(
               dimension: 44,
               child: CustomNetworkImage(
-                url: _tenantDetails.valueOrNull?.image?.remote,
+                url: _tenantDetails.value?.image?.remote,
               ),
             ),
-            title: Text(_tenantDetails.valueOrNull?.name ?? 'N/A'),
+            title: Text(_tenantDetails.value?.name ?? 'N/A'),
             titleTextStyle: _theme.textTheme.bodyLarge?.copyWith(
               fontWeight: FontWeight.w600,
               color: _theme.colorScheme.onPrimary,
             ),
-            subtitle: Text(_tenantDetails.valueOrNull?.uniqueId ?? 'N/A'),
+            subtitle: Text(_tenantDetails.value?.uniqueId ?? 'N/A'),
             subtitleTextStyle: _theme.textTheme.bodyMedium?.copyWith(
               color: _theme.colorScheme.onPrimary,
             ),
@@ -101,18 +101,18 @@ class _TenantDetailsViewState extends ConsumerState<TenantDetailsView> {
                     if (v == TenantDetailsAction.edit) {
                       return await _handleEditTenant(
                         context,
-                        _tenantDetails.valueOrNull,
+                        _tenantDetails.value,
                       );
                     } else if (v == TenantDetailsAction.shareInstallLink) {
                     } else if (v == TenantDetailsAction.whatsapp) {
                       return await SharedWidgets.handleLaunchURL(
                         context,
-                        'https://wa.me/${_tenantDetails.valueOrNull?.phone?.buildPhone}',
+                        'https://wa.me/${_tenantDetails.value?.phone?.buildPhone}',
                       );
                     } else if (v == TenantDetailsAction.email) {
                       return await SharedWidgets.handleLaunchURL(
                         context,
-                        'mailto:${_tenantDetails.valueOrNull?.email}',
+                        'mailto:${_tenantDetails.value?.email}',
                       );
                     }
                   },
@@ -175,9 +175,9 @@ class _TenantDetailsViewState extends ConsumerState<TenantDetailsView> {
                 return await context.router.push<void>(
                   LandlordManageRentInvitationRoute(
                     tenant: Tenant(
-                      id: _tenantDetails.valueOrNull?.id,
-                      name: _tenantDetails.valueOrNull?.name,
-                      uniqueId: _tenantDetails.valueOrNull?.uniqueId,
+                      id: _tenantDetails.value?.id,
+                      name: _tenantDetails.value?.name,
+                      uniqueId: _tenantDetails.value?.uniqueId,
                     ),
                   ),
                 );

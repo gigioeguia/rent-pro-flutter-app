@@ -2,6 +2,7 @@ import 'package:auto_route/auto_route.dart';
 import 'package:fdevs_fitkit/fdevs_fitkit.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/legacy.dart';
 import 'package:recase/recase.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
@@ -50,7 +51,7 @@ class _TenantManageRefundRequestViewState extends ConsumerState<TenantManageRefu
                           ),
                         );
                       }
-                      final _rents = [...?_myRentResp.valueOrNull?.data?.data];
+                      final _rents = [...?_myRentResp.value?.data?.data];
 
                       return Skeletonizer(
                         enabled: _myRentResp.isAnyLoading,
@@ -128,7 +129,7 @@ class _TenantManageRefundRequestViewState extends ConsumerState<TenantManageRefu
                           ),
                         );
                       }
-                      final _reasons = [...?_reasonResp.valueOrNull?.data];
+                      final _reasons = [...?_reasonResp.value?.data];
 
                       return Skeletonizer(
                         enabled: _reasonResp.isAnyLoading,

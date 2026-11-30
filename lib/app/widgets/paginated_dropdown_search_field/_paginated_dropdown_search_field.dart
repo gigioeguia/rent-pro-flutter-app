@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart' as fm;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart';
 import 'package:searchfield/searchfield.dart';
 
 import '../../data/models/models.dart' show PaginatedListModel;
@@ -152,5 +153,5 @@ class PaginatedDropdownSearchParam {
   }
 }
 
-typedef PaginatedDropdownSearchProvider<T, R> = AutoDisposeFutureProviderFamily<
+typedef PaginatedDropdownSearchProvider<T, R> = FutureProviderFamily<
     PaginatedListModel<R>, PaginatedDropdownSearchParam>;

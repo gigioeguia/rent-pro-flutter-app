@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:rent_pro_own/app/data/repositories/repositories.dart';
@@ -60,5 +61,5 @@ ProviderContainer makeContainer({
     if (client != null) httpDioClientProvider.overrideWithValue(client),
     ...overrides,
   ];
-  return ProviderContainer(overrides: allOverrides);
+  return ProviderContainer(overrides: allOverrides, retry: (retryCount, error) => null);
 }

@@ -5,6 +5,7 @@ import 'package:fdevs_fitkit/fdevs_fitkit.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/legacy.dart';
 
 import '../../../../i18n/strings.g.dart';
 import '../../../core/core.dart';
@@ -59,7 +60,7 @@ class _ContactUsViewState extends ConsumerState<ContactUsView> {
   Widget build(BuildContext context) {
     final controller = ref.watch(contactUsViewProvider);
     final supportSession = ref.watch(supportSessionProvider);
-    final user = ref.watch(userRepositoryProvider).valueOrNull;
+    final user = ref.watch(userRepositoryProvider).value;
 
     final _theme = Theme.of(context);
 
@@ -209,7 +210,7 @@ class _ContactUsViewState extends ConsumerState<ContactUsView> {
                                 return await _handleSendingMessage(
                                   context,
                                   isAttachment: true,
-                                  parentId: supportSession.valueOrNull?.data?.firstOrNull?.id,
+                                  parentId: supportSession.value?.data?.firstOrNull?.id,
                                 );
                               },
                         icon: const Icon(Icons.add),
@@ -250,7 +251,7 @@ class _ContactUsViewState extends ConsumerState<ContactUsView> {
                           onPressed: () async {
                             return await _handleSendingMessage(
                               context,
-                              parentId: supportSession.valueOrNull?.data?.firstOrNull?.id,
+                              parentId: supportSession.value?.data?.firstOrNull?.id,
                             );
                           },
                           icon: const Icon(Icons.send),

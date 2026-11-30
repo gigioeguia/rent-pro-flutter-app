@@ -32,6 +32,7 @@ Inventario de los ignores inline existentes en `lib/` (excluyendo archivos gener
 | `empty_catches` | 2 | `_tenant_profile_form_field_provider.dart`, `_file_form_field.dart` | Captura silenciosa de errores en flujos no críticos. | Registrar el error o re-lanzar según corresponda. | P3/P4 |
 | `use_build_context_synchronously` | 1 | `_download_progress_overlay.dart` | Uso de `BuildContext` tras `await` controlado. | Guardar referencias o verificar `mounted`. | P3 |
 | `deprecated_member_use` | 1 | `_dialogs.dart` | Uso de API deprecada pendiente de migración. | Migrar a la API recomendada. | P5 |
+| `invalid_use_of_internal_member` | 1 | `_paginated_dropdown_search_field.dart` | Uso de `FutureProviderFamily` (miembro interno en Riverpod 3) en typedef para proveedor paginado. | Refactorizar a `FutureProvider.family` o mantener ignore documentado. | P5-1c |
 
 ### Archivos con ignores inline (detalle)
 

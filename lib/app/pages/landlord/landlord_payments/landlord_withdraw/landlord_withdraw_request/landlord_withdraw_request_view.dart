@@ -2,6 +2,7 @@ import 'package:auto_route/auto_route.dart';
 import 'package:fdevs_fitkit/fdevs_fitkit.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/legacy.dart';
 import 'package:flutter_slidable/flutter_slidable.dart';
 import 'package:recase/recase.dart';
 import 'package:skeletonizer/skeletonizer.dart';
@@ -49,7 +50,7 @@ class _LandlordWithdrawRequestViewState extends ConsumerState<LandlordWithdrawRe
   Widget build(BuildContext context) {
     final controller = ref.watch(landlordWithdrawRequestViewProvider);
     final _userWithdrawMethods = ref.watch(landlordUserWithdrawMethodProvider);
-    final _data = _userWithdrawMethods.valueOrNull?.data;
+    final _data = _userWithdrawMethods.value?.data;
 
     final _theme = Theme.of(context);
 

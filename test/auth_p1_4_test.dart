@@ -84,7 +84,7 @@ void main() {
       expect(await client.secureStorage.read(SecureStorageService.authToken), isNull);
       expect(await client.secureStorage.read(SecureStorageService.userEmail), isNull);
       expect(await client.secureStorage.read(SecureStorageService.userPassword), isNull);
-      expect(container.read(userRepositoryProvider).valueOrNull, isNull);
+      expect(container.read(userRepositoryProvider).value, isNull);
     });
   });
 }

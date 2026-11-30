@@ -43,7 +43,7 @@ class _OnlinePaymentViewState extends ConsumerState<OnlinePaymentView> {
   bool _paymentHandled = false;
 
   String get urlPath {
-    final _userId = ref.read(userRepositoryProvider).valueOrNull?.id;
+    final _userId = ref.read(userRepositoryProvider).value?.id;
     final _url = switch (widget.paymentType) {
       PaymentType.rentPayment || PaymentType.securityDeposit =>
         'online-payments-gateways/${widget.invoiceId}/${_userId ?? ""}?payment_type=${widget.paymentType.status}&platform=app',

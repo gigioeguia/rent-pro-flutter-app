@@ -90,7 +90,7 @@ class _LandlordDashboardViewState extends ConsumerState<LandlordDashboardView> {
                 // Properties PiChart
                 Builder(
                   builder: (_) {
-                    final data = propertyChart.valueOrNull?.data;
+                    final data = propertyChart.value?.data;
 
                     return Skeletonizer(
                       containersColor: Colors.grey.shade300,
@@ -273,7 +273,7 @@ class _LandlordDashboardViewState extends ConsumerState<LandlordDashboardView> {
                 // Accounting Line Chart
                 Builder(
                   builder: (_) {
-                    final _data = accountingChartData.valueOrNull?.data;
+                    final _data = accountingChartData.value?.data;
                     return DecoratedBox(
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(12),
@@ -442,7 +442,7 @@ class _LandlordDashboardViewState extends ConsumerState<LandlordDashboardView> {
                   enabled: dashboardOverviewData.isAnyLoading,
                   child: Builder(
                     builder: (_) {
-                      final data = dashboardOverviewData.valueOrNull?.data;
+                      final data = dashboardOverviewData.value?.data;
 
                       final _transactionItems = <OverviewItem>[
                         (

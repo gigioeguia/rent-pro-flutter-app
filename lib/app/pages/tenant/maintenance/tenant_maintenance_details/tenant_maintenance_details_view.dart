@@ -44,7 +44,7 @@ class _TenantMaintenanceDetailsViewState extends ConsumerState<TenantMaintenance
     final _theme = Theme.of(context);
     final _maintenanceDetails = ref.watch(maintenanceDetails(widget.id));
 
-    final _data = _maintenanceDetails.valueOrNull?.data;
+    final _data = _maintenanceDetails.value?.data;
 
     final _status = MaintenanceStatus.fromString(_data?.status);
 

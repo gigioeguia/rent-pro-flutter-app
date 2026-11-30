@@ -31,6 +31,7 @@ Future<void> main() async {
 
   runApp(
     ProviderScope(
+      retry: (retryCount, error) => null,
       overrides: [
         httpDioClientProvider.overrideWithValue(httpClient),
         appLocaleProvider.overrideWith(

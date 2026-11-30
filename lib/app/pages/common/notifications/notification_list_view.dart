@@ -17,7 +17,7 @@ class NotificationListView extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final _notifications = ref.watch(notificationList);
-    final user = ref.watch(userRepositoryProvider).valueOrNull;
+    final user = ref.watch(userRepositoryProvider).value;
 
     return Scaffold(
       appBar: CustomAppBar(
