@@ -254,14 +254,12 @@ class _FileField extends StatelessWidget {
     if (!isUpload) return onDownloadTap?.call();
 
     try {
-      final _pickResult = await FilePicker.pickFiles(
-        allowMultiple: false,
+      final _pickResult = await FilePicker.pickFile(
         type: fileType == FileFormFieldFileType.any ? FileType.any : FileType.custom,
         allowedExtensions: fileType.extensions,
       );
-      if (_pickResult != null && _pickResult.isSinglePick && _pickResult.files.isNotEmpty) {
-        final _path = _pickResult.files.first.path;
-        if (_path == null) return;
+      if (_pickResult != null && _pickResult.path != null) {
+        final _path = _pickResult.path!;
         final _file = File(_path);
         onSelectFile?.call(_file);
         state.didChange(_file);

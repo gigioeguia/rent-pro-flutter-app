@@ -33,8 +33,7 @@ class ContactUsViewNotifier extends ChangeNotifier {
   Future<Either<String, ChatBubbleModel>> handleSendingAttachment([
     int? parrentId,
   ]) async {
-    final _pickResult = await FilePicker.pickFiles(
-      allowMultiple: false,
+    final _pickResult = await FilePicker.pickFile(
       type: FileType.custom,
       allowedExtensions: [
         ...?FileFormFieldFileType.pdf.extensions,
@@ -49,11 +48,8 @@ class ContactUsViewNotifier extends ChangeNotifier {
       ],
     );
 
-    if (_pickResult != null && _pickResult.isSinglePick && _pickResult.files.isNotEmpty) {
-      final _path = _pickResult.files.first.path;
-      if (_path == null) {
-        return Either.failure('Request cancelled.');
-      }
+    if (_pickResult != null && _pickResult.path != null) {
+      final _path = _pickResult.path!;
       attachment = DynamicFileType(
         local: File(_path),
       );
