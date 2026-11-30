@@ -60,3 +60,4 @@ Ver spec dedicada: `specs/00-p0-11-reproducibility-risk.md`.
 
 - P0-11: valida reproducibilidad, precedencia y pinning de refs git.
 - P5: modernización de dependencias y eliminación de overrides cuando sea posible.
+- P5-1d: bump `auto_route` 10 → 11 no introduce overrides ni dependencias git nuevas; `pubspec.lock` regenerado y `--enforce-lockfile` verificado.

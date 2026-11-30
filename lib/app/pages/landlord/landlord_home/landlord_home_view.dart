@@ -2,7 +2,6 @@ import 'package:auto_route/auto_route.dart';
 import 'package:fdevs_fitkit/fdevs_fitkit.dart';
 import 'package:material_ui/material_ui.dart';
 // ignore: deprecated_member_use
-import 'package:flutter/material.dart' as fm;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/legacy.dart';
 
@@ -18,7 +17,7 @@ import '../components/components.dart';
 class LandlordHomeView extends ConsumerStatefulWidget {
   const LandlordHomeView({super.key, this.scaffoldKey});
 
-  final fm.GlobalKey<fm.ScaffoldState>? scaffoldKey;
+  final GlobalKey<ScaffoldState>? scaffoldKey;
 
   @override
   ConsumerState<ConsumerStatefulWidget> createState() => _LandlordHomeViewState();

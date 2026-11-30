@@ -1,7 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:material_ui/material_ui.dart';
 // ignore: deprecated_member_use
-import 'package:flutter/material.dart' as fm;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../i18n/strings.g.dart';
@@ -20,7 +19,7 @@ class LandlordBottomNavView extends ConsumerStatefulWidget {
 }
 
 class _LandlordBottomNavViewState extends ConsumerState<LandlordBottomNavView> {
-  final scaffoldKey = fm.GlobalKey<fm.ScaffoldState>();
+  final scaffoldKey = GlobalKey<ScaffoldState>();
 
   int currentIndex = 0;
   void setCurrentIndex(int index, TabsRouter tabsRouter) {

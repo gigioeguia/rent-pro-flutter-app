@@ -18,11 +18,11 @@ class AuthGuard extends AutoRouteGuard {
     final _firstTour = _prefs.getBool(DAppSPrefsKeys.firstTour) ?? true;
 
     if (!_hasLanguage) {
-      await resolver.redirectUntil(LanguageRoute(), replace: true);
+      resolver.redirectUntil(LanguageRoute(), replace: true);
       return;
     }
     if (_firstTour) {
-      await resolver.redirectUntil(const OnboardRoute(), replace: true);
+      resolver.redirectUntil(const OnboardRoute(), replace: true);
       return;
     }
 
