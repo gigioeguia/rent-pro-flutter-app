@@ -258,8 +258,7 @@ final maintenanceRepoProvider = Provider.autoDispose<MaintenanceRepository>(
   (ref) => MaintenanceRepository(ref.watch(httpDioClientProvider)),
 );
 
-final maintenanceDetails =
-    FutureProvider.autoDispose.family<MaintenanceDetailsModel, int>(
+final maintenanceDetails = FutureProvider.autoDispose.family<MaintenanceDetailsModel, int>(
   (ref, id) => Future.microtask(
     () => ref.watch(maintenanceRepoProvider).getMaintenanceDetails(id),
   ),

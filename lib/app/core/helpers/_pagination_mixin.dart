@@ -6,21 +6,27 @@ import '../../data/models/models.dart' show PaginatedListModel;
 export 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 
 mixin PaginatedControllerMixin<T> {
-  final PagingController<int, T> pagingController = PagingController<int, T>(
-    firstPageKey: 1,
+  bool _hasMore = true;
+
+  late final PagingController<int, T> pagingController = PagingController<int, T>(
+    getNextPageKey: _getNextPageKey,
+    fetchPage: _fetchPage,
   );
+
   Future<PaginatedListModel<T>> fetchData(int page);
   void onPageError(Object error) {}
   void getRawData(PaginatedListModel<T> data) {}
 
-  void initPaging() {
-    pagingController.addPageRequestListener(_fetchPage);
+  int? _getNextPageKey(PagingState<int, T> state) {
+    if (state.keys.isEmpty) {
+      _hasMore = true;
+      return 1;
+    }
+    if (!_hasMore) return null;
+    return state.keys.last + 1;
   }
 
-  void initRefreshListener() {}
-
-  @protected
-  Future<void> _fetchPage(int pageKey) async {
+  Future<List<T>> _fetchPage(int pageKey) async {
     try {
       final response = await Future.microtask(() => fetchData(pageKey));
 
@@ -30,20 +36,20 @@ mixin PaginatedControllerMixin<T> {
       }
       getRawData(response);
 
-      final isLastPage = data.currentPage == data.lastPage;
-      if (isLastPage) {
-        pagingController.appendLastPage(data.data ?? []);
-      } else {
-        pagingController.appendPage(
-          data.data ?? [],
-          (data.currentPage ?? 0) + 1,
-        );
-      }
+      _hasMore = !(data.currentPage == data.lastPage);
+      return data.data ?? <T>[];
     } catch (error) {
       onPageError(error);
-      pagingController.error = error;
+      rethrow;
     }
   }
+
+  void initPaging() {
+    // v6: PagingController se auto-dispara al construir el layout.
+    // Se conserva el método por compatibilidad con las vistas existentes.
+  }
+
+  void initRefreshListener() {}
 
   @mustCallSuper
   void pageDispose() {

@@ -91,8 +91,7 @@ class OTPVerificationViewNotifier extends ChangeNotifier {
   }
 }
 
-final otpViewProvider =
-    ChangeNotifierProvider.autoDispose<OTPVerificationViewNotifier>(
+final otpViewProvider = ChangeNotifierProvider.autoDispose<OTPVerificationViewNotifier>(
   (ref) {
     final _opt = ref.read(userRepositoryProvider.notifier);
     return OTPVerificationViewNotifier(_opt);

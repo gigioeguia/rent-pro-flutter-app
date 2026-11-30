@@ -1,8 +1,6 @@
 part of 'tenant_wishlist_view.dart';
 
-
-class TenantWishListViewNotifier extends ChangeNotifier
-    with PaginatedControllerMixin<FavoriteProperty> {
+class TenantWishListViewNotifier extends ChangeNotifier with PaginatedControllerMixin<FavoriteProperty> {
   TenantWishListViewNotifier(this._repo) {
     initPaging();
     _eventSub = gEventListener.on<PropertyEvent>().listen((_) {

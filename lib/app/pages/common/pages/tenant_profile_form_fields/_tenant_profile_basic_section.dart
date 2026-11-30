@@ -226,7 +226,6 @@ class TenantProfileBasicSection extends ConsumerWidget {
           ),
         ),
         const SizedBox.square(dimension: 20),
-
       ],
     );
   }

@@ -27,7 +27,9 @@ class _TenantRecommendedPropertyViewState extends ConsumerState<TenantRecommende
   @override
   Future<PaginatedListModel<PropertyModel>> fetchData(int page) {
     return Future.microtask(
-      () => ref.read(propertyRepoProvider).getProperties(
+      () => ref
+          .read(propertyRepoProvider)
+          .getProperties(
             search: searchController.text,
             page: page,
             country: selectedFilters[PropertyFilters.country],
@@ -97,69 +99,73 @@ class _TenantRecommendedPropertyViewState extends ConsumerState<TenantRecommende
             ).fMarginSymmetric(horizontal: 24, vertical: 16),
 
             Expanded(
-              child: PagedListView.separated(
-                keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-                padding: const EdgeInsetsDirectional.fromSTEB(
-                  24,
-                  0,
-                  24,
-                  36,
-                ),
-                pagingController: pagingController,
-                builderDelegate: PagedChildBuilderDelegate<PropertyModel>(
-                  itemBuilder: (_, item, _) {
-                    final _sizeInfo = item.buildPropertySize(item.category?.value);
+              child: PagingListener(
+                controller: pagingController,
+                builder: (context, state, fetchNextPage) => PagedListView.separated(
+                  keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+                  padding: const EdgeInsetsDirectional.fromSTEB(
+                    24,
+                    0,
+                    24,
+                    36,
+                  ),
+                  state: state,
+                  fetchNextPage: fetchNextPage,
+                  builderDelegate: PagedChildBuilderDelegate<PropertyModel>(
+                    itemBuilder: (_, item, _) {
+                      final _sizeInfo = item.buildPropertySize(item.category?.value);
 
-                    final _data = PropertyCardData(
-                      id: item.id!,
-                      landlordName: item.landlord?.name,
-                      propertyTitle: item.stepTwoData?.adTitle,
-                      bedRooms: item.stepThreeData?.bedrooms,
-                      bathRooms: item.stepThreeData?.bathrooms,
-                      propertySize: _sizeInfo.size,
-                      sizeUnit: _sizeInfo.sizeUnit,
-                      monthlyRent: item.stepFourData?.rentAmount,
-                      coverImageUrl: item.stepTwoData?.coverImages?.firstOrNull?.remote,
-                      address: PropertyCardData.buildAddress([
-                        item.stepTwoData?.address,
-                        item.stepTwoData?.city,
-                        item.stepTwoData?.state,
-                      ]),
-                      category: item.category?.label(context),
-                    );
+                      final _data = PropertyCardData(
+                        id: item.id!,
+                        landlordName: item.landlord?.name,
+                        propertyTitle: item.stepTwoData?.adTitle,
+                        bedRooms: item.stepThreeData?.bedrooms,
+                        bathRooms: item.stepThreeData?.bathrooms,
+                        propertySize: _sizeInfo.size,
+                        sizeUnit: _sizeInfo.sizeUnit,
+                        monthlyRent: item.stepFourData?.rentAmount,
+                        coverImageUrl: item.stepTwoData?.coverImages?.firstOrNull?.remote,
+                        address: PropertyCardData.buildAddress([
+                          item.stepTwoData?.address,
+                          item.stepTwoData?.city,
+                          item.stepTwoData?.state,
+                        ]),
+                        category: item.category?.label(context),
+                      );
 
-                    return HorizontalPropertyCard(
-                      data: _data,
-                      onTap: (id) async {
-                        return await context.router.push<void>(
-                          TenantPropertyDetailsRoute(id: id),
-                        );
-                      },
-                    );
-                  },
-                  noItemsFoundIndicatorBuilder: (context) {
-                    return SizedBox(
-                      height: MediaQuery.sizeOf(context).width,
-                      width: double.maxFinite,
-                      child: EmptyWidget(
-                        replaceDefault: false,
-                        child: SizedBox.shrink(),
-                        emptyBuilder: (context) {
-                          return RetryButtons.scrollView(
-                            // 'No property found!\nPlease try with different keywords',
-                            context.t.exceptions.noPropertyFoundWithKeyWord,
-                            onAction: () => Future.sync(
-                              pagingController.refresh,
-                            ),
+                      return HorizontalPropertyCard(
+                        data: _data,
+                        onTap: (id) async {
+                          return await context.router.push<void>(
+                            TenantPropertyDetailsRoute(id: id),
                           );
                         },
-                      ),
-                    );
+                      );
+                    },
+                    noItemsFoundIndicatorBuilder: (context) {
+                      return SizedBox(
+                        height: MediaQuery.sizeOf(context).width,
+                        width: double.maxFinite,
+                        child: EmptyWidget(
+                          replaceDefault: false,
+                          child: SizedBox.shrink(),
+                          emptyBuilder: (context) {
+                            return RetryButtons.scrollView(
+                              // 'No property found!\nPlease try with different keywords',
+                              context.t.exceptions.noPropertyFoundWithKeyWord,
+                              onAction: () => Future.sync(
+                                pagingController.refresh,
+                              ),
+                            );
+                          },
+                        ),
+                      );
+                    },
+                  ),
+                  separatorBuilder: (_, _) {
+                    return const SizedBox.square(dimension: 16);
                   },
                 ),
-                separatorBuilder: (_, _) {
-                  return const SizedBox.square(dimension: 16);
-                },
               ),
             ),
           ],

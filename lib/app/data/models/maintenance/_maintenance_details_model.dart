@@ -12,11 +12,10 @@ class MaintenanceDetailsModel {
     this.data,
   });
 
-  factory MaintenanceDetailsModel.fromJson(Map<String, dynamic> json) =>
-      MaintenanceDetailsModel(
-        message: json["message"],
-        data: json["data"] == null ? null : Maintenance.fromJson(json["data"]),
-      );
+  factory MaintenanceDetailsModel.fromJson(Map<String, dynamic> json) => MaintenanceDetailsModel(
+    message: json["message"],
+    data: json["data"] == null ? null : Maintenance.fromJson(json["data"]),
+  );
 }
 
 class Maintenance {
@@ -99,39 +98,28 @@ class Maintenance {
             ),
       notes: json["notes"],
       comments: json["comments"],
-      createdAt: json["created_at"] == null
-          ? null
-          : DateTime.parse(json["created_at"]),
-      updatedAt: json["updated_at"] == null
-          ? null
-          : DateTime.parse(json["updated_at"]),
+      createdAt: json["created_at"] == null ? null : DateTime.parse(json["created_at"]),
+      updatedAt: json["updated_at"] == null ? null : DateTime.parse(json["updated_at"]),
       tenant: json["tenant"] == null ? null : Tenant.fromJson(json["tenant"]),
       labor: json["labor"] == null ? null : Labor.fromJson(json["labor"]),
-      property: json["property"] == null
-          ? null
-          : PropertyModel.fromJson(json["property"]),
+      property: json["property"] == null ? null : PropertyModel.fromJson(json["property"]),
     );
   }
 
   Map<String, dynamic> toRequest() {
-    final _images = [
-      ...?images
-          ?.where((image) => image.local?.path.isNotEmpty == true)
-          .map((image) => image.local)
-    ];
+    final _images = [...?images?.where((image) => image.local?.path.isNotEmpty == true).map((image) => image.local)];
 
     return {
       "property_id": propertyId,
       "title": title,
       "description": description,
-      if (_images.isNotEmpty)
-        ..._images.asMap().map((idx, value) => MapEntry("images[$idx]", value)),
+      if (_images.isNotEmpty) ..._images.asMap().map((idx, value) => MapEntry("images[$idx]", value)),
 
       // Removed Image [Only when updating maintenance]
       if (removedImages?.isNotEmpty == true)
         ...?removedImages?.asMap().map((idx, value) {
           return MapEntry("removed_images[$idx]", value);
-        })
+        }),
     };
   }
 }

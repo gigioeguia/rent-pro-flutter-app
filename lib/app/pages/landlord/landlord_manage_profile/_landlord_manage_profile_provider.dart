@@ -62,8 +62,7 @@ class LandlordManageProfileNotifier extends ChangeNotifier {
     notifyListeners();
   }
 
-  final List<DynamicFileType> nidPassportImages =
-      List<DynamicFileType>.generate(
+  final List<DynamicFileType> nidPassportImages = List<DynamicFileType>.generate(
     2,
     (i) => DynamicFileType(),
   );

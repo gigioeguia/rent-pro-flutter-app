@@ -37,8 +37,7 @@ class OtpVerificationView extends ConsumerStatefulWidget {
   final void Function() onComplete;
 
   @override
-  ConsumerState<OtpVerificationView> createState() =>
-      _OtpVerificationViewState();
+  ConsumerState<OtpVerificationView> createState() => _OtpVerificationViewState();
 }
 
 class _OtpVerificationViewState extends ConsumerState<OtpVerificationView> {
@@ -115,20 +114,13 @@ class _OtpVerificationViewState extends ConsumerState<OtpVerificationView> {
                       defaultPinTheme: _basePinFieldTheme,
                       focusedPinTheme: _basePinFieldTheme.copyDecorationWith(
                         border: Border.all(color: _theme.colorScheme.primary),
-                        color:
-                            _theme.colorScheme.primary.withValues(alpha: 0.175),
+                        color: _theme.colorScheme.primary.withValues(alpha: 0.175),
                       ),
                       errorPinTheme: _basePinFieldTheme.copyDecorationWith(
-                        border: Border.all(
-                            color:
-                                _theme.inputDecorationTheme.errorStyle?.color ??
-                                    Colors.red),
-                        color: (_theme.inputDecorationTheme.errorStyle?.color ??
-                                Colors.red)
-                            .withValues(alpha: 0.275),
+                        border: Border.all(color: _theme.inputDecorationTheme.errorStyle?.color ?? Colors.red),
+                        color: (_theme.inputDecorationTheme.errorStyle?.color ?? Colors.red).withValues(alpha: 0.275),
                       ),
-                      forceErrorState:
-                          controller.fieldErrors['otp_field'] != null,
+                      forceErrorState: controller.fieldErrors['otp_field'] != null,
                       errorText: controller.fieldErrors['otp_field'],
                       errorBuilder: (errorText, pin) {
                         return Text(
@@ -164,17 +156,13 @@ class _OtpVerificationViewState extends ConsumerState<OtpVerificationView> {
                             TextSpan(
                               text:
                                   // 'Code send in ${_minutes.toString().padLeft(2, '0')}:${_seconds.toString().padLeft(2, '0')}',
-                                  context
-                                      .t.pages.otpVerification.extra.codeResend
-                                      .codeSendIn(
-                                minutes: _minutes.toString().padLeft(2, '0'),
-                                seconds: _seconds.toString().padLeft(2, '0'),
-                              ),
+                                  context.t.pages.otpVerification.extra.codeResend.codeSendIn(
+                                    minutes: _minutes.toString().padLeft(2, '0'),
+                                    seconds: _seconds.toString().padLeft(2, '0'),
+                                  ),
                               children: [
                                 if (_minutes < 1)
-                                  context
-                                      .t.pages.otpVerification.extra.codeResend
-                                      .resendCode(
+                                  context.t.pages.otpVerification.extra.codeResend.resendCode(
                                     resendCode: (resendCode) {
                                       return TextSpan(
                                         // text: ' Resend code'
@@ -183,12 +171,10 @@ class _OtpVerificationViewState extends ConsumerState<OtpVerificationView> {
                                           color: _theme.colorScheme.primary,
                                           fontWeight: FontWeight.w600,
                                         ),
-                                        recognizer: TapGestureRecognizer()
-                                          ..onTap = () =>
-                                              _handleResendButton(context),
+                                        recognizer: TapGestureRecognizer()..onTap = () => _handleResendButton(context),
                                       );
                                     },
-                                  )
+                                  ),
                               ],
                             ),
                             style: _theme.textTheme.bodyMedium?.copyWith(
@@ -209,7 +195,7 @@ class _OtpVerificationViewState extends ConsumerState<OtpVerificationView> {
                       },
                       // child: const Text('Continue'),
                       child: Text(context.t.action.kContinue),
-                    ).fSizedBox(size: Size.fromHeight(50.fH))
+                    ).fSizedBox(size: Size.fromHeight(50.fH)),
                   ],
                 ),
               ),
@@ -241,8 +227,7 @@ class _OtpVerificationViewState extends ConsumerState<OtpVerificationView> {
   Future<void> _handleResendButton(BuildContext ctx) async {
     final _result = await showAsyncLoadingOverlay<Either<String, String>?>(
       ctx,
-      asyncFunction: () =>
-          ref.read(otpViewProvider).handleOTPResend(widget.email ?? ''),
+      asyncFunction: () => ref.read(otpViewProvider).handleOTPResend(widget.email ?? ''),
     );
     if (_result == null) return;
 
@@ -250,9 +235,7 @@ class _OtpVerificationViewState extends ConsumerState<OtpVerificationView> {
       showCustomSnackBar(
         ctx,
         content: Text(_result.left ?? _result.right ?? ''),
-        customSnackBarType: _result.isSuccess
-            ? CustomOverlayType.success
-            : CustomOverlayType.info,
+        customSnackBarType: _result.isSuccess ? CustomOverlayType.success : CustomOverlayType.info,
       );
     }
   }

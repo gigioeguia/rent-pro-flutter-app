@@ -5,12 +5,10 @@ class TenantSetupProfileView extends ConsumerStatefulWidget {
   const TenantSetupProfileView({super.key});
 
   @override
-  ConsumerState<TenantSetupProfileView> createState() =>
-      _TenantSetupProfileViewState();
+  ConsumerState<TenantSetupProfileView> createState() => _TenantSetupProfileViewState();
 }
 
-class _TenantSetupProfileViewState
-    extends ConsumerState<TenantSetupProfileView> {
+class _TenantSetupProfileViewState extends ConsumerState<TenantSetupProfileView> {
   // Providers
   TenantManageProfileNotifier get controller {
     return ref.read(tenantManageProfileProvider);

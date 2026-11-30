@@ -104,67 +104,71 @@ class _LandlordPropertyListViewState extends ConsumerState<LandlordPropertyListV
                   Expanded(
                     child: RefreshIndicator.adaptive(
                       onRefresh: () => Future.sync(pagingController.refresh),
-                      child: PagedListView.separated(
-                        keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-                        padding: const EdgeInsetsDirectional.fromSTEB(
-                          24,
-                          16,
-                          24,
-                          36,
-                        ),
-                        pagingController: pagingController,
-                        builderDelegate: PagedChildBuilderDelegate<PropertyModel>(
-                          itemBuilder: (_, item, _) {
-                            final _sizeInfo = item.buildPropertySize(item.category?.value);
+                      child: PagingListener(
+                        controller: pagingController,
+                        builder: (context, state, fetchNextPage) => PagedListView.separated(
+                          keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+                          padding: const EdgeInsetsDirectional.fromSTEB(
+                            24,
+                            16,
+                            24,
+                            36,
+                          ),
+                          state: state,
+                          fetchNextPage: fetchNextPage,
+                          builderDelegate: PagedChildBuilderDelegate<PropertyModel>(
+                            itemBuilder: (_, item, _) {
+                              final _sizeInfo = item.buildPropertySize(item.category?.value);
 
-                            final _data = PropertyCardData(
-                              id: item.id!,
-                              landlordName: item.landlord?.name,
-                              propertyTitle: item.stepTwoData?.adTitle,
-                              bedRooms: item.stepThreeData?.bedrooms,
-                              bathRooms: item.stepThreeData?.bathrooms,
-                              propertySize: _sizeInfo.size,
-                              sizeUnit: _sizeInfo.sizeUnit,
-                              monthlyRent: item.stepFourData?.rentAmount,
-                              coverImageUrl: item.stepTwoData?.coverImages?.firstOrNull?.remote,
-                              address: PropertyCardData.buildAddress([
-                                item.stepTwoData?.address,
-                                item.stepTwoData?.city,
-                                item.stepTwoData?.state,
-                              ]),
-                              category: item.category?.label(context),
-                              status: PropertyStatus.fromId(item.status),
-                            );
+                              final _data = PropertyCardData(
+                                id: item.id!,
+                                landlordName: item.landlord?.name,
+                                propertyTitle: item.stepTwoData?.adTitle,
+                                bedRooms: item.stepThreeData?.bedrooms,
+                                bathRooms: item.stepThreeData?.bathrooms,
+                                propertySize: _sizeInfo.size,
+                                sizeUnit: _sizeInfo.sizeUnit,
+                                monthlyRent: item.stepFourData?.rentAmount,
+                                coverImageUrl: item.stepTwoData?.coverImages?.firstOrNull?.remote,
+                                address: PropertyCardData.buildAddress([
+                                  item.stepTwoData?.address,
+                                  item.stepTwoData?.city,
+                                  item.stepTwoData?.state,
+                                ]),
+                                category: item.category?.label(context),
+                                status: PropertyStatus.fromId(item.status),
+                              );
 
-                            return HorizontalPropertyCard(
-                              data: _data,
-                              onTap: (id) async {
-                                return context.router.push<void>(
-                                  LandlordPropertyDetailsRoute(id: id),
-                                );
-                              },
-                            );
-                          },
-                          noItemsFoundIndicatorBuilder: (context) {
-                            return SizedBox(
-                              height: MediaQuery.sizeOf(context).width,
-                              width: double.maxFinite,
-                              child: EmptyWidget(
-                                replaceDefault: false,
-                                child: SizedBox.shrink(),
-                                emptyBuilder: (context) {
-                                  return RetryButtons.scrollView(
-                                    context.t.exceptions.noPropertyFoundHint.landlordHome,
-                                    onAction: pagingController.refresh,
+                              return HorizontalPropertyCard(
+                                data: _data,
+                                onTap: (id) async {
+                                  return context.router.push<void>(
+                                    LandlordPropertyDetailsRoute(id: id),
                                   );
                                 },
-                              ),
-                            );
+                              );
+                            },
+                            noItemsFoundIndicatorBuilder: (context) {
+                              return SizedBox(
+                                height: MediaQuery.sizeOf(context).width,
+                                width: double.maxFinite,
+                                child: EmptyWidget(
+                                  replaceDefault: false,
+                                  child: SizedBox.shrink(),
+                                  emptyBuilder: (context) {
+                                    return RetryButtons.scrollView(
+                                      context.t.exceptions.noPropertyFoundHint.landlordHome,
+                                      onAction: pagingController.refresh,
+                                    );
+                                  },
+                                ),
+                              );
+                            },
+                          ),
+                          separatorBuilder: (_, _) {
+                            return const SizedBox.square(dimension: 16);
                           },
                         ),
-                        separatorBuilder: (_, _) {
-                          return const SizedBox.square(dimension: 16);
-                        },
                       ),
                     ),
                   ),

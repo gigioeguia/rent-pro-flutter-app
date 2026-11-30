@@ -125,8 +125,7 @@ class LandlordLaborRepository implements ILaborRepository {
       );
 
       if (_response.statusCode == HttpStatus.ok) {
-        final _message =
-            _response.data?['message'] as String? ?? 'Deleted successfully';
+        final _message = _response.data?['message'] as String? ?? 'Deleted successfully';
         gEventListener.fire<LandlordLaborEvent>(LandlordLaborEvent.deleted);
         return Either.success(_message);
       }

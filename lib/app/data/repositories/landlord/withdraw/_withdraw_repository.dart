@@ -115,8 +115,7 @@ class LandlordWithdrawRepository implements IWithdrawRepository {
       );
 
       if (_response.statusCode == HttpStatus.ok) {
-        final _message =
-            _response.data?['message'] as String? ?? 'Deleted successfully';
+        final _message = _response.data?['message'] as String? ?? 'Deleted successfully';
         gEventListener.fire<LandlordWithdrawEvent>(
           LandlordWithdrawEvent.deleted,
         );
@@ -245,8 +244,7 @@ class LandlordWithdrawRepository implements IWithdrawRepository {
   //-------------------Get Withdraw Request Summary-------------------//
 }
 
-final landlordWithdrawRepoProvider =
-    Provider.autoDispose<LandlordWithdrawRepository>(
+final landlordWithdrawRepoProvider = Provider.autoDispose<LandlordWithdrawRepository>(
   (ref) => LandlordWithdrawRepository(ref.watch(httpDioClientProvider)),
 );
 
@@ -262,8 +260,7 @@ final landlordUserWithdrawMethodProvider = FutureProvider.autoDispose(
   ),
 );
 
-final landlordWithdrawSummaryProvider =
-    FutureProvider.autoDispose.family<WithdrawSummaryModel, int>(
+final landlordWithdrawSummaryProvider = FutureProvider.autoDispose.family<WithdrawSummaryModel, int>(
   (ref, id) => Future.microtask(
     () => ref.read(landlordWithdrawRepoProvider).getWithdrawSummary(id),
   ),

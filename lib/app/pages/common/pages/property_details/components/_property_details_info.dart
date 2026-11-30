@@ -11,6 +11,7 @@ import '../../../../../widgets/widgets.dart';
 import '../_property_details.dart';
 import '_helper_builders.dart';
 import 'mortgage_calculator/_mortgage_calculator.dart';
+
 class PropertyDetailsInfo extends StatelessWidget {
   const PropertyDetailsInfo({super.key, required this.details, required this.syncSectionKeys});
 

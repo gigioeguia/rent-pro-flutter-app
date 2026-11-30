@@ -1,8 +1,6 @@
 part of 'tenant_refund_request_list_view.dart';
 
-
-class TenantRefundRequestListViewNotifier extends ChangeNotifier
-    with PaginatedControllerMixin<RefundRequestDetails> {
+class TenantRefundRequestListViewNotifier extends ChangeNotifier with PaginatedControllerMixin<RefundRequestDetails> {
   TenantRefundRequestListViewNotifier(this._repo) {
     initPaging();
     _eventSub = gEventListener.on<PaymentsEvent>().listen((_) {

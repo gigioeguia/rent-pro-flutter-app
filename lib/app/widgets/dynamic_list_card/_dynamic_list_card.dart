@@ -51,19 +51,19 @@ class DynamicListCard extends StatelessWidget {
     bool showAction = true,
     void Function()? onActionTap,
   }) : this._(
-          key: key,
-          showHeader: showHeader,
-          applyDividerPadding: applyDividerPadding,
-          title: title,
-          subtitle: subtitle,
-          headerLeading: headerLeading,
-          headerTrailing: headerTrailing,
-          children: keyValues,
-          onTap: onTap,
-          actionButtonText: actionButtonText,
-          showAction: showAction,
-          onActionTap: onActionTap,
-        );
+         key: key,
+         showHeader: showHeader,
+         applyDividerPadding: applyDividerPadding,
+         title: title,
+         subtitle: subtitle,
+         headerLeading: headerLeading,
+         headerTrailing: headerTrailing,
+         children: keyValues,
+         onTap: onTap,
+         actionButtonText: actionButtonText,
+         showAction: showAction,
+         onActionTap: onActionTap,
+       );
 
   const DynamicListCard.custom({
     Key? key,
@@ -80,19 +80,19 @@ class DynamicListCard extends StatelessWidget {
     bool showAction = true,
     void Function()? onActionTap,
   }) : this._(
-          key: key,
-          showHeader: showHeader,
-          applyDividerPadding: applyDividerPadding,
-          title: title,
-          subtitle: subtitle,
-          headerLeading: headerLeading,
-          headerTrailing: headerTrailing,
-          children: children,
-          onTap: onTap,
-          actionButtonText: actionButtonText,
-          showAction: showAction,
-          onActionTap: onActionTap,
-        );
+         key: key,
+         showHeader: showHeader,
+         applyDividerPadding: applyDividerPadding,
+         title: title,
+         subtitle: subtitle,
+         headerLeading: headerLeading,
+         headerTrailing: headerTrailing,
+         children: children,
+         onTap: onTap,
+         actionButtonText: actionButtonText,
+         showAction: showAction,
+         onActionTap: onActionTap,
+       );
 
   @override
   Widget build(BuildContext context) {
@@ -168,7 +168,7 @@ class DynamicListCard extends StatelessWidget {
                       child: Text(actionButtonText ?? "Action"),
                     ),
                   ),
-                  const SizedBox.square(dimension: 16)
+                  const SizedBox.square(dimension: 16),
                 ],
               ],
             ).fMarginSymmetric(horizontal: _horizontalPadding),

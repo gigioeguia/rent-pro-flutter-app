@@ -21,12 +21,10 @@ class PaginatedDropdownSearchField<K, V> extends ConsumerStatefulWidget {
   final void Function(K? value)? onSelect;
 
   @override
-  ConsumerState<PaginatedDropdownSearchField<K, V>> createState() =>
-      _PaginatedDropdownSearchFieldState<K, V>();
+  ConsumerState<PaginatedDropdownSearchField<K, V>> createState() => _PaginatedDropdownSearchFieldState<K, V>();
 }
 
-class _PaginatedDropdownSearchFieldState<K, V>
-    extends ConsumerState<PaginatedDropdownSearchField<K, V>> {
+class _PaginatedDropdownSearchFieldState<K, V> extends ConsumerState<PaginatedDropdownSearchField<K, V>> {
   late final TextEditingController searchController;
 
   List<CustomSearchItem<K, V>> suggestions = [];
@@ -37,8 +35,7 @@ class _PaginatedDropdownSearchFieldState<K, V>
   @override
   void initState() {
     super.initState();
-    searchController = TextEditingController()
-      ..addListener(_onSearchTextChanged);
+    searchController = TextEditingController()..addListener(_onSearchTextChanged);
   }
 
   @override
@@ -94,9 +91,7 @@ class _PaginatedDropdownSearchFieldState<K, V>
         if (offset < maxOffset) return;
         await _fetchSuggestions();
       },
-      emptyWidget: isLoading
-          ? const Center(child: CircularProgressIndicator())
-          : const SizedBox.shrink(),
+      emptyWidget: isLoading ? const Center(child: CircularProgressIndicator()) : const SizedBox.shrink(),
       onSuggestionTap: (suggestion) => widget.onSelect?.call(suggestion.item),
       suggestionStyle: const TextStyle(fontSize: 20, color: Colors.black),
       searchInputDecoration: SearchInputDecoration(
@@ -146,12 +141,9 @@ class PaginatedDropdownSearchParam {
 
   @override
   int get hashCode {
-    return page.hashCode ^
-        perPage.hashCode ^
-        search.hashCode ^
-        queryParams.hashCode;
+    return page.hashCode ^ perPage.hashCode ^ search.hashCode ^ queryParams.hashCode;
   }
 }
 
-typedef PaginatedDropdownSearchProvider<T, R> = FutureProviderFamily<
-    PaginatedListModel<R>, PaginatedDropdownSearchParam>;
+typedef PaginatedDropdownSearchProvider<T, R> =
+    FutureProviderFamily<PaginatedListModel<R>, PaginatedDropdownSearchParam>;

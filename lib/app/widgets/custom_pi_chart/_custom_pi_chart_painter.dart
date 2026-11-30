@@ -38,8 +38,7 @@ class CustomPieChartPainter extends CustomPainter {
       return;
     }
 
-    final nonZeroData = chartData.where((d) => d.value > 0).toList()
-      ..sort((a, b) => b.value.compareTo(a.value));
+    final nonZeroData = chartData.where((d) => d.value > 0).toList()..sort((a, b) => b.value.compareTo(a.value));
 
     for (var data in nonZeroData) {
       double sweepAngle = (data.value / total) * 2 * math.pi;

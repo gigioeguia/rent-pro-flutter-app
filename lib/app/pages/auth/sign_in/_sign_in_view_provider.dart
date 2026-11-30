@@ -57,8 +57,7 @@ class SignInViewNotifier extends ChangeNotifier {
 
     if (recover) {
       final _savedEmail = await _secure.read(SecureStorageService.userEmail) ?? '';
-      final _savedPassword =
-          await _secure.read(SecureStorageService.userPassword) ?? '';
+      final _savedPassword = await _secure.read(SecureStorageService.userPassword) ?? '';
       if (emailController.text.isEmpty) {
         emailController.text = _savedEmail;
       }

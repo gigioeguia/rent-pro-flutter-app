@@ -9,13 +9,10 @@ class RentPaymentDetailsModel {
     this.data,
   });
 
-  factory RentPaymentDetailsModel.fromJson(Map<String, dynamic> json) =>
-      RentPaymentDetailsModel(
-        message: json["message"],
-        data: json["data"] == null
-            ? null
-            : RentPaymentDetails.fromJson(json["data"]),
-      );
+  factory RentPaymentDetailsModel.fromJson(Map<String, dynamic> json) => RentPaymentDetailsModel(
+    message: json["message"],
+    data: json["data"] == null ? null : RentPaymentDetails.fromJson(json["data"]),
+  );
 }
 
 class RentPaymentDetails {
@@ -59,33 +56,24 @@ class RentPaymentDetails {
     this.rent,
   });
 
-  factory RentPaymentDetails.fromJson(Map<String, dynamic> json) =>
-      RentPaymentDetails(
-        id: json["id"],
-        invoiceNo: json["invoice_no"],
-        rentId: json["rent_id"],
-        gatewayId: json["gateway_id"],
-        monthlyRent: json["monthly_rent"],
-        utilityBill: json["utility_bill"],
-        charge: json["charge"],
-        subtotalAmount: json["subtotal_amount"],
-        totalAmount: json["total_amount"],
-        rentMonth: json["rent_month"],
-        rentYear: json["rent_year"],
-        paymentDate: json["payment_date"] == null
-            ? null
-            : DateTime.parse(json["payment_date"]),
-        paymentStatus: json["payment_status"],
-        paymentData: json["payment_data"] == null
-            ? null
-            : PaymentData.fromJson(json["payment_data"]),
-        note: json["note"],
-        createdAt: json["created_at"] == null
-            ? null
-            : DateTime.parse(json["created_at"]),
-        updatedAt: json["updated_at"] == null
-            ? null
-            : DateTime.parse(json["updated_at"]),
-        rent: json["rent"] == null ? null : RentDetails.fromJson(json["rent"]),
-      );
+  factory RentPaymentDetails.fromJson(Map<String, dynamic> json) => RentPaymentDetails(
+    id: json["id"],
+    invoiceNo: json["invoice_no"],
+    rentId: json["rent_id"],
+    gatewayId: json["gateway_id"],
+    monthlyRent: json["monthly_rent"],
+    utilityBill: json["utility_bill"],
+    charge: json["charge"],
+    subtotalAmount: json["subtotal_amount"],
+    totalAmount: json["total_amount"],
+    rentMonth: json["rent_month"],
+    rentYear: json["rent_year"],
+    paymentDate: json["payment_date"] == null ? null : DateTime.parse(json["payment_date"]),
+    paymentStatus: json["payment_status"],
+    paymentData: json["payment_data"] == null ? null : PaymentData.fromJson(json["payment_data"]),
+    note: json["note"],
+    createdAt: json["created_at"] == null ? null : DateTime.parse(json["created_at"]),
+    updatedAt: json["updated_at"] == null ? null : DateTime.parse(json["updated_at"]),
+    rent: json["rent"] == null ? null : RentDetails.fromJson(json["rent"]),
+  );
 }

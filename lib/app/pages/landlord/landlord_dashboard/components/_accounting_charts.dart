@@ -47,10 +47,9 @@ class AccountingBarChart extends StatelessWidget {
             child: ConstrainedBox(
               constraints: BoxConstraints(
                 minWidth: MediaQuery.sizeOf(context).width,
-                maxWidth:
-                    incomeData.length * 28 < MediaQuery.sizeOf(context).width
-                        ? MediaQuery.sizeOf(context).width
-                        : incomeData.length * 28,
+                maxWidth: incomeData.length * 28 < MediaQuery.sizeOf(context).width
+                    ? MediaQuery.sizeOf(context).width
+                    : incomeData.length * 28,
               ),
               child: BarChart(
                 BarChartData(

@@ -22,12 +22,10 @@ class NotificationDetailsView extends ConsumerStatefulWidget {
   }
 
   @override
-  ConsumerState<NotificationDetailsView> createState() =>
-      _NotificationDetailsViewState();
+  ConsumerState<NotificationDetailsView> createState() => _NotificationDetailsViewState();
 }
 
-class _NotificationDetailsViewState
-    extends ConsumerState<NotificationDetailsView> {
+class _NotificationDetailsViewState extends ConsumerState<NotificationDetailsView> {
   @override
   void initState() {
     super.initState();
@@ -35,9 +33,7 @@ class _NotificationDetailsViewState
     if (_notification.isUnread && _notification.id != null) {
       // Marcado silencioso: no bloquea la lectura del mensaje.
       Future.microtask(() async {
-        final _result = await ref
-            .read(commonRepoProvider)
-            .markNotificationAsRead(_notification.id!);
+        final _result = await ref.read(commonRepoProvider).markNotificationAsRead(_notification.id!);
         if (_result.isSuccess && mounted) {
           ref.invalidate(notificationList);
         }
@@ -49,7 +45,8 @@ class _NotificationDetailsViewState
   Widget build(BuildContext context) {
     final user = ref.watch(userRepositoryProvider).value;
     final isTenant = user?.role?.trim().toLowerCase() == 'tenant';
-    final message = NotificationDetailsView.resolveMessage(
+    final message =
+        NotificationDetailsView.resolveMessage(
           widget.notification,
           isTenant,
         ) ??
@@ -64,10 +61,7 @@ class _NotificationDetailsViewState
           children: [
             Text(
               message,
-              style: Theme.of(context)
-                  .textTheme
-                  .titleMedium
-                  ?.copyWith(fontWeight: FontWeight.w500, fontSize: 18),
+              style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w500, fontSize: 18),
             ),
             Text(
               widget.notification.createdAt?.formatDate(
@@ -75,9 +69,9 @@ class _NotificationDetailsViewState
                   ) ??
                   'N/A',
               style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    fontWeight: FontWeight.w500,
-                    color: Theme.of(context).colorScheme.secondary,
-                  ),
+                fontWeight: FontWeight.w500,
+                color: Theme.of(context).colorScheme.secondary,
+              ),
             ),
           ],
         ),

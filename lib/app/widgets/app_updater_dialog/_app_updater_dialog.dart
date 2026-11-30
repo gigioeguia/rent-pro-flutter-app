@@ -60,7 +60,7 @@ class AppUpdaterDialog extends StatelessWidget {
                       child: Text('Update'),
                     ),
                   ),
-                )
+                ),
               ],
             ),
 
@@ -84,7 +84,7 @@ class AppUpdaterDialog extends StatelessWidget {
                       color: _theme.colorScheme.secondary,
                     ),
                   ),
-                )
+                ),
               ],
             ),
           ],

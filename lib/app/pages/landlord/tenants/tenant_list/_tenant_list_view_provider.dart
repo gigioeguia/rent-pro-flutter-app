@@ -1,7 +1,6 @@
 part of 'tenant_list_view.dart';
 
-class TenantListViewNotifier extends ChangeNotifier
-    with PaginatedControllerMixin<Tenant> {
+class TenantListViewNotifier extends ChangeNotifier with PaginatedControllerMixin<Tenant> {
   TenantListViewNotifier(this._repo) {
     initPaging();
     _eventSub = gEventListener.on<LandlordTenantEvent>().listen((_) {

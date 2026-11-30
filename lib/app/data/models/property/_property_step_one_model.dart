@@ -1,4 +1,5 @@
 import '../../../core/core.dart';
+
 abstract class AddPropertyStepModelBase {
   Map<String, dynamic> toJson();
 
@@ -40,4 +41,3 @@ class AddPropertyStepOneModel extends AddPropertyStepModelBase {
     };
   }
 }
-

@@ -24,11 +24,7 @@ class TenantManageMaintenanceViewNotifier extends ChangeNotifier {
       ..clear()
       ..addAll([...?model.images]);
 
-    _previousImages = [
-      ...?model.images
-          ?.where((element) => element.remote != null)
-          .map((e) => e.remote!)
-    ];
+    _previousImages = [...?model.images?.where((element) => element.remote != null).map((e) => e.remote!)];
   }
 
   //----------------------------Form Props----------------------------//
@@ -44,10 +40,11 @@ class TenantManageMaintenanceViewNotifier extends ChangeNotifier {
     if (_previousImages?.isNotEmpty == true) {
       List<String> _removedImages = [];
       for (var previousImage in _previousImages!) {
-        final isRemoved = !(_data.images?.any(
-              (newImage) => newImage.remote == previousImage,
-            ) ??
-            false);
+        final isRemoved =
+            !(_data.images?.any(
+                  (newImage) => newImage.remote == previousImage,
+                ) ??
+                false);
 
         if (isRemoved) {
           _removedImages.add(

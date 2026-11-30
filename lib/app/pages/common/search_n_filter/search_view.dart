@@ -141,87 +141,91 @@ class _SearchViewState extends _$SearchViewState {
                       ).fMarginAll(16);
                     }
 
-                    return PagedListView.separated(
-                      keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-                      padding: const EdgeInsetsDirectional.fromSTEB(
-                        24,
-                        0,
-                        24,
-                        24,
-                      ),
-                      pagingController: pagingController,
-                      builderDelegate: PagedChildBuilderDelegate<PropertyModel>(
-                        itemBuilder: (_, item, index) {
-                          return Card(
-                            elevation: 1,
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.vertical(
-                                top: index == 0 ? Radius.circular(4) : Radius.zero,
+                    return PagingListener(
+                      controller: pagingController,
+                      builder: (context, state, fetchNextPage) => PagedListView.separated(
+                        keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+                        padding: const EdgeInsetsDirectional.fromSTEB(
+                          24,
+                          0,
+                          24,
+                          24,
+                        ),
+                        state: state,
+                        fetchNextPage: fetchNextPage,
+                        builderDelegate: PagedChildBuilderDelegate<PropertyModel>(
+                          itemBuilder: (_, item, index) {
+                            return Card(
+                              elevation: 1,
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.vertical(
+                                  top: index == 0 ? Radius.circular(4) : Radius.zero,
+                                ),
                               ),
-                            ),
-                            margin: EdgeInsets.zero,
-                            color: _theme.colorScheme.primaryContainer,
-                            child: ListTile(
-                              onTap: () async {
-                                return await _handleSuggestionTap(
-                                  context,
-                                  item,
-                                );
-                              },
-                              horizontalTitleGap: 8,
-                              visualDensity: const VisualDensity(
-                                horizontal: -4,
-                                vertical: -4,
+                              margin: EdgeInsets.zero,
+                              color: _theme.colorScheme.primaryContainer,
+                              child: ListTile(
+                                onTap: () async {
+                                  return await _handleSuggestionTap(
+                                    context,
+                                    item,
+                                  );
+                                },
+                                horizontalTitleGap: 8,
+                                visualDensity: const VisualDensity(
+                                  horizontal: -4,
+                                  vertical: -4,
+                                ),
+                                contentPadding: const EdgeInsets.symmetric(
+                                  horizontal: 10,
+                                  vertical: 2,
+                                ),
+                                leading: Icon(
+                                  Icons.search,
+                                  size: 20,
+                                  color: _theme.colorScheme.secondary,
+                                ).fMarginOnly(top: 2),
+                                title: Text(item.stepTwoData?.adTitle ?? "N/A"),
+                                subtitle: Text(
+                                  PropertyCardData.buildAddress([
+                                    item.stepTwoData?.address,
+                                    item.stepTwoData?.city,
+                                    item.stepTwoData?.state,
+                                  ], separator: ', '),
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                                subtitleTextStyle: _theme.textTheme.bodyMedium?.copyWith(
+                                  color: _theme.colorScheme.secondary,
+                                ),
+                                titleAlignment: ListTileTitleAlignment.top,
                               ),
-                              contentPadding: const EdgeInsets.symmetric(
-                                horizontal: 10,
-                                vertical: 2,
+                            );
+                          },
+                          noItemsFoundIndicatorBuilder: (context) {
+                            return SizedBox(
+                              height: MediaQuery.sizeOf(context).width,
+                              width: double.maxFinite,
+                              child: EmptyWidget(
+                                replaceDefault: false,
+                                child: SizedBox.shrink(),
+                                emptyBuilder: (context) {
+                                  return RetryButtons.scrollView(
+                                    // 'No property found!\nPlease try with different keywords',
+                                    context.t.exceptions.noPropertyFoundWithKeyWord,
+                                    onAction: () => Future.sync(
+                                      pagingController.refresh,
+                                    ),
+                                  );
+                                },
                               ),
-                              leading: Icon(
-                                Icons.search,
-                                size: 20,
-                                color: _theme.colorScheme.secondary,
-                              ).fMarginOnly(top: 2),
-                              title: Text(item.stepTwoData?.adTitle ?? "N/A"),
-                              subtitle: Text(
-                                PropertyCardData.buildAddress([
-                                  item.stepTwoData?.address,
-                                  item.stepTwoData?.city,
-                                  item.stepTwoData?.state,
-                                ], separator: ', '),
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                              ),
-                              subtitleTextStyle: _theme.textTheme.bodyMedium?.copyWith(
-                                color: _theme.colorScheme.secondary,
-                              ),
-                              titleAlignment: ListTileTitleAlignment.top,
-                            ),
-                          );
+                            );
+                          },
+                        ),
+                        separatorBuilder: (_, _) {
+                          return const SizedBox.square(dimension: 4);
                         },
-                        noItemsFoundIndicatorBuilder: (context) {
-                          return SizedBox(
-                            height: MediaQuery.sizeOf(context).width,
-                            width: double.maxFinite,
-                            child: EmptyWidget(
-                              replaceDefault: false,
-                              child: SizedBox.shrink(),
-                              emptyBuilder: (context) {
-                                return RetryButtons.scrollView(
-                                  // 'No property found!\nPlease try with different keywords',
-                                  context.t.exceptions.noPropertyFoundWithKeyWord,
-                                  onAction: () => Future.sync(
-                                    pagingController.refresh,
-                                  ),
-                                );
-                              },
-                            ),
-                          );
-                        },
                       ),
-                      separatorBuilder: (_, _) {
-                        return const SizedBox.square(dimension: 4);
-                      },
                     );
                   },
                 ),

@@ -14,7 +14,7 @@ Complementa `pubspec.yaml` y `pubspec_overrides.yaml`; debe mantenerse sincroniz
 | `intl` | `pubspec.yaml` (eliminado en P5-1) | — (override eliminado) | Estaba inactivo por precedencia de `pubspec_overrides.yaml` (validado empíricamente en P5-1: con el archivo presente resuelve 0.20.2; al removerlo resuelve 0.18.1). La dependencia directa `^0.20.2` rige. | Eliminado. Sin plan de salida adicional. | P5-1 (cerrado) |
 | `collection` | `pubspec.yaml` (eliminado en P5-1) | — (override eliminado) | Override redundante (igual a la dependencia `^1.19.1`), inactivo por precedencia. | Eliminado. Sin plan de salida adicional. | P5-1 (cerrado) |
 | `searchfield` | `pubspec_overrides.yaml` | git `iamtoricool/searchfield` @ `80038fd…` (pinneado en P5-1) | Fix no publicado en pub.dev. | Mantener fork pinneado; volver a pub.dev cuando se publique el fix (P5-1p). | P5-1 (pinning cerrado) |
-| `country_code_picker` | `pubspec_overrides.yaml` | git `mdshakilmia22/CountryCodePicker` @ `6855a73…` (pinneado en P5-1) | Fork con cambios no publicados. | Mantener fork pinneado; evaluar volver a pub.dev (P5-1). | P5-1 (pinning cerrado) |
+| `infinite_scroll_pagination` | `pubspec_overrides.yaml` (eliminado en P5-1e) | — (override eliminado) | Override de path a `vendor/infinite_scroll_pagination` (vendoreado para Flutter 3.50). Migrado a `^6.0.0` de pub.dev. | Eliminado. Sin plan de salida adicional. | P5-1e (implementado 2026-11-30) |
 
 ## 3. Dependencias git (no overrides)
 
@@ -60,4 +60,4 @@ Ver spec dedicada: `specs/00-p0-11-reproducibility-risk.md`.
 
 - P0-11: valida reproducibilidad, precedencia y pinning de refs git.
 - P5: modernización de dependencias y eliminación de overrides cuando sea posible.
-- P5-1d: bump `auto_route` 10 → 11 no introduce overrides ni dependencias git nuevas; `pubspec.lock` regenerado y `--enforce-lockfile` verificado.
+- P5-1e: bump `infinite_scroll_pagination` 4.1.0 (vendor) → 6.0.0 (pub.dev); eliminado override de path y directorio `vendor/infinite_scroll_pagination`; `PaginatedControllerMixin` reescrito como adaptador v6; 23 consumidores envueltos con `PagingListener`; `pubspec.lock` regenerado y `--enforce-lockfile` verificado. `fvm flutter analyze --fatal-infos` 0 issues; `fvm flutter test` 517 verde (incluye test re-habilitado).

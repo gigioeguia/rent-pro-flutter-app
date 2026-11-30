@@ -1,7 +1,6 @@
 part of 'landlord_labor_list_view.dart';
 
-class LandlordLaborListViewNotifier extends ChangeNotifier
-    with PaginatedControllerMixin<Labor> {
+class LandlordLaborListViewNotifier extends ChangeNotifier with PaginatedControllerMixin<Labor> {
   LandlordLaborListViewNotifier(this._repo) {
     initPaging();
     _eventSub = gEventListener.on<LandlordLaborEvent>().listen((_) {

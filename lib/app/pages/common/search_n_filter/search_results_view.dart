@@ -46,64 +46,68 @@ class _SearchResultsViewState extends ConsumerState<SearchResultsView> with Pagi
       body: ScaffoldBodyWrapper(
         body: RefreshIndicator.adaptive(
           onRefresh: () => Future.sync(pagingController.refresh),
-          child: PagedListView<int, PropertyModel>.separated(
-            pagingController: pagingController,
-            padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
-            builderDelegate: PagedChildBuilderDelegate<PropertyModel>(
-              itemBuilder: (_, item, _) {
-                final _sizeInfo = item.buildPropertySize(item.category?.value);
+          child: PagingListener(
+            controller: pagingController,
+            builder: (context, state, fetchNextPage) => PagedListView<int, PropertyModel>.separated(
+              state: state,
+              fetchNextPage: fetchNextPage,
+              padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
+              builderDelegate: PagedChildBuilderDelegate<PropertyModel>(
+                itemBuilder: (_, item, _) {
+                  final _sizeInfo = item.buildPropertySize(item.category?.value);
 
-                final _data = PropertyCardData(
-                  id: item.id!,
-                  landlordName: item.landlord?.name,
-                  propertyTitle: item.stepTwoData?.adTitle,
-                  bedRooms: item.stepThreeData?.bedrooms,
-                  bathRooms: item.stepThreeData?.bathrooms,
-                  propertySize: _sizeInfo.size,
-                  sizeUnit: _sizeInfo.sizeUnit,
-                  monthlyRent: item.stepFourData?.rentAmount,
-                  coverImageUrl: item.stepTwoData?.coverImages?.firstOrNull?.remote,
-                  address: PropertyCardData.buildAddress([
-                    item.stepTwoData?.address,
-                    item.stepTwoData?.city,
-                    item.stepTwoData?.state,
-                  ]),
-                  category: item.category?.label(context),
-                  status: PropertyStatus.fromId(item.status),
-                );
+                  final _data = PropertyCardData(
+                    id: item.id!,
+                    landlordName: item.landlord?.name,
+                    propertyTitle: item.stepTwoData?.adTitle,
+                    bedRooms: item.stepThreeData?.bedrooms,
+                    bathRooms: item.stepThreeData?.bathrooms,
+                    propertySize: _sizeInfo.size,
+                    sizeUnit: _sizeInfo.sizeUnit,
+                    monthlyRent: item.stepFourData?.rentAmount,
+                    coverImageUrl: item.stepTwoData?.coverImages?.firstOrNull?.remote,
+                    address: PropertyCardData.buildAddress([
+                      item.stepTwoData?.address,
+                      item.stepTwoData?.city,
+                      item.stepTwoData?.state,
+                    ]),
+                    category: item.category?.label(context),
+                    status: PropertyStatus.fromId(item.status),
+                  );
 
-                return HorizontalPropertyCard(
-                  data: _data,
-                  isTenant: widget.isTenant,
-                  onTap: (id) async {
-                    return context.router.push<void>(
-                      widget.isTenant ? TenantPropertyDetailsRoute(id: id) : LandlordPropertyDetailsRoute(id: id),
-                    );
-                  },
-                );
-              },
-              noItemsFoundIndicatorBuilder: (context) {
-                return SizedBox(
-                  height: MediaQuery.sizeOf(context).width,
-                  width: double.maxFinite,
-                  child: EmptyWidget(
-                    replaceDefault: false,
-                    child: SizedBox.shrink(),
-                    emptyBuilder: (context) {
-                      return RetryButtons.scrollView(
-                        context.t.exceptions.noPropertyFoundWithKeyWord,
-                        onAction: () => Future.sync(
-                          pagingController.refresh,
-                        ),
+                  return HorizontalPropertyCard(
+                    data: _data,
+                    isTenant: widget.isTenant,
+                    onTap: (id) async {
+                      return context.router.push<void>(
+                        widget.isTenant ? TenantPropertyDetailsRoute(id: id) : LandlordPropertyDetailsRoute(id: id),
                       );
                     },
-                  ),
-                );
+                  );
+                },
+                noItemsFoundIndicatorBuilder: (context) {
+                  return SizedBox(
+                    height: MediaQuery.sizeOf(context).width,
+                    width: double.maxFinite,
+                    child: EmptyWidget(
+                      replaceDefault: false,
+                      child: SizedBox.shrink(),
+                      emptyBuilder: (context) {
+                        return RetryButtons.scrollView(
+                          context.t.exceptions.noPropertyFoundWithKeyWord,
+                          onAction: () => Future.sync(
+                            pagingController.refresh,
+                          ),
+                        );
+                      },
+                    ),
+                  );
+                },
+              ),
+              separatorBuilder: (_, _) {
+                return const SizedBox.square(dimension: 12);
               },
             ),
-            separatorBuilder: (_, _) {
-              return const SizedBox.square(dimension: 12);
-            },
           ),
         ).fMarginOnly(top: 4),
       ),

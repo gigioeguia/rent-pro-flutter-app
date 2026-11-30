@@ -14,8 +14,7 @@ class OfflinePaymentMethodModel {
       message: json["message"],
       data: json["data"] == null
           ? []
-          : List<OfflinePaymentMethod>.from(
-              json["data"]!.map((x) => OfflinePaymentMethod.fromJson(x))),
+          : List<OfflinePaymentMethod>.from(json["data"]!.map((x) => OfflinePaymentMethod.fromJson(x))),
     );
   }
 }
@@ -41,9 +40,7 @@ class OfflinePaymentMethod {
       isManual: json["is_manual"],
       name: json["name"],
       image: json["image"],
-      manualData: json["manual_data"] == null
-          ? null
-          : ManualData.fromJson(json["manual_data"]),
+      manualData: json["manual_data"] == null ? null : ManualData.fromJson(json["manual_data"]),
     );
   }
 }
@@ -55,9 +52,7 @@ class ManualData {
 
   factory ManualData.fromJson(Map<String, dynamic> json) {
     return ManualData(
-      bankInfo: json["bank_info"] == null
-          ? null
-          : BankInfo.fromJson(json["bank_info"]),
+      bankInfo: json["bank_info"] == null ? null : BankInfo.fromJson(json["bank_info"]),
     );
   }
 }

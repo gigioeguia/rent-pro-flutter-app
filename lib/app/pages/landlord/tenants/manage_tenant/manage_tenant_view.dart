@@ -44,9 +44,7 @@ class _ManageTenantViewState extends ConsumerState<ManageTenantView> {
           appBar: CustomAppBar(
             title: Text(
               // widget.editModel != null ? 'Edit Tenant' : 'Add New Tenant',
-              widget.editModel != null
-                  ? context.t.common.editTenant
-                  : context.t.common.addNewTenant,
+              widget.editModel != null ? context.t.common.editTenant : context.t.common.addNewTenant,
             ),
           ),
           body: ScaffoldBodyWrapper(
@@ -63,8 +61,7 @@ class _ManageTenantViewState extends ConsumerState<ManageTenantView> {
               size: const Size.fromHeight(50),
               child: ElevatedButton(
                 onPressed: () async {
-                  if (Form.maybeOf(formContext)?.validate() == false ||
-                      !fieldController.isValidVehicle) {
+                  if (Form.maybeOf(formContext)?.validate() == false || !fieldController.isValidVehicle) {
                     return fieldController.openSectionsOnError();
                   }
 
@@ -72,9 +69,7 @@ class _ManageTenantViewState extends ConsumerState<ManageTenantView> {
                 },
                 child: Text(
                   // widget.editModel != null ? 'Update' : 'Save',
-                  widget.editModel != null
-                      ? context.t.action.update
-                      : context.t.action.save,
+                  widget.editModel != null ? context.t.action.update : context.t.action.save,
                 ),
               ),
             ).fMarginLTRB(24, 12, 24, 16),

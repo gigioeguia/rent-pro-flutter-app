@@ -107,95 +107,99 @@ class _LandlordMaintenanceListViewState extends ConsumerState<LandlordMaintenanc
                   onRefresh: () => Future.sync(
                     controller.pagingController.refresh,
                   ),
-                  child: PagedListView.separated(
-                    keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-                    padding: const EdgeInsetsDirectional.fromSTEB(
-                      24,
-                      16,
-                      24,
-                      36,
-                    ),
-                    pagingController: controller.pagingController,
-                    builderDelegate: PagedChildBuilderDelegate<Maintenance>(
-                      itemBuilder: (_, item, _) {
-                        final _status = MaintenanceStatus.fromString(
-                          item.status,
-                        );
+                  child: PagingListener(
+                    controller: controller.pagingController,
+                    builder: (context, state, fetchNextPage) => PagedListView.separated(
+                      keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+                      padding: const EdgeInsetsDirectional.fromSTEB(
+                        24,
+                        16,
+                        24,
+                        36,
+                      ),
+                      state: state,
+                      fetchNextPage: fetchNextPage,
+                      builderDelegate: PagedChildBuilderDelegate<Maintenance>(
+                        itemBuilder: (_, item, _) {
+                          final _status = MaintenanceStatus.fromString(
+                            item.status,
+                          );
 
-                        return DynamicListCard.custom(
-                          headerLeading: SizedBox.square(
-                            dimension: 44,
-                            child: UserAvatarPicker(
-                              userName: item.tenant?.name,
-                              showInitialsPlaceholder: true,
-                              showBorder: false,
-                              image: item.tenant?.image,
-                              fit: BoxFit.cover,
-                            ),
-                          ),
-                          title: item.tenant?.name ?? 'N/A',
-                          subtitle:
-                              '${context.t.common.dateAndTime}: ${item.createdAt?.formatDate(pattern: 'dd MMM yyyy - hh:mma')}',
-                          headerTrailing: Text(
-                            _status.label(context),
-                            style: _theme.textTheme.bodyMedium?.copyWith(
-                              color: _status.color,
-                            ),
-                          ),
-                          // actionButtonText: 'View Details',
-                          actionButtonText: context.t.common.viewDetails,
-                          children: [
-                            Text(
-                              item.title ?? 'N/A',
-                              style: _theme.textTheme.bodyLarge?.copyWith(
-                                fontWeight: FontWeight.w600,
+                          return DynamicListCard.custom(
+                            headerLeading: SizedBox.square(
+                              dimension: 44,
+                              child: UserAvatarPicker(
+                                userName: item.tenant?.name,
+                                showInitialsPlaceholder: true,
+                                showBorder: false,
+                                image: item.tenant?.image,
+                                fit: BoxFit.cover,
                               ),
                             ),
-                            const SizedBox(height: 8),
-                            Text(
-                              item.description ?? 'N/A',
-                              maxLines: 2,
-                              overflow: TextOverflow.ellipsis,
+                            title: item.tenant?.name ?? 'N/A',
+                            subtitle:
+                                '${context.t.common.dateAndTime}: ${item.createdAt?.formatDate(pattern: 'dd MMM yyyy - hh:mma')}',
+                            headerTrailing: Text(
+                              _status.label(context),
                               style: _theme.textTheme.bodyMedium?.copyWith(
-                                fontWeight: FontWeight.w400,
-                                color: _theme.colorScheme.secondary,
+                                color: _status.color,
                               ),
                             ),
-                          ],
-                          onActionTap: () async {
-                            return await context.router.push<void>(
-                              LandlordMaintenanceDetailsRoute(
-                                id: item.id!,
-                              ),
-                            );
-                          },
-                        );
-                      },
-                      noItemsFoundIndicatorBuilder: (context) {
-                        return SizedBox(
-                          height: MediaQuery.sizeOf(context).width,
-                          width: double.maxFinite,
-                          child: EmptyWidget(
-                            replaceDefault: false,
-                            child: SizedBox.shrink(),
-                            emptyBuilder: (_) {
-                              return RetryButtons.scrollView(
-                                // 'No ${controller.selectedStatus.label.toLowerCase()} maintenance found.',
-                                context.t.exceptions.noStatusMaintenantFound.landlord(
-                                  status: controller.selectedStatus.label(context).toLowerCase(),
+                            // actionButtonText: 'View Details',
+                            actionButtonText: context.t.common.viewDetails,
+                            children: [
+                              Text(
+                                item.title ?? 'N/A',
+                                style: _theme.textTheme.bodyLarge?.copyWith(
+                                  fontWeight: FontWeight.w600,
                                 ),
-                                onAction: () => Future.sync(
-                                  controller.pagingController.refresh,
+                              ),
+                              const SizedBox(height: 8),
+                              Text(
+                                item.description ?? 'N/A',
+                                maxLines: 2,
+                                overflow: TextOverflow.ellipsis,
+                                style: _theme.textTheme.bodyMedium?.copyWith(
+                                  fontWeight: FontWeight.w400,
+                                  color: _theme.colorScheme.secondary,
+                                ),
+                              ),
+                            ],
+                            onActionTap: () async {
+                              return await context.router.push<void>(
+                                LandlordMaintenanceDetailsRoute(
+                                  id: item.id!,
                                 ),
                               );
                             },
-                          ),
-                        );
+                          );
+                        },
+                        noItemsFoundIndicatorBuilder: (context) {
+                          return SizedBox(
+                            height: MediaQuery.sizeOf(context).width,
+                            width: double.maxFinite,
+                            child: EmptyWidget(
+                              replaceDefault: false,
+                              child: SizedBox.shrink(),
+                              emptyBuilder: (_) {
+                                return RetryButtons.scrollView(
+                                  // 'No ${controller.selectedStatus.label.toLowerCase()} maintenance found.',
+                                  context.t.exceptions.noStatusMaintenantFound.landlord(
+                                    status: controller.selectedStatus.label(context).toLowerCase(),
+                                  ),
+                                  onAction: () => Future.sync(
+                                    controller.pagingController.refresh,
+                                  ),
+                                );
+                              },
+                            ),
+                          );
+                        },
+                      ),
+                      separatorBuilder: (_, _) {
+                        return const SizedBox.square(dimension: 16);
                       },
                     ),
-                    separatorBuilder: (_, _) {
-                      return const SizedBox.square(dimension: 16);
-                    },
                   ),
                 ),
               ),

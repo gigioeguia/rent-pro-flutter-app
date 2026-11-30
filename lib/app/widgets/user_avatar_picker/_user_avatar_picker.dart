@@ -47,15 +47,14 @@ class UserAvatarPicker extends StatelessWidget {
     final ImageProvider _image = image?.isLocal == true
         ? FileImage(image!.local!)
         : image?.isRemote == true
-            ? NetworkImage(image!.remote!)
-            : AssetImage(placeholderImage ?? DAppImages.userPlaceholder);
+        ? NetworkImage(image!.remote!)
+        : AssetImage(placeholderImage ?? DAppImages.userPlaceholder);
 
-    if (image?.local == null &&
-        image?.remote == null &&
-        showInitialsPlaceholder) {
+    if (image?.local == null && image?.remote == null && showInitialsPlaceholder) {
       return DecoratedBox(
         decoration: _baseDecor.copyWith(
-          color: backgroundColor ??
+          color:
+              backgroundColor ??
               _theme.colorScheme.primary.withValues(
                 alpha: 0.25,
               ),
@@ -76,8 +75,7 @@ class UserAvatarPicker extends StatelessWidget {
                 await showImagePickerDialog(context),
               ),
               style: IconButton.styleFrom(
-                visualDensity:
-                    const VisualDensity(horizontal: -2, vertical: -4),
+                visualDensity: const VisualDensity(horizontal: -2, vertical: -4),
                 padding: EdgeInsets.zero,
               ),
               icon: DecoratedBox(
@@ -122,13 +120,10 @@ class UserAvatarPicker extends StatelessWidget {
       return null;
     }
 
-    final nameParts =
-        userName!.split(' ').where((part) => part.isNotEmpty).toList();
+    final nameParts = userName!.split(' ').where((part) => part.isNotEmpty).toList();
 
     if (nameParts.length < 2) {
-      return nameParts.first.length < 2
-          ? nameParts.first
-          : nameParts.first.substring(0, 2);
+      return nameParts.first.length < 2 ? nameParts.first : nameParts.first.substring(0, 2);
     }
 
     return nameParts.take(2).map((part) => part[0]).join();

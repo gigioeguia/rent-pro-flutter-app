@@ -4,9 +4,6 @@ dependency_overrides:
   # Vendored (parcheado para Flutter 3.50): fix copyWith maintainLabelSize.
   searchfield:
     path: vendor/searchfield
-  # Vendored (parcheado para Flutter 3.50): const FooterTile -> FooterTile.
-  infinite_scroll_pagination:
-    path: vendor/infinite_scroll_pagination
   # Fork con cambios no publicados.
   country_code_picker:
     git:

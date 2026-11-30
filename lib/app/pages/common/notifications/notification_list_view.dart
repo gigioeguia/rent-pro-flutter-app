@@ -177,9 +177,7 @@ class NotificationListView extends ConsumerWidget {
           ),
           titleTextStyle: _theme.textTheme.bodyLarge?.copyWith(
             fontWeight: _isUnread ? FontWeight.w700 : FontWeight.w400,
-            color: _isUnread
-                ? _theme.colorScheme.onSurface
-                : _theme.colorScheme.onSurfaceVariant,
+            color: _isUnread ? _theme.colorScheme.onSurface : _theme.colorScheme.onSurfaceVariant,
           ),
           subtitle: Text(
             data.createdAt?.formatDate(pattern: 'dd MMM, yyyy - hh:mm a') ?? "N/A",

@@ -1,7 +1,9 @@
 import '../../services/services.dart' show GlobalEventListener, HTTPDioClient, gEventListener;
 
 export 'dart:io';
+
 export 'package:fdevs_fitkit/fdevs_fitkit.dart' show Either;
+
 export '../../core/core.dart' show DAPIEndpoints, DAppSPrefsKeys, httpErrorMessage, DioExceptionMessageX;
 export '../../services/services.dart';
 
@@ -20,8 +22,7 @@ abstract class BaseRepository {
   final GlobalEventListener eventBus;
   late final dioClient = repoClient.restClient;
 
-  BaseRepository(this.repoClient, {bool putAuthHeader = false})
-    : eventBus = gEventListener {
+  BaseRepository(this.repoClient, {bool putAuthHeader = false}) : eventBus = gEventListener {
     if (putAuthHeader) {
       dioClient.options.headers.addAll(repoClient.getAuthHeader);
     }

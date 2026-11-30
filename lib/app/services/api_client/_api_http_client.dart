@@ -107,7 +107,9 @@ class HTTPDioClient {
     }
 
     try {
-      final fileName = urlPath.split('/').lastWhere(
+      final fileName = urlPath
+          .split('/')
+          .lastWhere(
             (element) => element.isNotEmpty,
             orElse: () => 'file',
           );
@@ -158,12 +160,13 @@ extension DioFormExtension on Map<String, dynamic> {
     for (var element in entries) {
       final _value = element.value;
 
-      if (_value is File && _value.path.isNotEmpty ||
-          (_value is File? && _value?.path.isNotEmpty == true)) {
-        files.add(MapEntry(
-          element.key,
-          await dio.MultipartFile.fromFile(_value!.path),
-        ));
+      if (_value is File && _value.path.isNotEmpty || (_value is File? && _value?.path.isNotEmpty == true)) {
+        files.add(
+          MapEntry(
+            element.key,
+            await dio.MultipartFile.fromFile(_value!.path),
+          ),
+        );
       } else {
         fields[element.key] = _value;
       }

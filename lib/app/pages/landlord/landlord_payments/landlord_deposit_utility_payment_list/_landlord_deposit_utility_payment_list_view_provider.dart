@@ -56,8 +56,7 @@ class LandlordDepositUtilityPaymentListViewNotifier extends ChangeNotifier
   }
 }
 
-final landlordDepositUtilityPaymentListViewProvider =
-    ChangeNotifierProvider.autoDispose(
+final landlordDepositUtilityPaymentListViewProvider = ChangeNotifierProvider.autoDispose(
   (ref) => LandlordDepositUtilityPaymentListViewNotifier(
     ref.read(paymentsRepoProvider),
   ),

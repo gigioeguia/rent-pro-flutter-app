@@ -1,7 +1,6 @@
 part of 'landlord_rent_payment_list_view.dart';
 
-class LandlordRentPaymentListViewNotifier extends ChangeNotifier
-    with PaginatedControllerMixin<RentPaymentDetails> {
+class LandlordRentPaymentListViewNotifier extends ChangeNotifier with PaginatedControllerMixin<RentPaymentDetails> {
   LandlordRentPaymentListViewNotifier(this._repo) {
     initPaging();
     final _initDate = DateTime.now().formatDate(pattern: 'yyyy-MM-dd');
@@ -18,7 +17,7 @@ class LandlordRentPaymentListViewNotifier extends ChangeNotifier
       (status) => !{
         PaymentStatus.refund,
       }.contains(status),
-    )
+    ),
   ];
 
   PaymentStatus selectedFilter = PaymentStatus.all;

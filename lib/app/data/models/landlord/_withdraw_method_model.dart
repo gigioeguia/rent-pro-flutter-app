@@ -45,9 +45,7 @@ class AdminWithdrawMethod extends Equatable {
       id: json["id"],
       name: json["name"],
       instructions: json["instructions"],
-      meta: json["meta"] == null
-          ? []
-          : List<Meta>.from(json["meta"]!.map((x) => Meta.fromJson(x))),
+      meta: json["meta"] == null ? [] : List<Meta>.from(json["meta"]!.map((x) => Meta.fromJson(x))),
       status: json["status"],
       charge: json["charge"],
       chargeType: json["charge_type"],
@@ -90,9 +88,7 @@ class UserWithdrawMethodModel {
   factory UserWithdrawMethodModel.fromJson(Map<String, dynamic> json) {
     return UserWithdrawMethodModel(
       message: json["message"],
-      data: json["data"] == null
-          ? null
-          : UserWithdrawMethodData.fromJson(json["data"]),
+      data: json["data"] == null ? null : UserWithdrawMethodData.fromJson(json["data"]),
     );
   }
 }
@@ -111,8 +107,7 @@ class UserWithdrawMethodData {
       balance: json["balance"],
       methods: json["methods"] == null
           ? []
-          : List<UserWithdrawMethod>.from(
-              json["methods"]!.map((x) => UserWithdrawMethod.fromJson(x))),
+          : List<UserWithdrawMethod>.from(json["methods"]!.map((x) => UserWithdrawMethod.fromJson(x))),
     );
   }
 }
@@ -151,21 +146,15 @@ class UserWithdrawMethod extends Equatable {
       id: json["id"],
       name: json["name"],
       methodId: json["method_id"],
-      infos: json["infos"] == null
-          ? null
-          : Map<String, String?>.from(json["infos"]),
+      infos: json["infos"] == null ? null : Map<String, String?>.from(json["infos"]),
       notes: json["notes"],
       charge: json["charge"],
       chargeType: json["charge_type"],
-      meta: json["meta"] == null
-          ? []
-          : List<Meta>.from(json["meta"]!.map((x) => Meta.fromJson(x))),
+      meta: json["meta"] == null ? [] : List<Meta>.from(json["meta"]!.map((x) => Meta.fromJson(x))),
       minAmount: json['min_amount'],
       maxAmount: json['max_amount'],
       accountNo: json['account_no'],
-      withdrawMethod: json["withdraw_method"] == null
-          ? null
-          : AdminWithdrawMethod.fromJson(json["withdraw_method"]),
+      withdrawMethod: json["withdraw_method"] == null ? null : AdminWithdrawMethod.fromJson(json["withdraw_method"]),
     );
   }
 
@@ -173,7 +162,7 @@ class UserWithdrawMethod extends Equatable {
     return {
       "method_id": methodId,
       "account_no": accountNo,
-      ...?infos?.map((key, value) => MapEntry('infos[$key]', value))
+      ...?infos?.map((key, value) => MapEntry('infos[$key]', value)),
     };
   }
 
@@ -194,8 +183,7 @@ class WithdrawDetailsModel {
   factory WithdrawDetailsModel.fromJson(Map<String, dynamic> json) {
     return WithdrawDetailsModel(
       message: json["message"],
-      data:
-          json["data"] == null ? null : WithdrawDetails.fromJson(json["data"]),
+      data: json["data"] == null ? null : WithdrawDetails.fromJson(json["data"]),
     );
   }
 }
@@ -217,19 +205,14 @@ class WithdrawDetails {
     this.accountInfo,
   });
 
-  factory WithdrawDetails.fromJson(Map<String, dynamic> json) =>
-      WithdrawDetails(
-        id: json["id"],
-        userMethodId: json["user_method_id"],
-        status: json["status"],
-        createdAt: json["created_at"] == null
-            ? null
-            : DateTime.parse(json["created_at"]),
-        amount: json["amount"],
-        accountInfo: json["account_info"] == null
-            ? null
-            : UserWithdrawMethod.fromJson(json["account_info"]),
-      );
+  factory WithdrawDetails.fromJson(Map<String, dynamic> json) => WithdrawDetails(
+    id: json["id"],
+    userMethodId: json["user_method_id"],
+    status: json["status"],
+    createdAt: json["created_at"] == null ? null : DateTime.parse(json["created_at"]),
+    amount: json["amount"],
+    accountInfo: json["account_info"] == null ? null : UserWithdrawMethod.fromJson(json["account_info"]),
+  );
 }
 //-----------------------Withdraw Transaction Details-----------------------//
 
@@ -243,13 +226,10 @@ class WithdrawSummaryModel {
     this.data,
   });
 
-  factory WithdrawSummaryModel.fromJson(Map<String, dynamic> json) =>
-      WithdrawSummaryModel(
-        message: json["message"],
-        data: json["data"] == null
-            ? null
-            : WithdrawSummary.fromJson(json["data"]),
-      );
+  factory WithdrawSummaryModel.fromJson(Map<String, dynamic> json) => WithdrawSummaryModel(
+    message: json["message"],
+    data: json["data"] == null ? null : WithdrawSummary.fromJson(json["data"]),
+  );
 }
 
 class WithdrawSummary {
@@ -267,16 +247,13 @@ class WithdrawSummary {
     this.withdraw,
   });
 
-  factory WithdrawSummary.fromJson(Map<String, dynamic> json) =>
-      WithdrawSummary(
-        id: json["id"],
-        withdrawId: json["withdraw_id"],
-        uid: json["uid"],
-        paymentType: json["payment_type"],
-        withdraw: json["withdraw"] == null
-            ? null
-            : Withdraw.fromJson(json["withdraw"]),
-      );
+  factory WithdrawSummary.fromJson(Map<String, dynamic> json) => WithdrawSummary(
+    id: json["id"],
+    withdrawId: json["withdraw_id"],
+    uid: json["uid"],
+    paymentType: json["payment_type"],
+    withdraw: json["withdraw"] == null ? null : Withdraw.fromJson(json["withdraw"]),
+  );
 }
 
 class Withdraw {
@@ -302,12 +279,8 @@ class Withdraw {
       amount: json["amount"],
       charge: json["charge"],
       status: json["status"],
-      createdAt: json["created_at"] == null
-          ? null
-          : DateTime.parse(json["created_at"]),
-      accountInfo: json["account_info"] == null
-          ? null
-          : UserWithdrawMethod.fromJson(json["account_info"]),
+      createdAt: json["created_at"] == null ? null : DateTime.parse(json["created_at"]),
+      accountInfo: json["account_info"] == null ? null : UserWithdrawMethod.fromJson(json["account_info"]),
     );
   }
 }

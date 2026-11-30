@@ -14,8 +14,7 @@ class SubscriptionPlanModel {
       message: json["message"],
       data: json["data"] == null
           ? []
-          : List<SubscriptionPlan>.from(
-              json["data"]!.map((x) => SubscriptionPlan.fromJson(x))),
+          : List<SubscriptionPlan>.from(json["data"]!.map((x) => SubscriptionPlan.fromJson(x))),
     );
   }
 }
@@ -70,19 +69,11 @@ class SubscriptionPlan {
       numberOfTenant: json["number_of_tenant"],
       numberOfLabor: json["number_of_labor"],
       numberOfMaintenance: json["number_of_maintenance"],
-      features: json["features"] == null
-          ? []
-          : List<Feature>.from(
-              json["features"]!.map((x) => Feature.fromJson(x))),
-      image:
-          json['image'] != null ? DynamicFileType(remote: json['image']) : null,
+      features: json["features"] == null ? [] : List<Feature>.from(json["features"]!.map((x) => Feature.fromJson(x))),
+      image: json['image'] != null ? DynamicFileType(remote: json['image']) : null,
       status: json["status"],
-      createdAt: json["created_at"] == null
-          ? null
-          : DateTime.parse(json["created_at"]),
-      updatedAt: json["updated_at"] == null
-          ? null
-          : DateTime.parse(json["updated_at"]),
+      createdAt: json["created_at"] == null ? null : DateTime.parse(json["created_at"]),
+      updatedAt: json["updated_at"] == null ? null : DateTime.parse(json["updated_at"]),
     );
   }
 }

@@ -36,8 +36,7 @@ class EmptyWidget extends StatelessWidget {
                     fit: BoxFit.fitWidth,
                   ),
                 ),
-                if (!replaceDefault && emptyBuilder != null)
-                  emptyBuilder!(context),
+                if (!replaceDefault && emptyBuilder != null) emptyBuilder!(context),
               ],
             ),
           );

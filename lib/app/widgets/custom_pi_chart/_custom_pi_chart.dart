@@ -68,7 +68,8 @@ class CustomPiChart extends StatelessWidget {
                       padding: const EdgeInsetsDirectional.symmetric(
                         vertical: 6,
                       ),
-                      child: customLegendBuilder?.call(context, item) ??
+                      child:
+                          customLegendBuilder?.call(context, item) ??
                           Text.rich(
                             TextSpan(
                               children: [
@@ -79,7 +80,7 @@ class CustomPiChart extends StatelessWidget {
                                     color: item.color,
                                   ).fMarginOnly(right: 4),
                                 ),
-                                if (item.label != null) item.label!
+                                if (item.label != null) item.label!,
                               ],
                             ),
                             style: _theme.textTheme.bodyMedium,

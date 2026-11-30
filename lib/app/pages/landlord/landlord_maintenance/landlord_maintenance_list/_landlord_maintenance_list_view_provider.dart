@@ -1,7 +1,6 @@
 part of 'landlord_maintenance_list_view.dart';
 
-class LandlordMaintenanceListViewNotifier extends ChangeNotifier
-    with PaginatedControllerMixin<Maintenance> {
+class LandlordMaintenanceListViewNotifier extends ChangeNotifier with PaginatedControllerMixin<Maintenance> {
   LandlordMaintenanceListViewNotifier(this._repo) {
     initPaging();
     _eventSub = gEventListener.on<MaintenanceEvent>().listen((_) {

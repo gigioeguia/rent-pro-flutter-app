@@ -138,7 +138,7 @@ class _OnboardViewState extends ConsumerState<OnboardView> {
                                     fontSize: 16.fW,
                                   ),
                                 ),
-                              )
+                              ),
                             ],
                           ).fMarginLTRB(24.fW, 0.fW, 24.fW, 0.fH);
                         },
@@ -164,9 +164,7 @@ class _OnboardViewState extends ConsumerState<OnboardView> {
                         },
                         child: Text(
                           // _isLast ? 'Get Started' : 'Next',
-                          _isLast
-                              ? context.t.action.getStarted
-                              : context.t.action.next,
+                          _isLast ? context.t.action.getStarted : context.t.action.next,
                         ),
                       ).fMarginSymmetric(horizontal: 24.fW),
                     ),

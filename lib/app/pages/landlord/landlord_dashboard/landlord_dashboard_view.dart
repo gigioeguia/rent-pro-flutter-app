@@ -16,8 +16,7 @@ class LandlordDashboardView extends ConsumerStatefulWidget {
   const LandlordDashboardView({super.key});
 
   @override
-  ConsumerState<LandlordDashboardView> createState() =>
-      _LandlordDashboardViewState();
+  ConsumerState<LandlordDashboardView> createState() => _LandlordDashboardViewState();
 }
 
 class _LandlordDashboardViewState extends ConsumerState<LandlordDashboardView> {
@@ -125,8 +124,7 @@ class _LandlordDashboardViewState extends ConsumerState<LandlordDashboardView> {
                                       alignment: AlignmentDirectional.centerEnd,
                                       child: TextButton.icon(
                                         onPressed: () async {
-                                          return await context.router
-                                              .push<void>(
+                                          return await context.router.push<void>(
                                             LandlordPropertyListRoute(),
                                           );
                                         },
@@ -136,16 +134,14 @@ class _LandlordDashboardViewState extends ConsumerState<LandlordDashboardView> {
                                           size: 18,
                                         ),
                                         // label: const Text('All Properties'),
-                                        label: Text(
-                                            context.t.common.allProperties),
+                                        label: Text(context.t.common.allProperties),
                                         style: TextButton.styleFrom(
                                           visualDensity: const VisualDensity(
                                             horizontal: -4,
                                             vertical: -4,
                                           ),
                                           padding: EdgeInsets.zero,
-                                          textStyle: _theme.textTheme.bodyMedium
-                                              ?.copyWith(
+                                          textStyle: _theme.textTheme.bodyMedium?.copyWith(
                                             color: _theme.colorScheme.primary,
                                           ),
                                         ),
@@ -168,8 +164,7 @@ class _LandlordDashboardViewState extends ConsumerState<LandlordDashboardView> {
                                     TextSpan(
                                       // text: 'Total Property',
                                       text: context.t.common.totalPropery,
-                                      style:
-                                          _theme.textTheme.bodyMedium?.copyWith(
+                                      style: _theme.textTheme.bodyMedium?.copyWith(
                                         color: _theme.colorScheme.secondary,
                                       ),
                                     ),
@@ -188,21 +183,21 @@ class _LandlordDashboardViewState extends ConsumerState<LandlordDashboardView> {
                                     // 'Occupied',
                                     context.t.common.occupied,
                                     '${data?.occupiedPercentage ?? 0}%',
-                                    const Color(0xff00A551)
+                                    const Color(0xff00A551),
                                   ),
                                   (
                                     data?.vacant ?? 0,
                                     // 'Vacant',
                                     context.t.common.vacant,
                                     '${data?.vacantPercentage ?? 0}%',
-                                    const Color(0xffFF900C)
+                                    const Color(0xffFF900C),
                                   ),
                                   (
                                     data?.maintenance ?? 0,
                                     // 'Maintenance',
                                     context.t.common.maintenance,
                                     '${data?.maintenancePercentage ?? 0}%',
-                                    const Color(0xff2400FF)
+                                    const Color(0xff2400FF),
                                   ),
                                 ].map(
                                   (data) {
@@ -214,8 +209,7 @@ class _LandlordDashboardViewState extends ConsumerState<LandlordDashboardView> {
                                           TextSpan(
                                             text: data.$3,
                                             style: TextStyle(
-                                              color:
-                                                  _theme.colorScheme.secondary,
+                                              color: _theme.colorScheme.secondary,
                                             ),
                                           ),
                                         ],
@@ -224,7 +218,7 @@ class _LandlordDashboardViewState extends ConsumerState<LandlordDashboardView> {
                                       color: data.$4,
                                     );
                                   },
-                                )
+                                ),
                               ],
                               customLegendBuilder: (_, chartData) {
                                 return Row(
@@ -238,13 +232,11 @@ class _LandlordDashboardViewState extends ConsumerState<LandlordDashboardView> {
                                     const SizedBox(width: 10),
                                     Flexible(
                                       child: Column(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.start,
+                                        crossAxisAlignment: CrossAxisAlignment.start,
                                         children: [
                                           Text(
                                             chartData.value.toString(),
-                                            style: _theme.textTheme.titleLarge
-                                                ?.copyWith(
+                                            style: _theme.textTheme.titleLarge?.copyWith(
                                               fontSize: 16,
                                               fontWeight: FontWeight.w700,
                                             ),
@@ -304,16 +296,12 @@ class _LandlordDashboardViewState extends ConsumerState<LandlordDashboardView> {
                                 SizedBox(
                                   height: 30,
                                   child: AcnooDateFilterDropdown(
-                                    decoration: AcnooDateFilterDropdown
-                                            .defaultDecoration(context)
-                                        .copyWith(
+                                    decoration: AcnooDateFilterDropdown.defaultDecoration(context).copyWith(
                                       border: Border.all(
                                         color: _theme.colorScheme.secondary,
                                       ),
-                                      foregroundColor:
-                                          _theme.colorScheme.secondary,
-                                      selectedLabelStyle:
-                                          _theme.textTheme.bodyMedium?.copyWith(
+                                      foregroundColor: _theme.colorScheme.secondary,
+                                      selectedLabelStyle: _theme.textTheme.bodyMedium?.copyWith(
                                         color: _theme.colorScheme.secondary,
                                       ),
                                     ),
@@ -351,8 +339,7 @@ class _LandlordDashboardViewState extends ConsumerState<LandlordDashboardView> {
                               title: Text(
                                 _data?.totalIncome?.quickCurrency() ?? "N/A",
                               ),
-                              titleTextStyle:
-                                  _theme.textTheme.titleLarge?.copyWith(
+                              titleTextStyle: _theme.textTheme.titleLarge?.copyWith(
                                 fontSize: 20,
                                 fontWeight: FontWeight.bold,
                               ),
@@ -363,9 +350,7 @@ class _LandlordDashboardViewState extends ConsumerState<LandlordDashboardView> {
                                     WidgetSpan(
                                       alignment: PlaceholderAlignment.middle,
                                       child: Icon(
-                                        _data?.isProfit == true
-                                            ? Icons.north_east
-                                            : Icons.south_east,
+                                        _data?.isProfit == true ? Icons.north_east : Icons.south_east,
                                         size: 16,
                                         color: _data?.isProfit == true
                                             ? _theme.colorScheme.primary
@@ -373,8 +358,7 @@ class _LandlordDashboardViewState extends ConsumerState<LandlordDashboardView> {
                                       ),
                                     ),
                                     TextSpan(
-                                      text:
-                                          ' ${_data?.profitLossPercentage ?? 0}% ',
+                                      text: ' ${_data?.profitLossPercentage ?? 0}% ',
                                       style: TextStyle(
                                         color: _data?.isProfit == true
                                             ? _theme.colorScheme.primary
@@ -384,12 +368,11 @@ class _LandlordDashboardViewState extends ConsumerState<LandlordDashboardView> {
                                     TextSpan(
                                       text:
                                           'vs ${(_data?.profitLoss ?? 0).quickCurrency()} current ${accountingChartFilter.frequency?.split('ly').first}.',
-                                    )
+                                    ),
                                   ],
                                 ),
                               ),
-                              subtitleTextStyle:
-                                  _theme.textTheme.bodyMedium?.copyWith(
+                              subtitleTextStyle: _theme.textTheme.bodyMedium?.copyWith(
                                 color: _theme.colorScheme.secondary,
                               ),
                             ),
@@ -449,16 +432,14 @@ class _LandlordDashboardViewState extends ConsumerState<LandlordDashboardView> {
                           // label: "Current Balance",
                           label: context.t.common.currentBalance,
                           value: data?.currentBalance ?? 0,
-                          color:
-                              const Color(0xff00A551).withValues(alpha: 0.15),
+                          color: const Color(0xff00A551).withValues(alpha: 0.15),
                           isCurrency: true,
                         ),
                         (
                           // label: "Total (Withdrawal)",
                           label: context.t.common.totalWithdrawal,
                           value: data?.totalWithdraw ?? 0,
-                          color:
-                              const Color(0xffFF900C).withValues(alpha: 0.15),
+                          color: const Color(0xffFF900C).withValues(alpha: 0.15),
                           isCurrency: true,
                         ),
                         (
@@ -479,16 +460,14 @@ class _LandlordDashboardViewState extends ConsumerState<LandlordDashboardView> {
                           // label: "Total Rent Paid",
                           label: context.t.common.totalRentPaid,
                           value: data?.totalRentPaid ?? 0,
-                          color:
-                              const Color(0xff56A5FF).withValues(alpha: 0.15),
+                          color: const Color(0xff56A5FF).withValues(alpha: 0.15),
                           isCurrency: true,
                         ),
                         (
                           // label: "Total Rent Due",
                           label: context.t.common.totalRentDue,
                           value: data?.totalRentDue ?? 0,
-                          color:
-                              const Color(0xffFF2828).withValues(alpha: 0.15),
+                          color: const Color(0xffFF2828).withValues(alpha: 0.15),
                           isCurrency: true,
                         ),
                       ];
@@ -498,40 +477,35 @@ class _LandlordDashboardViewState extends ConsumerState<LandlordDashboardView> {
                           // label: "Total Application",
                           label: context.t.common.totalApplication,
                           value: data?.totalApplication ?? 0,
-                          color:
-                              const Color(0xff2400FF).withValues(alpha: 0.10),
+                          color: const Color(0xff2400FF).withValues(alpha: 0.10),
                           isCurrency: false,
                         ),
                         (
                           // label: "Pending Application",
                           label: context.t.common.pendingApplication,
                           value: data?.pendingApplication ?? 0,
-                          color:
-                              const Color(0xffFF900C).withValues(alpha: 0.15),
+                          color: const Color(0xffFF900C).withValues(alpha: 0.15),
                           isCurrency: false,
                         ),
                         (
                           // label: "Processing Application",
                           label: context.t.common.processingApplication,
                           value: data?.processingApplication ?? 0,
-                          color:
-                              const Color(0xff00E1E1).withValues(alpha: 0.15),
+                          color: const Color(0xff00E1E1).withValues(alpha: 0.15),
                           isCurrency: false,
                         ),
                         (
                           // label: "Approve Application",
                           label: context.t.common.approveApplication,
                           value: data?.approveApplication ?? 0,
-                          color:
-                              const Color(0xff00A551).withValues(alpha: 0.15),
+                          color: const Color(0xff00A551).withValues(alpha: 0.15),
                           isCurrency: false,
                         ),
                         (
                           // label: "Reject Application",
                           label: context.t.common.rejectApplication,
                           value: data?.rejectApplication ?? 0,
-                          color:
-                              const Color(0xffFF0000).withValues(alpha: 0.15),
+                          color: const Color(0xffFF0000).withValues(alpha: 0.15),
                           isCurrency: false,
                         ),
                       ];
@@ -541,16 +515,14 @@ class _LandlordDashboardViewState extends ConsumerState<LandlordDashboardView> {
                           // label: "Processing",
                           label: context.t.enums.maintenanceStatus.processing,
                           value: data?.processingMaintenance ?? 0,
-                          color:
-                              const Color(0xff2400FF).withValues(alpha: 0.10),
+                          color: const Color(0xff2400FF).withValues(alpha: 0.10),
                           isCurrency: false,
                         ),
                         (
                           // label: "Pending",
                           label: context.t.enums.maintenanceStatus.pending,
                           value: data?.pendingMaintenance ?? 0,
-                          color:
-                              const Color(0xffFF900C).withValues(alpha: 0.15),
+                          color: const Color(0xffFF900C).withValues(alpha: 0.15),
                           isCurrency: false,
                         ),
                         (
@@ -610,9 +582,7 @@ class _LandlordDashboardViewState extends ConsumerState<LandlordDashboardView> {
                           const SizedBox.square(dimension: 12),
                           _buildOverviewItems(
                             context,
-                            _applications
-                                .take(_applications.length - 1)
-                                .toList(),
+                            _applications.take(_applications.length - 1).toList(),
                           ),
                           const SizedBox.square(dimension: 10),
                           OverviewContainer(
@@ -631,8 +601,7 @@ class _LandlordDashboardViewState extends ConsumerState<LandlordDashboardView> {
                             style: _sectionHeaderStyle,
                           ),
                           const SizedBox.square(dimension: 12),
-                          _buildOverviewItems(
-                              context, _maintenance.take(2).toList()),
+                          _buildOverviewItems(context, _maintenance.take(2).toList()),
                           const SizedBox.square(dimension: 10),
                           OverviewContainer(
                             label: _maintenance.last.label,
@@ -640,12 +609,12 @@ class _LandlordDashboardViewState extends ConsumerState<LandlordDashboardView> {
                             color: _maintenance.last.color,
                             isCurrency: _maintenance.last.isCurrency,
                             alignment: OverviewAlignment.center,
-                          )
+                          ),
                         ],
                       );
                     },
                   ),
-                )
+                ),
               ],
             ),
           ),
@@ -686,16 +655,11 @@ class _LandlordDashboardViewState extends ConsumerState<LandlordDashboardView> {
         [
           ref.refresh(propertyOverviewProvider.future),
           ref.refresh(dashboardSummaryOverviewProvider(overviewFilter).future),
-          ref.refresh(accountingOverviewProvider(accountingChartFilter).future)
+          ref.refresh(accountingOverviewProvider(accountingChartFilter).future),
         ],
       ),
     );
   }
 }
 
-typedef OverviewItem = ({
-  String label,
-  num value,
-  Color color,
-  bool isCurrency
-});
+typedef OverviewItem = ({String label, num value, Color color, bool isCurrency});

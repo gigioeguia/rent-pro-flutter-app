@@ -31,74 +31,78 @@ class LandlordLaborListView extends ConsumerWidget {
           onRefresh: () => Future.sync(
             controller.pagingController.refresh,
           ),
-          child: PagedListView.separated(
-            keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-            padding: const EdgeInsetsDirectional.fromSTEB(
-              24,
-              24,
-              24,
-              80,
-            ),
-            pagingController: controller.pagingController,
-            builderDelegate: PagedChildBuilderDelegate<Labor>(
-              itemBuilder: (_, item, _) {
-                return DecoratedBox(
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(10),
-                    border: Border.all(
-                      color: _theme.colorScheme.outline.withValues(alpha: 0.25),
-                    ),
-                  ),
-                  child: ListTile(
-                    onTap: () async {
-                      await context.router.push(
-                        LandlordLaborDetailsRoute(id: item.id!),
-                      );
-                    },
-                    contentPadding: const EdgeInsets.symmetric(
-                      horizontal: 10,
-                    ),
-                    visualDensity: const VisualDensity(vertical: -2),
-                    leading: SizedBox.square(
-                      dimension: 40,
-                      child: UserAvatarPicker(
-                        userName: item.name,
-                        showInitialsPlaceholder: true,
-                        showBorder: false,
+          child: PagingListener(
+            controller: controller.pagingController,
+            builder: (context, state, fetchNextPage) => PagedListView.separated(
+              keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+              padding: const EdgeInsetsDirectional.fromSTEB(
+                24,
+                24,
+                24,
+                80,
+              ),
+              state: state,
+              fetchNextPage: fetchNextPage,
+              builderDelegate: PagedChildBuilderDelegate<Labor>(
+                itemBuilder: (_, item, _) {
+                  return DecoratedBox(
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(10),
+                      border: Border.all(
+                        color: _theme.colorScheme.outline.withValues(alpha: 0.25),
                       ),
                     ),
-                    title: Text(item.name ?? "N/A"),
-                    titleTextStyle: _theme.textTheme.bodyLarge?.copyWith(
-                      fontWeight: FontWeight.w600,
-                    ),
-                    subtitle: Text(item.phone?.buildPhone ?? 'N/A'),
-                    subtitleTextStyle: _theme.textTheme.bodyMedium?.copyWith(
-                      color: _theme.colorScheme.secondary,
-                    ),
-                  ),
-                );
-              },
-              noItemsFoundIndicatorBuilder: (context) {
-                return SizedBox(
-                  height: MediaQuery.sizeOf(context).width,
-                  width: double.maxFinite,
-                  child: EmptyWidget(
-                    replaceDefault: false,
-                    child: SizedBox.shrink(),
-                    emptyBuilder: (context) {
-                      return RetryButtons.scrollView(
-                        context.t.exceptions.noLaborFound,
-                        onAction: () => Future.sync(
-                          controller.pagingController.refresh,
+                    child: ListTile(
+                      onTap: () async {
+                        await context.router.push(
+                          LandlordLaborDetailsRoute(id: item.id!),
+                        );
+                      },
+                      contentPadding: const EdgeInsets.symmetric(
+                        horizontal: 10,
+                      ),
+                      visualDensity: const VisualDensity(vertical: -2),
+                      leading: SizedBox.square(
+                        dimension: 40,
+                        child: UserAvatarPicker(
+                          userName: item.name,
+                          showInitialsPlaceholder: true,
+                          showBorder: false,
                         ),
-                      );
-                    },
-                  ),
-                );
-              },
-            ),
-            separatorBuilder: (_, _) => const SizedBox.square(
-              dimension: 16,
+                      ),
+                      title: Text(item.name ?? "N/A"),
+                      titleTextStyle: _theme.textTheme.bodyLarge?.copyWith(
+                        fontWeight: FontWeight.w600,
+                      ),
+                      subtitle: Text(item.phone?.buildPhone ?? 'N/A'),
+                      subtitleTextStyle: _theme.textTheme.bodyMedium?.copyWith(
+                        color: _theme.colorScheme.secondary,
+                      ),
+                    ),
+                  );
+                },
+                noItemsFoundIndicatorBuilder: (context) {
+                  return SizedBox(
+                    height: MediaQuery.sizeOf(context).width,
+                    width: double.maxFinite,
+                    child: EmptyWidget(
+                      replaceDefault: false,
+                      child: SizedBox.shrink(),
+                      emptyBuilder: (context) {
+                        return RetryButtons.scrollView(
+                          context.t.exceptions.noLaborFound,
+                          onAction: () => Future.sync(
+                            controller.pagingController.refresh,
+                          ),
+                        );
+                      },
+                    ),
+                  );
+                },
+              ),
+              separatorBuilder: (_, _) => const SizedBox.square(
+                dimension: 16,
+              ),
             ),
           ),
         ),

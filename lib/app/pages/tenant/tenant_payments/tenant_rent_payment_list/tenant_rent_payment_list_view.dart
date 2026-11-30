@@ -30,71 +30,75 @@ class TenantRentPaymentListView extends ConsumerWidget {
       body: ScaffoldBodyWrapper(
         body: RefreshIndicator.adaptive(
           onRefresh: () => Future.sync(controller.pagingController.refresh),
-          child: PagedListView.separated(
-            keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-            padding: const EdgeInsets.all(24),
-            pagingController: controller.pagingController,
-            builderDelegate: PagedChildBuilderDelegate<RentPaymentDetails>(
-              itemBuilder: (_, item, _) {
-                final _status = PaymentStatus.fromString(item.paymentStatus);
+          child: PagingListener(
+            controller: controller.pagingController,
+            builder: (context, state, fetchNextPage) => PagedListView.separated(
+              keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+              padding: const EdgeInsets.all(24),
+              state: state,
+              fetchNextPage: fetchNextPage,
+              builderDelegate: PagedChildBuilderDelegate<RentPaymentDetails>(
+                itemBuilder: (_, item, _) {
+                  final _status = PaymentStatus.fromString(item.paymentStatus);
 
-                return DynamicListCard.keyValueBody(
-                  // title: 'Invoice ID: ${item.invoiceNo ?? "N.A"}',
-                  title: '${context.t.common.invoiceId}: ${item.invoiceNo ?? "N.A"}',
-                  subtitle: item.createdAt?.formatDate() ?? "N/A",
-                  keyValues: [
-                    ...{
-                      context.t.common.propertyName: item.rent?.property?.stepTwoData?.adTitle ?? "N/A",
-                      context.t.common.landlordName: item.rent?.landlord?.name ?? "N/A",
-                      context.t.common.rentAmount: item.subtotalAmount?.quickCurrency() ?? "N/A",
-                      context.t.common.totalAmount: item.totalAmount?.quickCurrency() ?? "N/A",
-                      context.t.common.status: _status,
-                    }.entries.map((entry) {
-                      final value = entry.value;
-                      final isStatus = value is PaymentStatus;
+                  return DynamicListCard.keyValueBody(
+                    // title: 'Invoice ID: ${item.invoiceNo ?? "N.A"}',
+                    title: '${context.t.common.invoiceId}: ${item.invoiceNo ?? "N.A"}',
+                    subtitle: item.createdAt?.formatDate() ?? "N/A",
+                    keyValues: [
+                      ...{
+                        context.t.common.propertyName: item.rent?.property?.stepTwoData?.adTitle ?? "N/A",
+                        context.t.common.landlordName: item.rent?.landlord?.name ?? "N/A",
+                        context.t.common.rentAmount: item.subtotalAmount?.quickCurrency() ?? "N/A",
+                        context.t.common.totalAmount: item.totalAmount?.quickCurrency() ?? "N/A",
+                        context.t.common.status: _status,
+                      }.entries.map((entry) {
+                        final value = entry.value;
+                        final isStatus = value is PaymentStatus;
 
-                      return KeyValueRow(
-                        title: entry.key,
-                        titleFlex: 4,
-                        titleStyle: _theme.textTheme.bodyLarge?.copyWith(color: _theme.colorScheme.secondary),
-                        description: isStatus ? value.label(context) : value.toString(),
-                        descriptionStyle: _theme.textTheme.bodyLarge?.copyWith(
-                          color: isStatus ? _status.color : null,
-                        ),
-                        descriptionFlex: 4,
-                      );
-                    }),
-                  ],
-                  // actionButtonText: 'View Details',
-                  actionButtonText: context.t.common.viewDetails,
-                  onActionTap: () async => await _handleDetailsNavigation(
-                    context,
-                    item,
-                  ),
-                );
-              },
-              noItemsFoundIndicatorBuilder: (context) {
-                return SizedBox(
-                  height: MediaQuery.sizeOf(context).width,
-                  width: double.maxFinite,
-                  child: EmptyWidget(
-                    replaceDefault: false,
-                    child: SizedBox.shrink(),
-                    emptyBuilder: (context) {
-                      return RetryButtons.scrollView(
-                        // 'No rent payment found!\nPlease can see the rent payments when available.',
-                        context.t.exceptions.noRentPaymentFound,
-                        onAction: () => Future.sync(
-                          controller.pagingController.refresh,
-                        ),
-                      );
-                    },
-                  ),
-                );
-              },
-            ),
-            separatorBuilder: (_, _) => const SizedBox.square(
-              dimension: 16,
+                        return KeyValueRow(
+                          title: entry.key,
+                          titleFlex: 4,
+                          titleStyle: _theme.textTheme.bodyLarge?.copyWith(color: _theme.colorScheme.secondary),
+                          description: isStatus ? value.label(context) : value.toString(),
+                          descriptionStyle: _theme.textTheme.bodyLarge?.copyWith(
+                            color: isStatus ? _status.color : null,
+                          ),
+                          descriptionFlex: 4,
+                        );
+                      }),
+                    ],
+                    // actionButtonText: 'View Details',
+                    actionButtonText: context.t.common.viewDetails,
+                    onActionTap: () async => await _handleDetailsNavigation(
+                      context,
+                      item,
+                    ),
+                  );
+                },
+                noItemsFoundIndicatorBuilder: (context) {
+                  return SizedBox(
+                    height: MediaQuery.sizeOf(context).width,
+                    width: double.maxFinite,
+                    child: EmptyWidget(
+                      replaceDefault: false,
+                      child: SizedBox.shrink(),
+                      emptyBuilder: (context) {
+                        return RetryButtons.scrollView(
+                          // 'No rent payment found!\nPlease can see the rent payments when available.',
+                          context.t.exceptions.noRentPaymentFound,
+                          onAction: () => Future.sync(
+                            controller.pagingController.refresh,
+                          ),
+                        );
+                      },
+                    ),
+                  );
+                },
+              ),
+              separatorBuilder: (_, _) => const SizedBox.square(
+                dimension: 16,
+              ),
             ),
           ),
         ),

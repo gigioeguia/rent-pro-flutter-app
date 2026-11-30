@@ -9,9 +9,7 @@ class MaintenanceReportModel {
   factory MaintenanceReportModel.fromJson(Map<String, dynamic> json) {
     return MaintenanceReportModel(
       message: json["message"],
-      data: json["data"] == null
-          ? null
-          : MaintenanceReport.fromJson(json["data"]),
+      data: json["data"] == null ? null : MaintenanceReport.fromJson(json["data"]),
     );
   }
 }
@@ -25,15 +23,12 @@ class MaintenanceReport {
     this.individualProperty,
   });
 
-  factory MaintenanceReport.fromJson(Map<String, dynamic> json) =>
-      MaintenanceReport(
-        allProperties: json["all_properties"] == null
-            ? null
-            : MaintenanceReportData.fromJson(json["all_properties"]),
-        individualProperty: json["individual_property"] == null
-            ? null
-            : MaintenanceReportData.fromJson(json["individual_property"]),
-      );
+  factory MaintenanceReport.fromJson(Map<String, dynamic> json) => MaintenanceReport(
+    allProperties: json["all_properties"] == null ? null : MaintenanceReportData.fromJson(json["all_properties"]),
+    individualProperty: json["individual_property"] == null
+        ? null
+        : MaintenanceReportData.fromJson(json["individual_property"]),
+  );
 }
 
 class MaintenanceReportData {

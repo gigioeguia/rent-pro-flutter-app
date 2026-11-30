@@ -55,7 +55,10 @@ class _SplashViewState extends ConsumerState<SplashView> {
 
   Future<bool> validatePurchaseCode(BuildContext context) async {
     try {
-      final _response = await ref.read(httpDioClientProvider).restClient.get(
+      final _response = await ref
+          .read(httpDioClientProvider)
+          .restClient
+          .get(
             'https://api.envato.com/v3/market/author/sale?code=${AppConfig.purchaseCode}',
             options: DioOptions(
               headers: {
@@ -72,8 +75,7 @@ class _SplashViewState extends ConsumerState<SplashView> {
           builder: (context) {
             return InfoDialog.info(
               title: 'Invalid Purchase Code',
-              description:
-                  'The purchase code you entered is invalid. Please try again.',
+              description: 'The purchase code you entered is invalid. Please try again.',
               buttonText: 'OK',
               iconType: InfoDialogIconType.splashError,
               onPressed: SystemNavigator.pop,

@@ -1,6 +1,5 @@
 part of 'tenant_security_deposit_list_view.dart';
 
-
 class TenantSecurityDepositListViewNotifier extends ChangeNotifier
     with PaginatedControllerMixin<SecurityDepositDetails> {
   TenantSecurityDepositListViewNotifier(this._repo) {
@@ -28,8 +27,7 @@ class TenantSecurityDepositListViewNotifier extends ChangeNotifier
   }
 }
 
-final tenantSecurityDepositListViewProvider =
-    ChangeNotifierProvider.autoDispose(
+final tenantSecurityDepositListViewProvider = ChangeNotifierProvider.autoDispose(
   (ref) => TenantSecurityDepositListViewNotifier(
     ref.read(paymentsRepoProvider),
   ),
