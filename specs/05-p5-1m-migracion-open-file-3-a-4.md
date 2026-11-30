@@ -123,13 +123,13 @@
 
 ## 8. Criterios de aceptación
 
-- CA-1: `pubspec.yaml` contiene `open_file: ^4.0.0`. ⏳
-- CA-2: `pubspec.lock` resuelve `open_file` a `4.0.0`. ⏳
-- CA-3: `fvm flutter pub get --enforce-lockfile` exitoso. ⏳
-- CA-4: `fvm flutter analyze --fatal-infos` → 0 issues. ⏳
-- CA-5: `fvm flutter test` → todos en verde (517 baseline). ⏳
+- CA-1: `pubspec.yaml` contiene `open_file: ^4.0.0`. ✅
+- CA-2: `pubspec.lock` resuelve `open_file` a `4.0.0`. ✅
+- CA-3: `fvm flutter pub get --enforce-lockfile` exitoso. ✅
+- CA-4: `fvm flutter analyze --fatal-infos` → 0 issues. ✅
+- CA-5: `fvm flutter test` → todos en verde (517 baseline). ✅
 - CA-6: Smoke manual (descarga y apertura de archivo en Android/iOS) sin regresión. ⏳ (pendiente manual)
-- CA-7: `docs/dependency-overrides.md` y `.analisis/plan_accion.md` reflejan P5-1m implementado. ⏳
+- CA-7: `docs/dependency-overrides.md` y `.analisis/plan_accion.md` reflejan P5-1m implementado. ✅
 
 ## 9. Riesgos y mitigaciones
 
