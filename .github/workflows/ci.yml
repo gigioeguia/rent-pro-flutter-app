@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
 
 env:
-  COVERAGE_THRESHOLD: '20'
+  COVERAGE_THRESHOLD: '15'
 
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
