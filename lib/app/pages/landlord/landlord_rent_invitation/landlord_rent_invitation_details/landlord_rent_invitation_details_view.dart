@@ -36,7 +36,7 @@ class _LandlordRentInvitationDetailsViewState extends ConsumerState<LandlordRent
   @override
   Widget build(BuildContext context) {
     final _rentDetails = ref.watch(myRentDetailsProvider(widget.id));
-    final _data = _rentDetails.valueOrNull?.data;
+    final _data = _rentDetails.value?.data;
     final _status = MyRentStatus.fromString(_data?.status);
     final _depositStatus = PaymentStatus.fromString(
       _data?.securityDeposit?.status,

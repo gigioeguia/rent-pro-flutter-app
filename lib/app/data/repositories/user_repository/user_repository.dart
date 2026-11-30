@@ -28,7 +28,7 @@ class UserRepository extends AsyncNotifier<User?> {
       if (_response.statusCode == HttpStatus.ok) {
         final _model = UserModel.fromJson(_response.data);
         CurrencyService.updateSymbol(_model.data?.systemCurrency ?? "RM");
-        state = AsyncValue.data(_model.data);
+        if (ref.mounted) state = AsyncValue.data(_model.data);
 
         return Either.success(_model.data);
       }
@@ -278,7 +278,7 @@ class UserRepository extends AsyncNotifier<User?> {
       if (_response.statusCode == HttpStatus.ok) {
         final _user = UserModel.fromJson(_response.data).data;
 
-        state = AsyncValue.data(_user);
+        if (ref.mounted) state = AsyncValue.data(_user);
         return Either.success(_user);
       }
 

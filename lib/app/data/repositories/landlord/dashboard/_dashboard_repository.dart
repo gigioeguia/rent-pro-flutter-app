@@ -48,9 +48,6 @@ final dashboardRepoProvider = Provider.autoDispose<LandlordDashboardRepository>(
   (ref) => LandlordDashboardRepository(ref.watch(httpDioClientProvider)),
 );
 
-typedef DashboardProvide<T> = AutoDisposeFutureProviderFamily<
-    DashboardDataModel<T>, DashboardFilterModel>;
-
 final propertyOverviewProvider = FutureProvider.autoDispose(
   (ref) => Future.microtask(
     () => ref
@@ -63,7 +60,7 @@ final propertyOverviewProvider = FutureProvider.autoDispose(
 );
 
 final accountingOverviewProvider =
-    DashboardProvide<DashboardAccountingChartModel>(
+    FutureProvider.family<DashboardDataModel<DashboardAccountingChartModel>, DashboardFilterModel>(
   (ref, filter) {
     return Future.microtask(
       () => ref
@@ -78,10 +75,11 @@ final accountingOverviewProvider =
           ),
     );
   },
+  isAutoDispose: true,
 );
 
 final dashboardSummaryOverviewProvider =
-    DashboardProvide<DashboardOverviewData>(
+    FutureProvider.family<DashboardDataModel<DashboardOverviewData>, DashboardFilterModel>(
   (ref, filter) {
     return Future.microtask(
       () => ref
@@ -93,4 +91,5 @@ final dashboardSummaryOverviewProvider =
           ),
     );
   },
+  isAutoDispose: true,
 );

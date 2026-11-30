@@ -40,7 +40,7 @@ class _TenantApplicationDetailsViewState extends ConsumerState<TenantApplication
     final _applicationDetails = ref.watch(
       applicationDetailsProvider(widget.id),
     );
-    final _data = _applicationDetails.valueOrNull?.data;
+    final _data = _applicationDetails.value?.data;
     final _status = ApplicationStatus.fromId(_data?.status);
     final _depositStatus = PaymentStatus.fromString(
       _data?.securityDeposit?.status,

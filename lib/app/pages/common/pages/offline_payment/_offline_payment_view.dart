@@ -1,6 +1,7 @@
 import 'package:fdevs_fitkit/fdevs_fitkit.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/legacy.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
 import '../../../../../i18n/strings.g.dart';
@@ -92,7 +93,7 @@ class OfflinePaymentView extends ConsumerWidget {
                           ),
                         );
                       }
-                      final _paymentMethods = [...?paymentMethods.valueOrNull?.data];
+                      final _paymentMethods = [...?paymentMethods.value?.data];
 
                       return Skeletonizer(
                         enabled: paymentMethods.isAnyLoading,

@@ -26,7 +26,7 @@ class AuthGuard extends AutoRouteGuard {
       return;
     }
 
-    final userState = widgetRef.read(userRepositoryProvider).valueOrNull;
+    final userState = widgetRef.read(userRepositoryProvider).value;
 
     if (userState == null) {
       resolver.redirectUntil(const SignInRoute(), replace: true);

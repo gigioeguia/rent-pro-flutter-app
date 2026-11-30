@@ -18,7 +18,7 @@ class LandlordWithdrawDetailsView extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final summary = ref.watch(landlordWithdrawSummaryProvider(id));
-    final data = summary.valueOrNull?.data;
+    final data = summary.value?.data;
     final _status = PaymentStatus.fromString(data?.withdraw?.status);
 
     final _theme = Theme.of(context);

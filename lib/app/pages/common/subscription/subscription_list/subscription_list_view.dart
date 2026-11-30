@@ -42,7 +42,7 @@ class _SubscriptionListViewState extends ConsumerState<SubscriptionListView> {
               color: _theme.colorScheme.onPrimary,
             ),
             subtitle: Text(
-              user.valueOrNull?.subscriptionPlan?.subscriptionName ?? "N/A",
+              user.value?.subscriptionPlan?.subscriptionName ?? "N/A",
             ),
             subtitleTextStyle: _theme.textTheme.bodyMedium?.copyWith(
               color: _theme.colorScheme.onPrimary,

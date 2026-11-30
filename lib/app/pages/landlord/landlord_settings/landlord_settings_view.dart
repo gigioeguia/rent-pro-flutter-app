@@ -97,7 +97,7 @@ class LandlordSettingsView extends ConsumerWidget {
                   text: '${user.value?.name}\n',
                   children: [
                     TextSpan(
-                      text: user.valueOrNull?.subscriptionPlan?.subscriptionName ?? "N/A",
+                      text: user.value?.subscriptionPlan?.subscriptionName ?? "N/A",
                       style: _theme.textTheme.bodyLarge?.copyWith(
                         color: _theme.colorScheme.onPrimary,
                       ),

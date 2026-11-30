@@ -70,7 +70,7 @@ class _MaintenanceWorkDialogState<T> extends State<MaintenanceWorkDialog<T>> {
                               ),
                             );
                           }
-                          final _labors = [...?_laborsResp.valueOrNull?.data?.data];
+                          final _labors = [...?_laborsResp.value?.data?.data];
 
                           return Skeletonizer(
                             enabled: _laborsResp.isAnyLoading,

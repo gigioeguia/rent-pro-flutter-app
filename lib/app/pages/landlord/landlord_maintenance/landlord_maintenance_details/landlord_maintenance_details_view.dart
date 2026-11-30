@@ -2,6 +2,7 @@ import 'package:auto_route/auto_route.dart';
 import 'package:fdevs_fitkit/fdevs_fitkit.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/legacy.dart';
 import 'package:recase/recase.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
@@ -47,7 +48,7 @@ class _LandlordMaintenanceDetailsViewState extends ConsumerState<LandlordMainten
   Widget build(BuildContext context) {
     final _maintenanceDetails = ref.watch(maintenanceDetails(widget.id));
 
-    final _data = _maintenanceDetails.valueOrNull?.data;
+    final _data = _maintenanceDetails.value?.data;
 
     final status = MaintenanceStatus.fromString(_data?.status);
     final _theme = Theme.of(context);
