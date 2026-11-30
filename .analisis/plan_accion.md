@@ -132,7 +132,7 @@ Objetivo: establecer pipeline reproducible, documentar excepciones y tener una b
 | P5-1c | Migración flutter_riverpod 2 → 3 (Ref API) | 1-2 semanas | `specs/05-p5-1c-migracion-flutter-riverpod-3-ref-api.md` (Implementado 2026-11-29) |
 | P5-1d | Migración auto_route 10 → 11 (material_ui) | 3-5 días | `specs/05-p5-1d-migracion-auto-route-11-material-ui.md` (Implementado 2026-11-29) |
 | P5-1e | Migración infinite_scroll_pagination 4 → 6 | 1-2 semanas | `specs/05-p5-1e-migracion-infinite-scroll-pagination-4-a-6.md` (Implementado 2026-11-30) |
-| P5-1f | Migración flutter_secure_storage 9 → 10/11 | 2-3 días | `specs/05-p5-1f-*.md` |
+| P5-1f | Migración flutter_secure_storage 9 → 10/11 | 2-3 días | `specs/05-p5-1f-migracion-flutter-secure-storage-9-a-11.md` (Implementado 2026-11-30) |
 | P5-1g | Evaluación bump google_fonts 6 → 8/9 | 1-2 días | `specs/05-p5-1g-*.md` |
 | P5-1h | Migración file_picker 10 → 11/13 | 1-2 días | `specs/05-p5-1h-*.md` |
 | P5-1i | Migración dropdown_button2 2 → 3/4 | 1 día | `specs/05-p5-1i-*.md` |

@@ -16,7 +16,7 @@ dependencies:
   google_fonts: ^6.3.3
   fdevs_fitkit: ^0.0.1+3
   shared_preferences: ^2.5.5
-  flutter_secure_storage: ^9.2.4
+  flutter_secure_storage: ^10.3.4
   flutter_riverpod: ^3.5.0
   ionicons: ^0.2.2
   flutter_animate: ^4.5.2
