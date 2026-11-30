@@ -1,6 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-// ignore: deprecated_member_use
-import 'package:flutter/material.dart' as fm;
 import 'package:recase/recase.dart';
 
 import '../../../../../../i18n/strings.g.dart';
@@ -267,6 +265,8 @@ class FrequencySelectorField extends StatelessWidget {
       (value: "years", label: "Years"),
     ];
 
+    final _selectedNotifier = ValueNotifier<String?>(selectedFrequency);
+
     return DropdownButton2<String?>(
       isExpanded: true,
       selectedItemBuilder: (context) {
@@ -295,18 +295,21 @@ class FrequencySelectorField extends StatelessWidget {
         ),
       ),
       underline: const SizedBox.shrink(),
-      value: selectedFrequency,
+      valueListenable: _selectedNotifier,
       items: [
         ..._frequencies.map(
           (type) {
-            return fm.DropdownMenuItem<String?>(
+            return DropdownItem<String?>(
               value: type.value,
               child: Text(type.label),
             );
           },
         ),
       ],
-      onChanged: onFrequencyChanged,
+      onChanged: (value) {
+        _selectedNotifier.value = value;
+        onFrequencyChanged?.call(value);
+      },
     );
   }
 }

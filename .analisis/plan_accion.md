@@ -135,7 +135,7 @@ Objetivo: establecer pipeline reproducible, documentar excepciones y tener una b
 | P5-1f | Migración flutter_secure_storage 9 → 10/11 | 2-3 días | `specs/05-p5-1f-migracion-flutter-secure-storage-9-a-11.md` (Implementado 2026-11-30) |
 | P5-1g | Evaluación bump google_fonts 6 → 8/9 | 1-2 días | `specs/05-p5-1g-evaluacion-bump-google-fonts-6-a-9.md` (Implementado 2026-11-30) |
 | P5-1h | Migración file_picker 10 → 11/13 | 1-2 días | `specs/05-p5-1h-migracion-file-picker-10-a-11.md` (Implementado 2026-11-30) |
-| P5-1i | Migración dropdown_button2 2 → 3/4 | 1 día | `specs/05-p5-1i-*.md` |
+| P5-1i | Migración dropdown_button2 2 → 3/4 | 1 día | `specs/05-p5-1i-migracion-dropdown-button2-2-a-4.md` (Implementado 2026-11-30) |
 | P5-1j | Migración pinput 5 → 6/7 | 1 día | `specs/05-p5-1j-*.md` |
 | P5-1k | Migración permission_handler 12 → 13 | 1-2 días | `specs/05-p5-1k-*.md` |
 | P5-1l | Migración device_info_plus 12 → 13 | 1 día | `specs/05-p5-1l-*.md` |
