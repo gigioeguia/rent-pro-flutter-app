@@ -136,13 +136,13 @@ Regla aplicada: no se migra solo porque exista una versión más nueva. Se verif
 
 ## 8. Criterios de aceptación
 
-- CA-1: `pubspec.yaml` contiene `pinput: ^7.0.0`. ⏳
-- CA-2: `pubspec.lock` resuelve `pinput` a `7.0.0` (o compatible 7.x). ⏳
-- CA-3: `fvm flutter pub get --enforce-lockfile` exitoso. ⏳
-- CA-4: `fvm flutter analyze --fatal-infos` → 0 issues. ⏳
-- CA-5: `fvm flutter test` → todos en verde (517 baseline). ⏳
+- CA-1: `pubspec.yaml` contiene `pinput: ^7.0.0`. ✅
+- CA-2: `pubspec.lock` resuelve `pinput` a `7.0.0` (o compatible 7.x). ✅
+- CA-3: `fvm flutter pub get --enforce-lockfile` exitoso. ✅
+- CA-4: `fvm flutter analyze --fatal-infos` → 0 issues. ✅
+- CA-5: `fvm flutter test` → todos en verde (517 baseline). ✅
 - CA-6: Smoke manual de la pantalla OTP (render, ingreso de 6 dígitos, validación, submit, resend) sin regresión. ⏳ (pendiente manual)
-- CA-7: `docs/dependency-overrides.md` y `.analisis/plan_accion.md` reflejan P5-1j implementado. ⏳
+- CA-7: `docs/dependency-overrides.md` y `.analisis/plan_accion.md` reflejan P5-1j implementado. ✅
 
 ## 9. Riesgos y mitigaciones
 
