@@ -1,15 +1,13 @@
 import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:flutter/gestures.dart';
 import 'package:material_ui/material_ui.dart';
-// ignore: deprecated_member_use
-import 'package:flutter/material.dart' as fm;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
 export 'package:dropdown_button2/dropdown_button2.dart';
 export 'package:flutter_riverpod/flutter_riverpod.dart' show AsyncData, AsyncLoading, AsyncError, AsyncValue;
 
-class CustomDropdown<T> extends StatelessWidget {
+class CustomDropdown<T> extends StatefulWidget {
   const CustomDropdown({
     super.key,
     this.isExpanded = true,
@@ -35,48 +33,67 @@ class CustomDropdown<T> extends StatelessWidget {
   final String? Function(T? value)? validator;
   final bool showClearButton;
   final DropdownStyleData? dropdownStyleData;
-  final ButtonStyleData? buttonStyleData;
+  final FormFieldButtonStyleData? buttonStyleData;
   final ValueChanged<bool>? onMenuStateChange;
   final Widget? customButton;
   final List<Widget> Function(BuildContext context)? selectedItemBuilder;
 
   @override
+  State<CustomDropdown<T>> createState() => _CustomDropdownState<T>();
+}
+
+class _CustomDropdownState<T> extends State<CustomDropdown<T>> {
+  late final ValueNotifier<T?> _valueNotifier;
+
+  @override
+  void initState() {
+    super.initState();
+    _valueNotifier = ValueNotifier<T?>(widget.value);
+  }
+
+  @override
+  void didUpdateWidget(covariant CustomDropdown<T> oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.value != _valueNotifier.value) {
+      _valueNotifier.value = widget.value;
+    }
+  }
+
+  @override
+  void dispose() {
+    _valueNotifier.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     final _theme = Theme.of(context);
-    final _decoration = (decoration ?? const InputDecoration()).copyWith(
-      contentPadding: decoration?.contentPadding ?? EdgeInsetsDirectional.only(start: 10, end: 8),
+    final _decoration = (widget.decoration ?? const InputDecoration()).copyWith(
+      contentPadding: widget.decoration?.contentPadding ?? EdgeInsetsDirectional.only(start: 10, end: 8),
     );
 
     return DropdownButtonFormField2<T>(
-      autovalidateMode: autovalidateMode,
+      autovalidateMode: widget.autovalidateMode,
       hint: _buildHint(_theme, _decoration),
-      isExpanded: isExpanded,
+      isExpanded: widget.isExpanded,
       decoration: _decoration.copyWith(
         hintText: null,
         suffix: null,
         suffixIcon: null,
-        enabled: onChanged != null,
-      ) as dynamic,
+        enabled: widget.onChanged != null,
+      ),
       buttonStyleData:
-          buttonStyleData ??
-          const ButtonStyleData(
+          widget.buttonStyleData ??
+          const FormFieldButtonStyleData(
             width: double.maxFinite,
             height: kMinInteractiveDimension,
           ),
-      dropdownStyleData: dropdownStyleData ?? DropdownStyleData(maxHeight: 300),
+      dropdownStyleData: widget.dropdownStyleData ?? DropdownStyleData(maxHeight: 300),
       iconStyleData: IconStyleData(
         icon: _buildSuffixIcon(context),
         openMenuIcon: const Icon(Icons.keyboard_arrow_up_rounded),
       ),
       menuItemStyleData: MenuItemStyleData(
-        customHeights: [
-          ...List.generate(items?.length ?? 0, (index) {
-            if (items?[index]._type == _CustomDropdownMenuItemType.navigator) {
-              return 38.0;
-            }
-            return kMinInteractiveDimension;
-          }),
-        ],
         padding: EdgeInsets.zero,
         selectedMenuItemBuilder: (context, child) {
           return ColoredBox(
@@ -86,10 +103,10 @@ class CustomDropdown<T> extends StatelessWidget {
         },
       ),
       selectedItemBuilder:
-          selectedItemBuilder ??
+          widget.selectedItemBuilder ??
           (context) {
             return [
-              ...?items?.map(
+              ...?widget.items?.map(
                 (e) => Text.rich(
                   e.label,
                   maxLines: 1,
@@ -98,12 +115,15 @@ class CustomDropdown<T> extends StatelessWidget {
               ),
             ];
           },
-      customButton: customButton,
-      value: value,
-      items: items?.cast<fm.DropdownMenuItem<T>>(),
-      onChanged: onChanged,
-      onMenuStateChange: onMenuStateChange,
-      validator: validator,
+      customButton: widget.customButton,
+      valueListenable: _valueNotifier,
+      items: widget.items?.cast<DropdownItem<T>>(),
+      onChanged: (value) {
+        _valueNotifier.value = value;
+        widget.onChanged?.call(value);
+      },
+      onMenuStateChange: widget.onMenuStateChange,
+      validator: widget.validator,
     );
   }
 
@@ -120,11 +140,11 @@ class CustomDropdown<T> extends StatelessWidget {
   }
 
   Widget _buildSuffixIcon(BuildContext context) {
-    if (showClearButton && value != null) {
+    if (widget.showClearButton && _valueNotifier.value != null) {
       return Tooltip(
         message: 'Clear',
         child: InkWell(
-          onTap: () => onChanged?.call(null),
+          onTap: () => widget.onChanged?.call(null),
           child: Icon(
             Icons.cancel,
             color: Colors.red.withValues(alpha: 0.75),
@@ -138,7 +158,7 @@ class CustomDropdown<T> extends StatelessWidget {
   }
 }
 
-class CustomDropdownMenuItem<T> extends fm.DropdownMenuItem<T> {
+class CustomDropdownMenuItem<T> extends DropdownItem<T> {
   CustomDropdownMenuItem({
     super.key,
     required this.label,
@@ -147,6 +167,7 @@ class CustomDropdownMenuItem<T> extends fm.DropdownMenuItem<T> {
     super.enabled,
     super.onTap,
     super.value,
+    super.height = kMinInteractiveDimension,
   }) : _type = _CustomDropdownMenuItemType.item,
        super(child: Text.rich(label));
 
@@ -161,6 +182,7 @@ class CustomDropdownMenuItem<T> extends fm.DropdownMenuItem<T> {
     super.enabled,
     super.onTap,
     super.value,
+    super.height = 38.0,
   }) : _type = _CustomDropdownMenuItemType.navigator,
        super(child: Text.rich(label));
 
@@ -225,6 +247,7 @@ class CustomDropdownMenuItem<T> extends fm.DropdownMenuItem<T> {
     super.value,
     required super.child,
     this.padding,
+    super.height = kMinInteractiveDimension,
   }) : _type = _CustomDropdownMenuItemType.custom,
        label = const WidgetSpan(child: SizedBox.shrink());
 
@@ -279,36 +302,55 @@ class AsyncCustomDropdown<T, R> extends CustomDropdown<T> {
   final VoidCallback? onRefresh;
 
   @override
+  State<CustomDropdown<T>> createState() => _AsyncCustomDropdownState<T, R>();
+}
+
+class _AsyncCustomDropdownState<T, R> extends State<CustomDropdown<T>> {
+  AsyncCustomDropdown<T, R> get _w => widget as AsyncCustomDropdown<T, R>;
+
+  @override
   Widget build(BuildContext context) {
-    return asyncData.when<Widget>(
+    return _w.asyncData.when<Widget>(
       skipLoadingOnRefresh: false,
       skipLoadingOnReload: false,
       skipError: false,
-      data: (_) => super.build(context),
-      error: (err, str) => _buildError(err),
+      data: (_) => CustomDropdown<T>(
+        key: _w.key,
+        isExpanded: _w.isExpanded,
+        decoration: _w.decoration,
+        autovalidateMode: _w.autovalidateMode,
+        value: _w.value,
+        items: _w.items,
+        onChanged: _w.onChanged,
+        validator: _w.validator,
+        showClearButton: _w.showClearButton,
+        dropdownStyleData: _w.dropdownStyleData,
+        buttonStyleData: _w.buttonStyleData,
+        onMenuStateChange: _w.onMenuStateChange,
+        customButton: _w.customButton,
+        selectedItemBuilder: _w.selectedItemBuilder,
+      ),
+      error: (err, str) => CustomDropdown<T>(
+        autovalidateMode: AutovalidateMode.always,
+        decoration: _w.decoration?.copyWith(
+          suffixIcon: IconButton(
+            onPressed: _w.onRefresh,
+            icon: const Icon(Icons.refresh),
+          ),
+        ),
+        items: <CustomDropdownMenuItem<T>>[],
+        isExpanded: _w.isExpanded,
+        validator: (_) => err.toString(),
+      ),
       loading: () => Skeletonizer(
         child: CustomDropdown<T>(
           autovalidateMode: AutovalidateMode.disabled,
-          decoration: decoration,
-          items: [],
-          isExpanded: isExpanded,
-          validator: validator,
+          decoration: _w.decoration,
+          items: <CustomDropdownMenuItem<T>>[],
+          isExpanded: _w.isExpanded,
+          validator: _w.validator,
         ),
       ),
-    );
-  }
-
-  Widget _buildError(Object error) {
-    return CustomDropdown<T>(
-      autovalidateMode: AutovalidateMode.always,
-      decoration: decoration?.copyWith(
-        suffixIcon: IconButton(
-          onPressed: onRefresh,
-          icon: const Icon(Icons.refresh),
-        ),
-      ),
-      items: [],
-      validator: (_) => error.toString(),
     );
   }
 }

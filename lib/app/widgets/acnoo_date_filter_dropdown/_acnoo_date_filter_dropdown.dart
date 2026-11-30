@@ -1,7 +1,5 @@
 import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:material_ui/material_ui.dart';
-// ignore: deprecated_member_use
-import 'package:flutter/material.dart' as fm;
 
 import '../../../i18n/strings.g.dart';
 
@@ -131,11 +129,19 @@ class AcnooDateFilterDropdown extends StatefulWidget {
 class AcnooDateFilterDropdownState extends State<AcnooDateFilterDropdown> {
   late DateFilterDropdownItem _selectedValue;
   late List<DateFilterDropdownItem> _dropdownItems;
+  late final ValueNotifier<DateFilterDropdownItem?> _selectedValueNotifier;
 
   @override
   void initState() {
     super.initState();
+    _selectedValueNotifier = ValueNotifier<DateFilterDropdownItem?>(null);
     _updateDropdownItems();
+  }
+
+  @override
+  void dispose() {
+    _selectedValueNotifier.dispose();
+    super.dispose();
   }
 
   @override
@@ -173,12 +179,13 @@ class AcnooDateFilterDropdownState extends State<AcnooDateFilterDropdown> {
       _dropdownItems = newItems;
       _selectedValue = newValue;
     });
+    _selectedValueNotifier.value = newValue;
   }
 
   @override
   Widget build(BuildContext context) {
     final _items = _dropdownItems.map((range) {
-      return fm.DropdownMenuItem<DateFilterDropdownItem>(
+      return DropdownItem<DateFilterDropdownItem>(
         value: range,
         onTap: range._isCustom ? () async => await _handleCustomSelection(range) : null,
         child: Text(range.label),
@@ -191,7 +198,7 @@ class AcnooDateFilterDropdownState extends State<AcnooDateFilterDropdown> {
     if (widget.isFormField) {
       return DropdownButtonFormField2<DateFilterDropdownItem>(
         decoration: widget.inputDecoration as dynamic,
-        buttonStyleData: const ButtonStyleData(
+        buttonStyleData: const FormFieldButtonStyleData(
           width: double.maxFinite,
           height: kMinInteractiveDimension,
         ),
@@ -199,9 +206,9 @@ class AcnooDateFilterDropdownState extends State<AcnooDateFilterDropdown> {
           icon: const Icon(Icons.expand_more),
           iconSize: 16,
         ),
-        value: _selectedValue,
+        valueListenable: _selectedValueNotifier,
         dropdownStyleData: DropdownStyleData(maxHeight: 300),
-        items: _items as dynamic,
+        items: _items,
         onChanged: _handleOnChanged,
       );
     }
@@ -221,7 +228,7 @@ class AcnooDateFilterDropdownState extends State<AcnooDateFilterDropdown> {
         iconEnabledColor: _buttonDecoration.foregroundColor,
         iconSize: 16,
       ),
-      value: _selectedValue,
+      valueListenable: _selectedValueNotifier,
       selectedItemBuilder: (context) {
         return [
           ..._dropdownItems.map(
@@ -243,7 +250,7 @@ class AcnooDateFilterDropdownState extends State<AcnooDateFilterDropdown> {
         width: _buttonDecoration.menuWidth,
         maxHeight: _buttonDecoration.menuMaxHeight,
       ),
-      items: _items as dynamic,
+      items: _items,
       onChanged: _handleOnChanged,
     );
   }
@@ -289,6 +296,7 @@ class AcnooDateFilterDropdownState extends State<AcnooDateFilterDropdown> {
         }).toList();
         _selectedValue = newItem;
       });
+      _selectedValueNotifier.value = newItem;
 
       widget.onChanged?.call(newItem);
     } else {
@@ -298,6 +306,7 @@ class AcnooDateFilterDropdownState extends State<AcnooDateFilterDropdown> {
 
   void _updateSelection(DateFilterDropdownItem value) {
     setState(() => _selectedValue = value);
+    _selectedValueNotifier.value = value;
     widget.onChanged?.call(value);
   }
 
@@ -315,6 +324,7 @@ class AcnooDateFilterDropdownState extends State<AcnooDateFilterDropdown> {
       }).toList();
       _selectedValue = newItem;
     });
+    _selectedValueNotifier.value = newItem;
 
     widget.onChanged?.call(newItem);
   }
