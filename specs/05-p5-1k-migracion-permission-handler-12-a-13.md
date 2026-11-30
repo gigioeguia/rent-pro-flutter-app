@@ -146,14 +146,14 @@ Regla aplicada: no se migra solo porque exista una versión más nueva. Se verif
 
 ## 8. Criterios de aceptación
 
-- CA-1: `pubspec.yaml` contiene `permission_handler: ^13.0.2`. ⏳
-- CA-2: `pubspec.lock` resuelve `permission_handler` a `13.0.2` (o compatible 13.x). ⏳
-- CA-3: `fvm flutter pub get --enforce-lockfile` exitoso. ⏳
-- CA-4: `android/app/build.gradle` contiene `compileSdk = 37`. ⏳
-- CA-5: `fvm flutter analyze --fatal-infos` → 0 issues. ⏳
-- CA-6: `fvm flutter test` → todos en verde (517 baseline). ⏳
+- CA-1: `pubspec.yaml` contiene `permission_handler: ^13.0.2`. ✅
+- CA-2: `pubspec.lock` resuelve `permission_handler` a `13.0.2` (o compatible 13.x). ✅
+- CA-3: `fvm flutter pub get --enforce-lockfile` exitoso. ✅
+- CA-4: `android/app/build.gradle` contiene `compileSdk = 37`. ✅
+- CA-5: `fvm flutter analyze --fatal-infos` → 0 issues. ✅
+- CA-6: `fvm flutter test` → todos en verde (517 baseline). ✅
 - CA-7: Smoke manual en Android (solicitud de permiso de cámara/galería, denegación y apertura de ajustes) sin regresión. ⏳ (pendiente manual)
-- CA-8: `docs/dependency-overrides.md` y `.analisis/plan_accion.md` reflejan P5-1k implementado. ⏳
+- CA-8: `docs/dependency-overrides.md` y `.analisis/plan_accion.md` reflejan P5-1k implementado. ✅
 
 ## 9. Riesgos y mitigaciones
 
