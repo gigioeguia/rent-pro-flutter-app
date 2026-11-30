@@ -39,7 +39,7 @@ dependencies:
   flutter_widget_from_html: ^0.17.4
   flutter_chat_bubble: ^2.0.2
   photo_view: ^0.15.0
-  open_file: ^3.5.11
+  open_file: ^4.0.0
   collection: ^1.19.1
   proper_filesize: ^1.0.2
   slang: ^4.19.2

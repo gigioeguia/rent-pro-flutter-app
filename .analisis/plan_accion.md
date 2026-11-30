@@ -139,7 +139,7 @@ Objetivo: establecer pipeline reproducible, documentar excepciones y tener una b
 | P5-1j | Migración pinput 5 → 6/7 | 1 día | `specs/05-p5-1j-migracion-pinput-5-a-7.md` (Implementado 2026-11-30) |
 | P5-1k | Migración permission_handler 12 → 13 | 1-2 días | `specs/05-p5-1k-migracion-permission-handler-12-a-13.md` (Implementado 2026-11-30) |
 | P5-1l | Migración device_info_plus 12 → 13 | 1 día | `specs/05-p5-1l-migracion-device-info-plus-12-a-13-y-file-picker-11-a-13.md` (Implementado 2026-11-30) |
-| P5-1m | Migración open_file 3 → 4 | 1 día | `specs/05-p5-1m-*.md` |
+| P5-1m | Migración open_file 3 → 4 | 1 día | `specs/05-p5-1m-migracion-open-file-3-a-4.md` (Implementado 2026-11-30) |
 | P5-1n | Migración equatable 2 → 3 | 1 día | `specs/05-p5-1n-*.md` |
 | P5-1o | Migración skeletonizer 2 → 3 | 1 día | `specs/05-p5-1o-*.md` |
 | P5-1p | Evaluación searchfield fork → pub.dev 2.x | 2-3 días | `specs/05-p5-1p-*.md` |
