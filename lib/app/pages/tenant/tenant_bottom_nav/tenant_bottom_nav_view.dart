@@ -1,7 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:material_ui/material_ui.dart';
 // ignore: deprecated_member_use
-import 'package:flutter/material.dart' as fm;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/core.dart';
@@ -19,7 +18,7 @@ class TenantBottomNavView extends ConsumerStatefulWidget {
 }
 
 class _TenantBottomNavViewState extends ConsumerState<TenantBottomNavView> {
-  final scaffoldKey = fm.GlobalKey<fm.ScaffoldState>();
+  final scaffoldKey = GlobalKey<ScaffoldState>();
   List<PageRouteInfo<dynamic>> get rotues => [
     TenantHomeRoute(scaffoldKey: scaffoldKey),
     TenantWishlistRoute(scaffoldKey: scaffoldKey),

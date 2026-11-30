@@ -130,7 +130,7 @@ Objetivo: establecer pipeline reproducible, documentar excepciones y tener una b
 |----|-------|------------|------|
 | P5-1b | Bump SDK Flutter 3.35.0 → 3.50.1 + Dart 3.9 → 3.14 + migración a `material_ui` | 2-4 semanas | `specs/05-p5-1b-bump-sdk-flutter-3.50.1.md` (implementado 2026-11-29) |
 | P5-1c | Migración flutter_riverpod 2 → 3 (Ref API) | 1-2 semanas | `specs/05-p5-1c-migracion-flutter-riverpod-3-ref-api.md` (Implementado 2026-11-29) |
-| P5-1d | Migración auto_route 10 → 11 (material_ui) | 3-5 días | `specs/05-p5-1d-*.md` |
+| P5-1d | Migración auto_route 10 → 11 (material_ui) | 3-5 días | `specs/05-p5-1d-migracion-auto-route-11-material-ui.md` (Implementado 2026-11-29) |
 | P5-1e | Migración infinite_scroll_pagination 4 → 6 | 1-2 semanas | `specs/05-p5-1e-*.md` |
 | P5-1f | Migración flutter_secure_storage 9 → 10/11 | 2-3 días | `specs/05-p5-1f-*.md` |
 | P5-1g | Evaluación bump google_fonts 6 → 8/9 | 1-2 días | `specs/05-p5-1g-*.md` |

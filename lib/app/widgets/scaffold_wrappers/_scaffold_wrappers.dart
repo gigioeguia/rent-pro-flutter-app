@@ -2,7 +2,6 @@ import 'package:auto_route/auto_route.dart';
 import 'package:fdevs_fitkit/fdevs_fitkit.dart';
 import 'package:material_ui/material_ui.dart';
 // ignore: deprecated_member_use
-import 'package:flutter/material.dart' as fm;
 
 import '../../core/core.dart';
 import '../widgets.dart';
@@ -39,7 +38,7 @@ class CustomAppBar extends AppBar {
     Widget? leading,
     ShapeBorder? shape,
     PreferredSizeWidget? bottom,
-    fm.GlobalKey<fm.ScaffoldState>? scaffoldKey,
+    GlobalKey<ScaffoldState>? scaffoldKey,
     // super.bottom,
   }) : super(
          shape:

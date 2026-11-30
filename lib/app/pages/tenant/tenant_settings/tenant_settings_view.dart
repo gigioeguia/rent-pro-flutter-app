@@ -2,7 +2,6 @@ import 'package:auto_route/auto_route.dart';
 import 'package:fdevs_fitkit/fdevs_fitkit.dart';
 import 'package:material_ui/material_ui.dart';
 // ignore: deprecated_member_use
-import 'package:flutter/material.dart' as fm;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../i18n/strings.g.dart';
@@ -15,7 +14,7 @@ import '../../common/widgets/widgets.dart';
 @RoutePage()
 class TenantSettingsView extends ConsumerWidget {
   const TenantSettingsView({super.key, this.scaffoldKey});
-  final fm.GlobalKey<fm.ScaffoldState>? scaffoldKey;
+  final GlobalKey<ScaffoldState>? scaffoldKey;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
