@@ -169,15 +169,15 @@ Regla aplicada: no se migra solo porque exista una versión más nueva. Se verif
 
 ## 9. Criterios de aceptación
 
-- [ ] CA-1: `pubspec.yaml` contiene `flutter_secure_storage: ^10.3.4`.
-- [ ] CA-2: `pubspec.lock` resuelve `flutter_secure_storage 11.0.0` (o compatible); `fvm flutter pub get --enforce-lockfile` exitoso.
-- [ ] CA-3: `android/app/build.gradle` con `sourceCompatibility = JavaVersion.VERSION_17` y `jvmTarget = JavaVersion.VERSION_17`.
-- [ ] CA-4: `android/app/build.gradle` con `compileSdk = 36`.
-- [ ] CA-5: `fvm flutter analyze --fatal-infos` → 0 issues.
-- [ ] CA-6: `fvm flutter test` → todos en verde (517 baseline).
-- [ ] CA-7: `fvm flutter build apk --debug` (o `--release`) exitoso.
+- [x] CA-1: `pubspec.yaml` contiene `flutter_secure_storage: ^10.3.4`.
+- [x] CA-2: `pubspec.lock` resuelve `flutter_secure_storage 11.0.0` (o compatible); `fvm flutter pub get --enforce-lockfile` exitoso.
+- [x] CA-3: `android/app/build.gradle` con `sourceCompatibility = JavaVersion.VERSION_17` y `jvmTarget = JavaVersion.VERSION_17`.
+- [x] CA-4: `android/app/build.gradle` con `compileSdk = 36`.
+- [x] CA-5: `fvm flutter analyze --fatal-infos` → 0 issues.
+- [x] CA-6: `fvm flutter test` → todos en verde (517 baseline).
+- [ ] CA-7: `fvm flutter build apk --debug` (o `--release`) exitoso. (Pendiente: entorno Gradle 8.10.2 < 9.3.1 requerido por Flutter 3.50.1; fuera de alcance de este spec.)
 - [ ] CA-8: Smoke manual de login/logout y persistencia de token sin crash.
-- [ ] CA-9: No se introdujeron overrides ni cambios de contratos con backend.
+- [x] CA-9: No se introdujeron overrides ni cambios de contratos con backend.
 
 ## 10. Fuera de alcance
 

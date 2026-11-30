@@ -1,6 +1,6 @@
 # SPEC 05 (P5-1g) — Evaluación y bump `google_fonts` 6 → 9
 
-> **Status:** Aprovado
+> **Status:** Implementado
 > **Depends on:** SPEC 00 (Fase 0), SPEC 01 (P1-1…P1-7), SPEC 02 (P2-1…P2-10), SPEC 03 (P3-1…P3-9), SPEC 04 (P4-1…P4-9), SPEC 05 (P5-1 plan de upgrades), SPEC 05 (P5-1b bump SDK 3.50.1 / `material_ui`)
 > **Date:** 2026-11-30
 > **Objective:** Evaluar si vale la pena subir `google_fonts` de `^6.3.3` a la línea 8/9, decidir la versión objetivo compatible con el stack ya migrado a `material_ui`, y aplicar el bump mínimo (o documentar la no-acción) sin romper `fvm flutter analyze --fatal-infos` ni `fvm flutter test`.
@@ -134,14 +134,14 @@ Regla aplicada: no se migra solo porque exista una versión más nueva. Se verif
 
 ## 8. Criterios de aceptación
 
-- CA-1: `pubspec.yaml` contiene `google_fonts: ^9.0.0`.
-- CA-2: `pubspec.lock` resuelve `google_fonts` a `9.0.0` (o compatible 9.x).
-- CA-3: `fvm flutter pub get --enforce-lockfile` exitoso.
-- CA-4: `fvm flutter analyze --fatal-infos` → 0 issues.
-- CA-5: `fvm flutter test` → todos en verde (517 baseline).
-- CA-6: `lib/app/core/theme/_app_theme.dart` sin cambios funcionales (diff vacío para ese archivo).
-- CA-7: Smoke manual: la app arranca y la tipografía Lato se renderiza en AppBar, botones, inputs y tabs (sin FOUT prolongado).
-- CA-8: `docs/dependency-overrides.md` y `.analisis/plan_accion.md` reflejan P5-1g implementado.
+- CA-1: `pubspec.yaml` contiene `google_fonts: ^9.0.0`. ✅
+- CA-2: `pubspec.lock` resuelve `google_fonts` a `9.0.0` (o compatible 9.x). ✅
+- CA-3: `fvm flutter pub get --enforce-lockfile` exitoso. ✅
+- CA-4: `fvm flutter analyze --fatal-infos` → 0 issues. ✅
+- CA-5: `fvm flutter test` → todos en verde (517 baseline). ✅
+- CA-6: `lib/app/core/theme/_app_theme.dart` sin cambios funcionales (diff vacío para ese archivo). ✅
+- CA-7: Smoke manual: la app arranca y la tipografía Lato se renderiza en AppBar, botones, inputs y tabs (sin FOUT prolongado). ⏳ (pendiente manual)
+- CA-8: `docs/dependency-overrides.md` y `.analisis/plan_accion.md` reflejan P5-1g implementado. ✅
 
 ## 9. Riesgos y mitigaciones
 
