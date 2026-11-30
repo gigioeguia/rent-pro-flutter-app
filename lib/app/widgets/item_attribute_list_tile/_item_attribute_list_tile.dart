@@ -1,5 +1,4 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_feather_icons/flutter_feather_icons.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../core/core.dart';
 
@@ -67,7 +66,7 @@ class ItemAttributeListTile extends StatelessWidget {
               visualDensity: const VisualDensity(horizontal: -2, vertical: -2),
               padding: EdgeInsets.zero,
               iconSize: 20,
-              icon: const Icon(FeatherIcons.edit),
+              icon: const Icon(Icons.edit),
               color: DAppColors.kCompletedColor,
             ),
             IconButton(
@@ -75,7 +74,7 @@ class ItemAttributeListTile extends StatelessWidget {
               visualDensity: const VisualDensity(horizontal: -2, vertical: -2),
               padding: EdgeInsets.zero,
               iconSize: 20,
-              icon: const Icon(FeatherIcons.trash2),
+              icon: const Icon(Icons.delete),
               color: DAppColors.kRejectedColor,
             ),
 

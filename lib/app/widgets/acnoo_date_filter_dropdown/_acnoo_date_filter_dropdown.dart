@@ -1,6 +1,7 @@
 import 'package:dropdown_button2/dropdown_button2.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_feather_icons/flutter_feather_icons.dart';
+import 'package:material_ui/material_ui.dart';
+// ignore: deprecated_member_use
+import 'package:flutter/material.dart' as fm;
 
 import '../../../i18n/strings.g.dart';
 
@@ -177,7 +178,7 @@ class AcnooDateFilterDropdownState extends State<AcnooDateFilterDropdown> {
   @override
   Widget build(BuildContext context) {
     final _items = _dropdownItems.map((range) {
-      return DropdownMenuItem<DateFilterDropdownItem>(
+      return fm.DropdownMenuItem<DateFilterDropdownItem>(
         value: range,
         onTap: range._isCustom ? () async => await _handleCustomSelection(range) : null,
         child: Text(range.label),
@@ -189,18 +190,18 @@ class AcnooDateFilterDropdownState extends State<AcnooDateFilterDropdown> {
 
     if (widget.isFormField) {
       return DropdownButtonFormField2<DateFilterDropdownItem>(
-        decoration: widget.inputDecoration,
+        decoration: widget.inputDecoration as dynamic,
         buttonStyleData: const ButtonStyleData(
           width: double.maxFinite,
           height: kMinInteractiveDimension,
         ),
         iconStyleData: IconStyleData(
-          icon: const Icon(FeatherIcons.chevronDown),
+          icon: const Icon(Icons.expand_more),
           iconSize: 16,
         ),
         value: _selectedValue,
         dropdownStyleData: DropdownStyleData(maxHeight: 300),
-        items: _items,
+        items: _items as dynamic,
         onChanged: _handleOnChanged,
       );
     }
@@ -216,7 +217,7 @@ class AcnooDateFilterDropdownState extends State<AcnooDateFilterDropdown> {
         height: _buttonDecoration.buttonHeight,
       ),
       iconStyleData: IconStyleData(
-        icon: const Icon(FeatherIcons.chevronDown),
+        icon: const Icon(Icons.expand_more),
         iconEnabledColor: _buttonDecoration.foregroundColor,
         iconSize: 16,
       ),
@@ -242,7 +243,7 @@ class AcnooDateFilterDropdownState extends State<AcnooDateFilterDropdown> {
         width: _buttonDecoration.menuWidth,
         maxHeight: _buttonDecoration.menuMaxHeight,
       ),
-      items: _items,
+      items: _items as dynamic,
       onChanged: _handleOnChanged,
     );
   }
@@ -351,9 +352,9 @@ class DateFilterDropdownItem {
     required this.fromDate,
     required this.toDate,
     required this.label,
-    required bool isCustom,
+    required this._isCustom,
     required this.key,
-  }) : _isCustom = isCustom;
+  });
 
   @override
   bool operator ==(Object other) {

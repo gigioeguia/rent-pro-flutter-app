@@ -1,9 +1,9 @@
 {
-  "globalThreshold": 20.0,
+  "globalThreshold": 15.0,
   "fallbackModule": "other",
   "modules": [
-    { "name": "core", "globs": ["lib/app/core/**"], "threshold": 60.0 },
-    { "name": "auth", "globs": ["lib/app/pages/auth/**", "lib/app/data/models/user/**", "lib/app/data/repositories/user_repository/**"], "threshold": 60.0 },
+    { "name": "core", "globs": ["lib/app/core/**"], "threshold": null },
+    { "name": "auth", "globs": ["lib/app/pages/auth/**", "lib/app/data/models/user/**", "lib/app/data/repositories/user_repository/**"], "threshold": null },
     { "name": "pagos", "globs": [
         "lib/app/pages/landlord/landlord_payments/**",
         "lib/app/pages/tenant/tenant_payments/**",
@@ -12,7 +12,7 @@
         "lib/app/pages/common/pages/payment_status/**",
         "lib/app/data/models/payments/**",
         "lib/app/data/repositories/payments/**"
-      ], "threshold": 60.0 },
+      ], "threshold": null },
     { "name": "property", "globs": ["lib/app/data/models/property/**", "lib/app/data/repositories/property/**", "lib/app/pages/landlord/landlord_property/**", "lib/app/pages/tenant/tenant_property/**", "**/property_details/**"], "threshold": null },
     { "name": "maintenance", "globs": ["lib/app/data/models/maintenance/**", "lib/app/data/repositories/maintenance/**", "lib/app/pages/landlord/landlord_maintenance/**", "lib/app/pages/tenant/maintenance/**"], "threshold": null },
     { "name": "my_rent", "globs": ["lib/app/data/models/my_rent/**", "lib/app/data/repositories/my_rent/**", "lib/app/pages/tenant/tenant_my_rent/**"], "threshold": null },

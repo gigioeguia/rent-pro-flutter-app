@@ -1,5 +1,4 @@
-import 'package:flutter/material.dart';
-import 'package:iconly/iconly.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:recase/recase.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 import 'package:universal_image/universal_image.dart';
@@ -44,7 +43,7 @@ class PropertyDetailsInfo extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Icon(
-                      IconlyLight.info_circle,
+                      Icons.info,
                       color: widget.propertyStatus?.statusColor,
                     ),
                     const SizedBox.square(dimension: 4),
@@ -125,7 +124,7 @@ class PropertyDetailsInfo extends StatelessWidget {
                         color: _theme.colorScheme.primary.withValues(alpha: 0.1),
                       ),
                       child: Icon(
-                        IconlyLight.calendar,
+                        Icons.calendar_today,
                         color: _theme.colorScheme.primary,
                       ),
                     ),

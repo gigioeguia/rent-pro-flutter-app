@@ -1,8 +1,7 @@
 import 'dart:io';
 
 import 'package:dotted_border/dotted_border.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_feather_icons/flutter_feather_icons.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../core/core.dart';
 import '../widgets.dart';
@@ -12,7 +11,7 @@ class ImageFormField extends FormField<DynamicFileType> {
     super.key,
     Size? previewSize,
     ImageFieldDecoration? decoration,
-    final void Function(DynamicFileType value)? onSelectImage,
+    void Function(DynamicFileType value)? onSelectImage,
     super.validator,
     super.initialValue,
   }) : super(
@@ -120,7 +119,7 @@ class _ImageFormFieldWidget extends StatelessWidget {
       child: IconButton(
         onPressed: () => _selectImage(context),
         color: Theme.of(context).colorScheme.secondary,
-        icon: const Icon(FeatherIcons.camera),
+        icon: const Icon(Icons.camera_alt),
       ),
     );
   }

@@ -1,6 +1,7 @@
 import 'package:fdevs_fitkit/fdevs_fitkit.dart';
-import 'package:flutter/material.dart';
-import 'package:iconly/iconly.dart';
+import 'package:material_ui/material_ui.dart';
+// ignore: deprecated_member_use
+import 'package:flutter/material.dart' as fm;
 import 'package:lottie/lottie.dart';
 
 import '../../../i18n/strings.g.dart';
@@ -106,7 +107,7 @@ class InfoDialog extends StatelessWidget {
     ];
 
     final _icon = Icon(
-      icon ?? IconlyBold.info_circle,
+      icon ?? Icons.info,
       size: 34,
       color: _theme.colorScheme.onPrimary,
     );
@@ -374,7 +375,7 @@ class _BackButtonInvokerState extends State<BackButtonInvoker> {
             snackBar: CustomSnackBar(
               // content: const Text('Press back again to exit.'),
               content: Text(context.t.common.pressBackAgainToExit),
-              behavior: widget.showFloating ? SnackBarBehavior.floating : null,
+              behavior: widget.showFloating ? fm.SnackBarBehavior.floating : null,
               backgroundColor: CustomOverlayType.info.backgroundColor,
             ),
           );

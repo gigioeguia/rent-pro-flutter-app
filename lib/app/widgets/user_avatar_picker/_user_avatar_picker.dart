@@ -1,8 +1,7 @@
 import 'dart:io';
 
 import 'package:fdevs_fitkit/fdevs_fitkit.dart';
-import 'package:flutter/material.dart';
-import 'package:iconly/iconly.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../core/core.dart';
 import '../image_picker_dialog/_show_image_picker_dialog.dart';
@@ -91,7 +90,7 @@ class UserAvatarPicker extends StatelessWidget {
                   ),
                 ),
                 child: Icon(
-                  IconlyBold.camera,
+                  Icons.camera_alt,
                   color: _theme.colorScheme.primary,
                   size: 18.fW,
                 ).fMarginAll(5.fW),

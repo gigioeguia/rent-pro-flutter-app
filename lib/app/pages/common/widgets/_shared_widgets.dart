@@ -1,6 +1,8 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:fdevs_fitkit/fdevs_fitkit.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+// ignore: deprecated_member_use
+import 'package:flutter/material.dart' as fm;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:open_file/open_file.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -170,7 +172,7 @@ abstract class SharedWidgets {
       ctx,
       // content: const Text('File downloaded successfully!'),
       content: Text(ctx.t.common.downloadSuccess),
-      action: SnackBarAction(
+      action: fm.SnackBarAction(
         // label: 'Open',
         label: ctx.t.action.open,
         onPressed: openFile,
@@ -210,7 +212,7 @@ abstract class SharedWidgets {
                 color: CustomOverlayType.success.foregroundColor,
               ),
             ),
-            behavior: SnackBarBehavior.floating,
+            behavior: fm.SnackBarBehavior.floating,
             backgroundColor: _response.isError
                 ? CustomOverlayType.error.backgroundColor
                 : CustomOverlayType.success.backgroundColor,

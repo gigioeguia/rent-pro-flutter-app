@@ -1,8 +1,8 @@
 import 'package:auto_route/auto_route.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+// ignore: deprecated_member_use
+import 'package:flutter/material.dart' as fm;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:iconly/iconly.dart';
-import 'package:icons_plus/icons_plus.dart';
 
 import '../../../core/core.dart';
 import '../../../../i18n/strings.g.dart';
@@ -19,7 +19,7 @@ class TenantBottomNavView extends ConsumerStatefulWidget {
 }
 
 class _TenantBottomNavViewState extends ConsumerState<TenantBottomNavView> {
-  final scaffoldKey = GlobalKey<ScaffoldState>();
+  final scaffoldKey = fm.GlobalKey<fm.ScaffoldState>();
   List<PageRouteInfo<dynamic>> get rotues => [
     TenantHomeRoute(scaffoldKey: scaffoldKey),
     TenantWishlistRoute(scaffoldKey: scaffoldKey),
@@ -33,14 +33,14 @@ class _TenantBottomNavViewState extends ConsumerState<TenantBottomNavView> {
       NavDrawerTileItem(
         // title: "Home",
         title: context.t.common.home,
-        icon: IconlyBold.home,
+        icon: Icons.home,
         bottomNavIndex: 0,
         tileType: NavDrawerTileType.bottomNav,
       ),
       NavDrawerTileItem(
         // title: "Applications",
         title: context.t.common.applications,
-        icon: IconlyBold.send,
+        icon: Icons.send,
         route: TenantApplicationListRoute(),
       ),
       NavDrawerTileItem(
@@ -48,19 +48,19 @@ class _TenantBottomNavViewState extends ConsumerState<TenantBottomNavView> {
         title: context.t.common.myRent,
         bottomNavIndex: 2,
         tileType: NavDrawerTileType.bottomNav,
-        icon: BoxIcons.bx_building_house,
+        icon: Icons.home,
       ),
       NavDrawerTileItem(
         // title: "Wishlist",
         title: context.t.common.wishlist,
-        icon: IconlyBold.heart,
+        icon: Icons.favorite,
         bottomNavIndex: 1,
         tileType: NavDrawerTileType.bottomNav,
       ),
       NavDrawerTileItem(
         // title: "Maintenance",
         title: context.t.common.maintenance,
-        icon: IconlyBold.activity,
+        icon: Icons.show_chart,
         bottomNavIndex: 3,
         tileType: NavDrawerTileType.bottomNav,
       ),
@@ -68,7 +68,7 @@ class _TenantBottomNavViewState extends ConsumerState<TenantBottomNavView> {
         // title: "Payment",
         title: context.t.common.payment,
         tileType: NavDrawerTileType.submenu,
-        icon: IconlyBold.wallet,
+        icon: Icons.account_balance_wallet,
         submenu: [
           NavDrawerTileItem(
             // title: "Security Deposit",
@@ -90,7 +90,7 @@ class _TenantBottomNavViewState extends ConsumerState<TenantBottomNavView> {
       NavDrawerTileItem(
         // title: "Log Out",
         title: context.t.common.logout,
-        icon: IconlyBold.logout,
+        icon: Icons.logout,
         tileType: NavDrawerTileType.createAction('logout'),
       ),
     ];
@@ -126,32 +126,32 @@ class _TenantBottomNavViewState extends ConsumerState<TenantBottomNavView> {
               backgroundColor: _theme.colorScheme.primaryContainer,
               items: [
                 BottomNavigationBarItem(
-                  icon: Icon(IconlyLight.home),
-                  activeIcon: Icon(IconlyBold.home),
+                  icon: Icon(Icons.home),
+                  activeIcon: Icon(Icons.home),
                   // label: 'Home',
                   label: context.t.common.home,
                 ),
                 BottomNavigationBarItem(
-                  icon: Icon(IconlyLight.heart),
-                  activeIcon: Icon(IconlyBold.heart),
+                  icon: Icon(Icons.favorite),
+                  activeIcon: Icon(Icons.favorite),
                   // label: 'Wishlist',
                   label: context.t.common.wishlist,
                 ),
                 BottomNavigationBarItem(
-                  icon: Icon(BoxIcons.bx_building_house),
-                  activeIcon: Icon(BoxIcons.bxs_building_house),
+                  icon: Icon(Icons.home),
+                  activeIcon: Icon(Icons.home),
                   // label: 'My Rent',
                   label: context.t.common.myRent,
                 ),
                 BottomNavigationBarItem(
-                  icon: Icon(IconlyLight.activity),
-                  activeIcon: Icon(IconlyBold.activity),
+                  icon: Icon(Icons.show_chart),
+                  activeIcon: Icon(Icons.show_chart),
                   // label: 'Maintenance',
                   label: context.t.common.maintenance,
                 ),
                 BottomNavigationBarItem(
-                  icon: Icon(IconlyLight.profile),
-                  activeIcon: Icon(IconlyBold.profile),
+                  icon: Icon(Icons.person),
+                  activeIcon: Icon(Icons.person),
                   // label: 'Profile',
                   label: context.t.common.profile,
                 ),

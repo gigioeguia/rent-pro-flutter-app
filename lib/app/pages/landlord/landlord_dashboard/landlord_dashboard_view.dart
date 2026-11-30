@@ -1,9 +1,7 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:fdevs_fitkit/fdevs_fitkit.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_feather_icons/flutter_feather_icons.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:iconly/iconly.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
 import '../../../../i18n/strings.g.dart';
@@ -134,7 +132,7 @@ class _LandlordDashboardViewState extends ConsumerState<LandlordDashboardView> {
                                         },
                                         iconAlignment: IconAlignment.end,
                                         icon: const Icon(
-                                          IconlyLight.arrow_right_2,
+                                          Icons.arrow_forward,
                                           size: 18,
                                         ),
                                         // label: const Text('All Properties'),
@@ -366,8 +364,8 @@ class _LandlordDashboardViewState extends ConsumerState<LandlordDashboardView> {
                                       alignment: PlaceholderAlignment.middle,
                                       child: Icon(
                                         _data?.isProfit == true
-                                            ? FeatherIcons.arrowUpRight
-                                            : FeatherIcons.arrowDownRight,
+                                            ? Icons.north_east
+                                            : Icons.south_east,
                                         size: 16,
                                         color: _data?.isProfit == true
                                             ? _theme.colorScheme.primary

@@ -3,9 +3,8 @@ import 'dart:async';
 import 'package:auto_route/auto_route.dart';
 import 'package:fdevs_fitkit/fdevs_fitkit.dart';
 import 'package:file_picker/file_picker.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:iconly/iconly.dart';
 
 import '../../../../i18n/strings.g.dart';
 import '../../../core/core.dart';
@@ -254,7 +253,7 @@ class _ContactUsViewState extends ConsumerState<ContactUsView> {
                               parentId: supportSession.valueOrNull?.data?.firstOrNull?.id,
                             );
                           },
-                          icon: const Icon(IconlyBold.send),
+                          icon: const Icon(Icons.send),
                         )
                       else
                         const CircularProgressIndicator(),

@@ -1,8 +1,9 @@
 import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+// ignore: deprecated_member_use
+import 'package:flutter/material.dart' as fm;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:icons_plus/icons_plus.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
 export 'package:dropdown_button2/dropdown_button2.dart';
@@ -55,7 +56,7 @@ class CustomDropdown<T> extends StatelessWidget {
         suffix: null,
         suffixIcon: null,
         enabled: onChanged != null,
-      ),
+      ) as dynamic,
       buttonStyleData:
           buttonStyleData ??
           const ButtonStyleData(
@@ -99,7 +100,7 @@ class CustomDropdown<T> extends StatelessWidget {
           },
       customButton: customButton,
       value: value,
-      items: items,
+      items: items?.cast<fm.DropdownMenuItem<T>>(),
       onChanged: onChanged,
       onMenuStateChange: onMenuStateChange,
       validator: validator,
@@ -125,7 +126,7 @@ class CustomDropdown<T> extends StatelessWidget {
         child: InkWell(
           onTap: () => onChanged?.call(null),
           child: Icon(
-            Bootstrap.x_circle_fill,
+            Icons.cancel,
             color: Colors.red.withValues(alpha: 0.75),
             size: 14,
           ),
@@ -137,7 +138,7 @@ class CustomDropdown<T> extends StatelessWidget {
   }
 }
 
-class CustomDropdownMenuItem<T> extends DropdownMenuItem<T> {
+class CustomDropdownMenuItem<T> extends fm.DropdownMenuItem<T> {
   CustomDropdownMenuItem({
     super.key,
     required this.label,

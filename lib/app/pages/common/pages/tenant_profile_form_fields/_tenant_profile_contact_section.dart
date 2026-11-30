@@ -1,7 +1,6 @@
 import 'package:fdevs_fitkit/fdevs_fitkit.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:iconly/iconly.dart';
 import 'package:recase/recase.dart';
 
 import '../../../../../i18n/strings.g.dart';
@@ -121,7 +120,7 @@ class TenantProfileContactSection extends ConsumerWidget {
                   labelText: context.t.form.date.label(label: context.t.common.dateOfBirth),
                   // hintText: 'Select date',
                   hintText: context.t.form.date.hint(label: context.t.common.dateOfBirth).sentenceCase,
-                  suffixIcon: Icon(IconlyLight.calendar),
+                  suffixIcon: Icon(Icons.calendar_today),
                 ),
               ),
             ),

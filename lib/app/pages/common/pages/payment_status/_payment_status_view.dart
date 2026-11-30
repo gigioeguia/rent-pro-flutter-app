@@ -1,6 +1,5 @@
 import 'package:fdevs_fitkit/fdevs_fitkit.dart';
-import 'package:flutter/material.dart';
-import 'package:icons_plus/icons_plus.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:lottie/lottie.dart';
 
 import '../../../../../i18n/strings.g.dart';
@@ -115,7 +114,7 @@ class PaymentStatusViewType {
 
   static PaymentStatusViewType success = PaymentStatusViewType._(
     imagePath: DAppImages.splashDropLottie(isSuccess: true),
-    centerIcon: Icon(Bootstrap.check_lg, size: 34, color: Colors.white),
+    centerIcon: Icon(Icons.check, size: 34, color: Colors.white),
     actionButtonText: t.pages.paymentStatus.success.actionButton,
     title: t.pages.paymentStatus.success.title,
     description: t.pages.paymentStatus.success.description,
@@ -124,7 +123,7 @@ class PaymentStatusViewType {
 
   static PaymentStatusViewType fail = PaymentStatusViewType._(
     imagePath: DAppImages.splashDropLottie(isSuccess: false),
-    centerIcon: Icon(Bootstrap.exclamation_lg, size: 34, color: Colors.white),
+    centerIcon: Icon(Icons.priority_high, size: 34, color: Colors.white),
     actionButtonText: t.pages.paymentStatus.fail.actionButton,
     title: t.pages.paymentStatus.fail.title,
     description: t.pages.paymentStatus.fail.description,

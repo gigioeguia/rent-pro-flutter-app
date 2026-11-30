@@ -1,9 +1,7 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:fdevs_fitkit/fdevs_fitkit.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:iconly/iconly.dart';
-import 'package:icons_plus/icons_plus.dart';
 import 'package:recase/recase.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
@@ -663,7 +661,7 @@ class _TenantMyRentDetailsViewState extends ConsumerState<TenantMyRentDetailsVie
                                    return await SharedWidgets.handleLaunchURL(context, _url);
                                  },
                                 icon: Skeleton.shade(
-                                  child: Brand(Brands.whatsapp, size: 20),
+                                  child: Icon(Icons.chat, size: 20),
                                 ),
                                 style: ElevatedButton.styleFrom(
                                   backgroundColor: const Color(0xff47E158),
@@ -693,7 +691,7 @@ class _TenantMyRentDetailsViewState extends ConsumerState<TenantMyRentDetailsVie
                                   }
                                   return await SharedWidgets.handleLaunchURL(context, _url);
                                 },
-                                icon: Icon(IconlyBold.message),
+                                icon: Icon(Icons.message),
                                 style: ElevatedButton.styleFrom(
                                   backgroundColor: const Color(0xff017EFA),
                                   shape: RoundedRectangleBorder(

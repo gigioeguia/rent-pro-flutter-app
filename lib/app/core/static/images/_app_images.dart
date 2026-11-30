@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart' show Color;
+import 'package:material_ui/material_ui.dart' show Color;
 
 abstract class DAppImages {
   static const String appIcon = 'assets/app/app_launcher_icon.png';

@@ -1,7 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:fdevs_fitkit/fdevs_fitkit.dart';
-import 'package:flutter/material.dart';
-import 'package:iconly/iconly.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../../widgets/date_form_field/_date_form_field.dart';
 import '../../../../widgets/scaffold_wrappers/_scaffold_wrappers.dart';
@@ -51,7 +50,7 @@ class TenantCancelMyRentView extends StatelessWidget {
                 decoration: const InputDecoration(
                   labelText: 'End Date',
                   hintText: 'Select date',
-                  suffixIcon: Icon(IconlyLight.calendar),
+                  suffixIcon: Icon(Icons.calendar_today),
                 ),
                 validator: (value) {
                   if (value == null || value.isEmpty) {

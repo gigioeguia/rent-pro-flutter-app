@@ -162,7 +162,7 @@ class _UnitFlatPropertyFieldsState extends AddPropertyStepFieldsState<model.Unit
                           unitListNotifier.value = _newList;
                         }
                       },
-                      icon: const Icon(FeatherIcons.trash2),
+                      icon: const Icon(Icons.delete),
                       style: IconButton.styleFrom(
                         visualDensity: const VisualDensity(
                           horizontal: VisualDensity.minimumDensity,

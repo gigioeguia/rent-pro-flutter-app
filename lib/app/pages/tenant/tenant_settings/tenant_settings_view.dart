@@ -1,8 +1,9 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:fdevs_fitkit/fdevs_fitkit.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+// ignore: deprecated_member_use
+import 'package:flutter/material.dart' as fm;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:iconly/iconly.dart';
 
 import '../../../../i18n/strings.g.dart';
 import '../../../core/core.dart';
@@ -14,7 +15,7 @@ import '../../common/widgets/widgets.dart';
 @RoutePage()
 class TenantSettingsView extends ConsumerWidget {
   const TenantSettingsView({super.key, this.scaffoldKey});
-  final GlobalKey<ScaffoldState>? scaffoldKey;
+  final fm.GlobalKey<fm.ScaffoldState>? scaffoldKey;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -24,7 +25,7 @@ class TenantSettingsView extends ConsumerWidget {
       SettingsNavTile(
         // title: "Profile",
         title: context.t.common.profile,
-        icon: IconlyBold.profile,
+        icon: Icons.person,
         color: DAppColors.kPrimary,
         route: TenantEditProfileRoute(),
       ),
@@ -40,28 +41,28 @@ class TenantSettingsView extends ConsumerWidget {
       SettingsNavTile(
         // title: "Contact Us",
         title: context.t.common.contactUs,
-        icon: IconlyBold.message,
+        icon: Icons.message,
         color: DAppColors.kProcessingColor,
       ),
       */
       SettingsNavTile(
         // title: "Terms & Conditions",
         title: context.t.common.termsAndConditions,
-        icon: IconlyBold.lock,
+        icon: Icons.lock,
         color: DAppColors.kPrimary,
         route: TermsConditionsRoute(),
       ),
       SettingsNavTile(
         // title: "About Us",
         title: context.t.common.aboutUs,
-        icon: IconlyBold.lock,
+        icon: Icons.lock,
         color: Color(0xff02A9FF),
         route: AboutUsRoute(),
       ),
       SettingsNavTile(
         // title: "Logout",
         title: context.t.common.logout,
-        icon: IconlyBold.logout,
+        icon: Icons.logout,
         color: DAppColors.kPendingColor,
         type: SettingsNavTileType.function,
       ),

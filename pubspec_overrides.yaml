@@ -1,11 +1,12 @@
 # Overrides externos documentados en docs/dependency-overrides.md
 # Pin a commit/tag en P0-11 para mejorar reproducibilidad.
 dependency_overrides:
-  # Fork con fix no publicado en pub.dev.
+  # Vendored (parcheado para Flutter 3.50): fix copyWith maintainLabelSize.
   searchfield:
-    git:
-      url: https://github.com/iamtoricool/searchfield.git
-      ref: 80038fd6d7e9c17a351263de68949cc761bb33e7
+    path: vendor/searchfield
+  # Vendored (parcheado para Flutter 3.50): const FooterTile -> FooterTile.
+  infinite_scroll_pagination:
+    path: vendor/infinite_scroll_pagination
   # Fork con cambios no publicados.
   country_code_picker:
     git:

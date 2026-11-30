@@ -1,8 +1,7 @@
 import 'dart:io';
 
 import 'package:fdevs_fitkit/fdevs_fitkit.dart';
-import 'package:flutter/material.dart';
-import 'package:iconly/iconly.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:image_picker/image_picker.dart';
 
 import '../../../i18n/strings.g.dart';
@@ -102,12 +101,12 @@ class _ImagePickerDialog extends StatelessWidget {
 enum _ImagePickerType {
   gallery(
     source: ImageSource.gallery,
-    icon: IconlyBold.image,
+    icon: Icons.image,
     color: DAppColors.kPrimary,
   ),
   camera(
     source: ImageSource.camera,
-    icon: IconlyBold.camera,
+    icon: Icons.camera_alt,
     color: Colors.red,
   );
 

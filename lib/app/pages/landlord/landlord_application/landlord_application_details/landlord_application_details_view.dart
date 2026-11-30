@@ -1,8 +1,7 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:fdevs_fitkit/fdevs_fitkit.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:iconly/iconly.dart';
 import 'package:recase/recase.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
@@ -656,7 +655,7 @@ class _LandlordApplicationDetailsViewState extends ConsumerState<LandlordApplica
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Icon(
-                                IconlyLight.info_circle,
+                                Icons.info,
                                 color: _status.statusColor,
                               ),
                               const SizedBox.square(dimension: 4),
@@ -834,7 +833,7 @@ class _LandlordApplicationDetailsViewState extends ConsumerState<LandlordApplica
           // title: 'Tenant has paid the deposit.',
           title: context.t.common.tenantHasPaidDeposit,
           onDecide: (value) => Navigator.of(popContext).pop(value),
-          icon: IconlyBold.wallet,
+          icon: Icons.account_balance_wallet,
         );
       },
     );

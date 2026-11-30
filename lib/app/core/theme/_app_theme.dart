@@ -1,6 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:skeletonizer/skeletonizer.dart';
 
 import '_app_colors.dart';
 
@@ -8,7 +7,7 @@ abstract class DAppTheme {
   static final _baseLight = ThemeData.light();
   static final kLightTheme = _baseLight.copyWith(
     appBarTheme: _appBarTheme,
-    textTheme: _textTheme(_baseLight.textTheme),
+    textTheme: _textTheme(),
     scaffoldBackgroundColor: DAppColors.kPrimary,
     colorScheme: const ColorScheme.light(
       surface: DAppColors.kSurfaceLight,
@@ -51,13 +50,7 @@ abstract class DAppTheme {
     // Dropdown Theme
     canvasColor: DAppColors.kPrimaryContainerLight,
     dropdownMenuTheme: dropdownThemeData,
-    extensions: [
-      SkeletonizerConfigData(
-        effect: const ShimmerEffect(),
-        containersColor: DAppColors.kSecondary.withValues(alpha: 0.25),
-        enableSwitchAnimation: true,
-      )
-    ],
+    extensions: const [],
   );
 
   // static final _baseDark = ThemeData.dark();
@@ -72,8 +65,25 @@ abstract class DAppTheme {
   );
 
   // Common Text Theme
-  static TextTheme _textTheme([TextTheme? baseTheme]) {
-    return GoogleFonts.latoTextTheme(baseTheme);
+  static TextTheme _textTheme() {
+    final lato = GoogleFonts.latoTextTheme();
+    return TextTheme(
+      displayLarge: lato.displayLarge,
+      displayMedium: lato.displayMedium,
+      displaySmall: lato.displaySmall,
+      headlineLarge: lato.headlineLarge,
+      headlineMedium: lato.headlineMedium,
+      headlineSmall: lato.headlineSmall,
+      titleLarge: lato.titleLarge,
+      titleMedium: lato.titleMedium,
+      titleSmall: lato.titleSmall,
+      bodyLarge: lato.bodyLarge,
+      bodyMedium: lato.bodyMedium,
+      bodySmall: lato.bodySmall,
+      labelLarge: lato.labelLarge,
+      labelMedium: lato.labelMedium,
+      labelSmall: lato.labelSmall,
+    );
   }
 
   // Common Elevated Button Theme

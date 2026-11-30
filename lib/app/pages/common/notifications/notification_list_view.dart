@@ -1,7 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:fdevs_fitkit/fdevs_fitkit.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_feather_icons/flutter_feather_icons.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
@@ -148,7 +147,7 @@ class NotificationListView extends ConsumerWidget {
                     color: _theme.colorScheme.primary.withValues(alpha: 0.20),
                   ),
                   child: Icon(
-                    FeatherIcons.bell,
+                    Icons.notifications,
                     size: 20,
                     color: _theme.colorScheme.primary,
                   ),
@@ -164,7 +163,7 @@ class NotificationListView extends ConsumerWidget {
                         color: _theme.colorScheme.surfaceContainerHighest,
                       ),
                       child: Icon(
-                        FeatherIcons.bell,
+                        Icons.notifications,
                         size: 20,
                         color: _theme.colorScheme.onSurfaceVariant,
                       ),

@@ -1,8 +1,8 @@
 import 'package:auto_route/auto_route.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+// ignore: deprecated_member_use
+import 'package:flutter/material.dart' as fm;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:iconly/iconly.dart';
-import 'package:icons_plus/icons_plus.dart';
 
 import '../../../../i18n/strings.g.dart';
 import '../../../data/repositories/repositories.dart';
@@ -20,7 +20,7 @@ class LandlordBottomNavView extends ConsumerStatefulWidget {
 }
 
 class _LandlordBottomNavViewState extends ConsumerState<LandlordBottomNavView> {
-  final scaffoldKey = GlobalKey<ScaffoldState>();
+  final scaffoldKey = fm.GlobalKey<fm.ScaffoldState>();
 
   int currentIndex = 0;
   void setCurrentIndex(int index, TabsRouter tabsRouter) {
@@ -59,36 +59,36 @@ class _LandlordBottomNavViewState extends ConsumerState<LandlordBottomNavView> {
             elevation: 1,
             items: [
               BottomNavigationBarItem(
-                icon: const Icon(IconlyLight.home),
-                activeIcon: const Icon(IconlyBold.home),
+                icon: const Icon(Icons.home),
+                activeIcon: const Icon(Icons.home),
                 // label: 'Home',
                 label: context.t.common.home,
                 tooltip: context.t.common.home,
               ),
               BottomNavigationBarItem(
-                icon: const Icon(IconlyLight.send),
-                activeIcon: const Icon(IconlyBold.send),
+                icon: const Icon(Icons.send),
+                activeIcon: const Icon(Icons.send),
                 // label: 'Application',
                 label: context.t.common.application,
                 tooltip: context.t.common.application,
               ),
               BottomNavigationBarItem(
-                icon: const Icon(BoxIcons.bx_plus_circle),
-                activeIcon: const Icon(BoxIcons.bxs_plus_circle),
+                icon: const Icon(Icons.add_circle),
+                activeIcon: const Icon(Icons.add_circle),
                 // label: 'My Property',
                 label: context.t.common.myProperty,
                 tooltip: context.t.common.myProperty,
               ),
               BottomNavigationBarItem(
-                icon: Icon(IconlyLight.activity),
-                activeIcon: Icon(IconlyBold.activity),
+                icon: Icon(Icons.show_chart),
+                activeIcon: Icon(Icons.show_chart),
                 // label: 'Maintenance',
                 label: context.t.common.maintenance,
                 tooltip: context.t.common.maintenance,
               ),
               BottomNavigationBarItem(
-                icon: const Icon(IconlyLight.profile),
-                activeIcon: const Icon(IconlyBold.profile),
+                icon: const Icon(Icons.person),
+                activeIcon: const Icon(Icons.person),
                 // label: 'Profile',
                 label: context.t.common.profile,
                 tooltip: context.t.common.profile,
@@ -105,26 +105,26 @@ class _LandlordBottomNavViewState extends ConsumerState<LandlordBottomNavView> {
                 NavDrawerTileItem(
                   // title: "Home",
                   title: context.t.common.home,
-                  icon: IconlyBold.home,
+                  icon: Icons.home,
                   tileType: NavDrawerTileType.bottomNav,
                   bottomNavIndex: 0,
                 ),
                 NavDrawerTileItem(
                   // title: "Dashboard",
                   title: context.t.common.dashboard,
-                  icon: IconlyBold.category,
+                  icon: Icons.category,
                   route: LandlordDashboardRoute(),
                 ),
                 NavDrawerTileItem(
                   // title: "Tenants",
                   title: context.t.common.tenants,
-                  icon: IconlyBold.user_3,
+                  icon: Icons.person_3,
                   route: TenantListRoute(),
                 ),
                 NavDrawerTileItem(
                   // title: "Maintenance",
                   title: context.t.common.maintenance,
-                  icon: IconlyBold.activity,
+                  icon: Icons.show_chart,
                   tileType: NavDrawerTileType.submenu,
                   submenu: [
                     NavDrawerTileItem(
@@ -144,26 +144,26 @@ class _LandlordBottomNavViewState extends ConsumerState<LandlordBottomNavView> {
                 NavDrawerTileItem(
                   // title: "Labor",
                   title: context.t.common.labor,
-                  icon: IconlyBold.user_2,
+                  icon: Icons.person_2,
                   route: LandlordLaborListRoute(),
                 ),
                 NavDrawerTileItem(
                   // title: "Applications",
                   title: context.t.common.applications,
-                  icon: IconlyBold.send,
+                  icon: Icons.send,
                   tileType: NavDrawerTileType.bottomNav,
                   bottomNavIndex: 1,
                 ),
                 NavDrawerTileItem(
                   // title: "Rent Invitation",
                   title: context.t.common.rentInvitation,
-                  icon: IconlyBold.document,
+                  icon: Icons.description,
                   route: LandlordRentInvitationListRoute(),
                 ),
                 NavDrawerTileItem(
                   // title: "Payment",
                   title: context.t.common.payment,
-                  icon: IconlyBold.wallet,
+                  icon: Icons.account_balance_wallet,
                   tileType: NavDrawerTileType.submenu,
                   submenu: [
                     NavDrawerTileItem(
@@ -185,7 +185,7 @@ class _LandlordBottomNavViewState extends ConsumerState<LandlordBottomNavView> {
                 NavDrawerTileItem(
                   // title: "Withdraw Request",
                   title: context.t.common.withdrawRequest,
-                  icon: IconlyBold.tick_square,
+                  icon: Icons.check_box,
                   route: LandlordWithdrawRequestRoute(),
                 ),
                 NavDrawerTileItem(
@@ -202,7 +202,7 @@ class _LandlordBottomNavViewState extends ConsumerState<LandlordBottomNavView> {
                 NavDrawerTileItem(
                   // title: "Log Out",
                   title: context.t.common.logout,
-                  icon: IconlyBold.logout,
+                  icon: Icons.logout,
                   tileType: NavDrawerTileType.createAction('logout'),
                 ),
               ],

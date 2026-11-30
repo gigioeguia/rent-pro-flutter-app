@@ -13,6 +13,7 @@ analyzer:
     - build/**
     - android/**
     - ios/**
+    - vendor/**
     # Archivos generados por slang y auto_route; no se editan manualmente.
     - '**/*.g.dart'
     - '**/*.gr.dart'

@@ -66,7 +66,7 @@ class HTTPDioClient {
         _i.restClient.interceptors.add(_i._logger);
       }
       return _i;
-    } catch (e, _) {
+    } catch (e) {
       debugPrint('Failed to initialize HTTPDioClient: $e');
       throw Exception('HTTPDioClient initialization error');
     }

@@ -1,7 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_chat_bubble/chat_bubble.dart';
-import 'package:flutter_feather_icons/flutter_feather_icons.dart';
-import 'package:iconly/iconly.dart';
 import 'package:path/path.dart' as p;
 import 'package:proper_filesize/proper_filesize.dart';
 
@@ -167,7 +165,7 @@ class _FilePreview extends StatelessWidget {
                 onPressed: () => onDownloadFile?.call(
                   attachment.file?.remote,
                 ),
-                icon: Icon(FeatherIcons.download),
+                icon: Icon(Icons.download),
                 iconSize: 20,
               ),
             ),
@@ -175,7 +173,7 @@ class _FilePreview extends StatelessWidget {
           Row(
             children: [
               Icon(
-                IconlyLight.document,
+                Icons.description,
                 color: _theme.colorScheme.secondary,
               ),
               const SizedBox.square(dimension: 6),
