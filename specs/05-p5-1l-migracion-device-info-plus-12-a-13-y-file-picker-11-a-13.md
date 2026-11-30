@@ -184,17 +184,17 @@ Regla aplicada: no se migra solo porque exista una versión más nueva. Se verif
 
 ## 8. Criterios de aceptación
 
-- CA-1: `pubspec.yaml` contiene `device_info_plus: ^13.3.0` y `file_picker: ^13.4.1`. ⏳
-- CA-2: `pubspec.lock` resuelve ambas a versiones compatibles 13.x. ⏳
-- CA-3: `fvm flutter pub get --enforce-lockfile` exitoso. ⏳
-- CA-4: `android/settings.gradle` contiene AGP `8.12.1`. ⏳
-- CA-5: `android/gradle/wrapper/gradle-wrapper.properties` contiene Gradle `8.14.0`. ⏳
-- CA-6: `ios/Runner.xcodeproj/project.pbxproj` contiene `IPHONEOS_DEPLOYMENT_TARGET = 14.0` (3 ocurrencias). ⏳
-- CA-7: Call sites adaptados a `FilePicker.pickFile()` sin `FilePickerResult`/`isSinglePick`. ⏳
-- CA-8: `fvm flutter analyze --fatal-infos` → 0 issues. ⏳
-- CA-9: `fvm flutter test` → todos en verde (517 baseline). ⏳
+- CA-1: `pubspec.yaml` contiene `device_info_plus: ^13.3.0` y `file_picker: ^13.4.1`. ✅
+- CA-2: `pubspec.lock` resuelve ambas a versiones compatibles 13.x. ✅
+- CA-3: `fvm flutter pub get --enforce-lockfile` exitoso. ✅
+- CA-4: `android/settings.gradle` contiene AGP `8.12.1`. ✅
+- CA-5: `android/gradle/wrapper/gradle-wrapper.properties` contiene Gradle `8.14.0`. ✅
+- CA-6: `ios/Runner.xcodeproj/project.pbxproj` contiene `IPHONEOS_DEPLOYMENT_TARGET = 14.0` (3 ocurrencias). ✅
+- CA-7: Call sites adaptados a `FilePicker.pickFile()` sin `FilePickerResult`/`isSinglePick`. ✅
+- CA-8: `fvm flutter analyze --fatal-infos` → 0 issues. ✅
+- CA-9: `fvm flutter test` → todos en verde (517 baseline). ✅
 - CA-10: Smoke manual en Android/iOS (selección de archivo en formularios y contacto) sin regresión. ⏳ (pendiente manual)
-- CA-11: `docs/dependency-overrides.md` y `.analisis/plan_accion.md` reflejan P5-1l implementado. ⏳
+- CA-11: `docs/dependency-overrides.md` y `.analisis/plan_accion.md` reflejan P5-1l implementado. ✅
 
 ## 9. Riesgos y mitigaciones
 
