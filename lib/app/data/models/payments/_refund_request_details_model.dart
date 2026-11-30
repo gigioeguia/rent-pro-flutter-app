@@ -9,13 +9,10 @@ class RefundRequestDetailsModel {
     this.data,
   });
 
-  factory RefundRequestDetailsModel.fromJson(Map<String, dynamic> json) =>
-      RefundRequestDetailsModel(
-        message: json["message"],
-        data: json["data"] == null
-            ? null
-            : RefundRequestDetails.fromJson(json["data"]),
-      );
+  factory RefundRequestDetailsModel.fromJson(Map<String, dynamic> json) => RefundRequestDetailsModel(
+    message: json["message"],
+    data: json["data"] == null ? null : RefundRequestDetails.fromJson(json["data"]),
+  );
 }
 
 class RefundRequestDetails {
@@ -72,26 +69,14 @@ class RefundRequestDetails {
       amount: json["amount"],
       status: json["status"],
       refundReason: json["refund_reason"],
-      attachment: json["attachment"] == null
-          ? null
-          : DynamicFileType(remote: json["attachment"]),
-      bankInfo: json["bank_info"] == null
-          ? null
-          : BankInfo.fromJson(json["bank_info"]),
-      createdAt: json["created_at"] == null
-          ? null
-          : DateTime.parse(json["created_at"]),
-      updatedAt: json["updated_at"] == null
-          ? null
-          : DateTime.parse(json["updated_at"]),
-      property: json["property"] == null
-          ? null
-          : PropertyModel.fromJson(json["property"]),
-      landlord:
-          json["landlord"] == null ? null : Tenant.fromJson(json["landlord"]),
+      attachment: json["attachment"] == null ? null : DynamicFileType(remote: json["attachment"]),
+      bankInfo: json["bank_info"] == null ? null : BankInfo.fromJson(json["bank_info"]),
+      createdAt: json["created_at"] == null ? null : DateTime.parse(json["created_at"]),
+      updatedAt: json["updated_at"] == null ? null : DateTime.parse(json["updated_at"]),
+      property: json["property"] == null ? null : PropertyModel.fromJson(json["property"]),
+      landlord: json["landlord"] == null ? null : Tenant.fromJson(json["landlord"]),
       tenant: json["tenant"] == null ? null : Tenant.fromJson(json["tenant"]),
-      deposit:
-          json["deposit"] == null ? null : Deposit.fromJson(json["deposit"]),
+      deposit: json["deposit"] == null ? null : Deposit.fromJson(json["deposit"]),
     );
   }
 
@@ -125,13 +110,13 @@ class Deposit {
   });
 
   factory Deposit.fromJson(Map<String, dynamic> json) => Deposit(
-        id: json["id"],
-        invoiceNo: json["invoice_no"],
-        depositAmount: json["deposit_amount"],
-        utilityAdvance: json["utility_advance"],
-        rentAdvance: json["rent_advance"],
-        totalAmount: json["total_amount"],
-      );
+    id: json["id"],
+    invoiceNo: json["invoice_no"],
+    depositAmount: json["deposit_amount"],
+    utilityAdvance: json["utility_advance"],
+    rentAdvance: json["rent_advance"],
+    totalAmount: json["total_amount"],
+  );
 }
 
 class RefundReasonModel {
@@ -143,14 +128,10 @@ class RefundReasonModel {
     this.data,
   });
 
-  factory RefundReasonModel.fromJson(Map<String, dynamic> json) =>
-      RefundReasonModel(
-        message: json["message"],
-        data: json["data"] == null
-            ? []
-            : List<RefundReason>.from(
-                json["data"]!.map((x) => RefundReason.fromJson(x))),
-      );
+  factory RefundReasonModel.fromJson(Map<String, dynamic> json) => RefundReasonModel(
+    message: json["message"],
+    data: json["data"] == null ? [] : List<RefundReason>.from(json["data"]!.map((x) => RefundReason.fromJson(x))),
+  );
 }
 
 class RefundReason {
@@ -173,12 +154,8 @@ class RefundReason {
       id: json["id"],
       reason: json["reason"],
       status: json["status"],
-      createdAt: json["created_at"] == null
-          ? null
-          : DateTime.parse(json["created_at"]),
-      updatedAt: json["updated_at"] == null
-          ? null
-          : DateTime.parse(json["updated_at"]),
+      createdAt: json["created_at"] == null ? null : DateTime.parse(json["created_at"]),
+      updatedAt: json["updated_at"] == null ? null : DateTime.parse(json["updated_at"]),
     );
   }
 }

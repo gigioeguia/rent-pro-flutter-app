@@ -308,5 +308,4 @@ class _PropertyDetailsState extends ConsumerState<PropertyDetails>
       ],
     );
   }
-
 }

@@ -14,8 +14,7 @@ class ContactUsResponseModel {
       message: json["message"],
       data: json["data"] == null
           ? []
-          : List<ChatBubbleModel>.from(
-              json["data"]!.map((x) => ChatBubbleModel.fromJson(x))),
+          : List<ChatBubbleModel>.from(json["data"]!.map((x) => ChatBubbleModel.fromJson(x))),
     );
   }
 }
@@ -51,15 +50,9 @@ class ChatBubbleModel {
       parentId: json["parent_id"],
       message: json["message"],
       file: json["file"] == null ? null : DynamicFileType(remote: json["file"]),
-      fileInfo: json["file_info"] == null
-          ? null
-          : FileInfo.fromJson(json["file_info"]),
-      createdAt: json["created_at"] == null
-          ? null
-          : DateTime.parse(json["created_at"]),
-      updatedAt: json["updated_at"] == null
-          ? null
-          : DateTime.parse(json["updated_at"]),
+      fileInfo: json["file_info"] == null ? null : FileInfo.fromJson(json["file_info"]),
+      createdAt: json["created_at"] == null ? null : DateTime.parse(json["created_at"]),
+      updatedAt: json["updated_at"] == null ? null : DateTime.parse(json["updated_at"]),
     );
   }
 }

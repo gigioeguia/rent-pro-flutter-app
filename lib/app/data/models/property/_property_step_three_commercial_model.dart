@@ -213,4 +213,3 @@ class PlotPropertyStepThreeModel extends AddPropertyStepThreeModel {
     };
   }
 }
-

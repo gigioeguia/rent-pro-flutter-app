@@ -64,8 +64,7 @@ class LandlordManageWithdrawMethodViewNotifier extends ChangeNotifier {
   }
 }
 
-final landlordManageWithdrawMethodViewNotifier =
-    ChangeNotifierProvider.autoDispose(
+final landlordManageWithdrawMethodViewNotifier = ChangeNotifierProvider.autoDispose(
   (ref) => LandlordManageWithdrawMethodViewNotifier(
     ref.read(landlordWithdrawRepoProvider),
   ),

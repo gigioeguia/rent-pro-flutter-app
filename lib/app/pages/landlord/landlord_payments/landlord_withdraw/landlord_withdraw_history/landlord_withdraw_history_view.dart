@@ -25,7 +25,9 @@ class _LandlordWithdrawHistoryViewState extends ConsumerState<LandlordWithdrawHi
   @override
   Future<PaginatedListModel<WithdrawDetails>> fetchData(int page) {
     return Future.microtask(
-      () => ref.read(landlordWithdrawRepoProvider).getWithdrawRequests(
+      () => ref
+          .read(landlordWithdrawRepoProvider)
+          .getWithdrawRequests(
             page: page,
             fromDate: filter?.fromDate,
             toDate: filter?.toDate,
@@ -84,85 +86,89 @@ class _LandlordWithdrawHistoryViewState extends ConsumerState<LandlordWithdrawHi
       body: ScaffoldBodyWrapper(
         body: RefreshIndicator.adaptive(
           onRefresh: () => Future.sync(pagingController.refresh),
-          child: PagedListView.separated(
-            keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-            padding: const EdgeInsetsDirectional.all(24),
-            pagingController: pagingController,
-            builderDelegate: PagedChildBuilderDelegate<WithdrawDetails>(
-              itemBuilder: (_, item, _) {
-                return Material(
-                  color: Colors.transparent,
-                  child: ListTile(
-                    onTap: () async {
-                      return _handleSummaryNavigation(context, item);
-                    },
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(8),
-                      side: BorderSide(
-                        color: _theme.colorScheme.outline.withValues(
-                          alpha: 0.20,
-                        ),
-                      ),
-                    ),
-                    visualDensity: const VisualDensity(
-                      horizontal: -4,
-                      vertical: -4,
-                    ),
-                    contentPadding: const EdgeInsets.symmetric(horizontal: 10),
-                    title: Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text(item.accountInfo?.withdrawMethod?.name ?? "N/A"),
-                        Text(
-                          item.amount?.quickCurrency() ?? "N/A",
-                          textAlign: TextAlign.end,
-                        ),
-                      ],
-                    ),
-                    titleTextStyle: _theme.textTheme.bodyLarge?.copyWith(
-                      fontWeight: FontWeight.w600,
-                    ),
-                    subtitle: Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text(item.createdAt?.formatDate() ?? "N/A"),
-                        Text(
-                          PaymentStatus.fromString(item.status).label(context),
-                          textAlign: TextAlign.end,
-                          style: TextStyle(
-                            color: PaymentStatus.fromString(item.status).color,
+          child: PagingListener(
+            controller: pagingController,
+            builder: (context, state, fetchNextPage) => PagedListView.separated(
+              keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+              padding: const EdgeInsetsDirectional.all(24),
+              state: state,
+              fetchNextPage: fetchNextPage,
+              builderDelegate: PagedChildBuilderDelegate<WithdrawDetails>(
+                itemBuilder: (_, item, _) {
+                  return Material(
+                    color: Colors.transparent,
+                    child: ListTile(
+                      onTap: () async {
+                        return _handleSummaryNavigation(context, item);
+                      },
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(8),
+                        side: BorderSide(
+                          color: _theme.colorScheme.outline.withValues(
+                            alpha: 0.20,
                           ),
                         ),
-                      ],
+                      ),
+                      visualDensity: const VisualDensity(
+                        horizontal: -4,
+                        vertical: -4,
+                      ),
+                      contentPadding: const EdgeInsets.symmetric(horizontal: 10),
+                      title: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(item.accountInfo?.withdrawMethod?.name ?? "N/A"),
+                          Text(
+                            item.amount?.quickCurrency() ?? "N/A",
+                            textAlign: TextAlign.end,
+                          ),
+                        ],
+                      ),
+                      titleTextStyle: _theme.textTheme.bodyLarge?.copyWith(
+                        fontWeight: FontWeight.w600,
+                      ),
+                      subtitle: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(item.createdAt?.formatDate() ?? "N/A"),
+                          Text(
+                            PaymentStatus.fromString(item.status).label(context),
+                            textAlign: TextAlign.end,
+                            style: TextStyle(
+                              color: PaymentStatus.fromString(item.status).color,
+                            ),
+                          ),
+                        ],
+                      ),
+                      subtitleTextStyle: _theme.textTheme.bodyMedium?.copyWith(
+                        color: _theme.colorScheme.secondary,
+                      ),
                     ),
-                    subtitleTextStyle: _theme.textTheme.bodyMedium?.copyWith(
-                      color: _theme.colorScheme.secondary,
+                  );
+                },
+                noItemsFoundIndicatorBuilder: (context) {
+                  return SizedBox(
+                    height: MediaQuery.sizeOf(context).width,
+                    width: double.maxFinite,
+                    child: EmptyWidget(
+                      replaceDefault: false,
+                      child: SizedBox.shrink(),
+                      emptyBuilder: (context) {
+                        return RetryButtons.scrollView(
+                          // 'No request found!\nPlease try creating a withdraw request to see here.',
+                          context.t.exceptions.noWithdrawRequestFound,
+                          onAction: () => Future.sync(pagingController.refresh),
+                        );
+                      },
                     ),
-                  ),
-                );
-              },
-              noItemsFoundIndicatorBuilder: (context) {
-                return SizedBox(
-                  height: MediaQuery.sizeOf(context).width,
-                  width: double.maxFinite,
-                  child: EmptyWidget(
-                    replaceDefault: false,
-                    child: SizedBox.shrink(),
-                    emptyBuilder: (context) {
-                      return RetryButtons.scrollView(
-                        // 'No request found!\nPlease try creating a withdraw request to see here.',
-                        context.t.exceptions.noWithdrawRequestFound,
-                        onAction: () => Future.sync(pagingController.refresh),
-                      );
-                    },
-                  ),
-                );
-              },
-            ),
-            separatorBuilder: (_, _) => const SizedBox.square(
-              dimension: 16,
+                  );
+                },
+              ),
+              separatorBuilder: (_, _) => const SizedBox.square(
+                dimension: 16,
+              ),
             ),
           ),
         ),

@@ -5,8 +5,7 @@ class TenantEditProfileView extends ConsumerStatefulWidget {
   const TenantEditProfileView({super.key});
 
   @override
-  ConsumerState<TenantEditProfileView> createState() =>
-      _TenantEditProfileViewState();
+  ConsumerState<TenantEditProfileView> createState() => _TenantEditProfileViewState();
 }
 
 class _TenantEditProfileViewState extends ConsumerState<TenantEditProfileView> {

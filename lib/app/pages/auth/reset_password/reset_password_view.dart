@@ -90,9 +90,7 @@ class _ResetPasswordViewState extends ConsumerState<ResetPasswordView> {
                           onPressed: controller.toggleObscure,
                           color: _theme.colorScheme.outline,
                           icon: Icon(
-                            controller.obscurePassword
-                                ? Icons.visibility_outlined
-                                : Icons.visibility_off_outlined,
+                            controller.obscurePassword ? Icons.visibility_outlined : Icons.visibility_off_outlined,
                           ),
                         ),
                       ),
@@ -104,8 +102,7 @@ class _ResetPasswordViewState extends ConsumerState<ResetPasswordView> {
 
                         if (value.length < 6) {
                           // return 'Password must be at least 6 characters!';
-                          return context.t.form.password.errors
-                              .minLength(count: 6);
+                          return context.t.form.password.errors.minLength(count: 6);
                         }
 
                         return null;
@@ -141,8 +138,7 @@ class _ResetPasswordViewState extends ConsumerState<ResetPasswordView> {
                         }
                         if (controller.passwordController.text != value) {
                           // return 'Confirm password doesn\'t match!';
-                          return context
-                              .t.form.confirmPassword.errors.notMatched;
+                          return context.t.form.confirmPassword.errors.notMatched;
                         }
                         return null;
                       },
@@ -158,7 +154,7 @@ class _ResetPasswordViewState extends ConsumerState<ResetPasswordView> {
                       },
                       // child: const Text('Continue'),
                       child: Text(context.t.action.kContinue),
-                    ).fSizedBox(size: Size.fromHeight(50.fH))
+                    ).fSizedBox(size: Size.fromHeight(50.fH)),
                   ],
                 ),
               ),
@@ -172,8 +168,7 @@ class _ResetPasswordViewState extends ConsumerState<ResetPasswordView> {
   Future<void> handleFormSubmit(BuildContext ctx) async {
     final _result = await showAsyncLoadingOverlay(
       ctx,
-      asyncFunction: () =>
-          ref.read(resetPasswordProvider).handleResetPassword(widget.email),
+      asyncFunction: () => ref.read(resetPasswordProvider).handleResetPassword(widget.email),
     );
 
     if (ctx.mounted) {

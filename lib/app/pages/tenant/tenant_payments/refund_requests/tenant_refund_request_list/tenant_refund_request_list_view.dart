@@ -32,79 +32,83 @@ class TenantRefundRequestListView extends ConsumerWidget {
       body: ScaffoldBodyWrapper(
         body: RefreshIndicator.adaptive(
           onRefresh: () => Future.sync(controller.pagingController.refresh),
-          child: PagedListView.separated(
-            keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-            padding: const EdgeInsets.all(24),
-            pagingController: controller.pagingController,
-            builderDelegate: PagedChildBuilderDelegate<RefundRequestDetails>(
-              itemBuilder: (_, item, _) {
-                final _status = PaymentStatus.fromString(item.status);
+          child: PagingListener(
+            controller: controller.pagingController,
+            builder: (context, state, fetchNextPage) => PagedListView.separated(
+              keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+              padding: const EdgeInsets.all(24),
+              state: state,
+              fetchNextPage: fetchNextPage,
+              builderDelegate: PagedChildBuilderDelegate<RefundRequestDetails>(
+                itemBuilder: (_, item, _) {
+                  final _status = PaymentStatus.fromString(item.status);
 
-                return DynamicListCard.keyValueBody(
-                  // title: 'Invoice ID: ${item.deposit?.invoiceNo ?? "N/A"}',
-                  title: '${context.t.common.invoiceId}: ${item.deposit?.invoiceNo ?? "N/A"}',
-                  subtitle: item.createdAt?.formatDate() ?? "N/A",
-                  keyValues: [
-                    ...{
-                      context.t.common.propertyName: item.property?.stepTwoData?.adTitle ?? "N/A",
-                      context.t.common.propertyId: item.property?.puid ?? "N/A",
-                      context.t.common.landlordName: item.landlord?.name ?? "N/A",
-                      context.t.common.securityDeposit: item.deposit?.depositAmount?.quickCurrency() ?? "N/A",
-                      context.t.common.utilityBill: item.deposit?.utilityAdvance?.quickCurrency() ?? "N/A",
-                      context.t.common.rentalAdvance: item.deposit?.rentAdvance?.quickCurrency() ?? "N/A",
-                      context.t.common.totalAmount: item.deposit?.totalAmount?.quickCurrency() ?? "N/A",
-                      context.t.common.refundReason: item.refundReason ?? "N/A",
-                      context.t.common.status: _status,
-                      context.t.common.note: context.t.exceptions.refundRequestHint.inTenantList,
-                    }.entries.map((entry) {
-                      final value = entry.value;
-                      final isStatus = value is PaymentStatus;
+                  return DynamicListCard.keyValueBody(
+                    // title: 'Invoice ID: ${item.deposit?.invoiceNo ?? "N/A"}',
+                    title: '${context.t.common.invoiceId}: ${item.deposit?.invoiceNo ?? "N/A"}',
+                    subtitle: item.createdAt?.formatDate() ?? "N/A",
+                    keyValues: [
+                      ...{
+                        context.t.common.propertyName: item.property?.stepTwoData?.adTitle ?? "N/A",
+                        context.t.common.propertyId: item.property?.puid ?? "N/A",
+                        context.t.common.landlordName: item.landlord?.name ?? "N/A",
+                        context.t.common.securityDeposit: item.deposit?.depositAmount?.quickCurrency() ?? "N/A",
+                        context.t.common.utilityBill: item.deposit?.utilityAdvance?.quickCurrency() ?? "N/A",
+                        context.t.common.rentalAdvance: item.deposit?.rentAdvance?.quickCurrency() ?? "N/A",
+                        context.t.common.totalAmount: item.deposit?.totalAmount?.quickCurrency() ?? "N/A",
+                        context.t.common.refundReason: item.refundReason ?? "N/A",
+                        context.t.common.status: _status,
+                        context.t.common.note: context.t.exceptions.refundRequestHint.inTenantList,
+                      }.entries.map((entry) {
+                        final value = entry.value;
+                        final isStatus = value is PaymentStatus;
 
-                      return KeyValueRow(
-                        title: entry.key,
-                        titleFlex: 3,
-                        titleStyle: _theme.textTheme.bodyLarge?.copyWith(color: _theme.colorScheme.secondary),
-                        description: isStatus ? value.label(context) : value.toString(),
-                        descriptionStyle: _theme.textTheme.bodyLarge?.copyWith(
-                          color: isStatus ? _status.color : null,
-                        ),
-                        descriptionFlex: 4,
-                      );
-                    }),
-                  ],
-                  // actionButtonText: 'View Details',
-                  actionButtonText: context.t.common.viewDetails,
-                  onActionTap: () async {
-                    return await _handleDetailsNavigation(
-                      context,
-                      ref,
-                      item,
-                    );
-                  },
-                );
-              },
-              noItemsFoundIndicatorBuilder: (context) {
-                return SizedBox(
-                  height: MediaQuery.sizeOf(context).width,
-                  width: double.maxFinite,
-                  child: EmptyWidget(
-                    replaceDefault: false,
-                    child: SizedBox.shrink(),
-                    emptyBuilder: (context) {
-                      return RetryButtons.scrollView(
-                        // 'No refund request found!\nYou can create refund request to see that here.',
-                        context.t.exceptions.noStatusRefundReqFound.tenant,
-                        onAction: () => Future.sync(
-                          controller.pagingController.refresh,
-                        ),
+                        return KeyValueRow(
+                          title: entry.key,
+                          titleFlex: 3,
+                          titleStyle: _theme.textTheme.bodyLarge?.copyWith(color: _theme.colorScheme.secondary),
+                          description: isStatus ? value.label(context) : value.toString(),
+                          descriptionStyle: _theme.textTheme.bodyLarge?.copyWith(
+                            color: isStatus ? _status.color : null,
+                          ),
+                          descriptionFlex: 4,
+                        );
+                      }),
+                    ],
+                    // actionButtonText: 'View Details',
+                    actionButtonText: context.t.common.viewDetails,
+                    onActionTap: () async {
+                      return await _handleDetailsNavigation(
+                        context,
+                        ref,
+                        item,
                       );
                     },
-                  ),
-                );
-              },
-            ),
-            separatorBuilder: (_, _) => const SizedBox.square(
-              dimension: 16,
+                  );
+                },
+                noItemsFoundIndicatorBuilder: (context) {
+                  return SizedBox(
+                    height: MediaQuery.sizeOf(context).width,
+                    width: double.maxFinite,
+                    child: EmptyWidget(
+                      replaceDefault: false,
+                      child: SizedBox.shrink(),
+                      emptyBuilder: (context) {
+                        return RetryButtons.scrollView(
+                          // 'No refund request found!\nYou can create refund request to see that here.',
+                          context.t.exceptions.noStatusRefundReqFound.tenant,
+                          onAction: () => Future.sync(
+                            controller.pagingController.refresh,
+                          ),
+                        );
+                      },
+                    ),
+                  );
+                },
+              ),
+              separatorBuilder: (_, _) => const SizedBox.square(
+                dimension: 16,
+              ),
             ),
           ),
         ),

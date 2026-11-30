@@ -407,4 +407,3 @@ class BungalowPropertyStepThreeModel extends AddPropertyStepThreeModel {
     };
   }
 }
-

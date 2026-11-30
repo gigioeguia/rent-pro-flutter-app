@@ -22,7 +22,8 @@ class ChatMessageItem extends StatelessWidget {
   Widget build(BuildContext context) {
     final _theme = Theme.of(context);
 
-    final showTimeGroup = previousMessage == null ||
+    final showTimeGroup =
+        previousMessage == null ||
         previousMessage!.sender != chatData.sender ||
         previousMessage!.sentAt.difference(chatData.sentAt).inSeconds > 60;
 
@@ -191,16 +192,19 @@ class _FilePreview extends StatelessWidget {
                       ),
                     ),
                     Text(
-                      "${FileSize.fromBytes(attachment.size).toString(unit: Unit.auto(size: attachment.size, baseType: BaseType.metric), decimals: 2)} | ${attachment.type?.name ?? "N/A"}",
+                      "${FileSize.fromBytes(attachment.size).toString(
+                        unit: Unit.auto(size: attachment.size, baseType: BaseType.metric),
+                        decimals: 2,
+                      )} | ${attachment.type?.name ?? "N/A"}",
                       style: _theme.textTheme.bodySmall?.copyWith(
                         color: _theme.colorScheme.secondary,
                       ),
                     ),
                   ],
                 ),
-              )
+              ),
             ],
-          )
+          ),
         ],
       ),
     );
@@ -253,7 +257,7 @@ class ChatBubbleAttachment {
     this.file,
     String? ext,
     num? size,
-  })  : type = ext != null ? FileFormFieldFileType.fromString(ext) : FileFormFieldFileType.fromFile(file?.local),
-        size = (size ?? file?.local?.lengthSync() ?? 0),
-        fileName = p.basename(file?.remote ?? file?.local?.path ?? 'N/A');
+  }) : type = ext != null ? FileFormFieldFileType.fromString(ext) : FileFormFieldFileType.fromFile(file?.local),
+       size = (size ?? file?.local?.lengthSync() ?? 0),
+       fileName = p.basename(file?.remote ?? file?.local?.path ?? 'N/A');
 }

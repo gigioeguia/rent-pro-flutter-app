@@ -83,37 +83,41 @@ class _LandlordFacilityListViewState extends ConsumerState<LandlordFacilityListV
 
               // Facility List
               Expanded(
-                child: PagedListView(
-                  keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-                  pagingController: pagingController,
-                  builderDelegate: PagedChildBuilderDelegate<repo.FacilityAmenity>(
-                    itemBuilder: (_, item, _) {
-                      return ItemAttributeListTile(
-                        name: TextSpan(text: item.name ?? 'N/A'),
-                        onEdit: () async {
-                          return context.router.push<void>(
-                            LandlordManageFacilitiesRoute(editModel: item),
-                          );
-                        },
-                        onDelete: () => _handleDelete(context, item.id!),
-                      );
-                    },
-                    noItemsFoundIndicatorBuilder: (context) {
-                      return SizedBox(
-                        height: MediaQuery.sizeOf(context).width,
-                        width: double.maxFinite,
-                        child: EmptyWidget(
-                          replaceDefault: false,
-                          child: SizedBox.shrink(),
-                          emptyBuilder: (context) {
-                            return RetryButtons.scrollView(
-                              context.t.common.noFacilitiesFound,
-                              onAction: () => Future.sync(pagingController.refresh),
+                child: PagingListener(
+                  controller: pagingController,
+                  builder: (context, state, fetchNextPage) => PagedListView(
+                    keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+                    state: state,
+                    fetchNextPage: fetchNextPage,
+                    builderDelegate: PagedChildBuilderDelegate<repo.FacilityAmenity>(
+                      itemBuilder: (_, item, _) {
+                        return ItemAttributeListTile(
+                          name: TextSpan(text: item.name ?? 'N/A'),
+                          onEdit: () async {
+                            return context.router.push<void>(
+                              LandlordManageFacilitiesRoute(editModel: item),
                             );
                           },
-                        ),
-                      );
-                    },
+                          onDelete: () => _handleDelete(context, item.id!),
+                        );
+                      },
+                      noItemsFoundIndicatorBuilder: (context) {
+                        return SizedBox(
+                          height: MediaQuery.sizeOf(context).width,
+                          width: double.maxFinite,
+                          child: EmptyWidget(
+                            replaceDefault: false,
+                            child: SizedBox.shrink(),
+                            emptyBuilder: (context) {
+                              return RetryButtons.scrollView(
+                                context.t.common.noFacilitiesFound,
+                                onAction: () => Future.sync(pagingController.refresh),
+                              );
+                            },
+                          ),
+                        );
+                      },
+                    ),
                   ),
                 ),
               ),

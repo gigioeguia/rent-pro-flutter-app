@@ -28,8 +28,7 @@ class TenantManageRefundRequestViewNotifier extends ChangeNotifier {
   }
 }
 
-final tenantManageRefundRequestViewNotifier =
-    ChangeNotifierProvider.autoDispose(
+final tenantManageRefundRequestViewNotifier = ChangeNotifierProvider.autoDispose(
   (ref) => TenantManageRefundRequestViewNotifier(
     ref.read(paymentsRepoProvider),
   ),

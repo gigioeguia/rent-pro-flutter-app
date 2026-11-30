@@ -486,8 +486,7 @@ class _TenantMyRentDetailsViewState extends ConsumerState<TenantMyRentDetailsVie
                             text: 'Note: ',
                             children: [
                               TextSpan(
-                                text:
-                                    'Please download and read the agreement. Please send the signed agreement to landlord. ',
+                                text: 'Please download and read the agreement. Please send the signed agreement to landlord. ',
                                 style: TextStyle(
                                   color: _theme.colorScheme.secondary,
                                 ),
@@ -648,18 +647,18 @@ class _TenantMyRentDetailsViewState extends ConsumerState<TenantMyRentDetailsVie
                             child: SizedBox(
                               height: 50,
                               child: IconButton.filled(
-                                 onPressed: () async {
-                                   final _url = TenantMyRentContact.whatsAppUrl(_data);
-                                   if (_url == null) {
-                                     showCustomSnackBar(
-                                       context,
-                                       content: Text('Landlord contact is unavailable.'),
-                                       customSnackBarType: CustomOverlayType.error,
-                                     );
-                                     return;
-                                   }
-                                   return await SharedWidgets.handleLaunchURL(context, _url);
-                                 },
+                                onPressed: () async {
+                                  final _url = TenantMyRentContact.whatsAppUrl(_data);
+                                  if (_url == null) {
+                                    showCustomSnackBar(
+                                      context,
+                                      content: Text('Landlord contact is unavailable.'),
+                                      customSnackBarType: CustomOverlayType.error,
+                                    );
+                                    return;
+                                  }
+                                  return await SharedWidgets.handleLaunchURL(context, _url);
+                                },
                                 icon: Skeleton.shade(
                                   child: Icon(Icons.chat, size: 20),
                                 ),
@@ -804,7 +803,6 @@ class _TenantMyRentDetailsViewState extends ConsumerState<TenantMyRentDetailsVie
     return true;
   }
 }
-
 
 /// Helpers testables para construir las URLs de contacto del landlord.
 class TenantMyRentContact {

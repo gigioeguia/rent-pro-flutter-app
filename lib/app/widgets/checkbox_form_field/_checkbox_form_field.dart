@@ -15,35 +15,33 @@ class CheckboxFormField extends FormField<bool> {
     bool autovalidate = false,
     bool tristate = false,
   }) : super(
-          autovalidateMode: autovalidate
-              ? AutovalidateMode.always
-              : AutovalidateMode.disabled,
-          builder: (field) {
-            return Builder(
-              builder: (context) {
-                final _theme = Theme.of(context);
-                return CheckboxListTile(
-                  value: field.value,
-                  tristate: tristate,
-                  onChanged: field.didChange,
-                  title: title,
-                  subtitle: field.hasError
-                      ? Text(
-                          field.errorText ?? '',
-                          style: _theme.inputDecorationTheme.errorStyle,
-                        )
-                      : null,
-                  controlAffinity: ListTileControlAffinity.leading,
-                  visualDensity: const VisualDensity(
-                    horizontal: -4,
-                    vertical: -4,
-                  ),
-                  contentPadding: EdgeInsets.zero,
-                );
-              },
-            );
-          },
-        );
+         autovalidateMode: autovalidate ? AutovalidateMode.always : AutovalidateMode.disabled,
+         builder: (field) {
+           return Builder(
+             builder: (context) {
+               final _theme = Theme.of(context);
+               return CheckboxListTile(
+                 value: field.value,
+                 tristate: tristate,
+                 onChanged: field.didChange,
+                 title: title,
+                 subtitle: field.hasError
+                     ? Text(
+                         field.errorText ?? '',
+                         style: _theme.inputDecorationTheme.errorStyle,
+                       )
+                     : null,
+                 controlAffinity: ListTileControlAffinity.leading,
+                 visualDensity: const VisualDensity(
+                   horizontal: -4,
+                   vertical: -4,
+                 ),
+                 contentPadding: EdgeInsets.zero,
+               );
+             },
+           );
+         },
+       );
 }
 
 class TermsConditionsFormField extends StatelessWidget {

@@ -89,77 +89,82 @@ class _LandlordRefundRequestListViewState extends ConsumerState<LandlordRefundRe
 
                     // List Items
                     Expanded(
-                      child: PagedListView.separated(
-                        keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-                        padding: const EdgeInsets.all(24),
-                        pagingController: controller.pagingController,
-                        builderDelegate: PagedChildBuilderDelegate<RefundRequestDetails>(
-                          itemBuilder: (_, item, _) {
-                            final _status = PaymentStatus.fromString(item.status);
+                      child: PagingListener(
+                        controller: controller.pagingController,
+                        builder: (context, state, fetchNextPage) => PagedListView.separated(
+                          keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+                          padding: const EdgeInsets.all(24),
+                          state: state,
+                          fetchNextPage: fetchNextPage,
+                          builderDelegate: PagedChildBuilderDelegate<RefundRequestDetails>(
+                            itemBuilder: (_, item, _) {
+                              final _status = PaymentStatus.fromString(item.status);
 
-                            return DynamicListCard.keyValueBody(
-                              showHeader: false,
-                              keyValues: [
-                                ...{
-                                  context.t.common.invoiceId: item.deposit?.invoiceNo ?? "N/A",
-                                  context.t.common.tenantName: item.tenant?.name ?? "N/A",
-                                  context.t.common.propertyName: item.property?.stepTwoData?.adTitle ?? "N/A",
-                                  context.t.common.propertyId: item.property?.puid ?? "N/A",
-                                  context.t.common.depositAmount: item.deposit?.depositAmount?.quickCurrency() ?? "N/A",
-                                  context.t.common.status: _status,
-                                }.entries.map((entry) {
-                                  final value = entry.value;
-                                  final isStatus = value is PaymentStatus;
+                              return DynamicListCard.keyValueBody(
+                                showHeader: false,
+                                keyValues: [
+                                  ...{
+                                    context.t.common.invoiceId: item.deposit?.invoiceNo ?? "N/A",
+                                    context.t.common.tenantName: item.tenant?.name ?? "N/A",
+                                    context.t.common.propertyName: item.property?.stepTwoData?.adTitle ?? "N/A",
+                                    context.t.common.propertyId: item.property?.puid ?? "N/A",
+                                    context.t.common.depositAmount:
+                                        item.deposit?.depositAmount?.quickCurrency() ?? "N/A",
+                                    context.t.common.status: _status,
+                                  }.entries.map((entry) {
+                                    final value = entry.value;
+                                    final isStatus = value is PaymentStatus;
 
-                                  return KeyValueRow(
-                                    title: entry.key,
-                                    titleFlex: 4,
-                                    titleStyle: _theme.textTheme.bodyLarge?.copyWith(
-                                      color: _theme.colorScheme.secondary,
-                                    ),
-                                    description: isStatus ? value.label(context) : value.toString(),
-                                    descriptionStyle: _theme.textTheme.bodyLarge?.copyWith(
-                                      color: isStatus ? _status.color : null,
-                                    ),
-                                    descriptionFlex: 4,
-                                  );
-                                }),
-                              ],
-                              // actionButtonText: 'View Details',
-                              actionButtonText: context.t.common.viewDetails,
-                              onActionTap: () async {
-                                return await _handleDetailsNavigation(
-                                  context,
-                                  ref,
-                                  item,
-                                );
-                              },
-                            );
-                          },
-                          noItemsFoundIndicatorBuilder: (context) {
-                            return SizedBox(
-                              height: MediaQuery.sizeOf(context).width,
-                              width: double.maxFinite,
-                              child: EmptyWidget(
-                                replaceDefault: false,
-                                child: SizedBox.shrink(),
-                                emptyBuilder: (context) {
-                                  return RetryButtons.scrollView(
-                                    // 'No ${controller.selectedFilter.label.toLowerCase()} refund request found!\nYou can see refund request here when available.',
-                                    context.t.exceptions.noStatusRefundReqFound.landlord(
-                                      status: controller.selectedFilter.label(context).toLowerCase(),
-                                    ),
-                                    onAction: () => Future.sync(
-                                      controller.pagingController.refresh,
-                                    ),
+                                    return KeyValueRow(
+                                      title: entry.key,
+                                      titleFlex: 4,
+                                      titleStyle: _theme.textTheme.bodyLarge?.copyWith(
+                                        color: _theme.colorScheme.secondary,
+                                      ),
+                                      description: isStatus ? value.label(context) : value.toString(),
+                                      descriptionStyle: _theme.textTheme.bodyLarge?.copyWith(
+                                        color: isStatus ? _status.color : null,
+                                      ),
+                                      descriptionFlex: 4,
+                                    );
+                                  }),
+                                ],
+                                // actionButtonText: 'View Details',
+                                actionButtonText: context.t.common.viewDetails,
+                                onActionTap: () async {
+                                  return await _handleDetailsNavigation(
+                                    context,
+                                    ref,
+                                    item,
                                   );
                                 },
-                              ),
-                            );
-                          },
-                        ),
-                        separatorBuilder: (_, _) => const SizedBox.square(
-                          dimension: 16,
+                              );
+                            },
+                            noItemsFoundIndicatorBuilder: (context) {
+                              return SizedBox(
+                                height: MediaQuery.sizeOf(context).width,
+                                width: double.maxFinite,
+                                child: EmptyWidget(
+                                  replaceDefault: false,
+                                  child: SizedBox.shrink(),
+                                  emptyBuilder: (context) {
+                                    return RetryButtons.scrollView(
+                                      // 'No ${controller.selectedFilter.label.toLowerCase()} refund request found!\nYou can see refund request here when available.',
+                                      context.t.exceptions.noStatusRefundReqFound.landlord(
+                                        status: controller.selectedFilter.label(context).toLowerCase(),
+                                      ),
+                                      onAction: () => Future.sync(
+                                        controller.pagingController.refresh,
+                                      ),
+                                    );
+                                  },
+                                ),
+                              );
+                            },
+                          ),
+                          separatorBuilder: (_, _) => const SizedBox.square(
+                            dimension: 16,
+                          ),
                         ),
                       ),
                     ),

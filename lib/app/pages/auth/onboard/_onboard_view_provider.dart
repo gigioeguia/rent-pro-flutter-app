@@ -38,7 +38,6 @@ class OnboardViewNotifier extends StateNotifier<int> {
   }
 }
 
-final onboardProvider =
-    StateNotifierProvider.autoDispose<OnboardViewNotifier, int>(
+final onboardProvider = StateNotifierProvider.autoDispose<OnboardViewNotifier, int>(
   (ref) => OnboardViewNotifier(),
 );

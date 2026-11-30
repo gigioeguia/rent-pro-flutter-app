@@ -250,8 +250,7 @@ final myRentRepoProvider = Provider.autoDispose<MyRentRepository>(
   (ref) => MyRentRepository(ref.watch(httpDioClientProvider)),
 );
 
-final myRentDetailsProvider =
-    FutureProvider.autoDispose.family<RentDetailsModel, int>(
+final myRentDetailsProvider = FutureProvider.autoDispose.family<RentDetailsModel, int>(
   (ref, id) => Future.microtask(
     () => ref.watch(myRentRepoProvider).getRentDetails(id),
   ),

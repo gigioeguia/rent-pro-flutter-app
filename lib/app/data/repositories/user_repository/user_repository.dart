@@ -176,9 +176,7 @@ class UserRepository extends AsyncNotifier<User?> {
       }
     } on DioException catch (e) {
       final _msg = e.response?.data is Map
-          ? ((e.response!.data as Map)['error'] ??
-                  (e.response!.data as Map)['message'])
-              ?.toString()
+          ? ((e.response!.data as Map)['error'] ?? (e.response!.data as Map)['message'])?.toString()
           : null;
       return Either.failure(
         _msg ?? 'Something went wrong, please try again!',

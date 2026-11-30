@@ -49,7 +49,6 @@ class TenantProfileDocumentsSection extends ConsumerWidget {
             onSelectImage: controller.handleAddingNidPassportImage,
           ),
         ),
-
       ],
     );
   }

@@ -120,8 +120,7 @@ class LandlordTenantRepository implements ITenantRepository {
   //-----------------------Manage Tenant-----------------------//
 }
 
-final landlordTenantRepoProvider =
-    Provider.autoDispose<LandlordTenantRepository>(
+final landlordTenantRepoProvider = Provider.autoDispose<LandlordTenantRepository>(
   (ref) {
     return LandlordTenantRepository(
       ref.watch(httpDioClientProvider),
@@ -129,8 +128,7 @@ final landlordTenantRepoProvider =
   },
 );
 
-final landlordTenantDetails =
-    FutureProvider.autoDispose.family<TenantDetails, int>(
+final landlordTenantDetails = FutureProvider.autoDispose.family<TenantDetails, int>(
   (ref, id) => Future.microtask(
     () => ref.read(landlordTenantRepoProvider).getTenant(id),
   ),

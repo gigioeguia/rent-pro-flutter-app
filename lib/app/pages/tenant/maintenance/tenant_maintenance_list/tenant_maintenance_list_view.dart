@@ -48,51 +48,55 @@ class TenantMaintenanceListView extends ConsumerWidget {
 
               // Maintenance List
               Expanded(
-                child: PagedListView.separated(
-                  keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-                  padding: const EdgeInsetsDirectional.fromSTEB(
-                    24,
-                    16,
-                    24,
-                    80,
-                  ),
-                  pagingController: controller.pagingController,
-                  builderDelegate: PagedChildBuilderDelegate<Maintenance>(
-                    itemBuilder: (_, item, _) {
-                      return MaintenanceCard(
-                        data: item,
-                        onTap: (id) async {
-                          // ignore: unused_local_variable
-                          final _result = await context.router.push(
-                            TenantMaintenanceDetailsRoute(id: id),
-                          );
-                          return;
-                        },
-                      );
-                    },
-                    noItemsFoundIndicatorBuilder: (context) {
-                      return SizedBox(
-                        height: MediaQuery.sizeOf(context).width,
-                        width: double.maxFinite,
-                        child: EmptyWidget(
-                          replaceDefault: false,
-                          child: SizedBox.shrink(),
-                          emptyBuilder: (context) {
-                            return RetryButtons.scrollView(
-                              // 'No maintenance found! You can create maintenance request to see that here.',
-                              context.t.exceptions.noStatusMaintenantFound.tenant,
-                              onAction: () => Future.sync(
-                                controller.pagingController.refresh,
-                              ),
+                child: PagingListener(
+                  controller: controller.pagingController,
+                  builder: (context, state, fetchNextPage) => PagedListView.separated(
+                    keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+                    padding: const EdgeInsetsDirectional.fromSTEB(
+                      24,
+                      16,
+                      24,
+                      80,
+                    ),
+                    state: state,
+                    fetchNextPage: fetchNextPage,
+                    builderDelegate: PagedChildBuilderDelegate<Maintenance>(
+                      itemBuilder: (_, item, _) {
+                        return MaintenanceCard(
+                          data: item,
+                          onTap: (id) async {
+                            // ignore: unused_local_variable
+                            final _result = await context.router.push(
+                              TenantMaintenanceDetailsRoute(id: id),
                             );
+                            return;
                           },
-                        ),
-                      );
+                        );
+                      },
+                      noItemsFoundIndicatorBuilder: (context) {
+                        return SizedBox(
+                          height: MediaQuery.sizeOf(context).width,
+                          width: double.maxFinite,
+                          child: EmptyWidget(
+                            replaceDefault: false,
+                            child: SizedBox.shrink(),
+                            emptyBuilder: (context) {
+                              return RetryButtons.scrollView(
+                                // 'No maintenance found! You can create maintenance request to see that here.',
+                                context.t.exceptions.noStatusMaintenantFound.tenant,
+                                onAction: () => Future.sync(
+                                  controller.pagingController.refresh,
+                                ),
+                              );
+                            },
+                          ),
+                        );
+                      },
+                    ),
+                    separatorBuilder: (_, _) {
+                      return const SizedBox.square(dimension: 16);
                     },
                   ),
-                  separatorBuilder: (_, _) {
-                    return const SizedBox.square(dimension: 16);
-                  },
                 ),
               ),
             ],

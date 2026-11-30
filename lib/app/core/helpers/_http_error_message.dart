@@ -16,8 +16,7 @@ String httpErrorMessage(
 extension DioExceptionMessageX on DioException {
   String errorMessage({
     String fallback = 'Something went wrong, please try again!',
-  }) =>
-      httpErrorMessage(this, fallback: fallback);
+  }) => httpErrorMessage(this, fallback: fallback);
 }
 
 String? _extractMessage(Object? data) {

@@ -101,7 +101,7 @@ class ImagePreviewCard extends StatelessWidget {
               ),
             ),
           ),
-        ]
+        ],
       ],
     );
   }

@@ -39,294 +39,296 @@ class PropertyDetailsHeader extends ConsumerWidget {
     );
 
     return SliverAppBar(
-          pinned: true,
-          backgroundColor: DAppColors.kSurfaceLight,
-          foregroundColor: DAppColors.kOnSurfaceLight,
-          systemOverlayStyle: SystemUiOverlayStyle.light,
-          leading: IconButton.filled(
-            onPressed: context.router.maybePop,
-            style: IconButton.styleFrom(
-              backgroundColor: _theme.colorScheme.primaryContainer,
+      pinned: true,
+      backgroundColor: DAppColors.kSurfaceLight,
+      foregroundColor: DAppColors.kOnSurfaceLight,
+      systemOverlayStyle: SystemUiOverlayStyle.light,
+      leading: IconButton.filled(
+        onPressed: context.router.maybePop,
+        style: IconButton.styleFrom(
+          backgroundColor: _theme.colorScheme.primaryContainer,
+        ),
+        icon: const Icon(Icons.arrow_back),
+      ),
+      actions: [
+        if (!widget.isLandlord)
+          IconButton.filledTonal(
+            onPressed: () => widget.onFavTap?.call(!widget.isFav),
+            icon: Icon(
+              widget.isFav ? Icons.favorite : Icons.favorite_outline,
             ),
-            icon: const Icon(Icons.arrow_back),
+            style: IconButton.styleFrom(
+              backgroundColor: Colors.white,
+              foregroundColor: widget.isFav ? _theme.colorScheme.primary : null,
+            ),
           ),
-          actions: [
-            if (!widget.isLandlord)
-              IconButton.filledTonal(
-                onPressed: () => widget.onFavTap?.call(!widget.isFav),
-                icon: Icon(
-                  widget.isFav ? Icons.favorite : Icons.favorite_outline,
-                ),
-                style: IconButton.styleFrom(
-                  backgroundColor: Colors.white,
-                  foregroundColor: widget.isFav ? _theme.colorScheme.primary : null,
-                ),
+      ],
+      expandedHeight: 560,
+      flexibleSpace: FlexibleSpaceBar(
+        background: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            // Image
+            ConstrainedBox(
+              constraints: BoxConstraints.tightFor(height: 310),
+              child: PageView.builder(
+                controller: imagePageController,
+                itemCount: propertyImages.length,
+                itemBuilder: (context, index) {
+                  return GestureDetector(
+                    onTap: () async => await showImagePreviewGallery(
+                      context,
+                      propertyImages,
+                      initialIndex: index,
+                    ),
+                    child: UniversalImage(
+                      propertyImages[index].remote ?? DAppImages.emptyImagePlaceholder,
+                      fit: BoxFit.fitHeight,
+                      placeholder: Image.asset(
+                        DAppImages.emptyImagePlaceholder,
+                        fit: BoxFit.cover,
+                      ),
+                    ),
+                  );
+                },
               ),
-          ],
-          expandedHeight: 560,
-          flexibleSpace: FlexibleSpaceBar(
-            background: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                // Image
-                ConstrainedBox(
-                  constraints: BoxConstraints.tightFor(height: 310),
-                  child: PageView.builder(
-                    controller: imagePageController,
-                    itemCount: propertyImages.length,
-                    itemBuilder: (context, index) {
-                      return GestureDetector(
-                        onTap: () async => await showImagePreviewGallery(
-                          context,
-                          propertyImages,
-                          initialIndex: index,
-                        ),
-                        child: UniversalImage(
-                          propertyImages[index].remote ?? DAppImages.emptyImagePlaceholder,
-                          fit: BoxFit.fitHeight,
-                          placeholder: Image.asset(
-                            DAppImages.emptyImagePlaceholder,
-                            fit: BoxFit.cover,
-                          ),
-                        ),
-                      );
-                    },
-                  ),
-                ),
+            ),
 
-                // Header Info
-                Container(
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: ScaffoldBodyWrapper.borderRadius,
-                  ),
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      // Image Scroll
-                      const SizedBox.square(dimension: 14),
-                      SizedBox(
-                        height: 52,
-                        child: ValueListenableBuilder(
-                          valueListenable: currentImageNotifier,
-                          builder: (_, currentIndex, _) {
-                            return ListView.separated(
-                              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 2),
-                              scrollDirection: Axis.horizontal,
-                              itemCount: propertyImages.length,
-                              itemBuilder: (_, index) {
-                                return GestureDetector(
-                                  onTap: () async {
-                                    return imagePageController.animateToPage(
-                                      index,
-                                      duration: Durations.medium1,
-                                      curve: Curves.linear,
-                                    );
-                                  },
-                                  child: AnimatedContainer(
-                                    duration: Durations.short2,
-                                    clipBehavior: Clip.antiAlias,
-                                    constraints: BoxConstraints.tight(Size.square(48)),
-                                    decoration: BoxDecoration(
-                                      borderRadius: BorderRadius.circular(2),
-                                      border: switch (index == currentIndex) {
-                                        true => Border.all(
-                                          color: DAppColors.kCompletedColor,
-                                          strokeAlign: BorderSide.strokeAlignOutside,
-                                          width: 1.25,
-                                        ),
-                                        _ => null,
-                                      },
-                                    ),
-                                    child: UniversalImage(
-                                      propertyImages[index].remote ?? DAppImages.emptyImagePlaceholder,
-                                      placeholder: Image.asset(
-                                        DAppImages.emptyImagePlaceholder,
-                                        fit: BoxFit.cover,
-                                      ),
-                                    ),
-                                  ),
+            // Header Info
+            Container(
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: ScaffoldBodyWrapper.borderRadius,
+              ),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  // Image Scroll
+                  const SizedBox.square(dimension: 14),
+                  SizedBox(
+                    height: 52,
+                    child: ValueListenableBuilder(
+                      valueListenable: currentImageNotifier,
+                      builder: (_, currentIndex, _) {
+                        return ListView.separated(
+                          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 2),
+                          scrollDirection: Axis.horizontal,
+                          itemCount: propertyImages.length,
+                          itemBuilder: (_, index) {
+                            return GestureDetector(
+                              onTap: () async {
+                                return imagePageController.animateToPage(
+                                  index,
+                                  duration: Durations.medium1,
+                                  curve: Curves.linear,
                                 );
                               },
-                              separatorBuilder: (_, _) {
-                                return const SizedBox.square(dimension: 10);
-                              },
+                              child: AnimatedContainer(
+                                duration: Durations.short2,
+                                clipBehavior: Clip.antiAlias,
+                                constraints: BoxConstraints.tight(Size.square(48)),
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(2),
+                                  border: switch (index == currentIndex) {
+                                    true => Border.all(
+                                      color: DAppColors.kCompletedColor,
+                                      strokeAlign: BorderSide.strokeAlignOutside,
+                                      width: 1.25,
+                                    ),
+                                    _ => null,
+                                  },
+                                ),
+                                child: UniversalImage(
+                                  propertyImages[index].remote ?? DAppImages.emptyImagePlaceholder,
+                                  placeholder: Image.asset(
+                                    DAppImages.emptyImagePlaceholder,
+                                    fit: BoxFit.cover,
+                                  ),
+                                ),
+                              ),
                             );
                           },
-                        ),
-                      ),
-                      const SizedBox.square(dimension: 14),
-                      Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 16),
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          crossAxisAlignment: CrossAxisAlignment.start,
+                          separatorBuilder: (_, _) {
+                            return const SizedBox.square(dimension: 10);
+                          },
+                        );
+                      },
+                    ),
+                  ),
+                  const SizedBox.square(dimension: 14),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        // Landlord
+                        Row(
                           children: [
-                            // Landlord
-                            Row(
-                              children: [
-                                Expanded(
-                                  child: Text.rich(
-                                    context.t.pages.propertyDetails.extra.landlord(
-                                      landlordName: TextSpan(
-                                        text: widget.data.property?.landlord?.name ?? "N/A",
-                                        style: TextStyle(
-                                          fontWeight: FontWeight.w600,
-                                          color: _theme.colorScheme.onPrimaryContainer,
-                                        ),
-                                      ),
-                                    ),
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
-                                    style: _theme.textTheme.bodyLarge?.copyWith(
-                                      color: _theme.colorScheme.secondary,
+                            Expanded(
+                              child: Text.rich(
+                                context.t.pages.propertyDetails.extra.landlord(
+                                  landlordName: TextSpan(
+                                    text: widget.data.property?.landlord?.name ?? "N/A",
+                                    style: TextStyle(
+                                      fontWeight: FontWeight.w600,
+                                      color: _theme.colorScheme.onPrimaryContainer,
                                     ),
                                   ),
                                 ),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: _theme.textTheme.bodyLarge?.copyWith(
+                                  color: _theme.colorScheme.secondary,
+                                ),
+                              ),
+                            ),
 
-                                // Property Visibility Switcher
-                                if (widget.isLandlord) ...[
-                                  Skeleton.shade(
-                                    child: SizedBox(
-                                      height: 26,
-                                      width: 38,
-                                      child: FittedBox(
-                                        fit: BoxFit.fitHeight,
-                                        child: Switch(
-                                          value: widget.isActive,
-                                          onChanged: switch (widget.propertyStatus) {
-                                            PropertyStatus.active || PropertyStatus.inactive => widget.onPublish,
-                                            _ => null,
-                                          },
-                                        ),
-                                      ),
+                            // Property Visibility Switcher
+                            if (widget.isLandlord) ...[
+                              Skeleton.shade(
+                                child: SizedBox(
+                                  height: 26,
+                                  width: 38,
+                                  child: FittedBox(
+                                    fit: BoxFit.fitHeight,
+                                    child: Switch(
+                                      value: widget.isActive,
+                                      onChanged: switch (widget.propertyStatus) {
+                                        PropertyStatus.active || PropertyStatus.inactive => widget.onPublish,
+                                        _ => null,
+                                      },
                                     ),
                                   ),
+                                ),
+                              ),
+                            ],
+                          ],
+                        ),
+                        const SizedBox.square(dimension: 4),
+
+                        // Property Title
+                        Text(
+                          widget.data.property?.stepTwoData?.adTitle ?? "N/A",
+                          style: _sectionHeader?.copyWith(fontSize: 20),
+                        ),
+                        const SizedBox.square(dimension: 4),
+
+                        // Rent / Sale Price
+                        _buildRentOrPrice(context),
+                        const SizedBox.square(dimension: 8),
+
+                        Row(
+                          children: [
+                            // Chips
+                            Expanded(
+                              child: Wrap(
+                                spacing: 6,
+                                runSpacing: 6,
+                                children: [
+                                  // Property For Label (Rent/Sale)
+                                  _buildLabelChip(
+                                    widget.propertyType.label(context),
+                                    seedColor: widget.propertyType.labelColor,
+                                  ),
+
+                                  // Property Category Label
+                                  _buildLabelChip(
+                                    widget.data.property?.category?.label(context) ?? "N/A",
+                                    seedColor: _theme.colorScheme.primary,
+                                  ),
                                 ],
-                              ],
+                              ),
                             ),
-                            const SizedBox.square(dimension: 4),
 
-                            // Property Title
-                            Text(
-                              widget.data.property?.stepTwoData?.adTitle ?? "N/A",
-                              style: _sectionHeader?.copyWith(fontSize: 20),
-                            ),
-                            const SizedBox.square(dimension: 4),
-
-                            // Rent / Sale Price
-                            _buildRentOrPrice(context),
-                            const SizedBox.square(dimension: 8),
-
-                            Row(
-                              children: [
-                                // Chips
-                                Expanded(
-                                  child: Wrap(
-                                    spacing: 6,
-                                    runSpacing: 6,
+                            // Rating Overview
+                            Expanded(
+                              child: Align(
+                                alignment: AlignmentDirectional.centerEnd,
+                                child: Text.rich(
+                                  TextSpan(
                                     children: [
-                                      // Property For Label (Rent/Sale)
-                                      _buildLabelChip(
-                                        widget.propertyType.label(context),
-                                        seedColor: widget.propertyType.labelColor,
+                                      const WidgetSpan(
+                                        child: Icon(
+                                          Icons.star,
+                                          size: 16,
+                                          color: DAppColors.kPendingColor,
+                                        ),
                                       ),
-
-                                      // Property Category Label
-                                      _buildLabelChip(
-                                        widget.data.property?.category?.label(context) ?? "N/A",
-                                        seedColor: _theme.colorScheme.primary,
+                                      context.t.pages.propertyDetails.extra.ratingReviews(
+                                        rating: TextSpan(
+                                          text: ' ${widget.data.ratings.average.commaSeparated()}',
+                                        ),
+                                        reviews: (p0) {
+                                          return TextSpan(
+                                            text: '(${widget.data.ratings.total} $p0)',
+                                            style: TextStyle(
+                                              color: _theme.colorScheme.secondary,
+                                            ),
+                                          );
+                                        },
                                       ),
                                     ],
                                   ),
                                 ),
-
-                                // Rating Overview
-                                Expanded(
-                                  child: Align(
-                                    alignment: AlignmentDirectional.centerEnd,
-                                    child: Text.rich(
-                                      TextSpan(
-                                        children: [
-                                          const WidgetSpan(
-                                            child: Icon(
-                                              Icons.star,
-                                              size: 16,
-                                              color: DAppColors.kPendingColor,
-                                            ),
-                                          ),
-                                          context.t.pages.propertyDetails.extra.ratingReviews(
-                                            rating: TextSpan(
-                                              text: ' ${widget.data.ratings.average.commaSeparated()}',
-                                            ),
-                                            reviews: (p0) {
-                                              return TextSpan(
-                                                text: '(${widget.data.ratings.total} $p0)',
-                                                style: TextStyle(
-                                                  color: _theme.colorScheme.secondary,
-                                                ),
-                                              );
-                                            },
-                                          ),
-                                        ],
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                              ],
+                              ),
                             ),
                           ],
                         ),
-                      ),
-                      const SizedBox.square(dimension: 18),
-                    ],
+                      ],
+                    ),
                   ),
-                ),
+                  const SizedBox.square(dimension: 18),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+      bottom: PreferredSize(
+        preferredSize: Size.fromHeight(kToolbarHeight),
+        child: ClipRRect(
+          borderRadius: BorderRadiusDirectional.vertical(
+            top: Radius.circular(30),
+          ),
+          child: ColoredBox(
+            color: const Color(0xffECF1F9),
+            child: TabBar(
+              controller: tabController,
+              isScrollable: true,
+              indicatorSize: TabBarIndicatorSize.label,
+              padding: const EdgeInsets.symmetric(horizontal: 8),
+              dividerHeight: 2,
+              dividerColor: _theme.colorScheme.primary.withValues(alpha: 0.15),
+              tabs: [
+                ...[
+                  (label: context.t.common.about, icon: Icons.verified_user),
+                  (label: context.t.common.propertyInfo, icon: Icons.description),
+                  (
+                    label: widget.hasUnits ? context.t.common.units : context.t.common.features,
+                    icon: Icons.confirmation_number,
+                  ),
+                  (label: context.t.common.floorPlans, icon: Icons.bar_chart),
+                  if (widget.propertyType.isRent) ...[
+                    (label: context.t.common.reviews, icon: Icons.star),
+                  ],
+                ].map((tab) {
+                  return Tab(
+                    height: kToolbarHeight,
+                    icon: Icon(tab.icon),
+                    text: tab.label,
+                  );
+                }),
               ],
+              onTap: onTabTap,
             ),
           ),
-          bottom: PreferredSize(
-            preferredSize: Size.fromHeight(kToolbarHeight),
-            child: ClipRRect(
-              borderRadius: BorderRadiusDirectional.vertical(
-                top: Radius.circular(30),
-              ),
-              child: ColoredBox(
-                color: const Color(0xffECF1F9),
-                child: TabBar(
-                  controller: tabController,
-                  isScrollable: true,
-                  indicatorSize: TabBarIndicatorSize.label,
-                  padding: const EdgeInsets.symmetric(horizontal: 8),
-                  dividerHeight: 2,
-                  dividerColor: _theme.colorScheme.primary.withValues(alpha: 0.15),
-                  tabs: [
-                    ...[
-                      (label: context.t.common.about, icon: Icons.verified_user),
-                      (label: context.t.common.propertyInfo, icon: Icons.description),
-                      (
-                        label: widget.hasUnits ? context.t.common.units : context.t.common.features,
-                        icon: Icons.confirmation_number,
-                      ),
-                      (label: context.t.common.floorPlans, icon: Icons.bar_chart),
-                      if (widget.propertyType.isRent) ...[
-                        (label: context.t.common.reviews, icon: Icons.star),
-                      ],
-                    ].map((tab) {
-                      return Tab(
-                        height: kToolbarHeight,
-                        icon: Icon(tab.icon),
-                        text: tab.label,
-                      );
-                    }),
-                  ],
-                  onTap: onTabTap,
-                ),
-              ),
-            ),
-          ));
+        ),
+      ),
+    );
   }
+
   Widget _buildRentOrPrice(BuildContext context) {
     final widget = details;
     return Text.rich(
@@ -381,5 +383,4 @@ class PropertyDetailsHeader extends ConsumerWidget {
       },
     );
   }
-
 }

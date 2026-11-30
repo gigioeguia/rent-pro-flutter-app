@@ -17,12 +17,10 @@ class _FilterBottomModalSheet<R, T> extends StatefulWidget {
   final List<FilterModalData<R, T>> filters;
 
   @override
-  State<_FilterBottomModalSheet<R, T>> createState() =>
-      _FilterBottomModalSheetState<R, T>();
+  State<_FilterBottomModalSheet<R, T>> createState() => _FilterBottomModalSheetState<R, T>();
 }
 
-class _FilterBottomModalSheetState<R, T>
-    extends State<_FilterBottomModalSheet<R, T>> {
+class _FilterBottomModalSheetState<R, T> extends State<_FilterBottomModalSheet<R, T>> {
   final FilterValue<R, T> values = {};
 
   @override

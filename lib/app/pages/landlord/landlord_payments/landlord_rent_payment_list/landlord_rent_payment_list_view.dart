@@ -89,82 +89,86 @@ class _LandlordRentPaymentListViewState extends ConsumerState<LandlordRentPaymen
 
                     // List Items
                     Expanded(
-                      child: PagedListView.separated(
-                        keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-                        padding: const EdgeInsets.all(24),
-                        pagingController: controller.pagingController,
-                        builderDelegate: PagedChildBuilderDelegate<RentPaymentDetails>(
-                          itemBuilder: (_, item, _) {
-                            final _status = PaymentStatus.fromString(item.paymentStatus);
+                      child: PagingListener(
+                        controller: controller.pagingController,
+                        builder: (context, state, fetchNextPage) => PagedListView.separated(
+                          keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+                          padding: const EdgeInsets.all(24),
+                          state: state,
+                          fetchNextPage: fetchNextPage,
+                          builderDelegate: PagedChildBuilderDelegate<RentPaymentDetails>(
+                            itemBuilder: (_, item, _) {
+                              final _status = PaymentStatus.fromString(item.paymentStatus);
 
-                            return DynamicListCard.keyValueBody(
-                              showHeader: false,
-                              keyValues: [
-                                ...{
-                                  context.t.common.invoiceId: item.invoiceNo ?? "N/A",
-                                  context.t.common.tenantName: item.rent?.tenant?.name ?? "N/A",
-                                  context.t.common.propertyName: item.rent?.property?.stepTwoData?.adTitle ?? "N/A",
-                                  context.t.common.propertyId: item.rent?.property?.puid ?? "N/A",
-                                  context.t.common.rentAmount: item.subtotalAmount?.quickCurrency() ?? "N/A",
+                              return DynamicListCard.keyValueBody(
+                                showHeader: false,
+                                keyValues: [
+                                  ...{
+                                    context.t.common.invoiceId: item.invoiceNo ?? "N/A",
+                                    context.t.common.tenantName: item.rent?.tenant?.name ?? "N/A",
+                                    context.t.common.propertyName: item.rent?.property?.stepTwoData?.adTitle ?? "N/A",
+                                    context.t.common.propertyId: item.rent?.property?.puid ?? "N/A",
+                                    context.t.common.rentAmount: item.subtotalAmount?.quickCurrency() ?? "N/A",
 
-                                  "${context.t.common.adminCharge} __admin_charge__":
-                                      "${item.charge?.quickCurrency() ?? 0}",
-                                  context.t.common.totalAmount: item.totalAmount?.quickCurrency() ?? "N/A",
-                                  context.t.common.status: _status,
-                                }.entries.map((entry) {
-                                  final value = entry.value;
-                                  final isStatus = value is PaymentStatus;
-                                  final _isAdminCharge = entry.key.contains('__admin_charge__');
+                                    "${context.t.common.adminCharge} __admin_charge__":
+                                        "${item.charge?.quickCurrency() ?? 0}",
+                                    context.t.common.totalAmount: item.totalAmount?.quickCurrency() ?? "N/A",
+                                    context.t.common.status: _status,
+                                  }.entries.map((entry) {
+                                    final value = entry.value;
+                                    final isStatus = value is PaymentStatus;
+                                    final _isAdminCharge = entry.key.contains('__admin_charge__');
 
-                                  return KeyValueRow(
-                                    title: entry.key.split('__admin_charge__').first,
-                                    titleFlex: 4,
-                                    titleStyle: _theme.textTheme.bodyLarge?.copyWith(
-                                      color: _theme.colorScheme.secondary,
-                                    ),
-                                    description: isStatus ? value.label(context) : value.toString(),
-                                    descriptionStyle: _theme.textTheme.bodyLarge?.copyWith(
-                                      color: isStatus
-                                          ? _status.color
-                                          : _isAdminCharge
-                                          ? Colors.red
-                                          : null,
-                                    ),
-                                    descriptionFlex: 4,
-                                  );
-                                }),
-                              ],
-                              actionButtonText: context.t.common.viewDetails,
-                              onActionTap: () async {
-                                return await _handleDetailsNavigation(
-                                  context,
-                                  item,
-                                );
-                              },
-                            );
-                          },
-                          noItemsFoundIndicatorBuilder: (context) {
-                            return SizedBox(
-                              height: MediaQuery.sizeOf(context).width,
-                              width: double.maxFinite,
-                              child: EmptyWidget(
-                                replaceDefault: false,
-                                child: SizedBox.shrink(),
-                                emptyBuilder: (context) {
-                                  return RetryButtons.scrollView(
-                                    // 'No rent payment found!\nPlease can see the rent payments when available',
-                                    context.t.exceptions.noRentPaymentFound,
-                                    onAction: () => Future.sync(
-                                      controller.pagingController.refresh,
-                                    ),
+                                    return KeyValueRow(
+                                      title: entry.key.split('__admin_charge__').first,
+                                      titleFlex: 4,
+                                      titleStyle: _theme.textTheme.bodyLarge?.copyWith(
+                                        color: _theme.colorScheme.secondary,
+                                      ),
+                                      description: isStatus ? value.label(context) : value.toString(),
+                                      descriptionStyle: _theme.textTheme.bodyLarge?.copyWith(
+                                        color: isStatus
+                                            ? _status.color
+                                            : _isAdminCharge
+                                            ? Colors.red
+                                            : null,
+                                      ),
+                                      descriptionFlex: 4,
+                                    );
+                                  }),
+                                ],
+                                actionButtonText: context.t.common.viewDetails,
+                                onActionTap: () async {
+                                  return await _handleDetailsNavigation(
+                                    context,
+                                    item,
                                   );
                                 },
-                              ),
-                            );
-                          },
-                        ),
-                        separatorBuilder: (_, _) => const SizedBox.square(
-                          dimension: 16,
+                              );
+                            },
+                            noItemsFoundIndicatorBuilder: (context) {
+                              return SizedBox(
+                                height: MediaQuery.sizeOf(context).width,
+                                width: double.maxFinite,
+                                child: EmptyWidget(
+                                  replaceDefault: false,
+                                  child: SizedBox.shrink(),
+                                  emptyBuilder: (context) {
+                                    return RetryButtons.scrollView(
+                                      // 'No rent payment found!\nPlease can see the rent payments when available',
+                                      context.t.exceptions.noRentPaymentFound,
+                                      onAction: () => Future.sync(
+                                        controller.pagingController.refresh,
+                                      ),
+                                    );
+                                  },
+                                ),
+                              );
+                            },
+                          ),
+                          separatorBuilder: (_, _) => const SizedBox.square(
+                            dimension: 16,
+                          ),
                         ),
                       ),
                     ),

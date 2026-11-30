@@ -1,14 +1,13 @@
 import 'package:flutter/foundation.dart' show debugPrint;
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+
 /// almacenamiento seguro (Keychain/Keystore) y facilitar las pruebas.
 class SecureStorageService {
   SecureStorageService({FlutterSecureStorage? storage})
-      : _storage = storage ?? const FlutterSecureStorage(),
-        _memory = null;
+    : _storage = storage ?? const FlutterSecureStorage(),
+      _memory = null;
 
-  SecureStorageService.memory()
-      : _storage = null,
-        _memory = <String, String>{};
+  SecureStorageService.memory() : _storage = null, _memory = <String, String>{};
 
   final FlutterSecureStorage? _storage;
   final Map<String, String>? _memory;

@@ -1,7 +1,6 @@
 part of 'landlord_refund_request_list_view.dart';
 
-class LandlordRefundRequestListViewNotifier extends ChangeNotifier
-    with PaginatedControllerMixin<RefundRequestDetails> {
+class LandlordRefundRequestListViewNotifier extends ChangeNotifier with PaginatedControllerMixin<RefundRequestDetails> {
   LandlordRefundRequestListViewNotifier(this._repo) {
     initPaging();
     final _initDate = DateTime.now().formatDate(pattern: 'yyyy-MM-dd');
@@ -19,7 +18,7 @@ class LandlordRefundRequestListViewNotifier extends ChangeNotifier
         PaymentStatus.pending,
         PaymentStatus.refund,
       }.contains(status),
-    )
+    ),
   ];
 
   PaymentStatus selectedFilter = PaymentStatus.all;
@@ -63,8 +62,7 @@ class LandlordRefundRequestListViewNotifier extends ChangeNotifier
   }
 }
 
-final landlordRefundRequestListViewProvider =
-    ChangeNotifierProvider.autoDispose(
+final landlordRefundRequestListViewProvider = ChangeNotifierProvider.autoDispose(
   (ref) => LandlordRefundRequestListViewNotifier(
     ref.read(paymentsRepoProvider),
   ),

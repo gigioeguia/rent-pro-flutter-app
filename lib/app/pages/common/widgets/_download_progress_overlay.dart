@@ -57,9 +57,9 @@ Future<Either<String, File>> showFileDownloadOverlay(
             // 'Downloading...',
             ctx.t.common.downloading,
             style: Theme.of(ctx).textTheme.bodyLarge?.copyWith(
-                  color: Colors.white,
-                ),
-          )
+              color: Colors.white,
+            ),
+          ),
         ],
       ),
     ),

@@ -5,12 +5,10 @@ class LandlordSetupProfileView extends ConsumerStatefulWidget {
   const LandlordSetupProfileView({super.key});
 
   @override
-  ConsumerState<LandlordSetupProfileView> createState() =>
-      _LandlordSetupProfileViewState();
+  ConsumerState<LandlordSetupProfileView> createState() => _LandlordSetupProfileViewState();
 }
 
-class _LandlordSetupProfileViewState
-    extends ConsumerState<LandlordSetupProfileView> {
+class _LandlordSetupProfileViewState extends ConsumerState<LandlordSetupProfileView> {
   @override
   Widget build(BuildContext context) {
     final controller = ref.watch(landlordManageProfileProvider);
@@ -126,8 +124,7 @@ class _LandlordSetupProfileViewState
   Future<void> _handleFormSubmit(BuildContext ctx) async {
     final _result = await showAsyncLoadingOverlay(
       ctx,
-      asyncFunction: () => Future.microtask(
-          ref.read(landlordManageProfileProvider).handleUpdateProfile),
+      asyncFunction: () => Future.microtask(ref.read(landlordManageProfileProvider).handleUpdateProfile),
     );
 
     if (ctx.mounted) {

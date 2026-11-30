@@ -90,11 +90,9 @@ class _CancelRentViewState extends ConsumerState<CancelRentView> {
                     controller: endDateController,
                     decoration: InputDecoration(
                       // labelText: 'End Date',
-                      labelText: context.t.form.date
-                          .label(label: context.t.common.endDate),
+                      labelText: context.t.form.date.label(label: context.t.common.endDate),
                       // hintText: 'Select end date',
-                      hintText: context.t.form.date
-                          .hint(label: context.t.common.endDate),
+                      hintText: context.t.form.date.hint(label: context.t.common.endDate),
                       suffixIcon: Icon(Icons.calendar_today),
                     ),
                   ),
@@ -113,8 +111,7 @@ class _CancelRentViewState extends ConsumerState<CancelRentView> {
                     validator: (value) {
                       if (value == null || value.isEmpty) {
                         // return "Please enter the reason for rent cancellation";
-                        return context
-                            .t.pages.cancelRenting.form.reason.errors.required;
+                        return context.t.pages.cancelRenting.form.reason.errors.required;
                       }
 
                       return null;
@@ -149,7 +146,9 @@ class _CancelRentViewState extends ConsumerState<CancelRentView> {
       ctx,
       asyncFunction: () => Future.microtask(
         () {
-          return ref.read(myRentRepoProvider).cancelRent(
+          return ref
+              .read(myRentRepoProvider)
+              .cancelRent(
                 widget.id,
                 title: titleController.text,
                 reason: reasonController.text,

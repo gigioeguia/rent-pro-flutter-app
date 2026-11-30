@@ -52,4 +52,3 @@ class AddPropertyStepFiveModel extends AddPropertyStepModelBase {
 }
 
 //-----------------Add Property Step Five-----------------//
-

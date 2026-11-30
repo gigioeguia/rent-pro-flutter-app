@@ -61,35 +61,35 @@ final propertyOverviewProvider = FutureProvider.autoDispose(
 
 final accountingOverviewProvider =
     FutureProvider.family<DashboardDataModel<DashboardAccountingChartModel>, DashboardFilterModel>(
-  (ref, filter) {
-    return Future.microtask(
-      () => ref
-          .read(dashboardRepoProvider)
-          .getDashboardData<DashboardAccountingChartModel>(
-            path: DAPIEndpoints.dashboardAccountChart,
-            dataType: (json) => DashboardAccountingChartModel.fromJson(json),
-            filter: filter.copyWith(
-              fromDate: null,
-              toDate: null,
-            ),
-          ),
+      (ref, filter) {
+        return Future.microtask(
+          () => ref
+              .read(dashboardRepoProvider)
+              .getDashboardData<DashboardAccountingChartModel>(
+                path: DAPIEndpoints.dashboardAccountChart,
+                dataType: (json) => DashboardAccountingChartModel.fromJson(json),
+                filter: filter.copyWith(
+                  fromDate: null,
+                  toDate: null,
+                ),
+              ),
+        );
+      },
+      isAutoDispose: true,
     );
-  },
-  isAutoDispose: true,
-);
 
 final dashboardSummaryOverviewProvider =
     FutureProvider.family<DashboardDataModel<DashboardOverviewData>, DashboardFilterModel>(
-  (ref, filter) {
-    return Future.microtask(
-      () => ref
-          .read(dashboardRepoProvider)
-          .getDashboardData<DashboardOverviewData>(
-            path: DAPIEndpoints.dashboardSummaryOverview,
-            dataType: (json) => DashboardOverviewData.fromJson(json),
-            filter: filter.copyWith(frequency: null),
-          ),
+      (ref, filter) {
+        return Future.microtask(
+          () => ref
+              .read(dashboardRepoProvider)
+              .getDashboardData<DashboardOverviewData>(
+                path: DAPIEndpoints.dashboardSummaryOverview,
+                dataType: (json) => DashboardOverviewData.fromJson(json),
+                filter: filter.copyWith(frequency: null),
+              ),
+        );
+      },
+      isAutoDispose: true,
     );
-  },
-  isAutoDispose: true,
-);

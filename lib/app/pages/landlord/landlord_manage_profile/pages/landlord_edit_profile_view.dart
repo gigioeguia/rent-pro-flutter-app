@@ -5,12 +5,10 @@ class LandlordEditProfileView extends ConsumerStatefulWidget {
   const LandlordEditProfileView({super.key});
 
   @override
-  ConsumerState<LandlordEditProfileView> createState() =>
-      _LandlordEditProfileViewState();
+  ConsumerState<LandlordEditProfileView> createState() => _LandlordEditProfileViewState();
 }
 
-class _LandlordEditProfileViewState
-    extends ConsumerState<LandlordEditProfileView> {
+class _LandlordEditProfileViewState extends ConsumerState<LandlordEditProfileView> {
   @override
   Widget build(BuildContext context) {
     final controller = ref.watch(landlordManageProfileProvider);
@@ -41,9 +39,7 @@ class _LandlordEditProfileViewState
                       text: "${controller.user?.name ?? 'N/A'}\n",
                       children: [
                         TextSpan(
-                          text: controller
-                                  .user?.subscriptionPlan?.subscriptionName ??
-                              "N/A",
+                          text: controller.user?.subscriptionPlan?.subscriptionName ?? "N/A",
                           style: _theme.textTheme.bodyLarge?.copyWith(
                             color: _theme.colorScheme.onPrimary,
                           ),

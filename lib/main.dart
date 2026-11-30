@@ -7,7 +7,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'app/core/core.dart' show DAppSPrefsKeys;
 import 'app/core/theme/theme.dart';
 import 'app/routes/app_routes.dart';
-import 'app/services/services.dart' show HTTPDioClient, httpDioClientProvider, AppLocaleNotifier, appLocaleProvider, SecureStorageService;
+import 'app/services/services.dart'
+    show HTTPDioClient, httpDioClientProvider, AppLocaleNotifier, appLocaleProvider, SecureStorageService;
 import 'i18n/strings.g.dart';
 
 Future<void> main() async {
@@ -49,7 +50,8 @@ Future<void> migrateSecretsToSecureStorage(
   SharedPreferences prefs,
   SecureStorageService secure,
 ) async {
-  final hasLegacySecrets = prefs.containsKey(DAppSPrefsKeys.authToken) ||
+  final hasLegacySecrets =
+      prefs.containsKey(DAppSPrefsKeys.authToken) ||
       prefs.containsKey(DAppSPrefsKeys.userEmail) ||
       prefs.containsKey(DAppSPrefsKeys.userPassword);
   if (!hasLegacySecrets) return;

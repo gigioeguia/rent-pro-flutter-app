@@ -12,8 +12,7 @@ class NotificationListModel {
       message: json["message"],
       data: json["data"] == null
           ? []
-          : List<UserNotification>.from(
-              json["data"]!.map((x) => UserNotification.fromJson(x))),
+          : List<UserNotification>.from(json["data"]!.map((x) => UserNotification.fromJson(x))),
     );
   }
 }
@@ -47,16 +46,10 @@ class UserNotification {
       type: json["type"],
       notifiableType: json["notifiable_type"],
       notifiableId: json["notifiable_id"],
-      data: json["data"] == null
-          ? null
-          : NotificationContent.fromJson(json["data"]),
+      data: json["data"] == null ? null : NotificationContent.fromJson(json["data"]),
       readAt: json["read_at"] == null ? null : DateTime.parse(json["read_at"]),
-      createdAt: json["created_at"] == null
-          ? null
-          : DateTime.parse(json["created_at"]),
-      updatedAt: json["updated_at"] == null
-          ? null
-          : DateTime.parse(json["updated_at"]),
+      createdAt: json["created_at"] == null ? null : DateTime.parse(json["created_at"]),
+      updatedAt: json["updated_at"] == null ? null : DateTime.parse(json["updated_at"]),
     );
   }
 }

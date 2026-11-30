@@ -16,9 +16,7 @@ class DynamicFileType {
 
   File? get local => _either.isFailure ? _either.left : null;
   String? get remote {
-    return _either.isSuccess
-        ? (_either.right == null ? null : "$baseUrl/${_either.right!}")
-        : null;
+    return _either.isSuccess ? (_either.right == null ? null : "$baseUrl/${_either.right!}") : null;
   }
 
   bool get isValidLocal {
@@ -77,8 +75,7 @@ class CustomNetworkImage extends Image {
     return Center(
       child: CircularProgressIndicator(
         value: loadingProgress.expectedTotalBytes != null
-            ? loadingProgress.cumulativeBytesLoaded /
-                loadingProgress.expectedTotalBytes!
+            ? loadingProgress.cumulativeBytesLoaded / loadingProgress.expectedTotalBytes!
             : null,
       ),
     );

@@ -44,4 +44,3 @@ abstract class AddPropertyStepThreeModel extends AddPropertyStepModelBase {
   final String? propertyType;
   final List<String>? tenantPreference;
 }
-

@@ -82,81 +82,85 @@ class _LandlordApplicationListViewState extends _$LandlordApplicationListViewSta
                 },
                 body: RefreshIndicator.adaptive(
                   onRefresh: () => Future.sync(pagingController.refresh),
-                  child: PagedListView.separated(
-                    keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-                    padding: const EdgeInsetsDirectional.symmetric(
-                      horizontal: 24,
-                      vertical: 16,
-                    ),
-                    pagingController: pagingController,
-                    builderDelegate: PagedChildBuilderDelegate<Application>(
-                      itemBuilder: (_, item, _) {
-                        final _status = ApplicationStatus.fromId(item.status);
-                        return DynamicListCard.keyValueBody(
-                          headerLeading: SizedBox.square(
-                            dimension: 44,
-                            child: UserAvatarPicker(
-                              userName: item.tenant?.name,
-                              showInitialsPlaceholder: true,
-                              showBorder: false,
-                              image: item.tenant?.image,
-                              fit: BoxFit.cover,
+                  child: PagingListener(
+                    controller: pagingController,
+                    builder: (context, state, fetchNextPage) => PagedListView.separated(
+                      keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+                      padding: const EdgeInsetsDirectional.symmetric(
+                        horizontal: 24,
+                        vertical: 16,
+                      ),
+                      state: state,
+                      fetchNextPage: fetchNextPage,
+                      builderDelegate: PagedChildBuilderDelegate<Application>(
+                        itemBuilder: (_, item, _) {
+                          final _status = ApplicationStatus.fromId(item.status);
+                          return DynamicListCard.keyValueBody(
+                            headerLeading: SizedBox.square(
+                              dimension: 44,
+                              child: UserAvatarPicker(
+                                userName: item.tenant?.name,
+                                showInitialsPlaceholder: true,
+                                showBorder: false,
+                                image: item.tenant?.image,
+                                fit: BoxFit.cover,
+                              ),
                             ),
-                          ),
-                          title: item.tenant?.name ?? 'N/A',
-                          subtitle: item.tenant?.email ?? "N/A",
-                          keyValues: [
-                            ...{
-                              context.t.common.propertyId: item.property?.puid ?? "N/A",
-                              context.t.common.propertyName: item.property?.stepTwoData?.adTitle ?? "N/A",
-                              context.t.common.startDate: item.startDate?.formatDate() ?? "N/A",
-                              context.t.common.endDate: item.endDate?.formatDate() ?? "N/A",
-                              context.t.common.status: _status,
-                            }.entries.map((entry) {
-                              final value = entry.value;
-                              final isStatus = value is ApplicationStatus;
+                            title: item.tenant?.name ?? 'N/A',
+                            subtitle: item.tenant?.email ?? "N/A",
+                            keyValues: [
+                              ...{
+                                context.t.common.propertyId: item.property?.puid ?? "N/A",
+                                context.t.common.propertyName: item.property?.stepTwoData?.adTitle ?? "N/A",
+                                context.t.common.startDate: item.startDate?.formatDate() ?? "N/A",
+                                context.t.common.endDate: item.endDate?.formatDate() ?? "N/A",
+                                context.t.common.status: _status,
+                              }.entries.map((entry) {
+                                final value = entry.value;
+                                final isStatus = value is ApplicationStatus;
 
-                              return KeyValueRow(
-                                title: entry.key,
-                                titleFlex: 3,
-                                titleStyle: _theme.textTheme.bodyLarge,
-                                description: isStatus ? value.label(context) : value.toString(),
-                                descriptionStyle: _theme.textTheme.bodyLarge?.copyWith(
-                                  color: isStatus ? value.statusColor : _theme.colorScheme.secondary,
-                                ),
-                                descriptionFlex: 4,
-                              );
-                            }),
-                          ],
-                          actionButtonText: context.t.common.viewDetails,
-                          onActionTap: () async {
-                            return context.router.push<void>(
-                              LandlordApplicationDetailsRoute(id: item.id!),
-                            );
-                          },
-                        );
-                      },
-                      noItemsFoundIndicatorBuilder: (context) {
-                        return SizedBox(
-                          height: MediaQuery.sizeOf(context).width,
-                          width: double.maxFinite,
-                          child: EmptyWidget(
-                            replaceDefault: false,
-                            child: SizedBox.shrink(),
-                            emptyBuilder: (context) {
-                              return RetryButtons.scrollView(
-                                context.t.exceptions.noApplicationFoundHint.template(
-                                  subject: context.t.exceptions.noApplicationFoundHint.subjects.landlord,
-                                ),
-                                onAction: () => Future.sync(pagingController.refresh),
+                                return KeyValueRow(
+                                  title: entry.key,
+                                  titleFlex: 3,
+                                  titleStyle: _theme.textTheme.bodyLarge,
+                                  description: isStatus ? value.label(context) : value.toString(),
+                                  descriptionStyle: _theme.textTheme.bodyLarge?.copyWith(
+                                    color: isStatus ? value.statusColor : _theme.colorScheme.secondary,
+                                  ),
+                                  descriptionFlex: 4,
+                                );
+                              }),
+                            ],
+                            actionButtonText: context.t.common.viewDetails,
+                            onActionTap: () async {
+                              return context.router.push<void>(
+                                LandlordApplicationDetailsRoute(id: item.id!),
                               );
                             },
-                          ),
-                        );
-                      },
-                    ),
-                    separatorBuilder: (_, _) => const SizedBox.square(
-                      dimension: 16,
+                          );
+                        },
+                        noItemsFoundIndicatorBuilder: (context) {
+                          return SizedBox(
+                            height: MediaQuery.sizeOf(context).width,
+                            width: double.maxFinite,
+                            child: EmptyWidget(
+                              replaceDefault: false,
+                              child: SizedBox.shrink(),
+                              emptyBuilder: (context) {
+                                return RetryButtons.scrollView(
+                                  context.t.exceptions.noApplicationFoundHint.template(
+                                    subject: context.t.exceptions.noApplicationFoundHint.subjects.landlord,
+                                  ),
+                                  onAction: () => Future.sync(pagingController.refresh),
+                                );
+                              },
+                            ),
+                          );
+                        },
+                      ),
+                      separatorBuilder: (_, _) => const SizedBox.square(
+                        dimension: 16,
+                      ),
                     ),
                   ),
                 ),

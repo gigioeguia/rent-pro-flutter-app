@@ -15,9 +15,7 @@ class NumberCommaFormatter extends TextInputFormatter {
     }
 
     if (parts.length > 1) {
-      parts[1] = parts[1].length > decimalDigits
-          ? parts[1].substring(0, decimalDigits)
-          : parts[1];
+      parts[1] = parts[1].length > decimalDigits ? parts[1].substring(0, decimalDigits) : parts[1];
     }
 
     final formattedText = parts.join('.');

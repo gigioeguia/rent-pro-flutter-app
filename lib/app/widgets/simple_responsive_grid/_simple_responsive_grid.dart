@@ -29,11 +29,13 @@ class SimpleResponsiveGridRow extends StatelessWidget {
         if (accumulated < rowSegments) {
           currentRow.add(Spacer(flex: rowSegments - accumulated));
         }
-        rows.add(Row(
-          crossAxisAlignment: crossAxisAlignment,
-          spacing: horizontalSpacing,
-          children: currentRow,
-        ));
+        rows.add(
+          Row(
+            crossAxisAlignment: crossAxisAlignment,
+            spacing: horizontalSpacing,
+            children: currentRow,
+          ),
+        );
         currentRow = [];
         accumulated = 0;
       }
@@ -45,11 +47,13 @@ class SimpleResponsiveGridRow extends StatelessWidget {
       if (accumulated < rowSegments) {
         currentRow.add(Spacer(flex: rowSegments - accumulated));
       }
-      rows.add(Row(
-        crossAxisAlignment: crossAxisAlignment,
-        spacing: horizontalSpacing,
-        children: currentRow,
-      ));
+      rows.add(
+        Row(
+          crossAxisAlignment: crossAxisAlignment,
+          spacing: horizontalSpacing,
+          children: currentRow,
+        ),
+      );
     }
 
     return Column(

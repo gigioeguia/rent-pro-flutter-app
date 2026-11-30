@@ -41,69 +41,79 @@ class GlobalOverlayService {
   bool _isRevoking = false;
 
   void _registerAuthListener() {
-    ref.read(httpDioClientProvider).restClient.interceptors.add(
-      AuthListener(onRevoke: (failedToken) async {
-        final _currentToken = ref.read(httpDioClientProvider).token;
-        if (failedToken != null &&
-            _currentToken != null &&
-            failedToken != _currentToken) {
-          return;
-        }
+    ref
+        .read(httpDioClientProvider)
+        .restClient
+        .interceptors
+        .add(
+          AuthListener(
+            onRevoke: (failedToken) async {
+              final _currentToken = ref.read(httpDioClientProvider).token;
+              if (failedToken != null && _currentToken != null && failedToken != _currentToken) {
+                return;
+              }
 
-        if (_isRevoking) return;
-        _isRevoking = true;
-        try {
-          final _wasAuthRoute = context.router.currentPath.startsWith('/auth/');
+              if (_isRevoking) return;
+              _isRevoking = true;
+              try {
+                final _wasAuthRoute = context.router.currentPath.startsWith('/auth/');
 
-          try {
-            await ref.read(httpDioClientProvider).clearToken();
-            await ref.read(httpDioClientProvider).secureStorage.delete(
-              SecureStorageService.userEmail,
-            );
-            await ref.read(httpDioClientProvider).secureStorage.delete(
-              SecureStorageService.userPassword,
-            );
-          } catch (e) {
-            debugPrint('Secure storage cleanup failed during revoke: $e');
-          }
-          try {
-            ref.read(userRepositoryProvider.notifier).clearUser();
-          } catch (_) {}
+                try {
+                  await ref.read(httpDioClientProvider).clearToken();
+                  await ref
+                      .read(httpDioClientProvider)
+                      .secureStorage
+                      .delete(
+                        SecureStorageService.userEmail,
+                      );
+                  await ref
+                      .read(httpDioClientProvider)
+                      .secureStorage
+                      .delete(
+                        SecureStorageService.userPassword,
+                      );
+                } catch (e) {
+                  debugPrint('Secure storage cleanup failed during revoke: $e');
+                }
+                try {
+                  ref.read(userRepositoryProvider.notifier).clearUser();
+                } catch (_) {}
 
-          if (_wasAuthRoute) return;
+                if (_wasAuthRoute) return;
 
-          if (!context.mounted) return;
+                if (!context.mounted) return;
 
-          final _result = await showDialog(
-            context: context,
-            barrierDismissible: false,
-            builder: (popContext) {
-              return PopScope(
-                canPop: false,
-                child: InfoDialog.info(
-                  title: context.t.prompt.sessionExpired.title,
-                  description: context.t.prompt.sessionExpired.message,
-                  buttonText: context.t.prompt.sessionExpired.action,
-                  iconType: InfoDialogIconType.splashError,
-                  onPressed: () {
-                    Navigator.of(popContext).pop();
-                    context.router.replaceAll([
-                      const PageRouteInfo(
-                        'auth',
-                        initialChildren: [SignInRoute()],
-                      )
-                    ]);
+                final _result = await showDialog(
+                  context: context,
+                  barrierDismissible: false,
+                  builder: (popContext) {
+                    return PopScope(
+                      canPop: false,
+                      child: InfoDialog.info(
+                        title: context.t.prompt.sessionExpired.title,
+                        description: context.t.prompt.sessionExpired.message,
+                        buttonText: context.t.prompt.sessionExpired.action,
+                        iconType: InfoDialogIconType.splashError,
+                        onPressed: () {
+                          Navigator.of(popContext).pop();
+                          context.router.replaceAll([
+                            const PageRouteInfo(
+                              'auth',
+                              initialChildren: [SignInRoute()],
+                            ),
+                          ]);
+                        },
+                      ),
+                    );
                   },
-                ),
-              );
+                );
+                debugPrint(_result.toString());
+              } finally {
+                _isRevoking = false;
+              }
             },
-          );
-          debugPrint(_result.toString());
-        } finally {
-          _isRevoking = false;
-        }
-      }),
-    );
+          ),
+        );
   }
 
   late final Connectivity _connectivity = Connectivity();

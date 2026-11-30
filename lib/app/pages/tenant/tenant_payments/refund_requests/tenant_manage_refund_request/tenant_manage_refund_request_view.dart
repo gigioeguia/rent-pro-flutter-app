@@ -85,8 +85,8 @@ class _TenantManageRefundRequestViewState extends ConsumerState<TenantManageRefu
                           },
                           validator: (value) {
                             if (value == null ||
-                                 (value.propertyId ?? 0) <= 0 ||
-                                 (value.securityDeposit?.id ?? 0) <= 0) {
+                                (value.propertyId ?? 0) <= 0 ||
+                                (value.securityDeposit?.id ?? 0) <= 0) {
                               // return "Please select a property";
                               return context.t.form.anyDropdown.errors
                                   .required(label: context.t.common.property)

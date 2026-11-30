@@ -12,21 +12,20 @@ class LaborDetails {
   LaborDetails copyWith({
     String? message,
     Labor? data,
-  }) =>
-      LaborDetails(
-        message: message ?? this.message,
-        labor: data ?? labor,
-      );
+  }) => LaborDetails(
+    message: message ?? this.message,
+    labor: data ?? labor,
+  );
 
   factory LaborDetails.fromJson(Map<String, dynamic> json) => LaborDetails(
-        message: json["message"],
-        labor: json["data"] == null ? null : Labor.fromJson(json["data"]),
-      );
+    message: json["message"],
+    labor: json["data"] == null ? null : Labor.fromJson(json["data"]),
+  );
 
   Map<String, dynamic> toJson() => {
-        "message": message,
-        "data": labor?.toJson(),
-      };
+    "message": message,
+    "data": labor?.toJson(),
+  };
 }
 
 class Labor {
@@ -65,19 +64,18 @@ class Labor {
     int? status,
     DateTime? createdAt,
     DateTime? updatedAt,
-  }) =>
-      Labor(
-        id: id ?? this.id,
-        landlordId: landlordId ?? this.landlordId,
-        name: name ?? this.name,
-        email: email ?? this.email,
-        phone: phone ?? this.phone,
-        gender: gender ?? this.gender,
-        salary: salary ?? this.salary,
-        status: status ?? this.status,
-        createdAt: createdAt ?? this.createdAt,
-        updatedAt: updatedAt ?? this.updatedAt,
-      );
+  }) => Labor(
+    id: id ?? this.id,
+    landlordId: landlordId ?? this.landlordId,
+    name: name ?? this.name,
+    email: email ?? this.email,
+    phone: phone ?? this.phone,
+    gender: gender ?? this.gender,
+    salary: salary ?? this.salary,
+    status: status ?? this.status,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+  );
 
   factory Labor.fromJson(Map<String, dynamic> json) {
     return Labor(
@@ -89,12 +87,8 @@ class Labor {
       gender: json["gender"],
       salary: json["salary"],
       status: json["status"],
-      createdAt: json["created_at"] == null
-          ? null
-          : DateTime.parse(json["created_at"]),
-      updatedAt: json["updated_at"] == null
-          ? null
-          : DateTime.parse(json["updated_at"]),
+      createdAt: json["created_at"] == null ? null : DateTime.parse(json["created_at"]),
+      updatedAt: json["updated_at"] == null ? null : DateTime.parse(json["updated_at"]),
     );
   }
 

@@ -39,16 +39,15 @@ class DashboardPropertyChart {
     this.maintenancePercentage,
   });
 
-  factory DashboardPropertyChart.fromJson(Map<String, dynamic> json) =>
-      DashboardPropertyChart(
-        totalProperties: json["total_properties"],
-        occupied: json["occupied"],
-        maintenance: json["maintenance"],
-        occupiedPercentage: json["occupied_percentage"],
-        vacant: json["vacant"],
-        vacantPercentage: json["vacant_percentage"],
-        maintenancePercentage: json["maintenance_percentage"],
-      );
+  factory DashboardPropertyChart.fromJson(Map<String, dynamic> json) => DashboardPropertyChart(
+    totalProperties: json["total_properties"],
+    occupied: json["occupied"],
+    maintenance: json["maintenance"],
+    occupiedPercentage: json["occupied_percentage"],
+    vacant: json["vacant"],
+    vacantPercentage: json["vacant_percentage"],
+    maintenancePercentage: json["maintenance_percentage"],
+  );
 }
 
 class DashboardOverviewData {
@@ -141,12 +140,10 @@ class DashboardAccountingChartModel {
       minValue: json["min_value"],
       incomeAmountData: json["income_amount_data"] == null
           ? []
-          : List<ChartData>.from(
-              json["income_amount_data"]!.map((x) => ChartData.fromJson(x))),
+          : List<ChartData>.from(json["income_amount_data"]!.map((x) => ChartData.fromJson(x))),
       expenseAmountData: json["expense_amount_data"] == null
           ? []
-          : List<ChartData>.from(
-              json["expense_amount_data"]!.map((x) => ChartData.fromJson(x))),
+          : List<ChartData>.from(json["expense_amount_data"]!.map((x) => ChartData.fromJson(x))),
     );
   }
 }
@@ -161,9 +158,9 @@ class ChartData {
   });
 
   factory ChartData.fromJson(Map<String, dynamic> json) => ChartData(
-        date: json["date"],
-        amount: json["amount"],
-      );
+    date: json["date"],
+    amount: json["amount"],
+  );
 }
 
 class DashboardFilterModel extends Equatable {

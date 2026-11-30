@@ -130,4 +130,3 @@ class AddPropertyStepTwoModel extends AddPropertyStepModelBase {
     };
   }
 }
-

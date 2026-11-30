@@ -279,7 +279,6 @@ class TenantProfileEmploymentSection extends ConsumerWidget {
           ],
         ),
         const SizedBox.square(dimension: 8),
-
       ],
     );
   }

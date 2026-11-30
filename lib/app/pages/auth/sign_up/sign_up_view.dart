@@ -152,9 +152,7 @@ class _SignUpViewState extends ConsumerState<SignUpView> {
                               onPressed: controller.toggleObscure,
                               color: _theme.colorScheme.outline,
                               icon: Icon(
-                                controller.obscurePassword
-                                    ? Icons.visibility_outlined
-                                    : Icons.visibility_off_outlined,
+                                controller.obscurePassword ? Icons.visibility_outlined : Icons.visibility_off_outlined,
                               ),
                             ),
                           ),
@@ -165,8 +163,7 @@ class _SignUpViewState extends ConsumerState<SignUpView> {
                             }
                             if (value.length < 6) {
                               // return 'Password must be at least 6 characters!';
-                              return context.t.form.password.errors
-                                  .minLength(count: 6);
+                              return context.t.form.password.errors.minLength(count: 6);
                             }
 
                             return null;

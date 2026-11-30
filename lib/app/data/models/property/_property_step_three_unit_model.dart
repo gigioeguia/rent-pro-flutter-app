@@ -210,4 +210,3 @@ class UnitOrFlatPropertyStepThreeModel extends AddPropertyStepThreeModel {
     };
   }
 }
-

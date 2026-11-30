@@ -114,7 +114,6 @@ class TenantProfileVehiclesSection extends ConsumerWidget {
           ],
         ),
         const SizedBox.square(dimension: 20),
-
       ],
     );
   }

@@ -312,7 +312,6 @@ class TenantProfileContactSection extends ConsumerWidget {
           ],
         ),
         const SizedBox.square(dimension: 8),
-
       ],
     );
   }

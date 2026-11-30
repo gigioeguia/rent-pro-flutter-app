@@ -15,9 +15,9 @@ class CommonTextField extends StatelessWidget {
     this.hintText,
     this.validator,
     this.textInputAction,
-  })  : _lookupKey = 'bed',
-        propertySizeUnit = null,
-        _isNumberField = false;
+  }) : _lookupKey = 'bed',
+       propertySizeUnit = null,
+       _isNumberField = false;
 
   const CommonTextField.bath({
     super.key,
@@ -26,9 +26,9 @@ class CommonTextField extends StatelessWidget {
     this.hintText,
     this.validator,
     this.textInputAction,
-  })  : _lookupKey = 'bath',
-        propertySizeUnit = null,
-        _isNumberField = false;
+  }) : _lookupKey = 'bath',
+       propertySizeUnit = null,
+       _isNumberField = false;
 
   const CommonTextField.kitchen({
     super.key,
@@ -37,9 +37,9 @@ class CommonTextField extends StatelessWidget {
     this.hintText,
     this.validator,
     this.textInputAction,
-  })  : _lookupKey = 'kitchen',
-        propertySizeUnit = null,
-        _isNumberField = false;
+  }) : _lookupKey = 'kitchen',
+       propertySizeUnit = null,
+       _isNumberField = false;
 
   const CommonTextField.propertySize({
     super.key,
@@ -49,8 +49,8 @@ class CommonTextField extends StatelessWidget {
     this.propertySizeUnit = 'default',
     this.validator,
     this.textInputAction,
-  })  : _lookupKey = 'property_size',
-        _isNumberField = true;
+  }) : _lookupKey = 'property_size',
+       _isNumberField = true;
 
   const CommonTextField.balcony({
     super.key,
@@ -59,9 +59,9 @@ class CommonTextField extends StatelessWidget {
     this.hintText,
     this.validator,
     this.textInputAction,
-  })  : _lookupKey = 'balcony',
-        propertySizeUnit = null,
-        _isNumberField = false;
+  }) : _lookupKey = 'balcony',
+       propertySizeUnit = null,
+       _isNumberField = false;
 
   const CommonTextField.condition({
     super.key,
@@ -70,9 +70,9 @@ class CommonTextField extends StatelessWidget {
     this.hintText,
     this.validator,
     this.textInputAction,
-  })  : _lookupKey = 'condition',
-        propertySizeUnit = null,
-        _isNumberField = false;
+  }) : _lookupKey = 'condition',
+       propertySizeUnit = null,
+       _isNumberField = false;
 
   const CommonTextField.parking({
     super.key,
@@ -81,9 +81,9 @@ class CommonTextField extends StatelessWidget {
     this.hintText,
     this.validator,
     this.textInputAction,
-  })  : _lookupKey = 'parking',
-        propertySizeUnit = null,
-        _isNumberField = false;
+  }) : _lookupKey = 'parking',
+       propertySizeUnit = null,
+       _isNumberField = false;
 
   const CommonTextField.lotNumber({
     super.key,
@@ -92,9 +92,9 @@ class CommonTextField extends StatelessWidget {
     this.hintText,
     this.validator,
     this.textInputAction,
-  })  : _lookupKey = 'lot_number',
-        propertySizeUnit = null,
-        _isNumberField = false;
+  }) : _lookupKey = 'lot_number',
+       propertySizeUnit = null,
+       _isNumberField = false;
 
   const CommonTextField.floorRange({
     super.key,
@@ -103,9 +103,9 @@ class CommonTextField extends StatelessWidget {
     this.hintText,
     this.validator,
     this.textInputAction,
-  })  : _lookupKey = 'floor_range',
-        propertySizeUnit = null,
-        _isNumberField = false;
+  }) : _lookupKey = 'floor_range',
+       propertySizeUnit = null,
+       _isNumberField = false;
 
   final String _lookupKey;
   final String? labelText;
@@ -150,7 +150,8 @@ class CommonTextField extends StatelessWidget {
             ),
     );
     final effectiveTextInputAction = textInputAction ?? TextInputAction.next;
-    final effectiveValidator = validator ??
+    final effectiveValidator =
+        validator ??
         defaultValidator(
           context,
           labelText ?? _lookupMap[_lookupKey]?.label ?? '',

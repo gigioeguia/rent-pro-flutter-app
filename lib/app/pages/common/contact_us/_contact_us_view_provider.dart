@@ -49,9 +49,7 @@ class ContactUsViewNotifier extends ChangeNotifier {
       ],
     );
 
-    if (_pickResult != null &&
-        _pickResult.isSinglePick &&
-        _pickResult.files.isNotEmpty) {
+    if (_pickResult != null && _pickResult.isSinglePick && _pickResult.files.isNotEmpty) {
       attachment = DynamicFileType(
         local: File(_pickResult.files.first.path!),
       );

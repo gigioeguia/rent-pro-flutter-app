@@ -224,4 +224,3 @@ class UnitOrFlatRentPricing extends AddPropertyStepFourModel {
     };
   }
 }
-

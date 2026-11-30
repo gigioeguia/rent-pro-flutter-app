@@ -9,9 +9,9 @@ class PropertyCardVertical extends StatelessWidget {
 
   PropertyCardVertical.loading({
     super.key,
-  })  : data = PropertyCardData.mock(),
-        onTap = null,
-        _isLoading = true;
+  }) : data = PropertyCardData.mock(),
+       onTap = null,
+       _isLoading = true;
 
   final ValueChanged<int>? onTap;
   final PropertyCardData data;

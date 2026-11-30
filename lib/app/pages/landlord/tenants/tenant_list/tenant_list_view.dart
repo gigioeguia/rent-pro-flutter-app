@@ -103,59 +103,63 @@ class _TenantListViewState extends ConsumerState<TenantListView> {
                   onRefresh: () => Future.sync(
                     controller.pagingController.refresh,
                   ),
-                  child: PagedListView.separated(
-                    keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-                    padding: const EdgeInsetsDirectional.fromSTEB(
-                      24,
-                      16,
-                      24,
-                      80,
-                    ),
-                    pagingController: controller.pagingController,
-                    builderDelegate: PagedChildBuilderDelegate<Tenant>(
-                      itemBuilder: (_, item, _) {
-                        return DecoratedBox(
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(10),
-                            border: Border.all(
-                              color: _theme.colorScheme.outline.withValues(
-                                alpha: 0.25,
+                  child: PagingListener(
+                    controller: controller.pagingController,
+                    builder: (context, state, fetchNextPage) => PagedListView.separated(
+                      keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+                      padding: const EdgeInsetsDirectional.fromSTEB(
+                        24,
+                        16,
+                        24,
+                        80,
+                      ),
+                      state: state,
+                      fetchNextPage: fetchNextPage,
+                      builderDelegate: PagedChildBuilderDelegate<Tenant>(
+                        itemBuilder: (_, item, _) {
+                          return DecoratedBox(
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(10),
+                              border: Border.all(
+                                color: _theme.colorScheme.outline.withValues(
+                                  alpha: 0.25,
+                                ),
                               ),
                             ),
-                          ),
-                          child: TenantListTile(
-                            imageURL: item.image?.remote,
-                            tenantName: item.name ?? 'N/A',
-                            tenantID: item.uniqueId ?? '',
-                            onTap: () => _handleDetailsNavigation(
-                              context,
-                              item.id!,
+                            child: TenantListTile(
+                              imageURL: item.image?.remote,
+                              tenantName: item.name ?? 'N/A',
+                              tenantID: item.uniqueId ?? '',
+                              onTap: () => _handleDetailsNavigation(
+                                context,
+                                item.id!,
+                              ),
+                            ).fMarginSymmetric(horizontal: 12),
+                          );
+                        },
+                        noItemsFoundIndicatorBuilder: (context) {
+                          return SizedBox(
+                            height: MediaQuery.sizeOf(context).width,
+                            width: double.maxFinite,
+                            child: EmptyWidget(
+                              replaceDefault: false,
+                              child: SizedBox.shrink(),
+                              emptyBuilder: (context) {
+                                return RetryButtons.scrollView(
+                                  // 'No tenants!\nPlease try adding a tenant to see here.',
+                                  context.t.exceptions.notenantFoundList,
+                                  onAction: () => Future.sync(
+                                    controller.pagingController.refresh,
+                                  ),
+                                );
+                              },
                             ),
-                          ).fMarginSymmetric(horizontal: 12),
-                        );
-                      },
-                      noItemsFoundIndicatorBuilder: (context) {
-                        return SizedBox(
-                          height: MediaQuery.sizeOf(context).width,
-                          width: double.maxFinite,
-                          child: EmptyWidget(
-                            replaceDefault: false,
-                            child: SizedBox.shrink(),
-                            emptyBuilder: (context) {
-                              return RetryButtons.scrollView(
-                                // 'No tenants!\nPlease try adding a tenant to see here.',
-                                context.t.exceptions.notenantFoundList,
-                                onAction: () => Future.sync(
-                                  controller.pagingController.refresh,
-                                ),
-                              );
-                            },
-                          ),
-                        );
-                      },
-                    ),
-                    separatorBuilder: (_, _) => const SizedBox.square(
-                      dimension: 16,
+                          );
+                        },
+                      ),
+                      separatorBuilder: (_, _) => const SizedBox.square(
+                        dimension: 16,
+                      ),
                     ),
                   ),
                 ),

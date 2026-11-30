@@ -1,4 +1,5 @@
 import 'dart:io';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:fdevs_fitkit/fdevs_fitkit.dart' show Either;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -110,7 +111,7 @@ class TenantProfileFormFieldNotifier extends ChangeNotifier {
         registrationNoController: TextEditingController(),
         vehicleBrandController: TextEditingController(),
       ),
-    )
+    ),
   ];
 
   Either<String?, String?>? handleAddingNewVehicle() {
@@ -144,8 +145,8 @@ class TenantProfileFormFieldNotifier extends ChangeNotifier {
   }
 
   bool get isValidVehicle => vehiclesInfo.every((element) {
-        return ref.read(element).formKey.currentState?.validate() ?? false;
-      });
+    return ref.read(element).formKey.currentState?.validate() ?? false;
+  });
 
   void handleRemovingVehicle(int index) {
     vehiclesInfo.removeAt(index);
@@ -248,17 +249,19 @@ class TenantProfileFormFieldNotifier extends ChangeNotifier {
     if (user.userDetails?.vehiclesInfo?.isNotEmpty == true) {
       vehiclesInfo.clear();
       user.userDetails?.vehiclesInfo?.forEach((element) {
-        vehiclesInfo.add(VehicleFormProvider(
-          (ref) => VehicleFormController(
-            vehicleType: element.type,
-            registrationNoController: TextEditingController(
-              text: element.regNo,
-            ),
-            vehicleBrandController: TextEditingController(
-              text: element.brand,
+        vehiclesInfo.add(
+          VehicleFormProvider(
+            (ref) => VehicleFormController(
+              vehicleType: element.type,
+              registrationNoController: TextEditingController(
+                text: element.regNo,
+              ),
+              vehicleBrandController: TextEditingController(
+                text: element.brand,
+              ),
             ),
           ),
-        ));
+        );
       });
     }
 

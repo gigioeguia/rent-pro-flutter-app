@@ -402,8 +402,7 @@ final refundReasonProvider = FutureProvider(
   ),
 );
 
-final invoiceDetailsProvider =
-    FutureProvider.autoDispose.family<InvoiceDetailsModel, String>(
+final invoiceDetailsProvider = FutureProvider.autoDispose.family<InvoiceDetailsModel, String>(
   (ref, path) {
     return Future.microtask(
       () => ref.read(paymentsRepoProvider).getInvoiceDetails(path),
@@ -411,11 +410,9 @@ final invoiceDetailsProvider =
   },
 );
 
-typedef PaginatedSecurityDepositListModel
-    = PaginatedListModel<SecurityDepositDetails>;
+typedef PaginatedSecurityDepositListModel = PaginatedListModel<SecurityDepositDetails>;
 
-typedef PaginatedRefundRequestListModel
-    = PaginatedListModel<RefundRequestDetails>;
+typedef PaginatedRefundRequestListModel = PaginatedListModel<RefundRequestDetails>;
 
 typedef PaginatedRentPaymentListModel = PaginatedListModel<RentPaymentDetails>;
 

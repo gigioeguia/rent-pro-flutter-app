@@ -21,33 +21,32 @@ class FileFormField extends FormField<File> {
     FileFormFieldDecoration? decoration,
     String? maxSizeError,
   }) : super(
-          builder: (state) {
-            return _FileField(
-              key: key,
-              isUpload: true,
-              state: state as _FileFormFieldState,
-              fieldType: fieldType,
-              fileType: fileType,
-              onSelectFile: onSelectFile,
-              decoration: decoration,
-            );
-          },
-          validator: (value) {
-            if (maxFileSizeInKb != null && value != null) {
-              final _size = _FileFormFieldState.getFileSize(
-                value,
-                returnInKb: true,
-              );
+         builder: (state) {
+           return _FileField(
+             key: key,
+             isUpload: true,
+             state: state as _FileFormFieldState,
+             fieldType: fieldType,
+             fileType: fileType,
+             onSelectFile: onSelectFile,
+             decoration: decoration,
+           );
+         },
+         validator: (value) {
+           if (maxFileSizeInKb != null && value != null) {
+             final _size = _FileFormFieldState.getFileSize(
+               value,
+               returnInKb: true,
+             );
 
-              if (_size.size != null && (_size.size! > maxFileSizeInKb)) {
-                return maxSizeError ??
-                    "File size must be smaller than $maxFileSizeInKb KB.";
-              }
-            }
+             if (_size.size != null && (_size.size! > maxFileSizeInKb)) {
+               return maxSizeError ?? "File size must be smaller than $maxFileSizeInKb KB.";
+             }
+           }
 
-            return validator?.call(value);
-          },
-        );
+           return validator?.call(value);
+         },
+       );
 
   FileFormField.download({
     super.key,
@@ -57,19 +56,19 @@ class FileFormField extends FormField<File> {
     FileFormFieldFileType fileType = FileFormFieldFileType.any,
     FileFormFieldDecoration? decoration,
   }) : super(
-          builder: (state) {
-            return _FileField(
-              key: key,
-              isUpload: false,
-              state: state as _FileFormFieldState,
-              fieldType: fieldType,
-              fileType: fileType,
-              downloadURL: downloadURL,
-              onDownloadTap: onDownloadTap,
-              decoration: decoration,
-            );
-          },
-        );
+         builder: (state) {
+           return _FileField(
+             key: key,
+             isUpload: false,
+             state: state as _FileFormFieldState,
+             fieldType: fieldType,
+             fileType: fileType,
+             downloadURL: downloadURL,
+             onDownloadTap: onDownloadTap,
+             decoration: decoration,
+           );
+         },
+       );
 
   @override
   FormFieldState<File> createState() => _FileFormFieldState();
@@ -82,7 +81,9 @@ class _FileFormFieldState extends FormFieldState<File> {
   }) {
     final _baseName = p.basename(filePath);
     final _extension = p.extension(_baseName);
-    String _trimmedName = _baseName.split(_extension).join(
+    String _trimmedName = _baseName
+        .split(_extension)
+        .join(
           showExtension ? _extension : '',
         );
 
@@ -180,41 +181,32 @@ class _FileField extends StatelessWidget {
               leading: fileType.icon,
               title: Text(
                 isUpload
-                    ? (state.value == null
-                        ? 'No file selected'
-                        : _FileFormFieldState.getFileName(state.value!.path))
+                    ? (state.value == null ? 'No file selected' : _FileFormFieldState.getFileName(state.value!.path))
                     : downloadURL == null
-                        ? "N/A"
-                        : _FileFormFieldState.getFileName(downloadURL!),
+                    ? "N/A"
+                    : _FileFormFieldState.getFileName(downloadURL!),
               ),
               subtitle: isUpload
                   ? (state.value == null
-                      ? null
-                      : Builder(
-                          builder: (_) {
-                            final _size = _FileFormFieldState.getFileSize(
-                              state.value!,
-                            );
-                            return Text('${_size.size ?? ''} ${_size.unit}');
-                          },
-                        ))
+                        ? null
+                        : Builder(
+                            builder: (_) {
+                              final _size = _FileFormFieldState.getFileSize(
+                                state.value!,
+                              );
+                              return Text('${_size.size ?? ''} ${_size.unit}');
+                            },
+                          ))
                   : Text(
-                      downloadURL == null
-                          ? ''
-                          : p
-                              .extension(p.basename(downloadURL!))
-                              .split('.')
-                              .join(''),
+                      downloadURL == null ? '' : p.extension(p.basename(downloadURL!)).split('.').join(''),
                     ),
               trailing: IconButton.filledTonal(
                 onPressed: _handleOnActionTap,
                 style: IconButton.styleFrom(
-                  backgroundColor:
-                      _theme.colorScheme.primary.withValues(alpha: 0.25),
+                  backgroundColor: _theme.colorScheme.primary.withValues(alpha: 0.25),
                   foregroundColor: _theme.colorScheme.primary,
                 ),
-                icon: Icon(
-                    isUpload ? Icons.upload : Icons.download),
+                icon: Icon(isUpload ? Icons.upload : Icons.download),
                 iconSize: 20,
               ),
             ),
@@ -224,8 +216,8 @@ class _FileField extends StatelessWidget {
             Text(
               state.errorText!,
               style: _theme.inputDecorationTheme.errorStyle,
-            )
-          ]
+            ),
+          ],
         ],
       );
     }
@@ -250,11 +242,9 @@ class _FileField extends StatelessWidget {
       child: Text(
         isUpload
             ? (state.value == null
-                ? 'No file selected'
-                : _FileFormFieldState.getFileName(state.value!.path,
-                    showExtension: true))
-            : _FileFormFieldState.getFileName(downloadURL!,
-                showExtension: true),
+                  ? 'No file selected'
+                  : _FileFormFieldState.getFileName(state.value!.path, showExtension: true))
+            : _FileFormFieldState.getFileName(downloadURL!, showExtension: true),
         style: _theme.inputDecorationTheme.hintStyle,
       ),
     );
@@ -266,14 +256,10 @@ class _FileField extends StatelessWidget {
     try {
       final _pickResult = await FilePicker.platform.pickFiles(
         allowMultiple: false,
-        type: fileType == FileFormFieldFileType.any
-            ? FileType.any
-            : FileType.custom,
+        type: fileType == FileFormFieldFileType.any ? FileType.any : FileType.custom,
         allowedExtensions: fileType.extensions,
       );
-      if (_pickResult != null &&
-          _pickResult.isSinglePick &&
-          _pickResult.files.isNotEmpty) {
+      if (_pickResult != null && _pickResult.isSinglePick && _pickResult.files.isNotEmpty) {
         final _file = File(_pickResult.files.first.path!);
         onSelectFile?.call(_file);
         state.didChange(_file);
@@ -288,49 +274,65 @@ enum FileFormFieldType { listTile, textField }
 
 enum FileFormFieldFileType {
   pdf(extension: [FileFormFieldFileExtensions.pdf]),
-  word(extension: [
-    FileFormFieldFileExtensions.doc,
-    FileFormFieldFileExtensions.docx,
-  ]),
-  excel(extension: [
-    FileFormFieldFileExtensions.xls,
-    FileFormFieldFileExtensions.xlsx,
-  ]),
-  powerpoint(extension: [
-    FileFormFieldFileExtensions.ppt,
-    FileFormFieldFileExtensions.pptx,
-  ]),
-  image(extension: [
-    FileFormFieldFileExtensions.jpg,
-    FileFormFieldFileExtensions.jpeg,
-    FileFormFieldFileExtensions.png,
-    FileFormFieldFileExtensions.svg,
-    FileFormFieldFileExtensions.gif,
-    FileFormFieldFileExtensions.bmp,
-  ]),
-  video(extension: [
-    FileFormFieldFileExtensions.mp4,
-    FileFormFieldFileExtensions.avi,
-    FileFormFieldFileExtensions.mkv,
-    FileFormFieldFileExtensions.mov,
-  ]),
-  audio(extension: [
-    FileFormFieldFileExtensions.mp3,
-    FileFormFieldFileExtensions.wav,
-    FileFormFieldFileExtensions.aac,
-    FileFormFieldFileExtensions.flac,
-  ]),
-  text(extension: [
-    FileFormFieldFileExtensions.txt,
-    FileFormFieldFileExtensions.rtf,
-  ]),
-  archive(extension: [
-    FileFormFieldFileExtensions.zip,
-    FileFormFieldFileExtensions.rar,
-    FileFormFieldFileExtensions.z7z,
-    FileFormFieldFileExtensions.tar,
-    FileFormFieldFileExtensions.gz,
-  ]),
+  word(
+    extension: [
+      FileFormFieldFileExtensions.doc,
+      FileFormFieldFileExtensions.docx,
+    ],
+  ),
+  excel(
+    extension: [
+      FileFormFieldFileExtensions.xls,
+      FileFormFieldFileExtensions.xlsx,
+    ],
+  ),
+  powerpoint(
+    extension: [
+      FileFormFieldFileExtensions.ppt,
+      FileFormFieldFileExtensions.pptx,
+    ],
+  ),
+  image(
+    extension: [
+      FileFormFieldFileExtensions.jpg,
+      FileFormFieldFileExtensions.jpeg,
+      FileFormFieldFileExtensions.png,
+      FileFormFieldFileExtensions.svg,
+      FileFormFieldFileExtensions.gif,
+      FileFormFieldFileExtensions.bmp,
+    ],
+  ),
+  video(
+    extension: [
+      FileFormFieldFileExtensions.mp4,
+      FileFormFieldFileExtensions.avi,
+      FileFormFieldFileExtensions.mkv,
+      FileFormFieldFileExtensions.mov,
+    ],
+  ),
+  audio(
+    extension: [
+      FileFormFieldFileExtensions.mp3,
+      FileFormFieldFileExtensions.wav,
+      FileFormFieldFileExtensions.aac,
+      FileFormFieldFileExtensions.flac,
+    ],
+  ),
+  text(
+    extension: [
+      FileFormFieldFileExtensions.txt,
+      FileFormFieldFileExtensions.rtf,
+    ],
+  ),
+  archive(
+    extension: [
+      FileFormFieldFileExtensions.zip,
+      FileFormFieldFileExtensions.rar,
+      FileFormFieldFileExtensions.z7z,
+      FileFormFieldFileExtensions.tar,
+      FileFormFieldFileExtensions.gz,
+    ],
+  ),
   any;
 
   final List<FileFormFieldFileExtensions>? extension;
@@ -357,15 +359,15 @@ enum FileFormFieldFileType {
       child: switch (this) {
         pdf => Image.asset('assets/icons/acrobat_pdf.png'),
         _ => Container(
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(4),
-              color: DAppColors.kPendingColor.withValues(alpha: 0.25),
-            ),
-            child: const Icon(
-              Icons.description,
-              color: DAppColors.kPendingColor,
-            ),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(4),
+            color: DAppColors.kPendingColor.withValues(alpha: 0.25),
           ),
+          child: const Icon(
+            Icons.description,
+            color: DAppColors.kPendingColor,
+          ),
+        ),
       },
     );
   }
