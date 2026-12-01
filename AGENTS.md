@@ -62,6 +62,7 @@ Cargar antes de proponer cambios:
 - `.analisis/plan_accion.md` — plan por fases.
 - `.analisis/revision_funcional.md`, `deuda_tecnologica.md`, `seguridad_vulnerabilidades.md`.
 - `docs/analysis-exceptions.md`, `docs/dependency-overrides.md`.
+- `docs/architecture.md` — guía de arquitectura y convenciones (capas, patrones, decisiones). **AGENTS.md mantiene convenciones canónicas para agentes; el detalle y los diagramas viven en la guía.**
 
 ## Análisis estricto
 
