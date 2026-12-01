@@ -5,7 +5,7 @@ Complementa `pubspec.yaml` y `pubspec_overrides.yaml`; debe mantenerse sincroniz
 
 ## 1. Precedencia importante
 
-`pubspec_overrides.yaml`, cuando existe, tiene precedencia sobre la sección `dependency_overrides` de `pubspec.yaml`. Validado empíricamente en P5-1: con el archivo presente, `intl` resuelve a 0.20.2 (dependencia directa); al removerlo, resuelve a 0.18.1 (override). Tras P5-1, `pubspec.yaml` ya no declara `dependency_overrides` (eliminados `intl` y `collection`), por lo que no hay overrides inactivos que mantener. Solo `pubspec_overrides.yaml` mantiene los overrides activos de git (`searchfield`, `country_code_picker`).
+`pubspec_overrides.yaml`, cuando existe, tiene precedencia sobre la sección `dependency_overrides` de `pubspec.yaml`. Validado empíricamente en P5-1: con el archivo presente, `intl` resuelve a 0.20.2 (dependencia directa); al removerlo, resuelve a 0.18.1 (override). Tras P5-1, `pubspec.yaml` ya no declara `dependency_overrides` (eliminados `intl` y `collection`), por lo que no hay overrides inactivos que mantener. Solo `pubspec_overrides.yaml` mantiene el override activo de git (`country_code_picker`).
 
 ## 2. Overrides documentados
 
@@ -13,7 +13,7 @@ Complementa `pubspec.yaml` y `pubspec_overrides.yaml`; debe mantenerse sincroniz
 |---------|---------|-----------------|--------|----------------|------|
 | `intl` | `pubspec.yaml` (eliminado en P5-1) | — (override eliminado) | Estaba inactivo por precedencia de `pubspec_overrides.yaml` (validado empíricamente en P5-1: con el archivo presente resuelve 0.20.2; al removerlo resuelve 0.18.1). La dependencia directa `^0.20.2` rige. | Eliminado. Sin plan de salida adicional. | P5-1 (cerrado) |
 | `collection` | `pubspec.yaml` (eliminado en P5-1) | — (override eliminado) | Override redundante (igual a la dependencia `^1.19.1`), inactivo por precedencia. | Eliminado. Sin plan de salida adicional. | P5-1 (cerrado) |
-| `searchfield` | `pubspec_overrides.yaml` | git `iamtoricool/searchfield` @ `80038fd…` (pinneado en P5-1) | Fix no publicado en pub.dev. | Mantener fork pinneado; volver a pub.dev cuando se publique el fix (P5-1p). | P5-1 (pinning cerrado) |
+| `searchfield` | `pubspec.yaml` (eliminado override en P5-1p) | — (sin override) | Fork vendored migrado a pub.dev `^2.0.0`. | Eliminado. Sin plan de salida adicional. | P5-1p (implementado 2026-11-30) |
 | `infinite_scroll_pagination` | `pubspec_overrides.yaml` (eliminado en P5-1e) | — (override eliminado) | Override de path a `vendor/infinite_scroll_pagination` (vendoreado para Flutter 3.50). Migrado a `^6.0.0` de pub.dev. | Eliminado. Sin plan de salida adicional. | P5-1e (implementado 2026-11-30) |
 
 ## 3. Dependencias git (no overrides)
@@ -33,7 +33,7 @@ Refs pinneados en P5-1 (2026-11-29): `stylish_bottom_bar` → `6561f21…`, `sea
 | Paquete | Repositorio | Ref mutable | resolved-ref actual | Riesgo | Mitigación | Fase |
 |---------|-------------|-------------|---------------------|--------|------------|------|
 | `stylish_bottom_bar` | `iamtoricool/stylish_bottom_bar` | `master` | `6561f211a36a39579379190c31a4ff6fb83b3c68` | Ref mutable; fork puede desaparecer o cambiar | Pin a commit/tag; evaluar volver a pub.dev | P5 |
-| `searchfield` | `iamtoricool/searchfield` | `fix-issue-248` | `80038fd6d7e9c17a351263de68949cc761bb33e7` | Ref mutable (branch); fix no publicado en pub.dev | Pin a commit/tag; volver a pub.dev cuando se publique el fix | P5 |
+| `searchfield` | `iamtoricool/searchfield` | `fix-issue-248` | `80038fd6d7e9c17a351263de68949cc761bb33e7` | Migrado a pub.dev `^2.0.0` (P5-1p, 2026-11-30) | Eliminado override y `vendor/searchfield`. | P5-1p (implementado) |
 | `country_code_picker` | `mdshakilmia22/CountryCodePicker` | `main` | `6855a733fe5be3df038ca1c0f5361be1d1003ad0` | Ref mutable; fork puede desaparecer o cambiar | Pin a commit/tag; evaluar volver a pub.dev | P5 |
 
 ### 4.2 Precedencia de overrides
