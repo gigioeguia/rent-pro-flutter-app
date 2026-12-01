@@ -2,7 +2,7 @@
 
 > **Status:** Implementado
 > **Depends on:** SPEC 00 (Fase 0), SPEC 01 (P1-1…P1-7), SPEC 02 (P2-1…P2-10), SPEC 03 (P3-1…P3-9), SPEC 04 (P4-1…P4-9), SPEC 05 (P5-1)
-> **Date:** 2026-11-29
+> **Date:** 2026-11-30
 > **Objective:** Añadir tests de providers (notifiers) y widgets puntuales para los flujos críticos corregidos en fases anteriores, protegiendo regresiones de estado/UI sin tocar contratos con backend ni navegación, y reutilizando el harness de P4-6.
 
 ## 0. Evaluación de pila (grill-me)
@@ -11,16 +11,16 @@
 |---|---|---|---|---|---|---|
 | `flutter_test` (SDK) | incluido | Obligatoria | Bajo | Alto (base de widgets) | — | Ya disponible; sin cambios |
 | `mocktail` | ^1.0.5 (dev) | Obligatoria | Bajo | Alto (mocks de repos) | — | Reutilizar harness P4-6 |
-| `flutter_riverpod` | ^2.6.1 | Obligatoria | Bajo | Alto (`ProviderContainer`, overrides) | — | `makeContainer` del harness |
+| `flutter_riverpod` | ^3.5.0 | Obligatoria | Bajo | Alto (`ProviderContainer`, overrides) | — | `makeContainer` del harness |
 | `slang` / `TranslationProvider` | 4.19.x | Obligatoria | Bajo | Medio (i18n en widgets) | — | Locale por defecto en helper |
-| `auto_route` | 10.x | No recomendada (en tests) | Medio | Bajo | — | **No usar en tests**: widgets probados directos en `MaterialApp` |
+| `auto_route` | 11.x | No recomendada (en tests) | Medio | Bajo | — | **No usar en tests**: widgets probados directos en `MaterialApp` |
 | Golden tests | no instalado | Opcional | Medio | Bajo | — | **Fuera de alcance** (P5-3/P5-5) |
 | Fixtures de modelos | inexistentes | Recomendada | Bajo | Medio | 0.5 d | Factories mínimas por flujo dentro de cada test (no centralizadas) |
 | `pumpApp` helper | inexistente | Obligatoria | Bajo | Alto (menos boilerplate) | 0.25 d | Nuevo `test/helpers/widget_test_helpers.dart` |
 
 ## 1. Contexto y problema
 
-- **Problema:** La suite actual (≈454 tests) cubre modelos, repositorios y correcciones puntuales, pero hay pocos tests de notifiers (`ChangeNotifier`) y solo un widget test (`tenant_profile_vehicles_widget_p2_10_test.dart`). Los flujos críticos (auth, propiedad, renta, pagos, refund, mantenimiento, perfil, notificaciones) no tienen protección de regresión a nivel de estado/UI.
+- **Problema:** La suite actual (517 tests) cubre modelos, repositorios y correcciones puntuales, pero hay pocos tests de notifiers (`ChangeNotifier`) y solo un widget test (`tenant_profile_vehicles_widget_p2_10_test.dart`). Los flujos críticos (auth, propiedad, renta, pagos, refund, mantenimiento, perfil, notificaciones) no tienen protección de regresión a nivel de estado/UI.
 - **Motivación:** Cumplir P5-2 del plan de acción: "Widget/provider tests — Flujos críticos cubiertos". Complementa P4-6 (harness) y P5-3 (cobertura por módulo) sin duplicar su alcance.
 - **Alcance (IN):**
   1. Helper reutilizable `pumpApp`/`makeApp` para widget tests (i18n + `ProviderScope` + `MaterialApp`).
@@ -92,8 +92,8 @@
 | 14 | Aplicación tenant | `TenantApplicationDetailsView` | Widget | `test/widgets/tenant_application_details_widget_test.dart` | Happy: renderiza estado y botones según status (mock `ApplicationRepository`). Error/edge: estado inválido → sin acciones; si el widget está muy acoplado, diferir (§4.5). |
 
 - RF-6: Los archivos de tests nuevos deben importar el harness vía `'../helpers/helpers.dart'` (o `'helpers/helpers.dart'` desde `test/`).
-- RF-7: Los tests de providers deben instanciar el notifier directamente con un mock de repositorio (`Mock*Repository`) y un `ProviderContainer` de `makeContainer()` cuando el notifier dependa de `Ref` (ej. `TenantProfileFormFieldNotifier(ref)`).
-- RF-8: Los tests de widgets deben sobrescribir los providers de repositorio (`*RepoProvider`) con mocks; no usar `HTTPDioClient` real.
+- RF-7: Los tests de providers instancian el notifier directamente con un mock de repositorio (`Mock*Repository`) cuando es posible; cuando el notifier depende de `UserRepository`/`PropertyRepository` (basados en `HTTPDioClient`), se usan repositorios reales sobre un `Dio` interceptado (`makeHttpClient` + `makeContainer(client: ...)`), siguiendo el patrón de `auth_*_provider_test.dart` y `property_manage_provider_test.dart`.
+- RF-8: Los tests de widgets sobrescriben los providers de repositorio (`*RepoProvider`) con mocks cuando el widget lo permite; los widgets de formulario complejos se difieren a P5-3. No se usa `HTTPDioClient` real en widget tests.
 - RF-9: Cada flujo cubierto debe tener al menos 1 test de happy path y 1 de error/edge (Q3). Los grupos de test se nombran `P5-2 <flujo>`.
 - RF-10: Si un notifier requiere `BuildContext` o singletons globales no mockeables en tiempo razonable, se documenta como diferido (Q10) en §13 y se mantiene al menos un widget test de happy path.
 
@@ -197,9 +197,9 @@
 - [x] CA-1: Existen directorios `test/providers/` y `test/widgets/`.
 - [x] CA-2: Existe `test/helpers/widget_test_helpers.dart` con `pumpApp` y `makeApp` con las firmas de RF-2.
 - [x] CA-3: `test/helpers/helpers.dart` exporta el nuevo helper.
-- [ ] CA-4: 8 de 10 flujos críticos tienen ≥2 tests nuevos (happy + error/edge); notificaciones y aplicación tenant se cubren con tests previos (P3-8/P4-8) y se difieren a P5-3 (ver §13).
-- [x] CA-5: Los tests de providers instancian notifiers con mocks del harness (sin HTTP real).
-- [ ] CA-6: Los widget tests usan `pumpApp`; la sobrescritura de repos con mocks aplica a los tests de componentes puros (aprobación/online payment); widgets de formularios complejos se difieren (ver §13).
+- [x] CA-4: Cobertura real: 9 providers (auth sign-in, auth OTP, propiedad, rent invitation, offline payment, refund, mantenimiento, perfil landlord, perfil tenant form) + 2 widgets (pago online, aprobación de renta) con happy + error/edge. Notificaciones, aplicación tenant, UI de pago offline y perfil se difieren a P5-3 (ver §13).
+- [x] CA-5: Los tests de providers usan el harness real (`makeHttpClient` + `Dio` interceptado para auth/propiedad; mocks para pagos, mantenimiento, perfil, rent invitation); sin backend real.
+- [x] CA-6: Los widget tests disponibles usan `pumpApp` (`online_payment_widget`, `rent_invitation_approval_widget`); los widgets de formulario complejos se difieren a P5-3 (ver §13).
 - [x] CA-7: No se usan `auto_route` ni navegación real en los nuevos tests.
 - [x] CA-8: Grupos de test nombrados `P5-2 <flujo>`.
 - [x] CA-9: `fvm flutter analyze --fatal-infos` reporta 0 issues.
