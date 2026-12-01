@@ -16,7 +16,7 @@ Este job se ejecuta siempre (`if: always()`) y falla si `analyze-and-test.result
 |------|-------------------|------------|
 | `Analyze` | `flutter analyze --fatal-infos` reporta errores o infos (warnings/errores ya son fatales por defecto) | Sí |
 | `Test` | Algún test falla | Sí |
-| `Coverage check` | Cobertura < `COVERAGE_THRESHOLD` (actual 2%) | Sí |
+| `Coverage check` | Cobertura < `COVERAGE_THRESHOLD` (actual 15%) | Sí |
 | `Upload coverage` | Fallo al subir el artefacto | No (fuera del gate) |
 
 ## Concurrencia
@@ -36,7 +36,8 @@ Estos pasos se realizan en GitHub (Settings → Branches → Branch protection r
 ## Relación con otras fases
 
 - P0-10: implementado. `flutter analyze --fatal-infos` está activo; infos, warnings y errores bloquean PRs. El registro de excepciones (`docs/analysis-exceptions.md`) es la base para futuras excepciones.
-- P0-7: define el umbral de cobertura y el ratchet (2% → 3% → 10% → 30% → 60%).
+- P0-7: define el umbral de cobertura y el ratchet (15% actual → 30% → 60% críticos).
+- P5-6: CI consolidado con FVM + coverage (permissions, timeout, retención de artefacto). Umbral alineado a 15%.
 - P0-1/P0-2: base del CI y versión de Flutter (`.fvmrc`).
 
 ## Comandos locales

@@ -13,6 +13,9 @@ concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
+permissions:
+  contents: read
+
 jobs:
   analyze-and-test:
     strategy:
@@ -20,6 +23,7 @@ jobs:
       matrix:
         os: [ubuntu-latest]
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -81,6 +85,7 @@ jobs:
           name: coverage
           path: coverage/lcov.info
           if-no-files-found: ignore
+          retention-days: 14
 
       # iOS build movido a .github/workflows/ios-build.yml (manual/tags)
 

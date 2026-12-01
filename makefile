@@ -17,8 +17,8 @@ lang:
 
 dev: clean build lang
 
-# Cobertura (P0-7). Umbral inicial 2%; ratchet: 3% -> 10% -> 30% -> 60%.
-COVERAGE_THRESHOLD ?= 2
+# Cobertura (P0-7/P5-3/P5-6). Umbral actual 15%; ratchet: 30% -> 60% (módulos críticos).
+COVERAGE_THRESHOLD ?= 15
 
 coverage:
 	fvm flutter test --coverage

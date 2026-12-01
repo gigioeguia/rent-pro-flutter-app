@@ -37,13 +37,11 @@ Para editar módulos/umbrales, modificar `tool/coverage_modules.json` y document
 
 ## Plan de ratchet
 
-El umbral se incrementa manualmente conforme se agregan tests:
+El umbral se incrementa manualmente conforme se agregan tests (estado actual: 15% global):
 
-1. 2% (P0, actual).
-2. 3% (primer ratchet, al superar el baseline).
-3. 10% (cuando la cobertura real lo alcance, P4/P5).
-4. 30% (P5).
-5. 60% (P5, módulos críticos).
+1. 15% (actual, P5-3/P5-6).
+2. 30% (cuando la cobertura real lo alcance, P5).
+3. 60% (P5, módulos críticos core/auth/pagos).
 
 Para actualizar el umbral:
 

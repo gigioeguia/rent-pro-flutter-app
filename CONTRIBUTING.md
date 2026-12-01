@@ -2,7 +2,7 @@
 
 ## Toolchain
 
-This project pins its Flutter SDK version with FVM. The single source of truth is `.fvmrc` (currently Flutter 3.35.0, which includes Dart 3.9.0).
+This project pins its Flutter SDK version with FVM. The single source of truth is `.fvmrc` (currently Flutter 3.50.1, which includes Dart 3.14.0).
 
 ## Prerequisites
 
@@ -16,7 +16,7 @@ This project pins its Flutter SDK version with FVM. The single source of truth i
 fvm install
 
 # Select it for this project
-fvm use 3.35.0
+fvm use 3.50.1
 
 # Verify
 fvm flutter --version
@@ -67,15 +67,15 @@ Remember that `pubspec_overrides.yaml` takes precedence over `dependency_overrid
 Coverage is generated with `fvm flutter test --coverage` and verified with `tool/coverage_report.dart` (see `docs/coverage.md`).
 
 ```bash
-make coverage          # run tests + coverage check (threshold 2%)
+make coverage          # run tests + coverage check (threshold 15%)
 make coverage-check    # verify an existing lcov.info
 ```
 
-The initial threshold is 2% (baseline 2.4%). It increases via the ratchet plan documented in `docs/coverage.md` (2% -> 3% -> 10% -> 30% -> 60%).
+The current threshold is 15% (baseline real). It increases via the ratchet plan documented in `docs/coverage.md` (15% -> 30% -> 60% en módulos críticos).
 
 ## Command reference
 
-Complete, reproducible list of local commands. All Flutter/Dart commands use the FVM-pinned SDK (`.fvmrc`); run `fvm install && fvm use 3.35.0` first.
+Complete, reproducible list of local commands. All Flutter/Dart commands use the FVM-pinned SDK (`.fvmrc`); run `fvm install && fvm use 3.50.1` first.
 
 ### Prerequisites
 
@@ -87,7 +87,7 @@ dart pub global activate fvm
 
 ```bash
 fvm install
-fvm use 3.35.0
+fvm use 3.50.1
 fvm flutter --version
 fvm flutter pub get
 ```
@@ -118,7 +118,7 @@ fvm flutter test --coverage
 fvm flutter test test/smoke_test.dart
 make coverage
 make coverage-check
-fvm dart run tool/coverage_report.dart --threshold=2
+fvm dart run tool/coverage_report.dart --threshold=15
 ```
 
 ### Builds
@@ -158,8 +158,8 @@ rps customize --icon-only
 | `make apk` | `fvm flutter clean && fvm flutter build apk --release` |
 | `make lang` | `fvm dart run slang` |
 | `make dev` | `clean build lang` |
-| `make coverage` | `fvm flutter test --coverage && fvm dart run tool/coverage_report.dart --threshold=2` |
-| `make coverage-check` | `fvm dart run tool/coverage_report.dart --threshold=2` |
+| `make coverage` | `fvm flutter test --coverage && fvm dart run tool/coverage_report.dart --threshold=15` |
+| `make coverage-check` | `fvm dart run tool/coverage_report.dart --threshold=15` |
 
 The detailed sections above (Toolchain, Setup, Daily commands, Coverage) are kept for context; this reference is the single source of truth for the exact commands.
 
