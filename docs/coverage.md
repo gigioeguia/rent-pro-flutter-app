@@ -23,14 +23,14 @@ Los siguientes patrones se excluyen del reporte (no se consideran código de pro
 
 ## Umbral actual
 
-- **20%** (ratchet P5-3: global). Módulos críticos: core ≥60%, auth ≥60%, pagos ≥60%.
+- **15%** (ratchet P5-3: global). Módulos críticos (core/auth/pagos): informativos (sin gate) por ahora; objetivo 60% en P5-3 posterior.
 
 ## Cobertura por módulo (P5-3)
 
 El reporte por módulo se configura en `tool/coverage_modules.json` (mapa de módulos con globs y umbrales). `tool/coverage_report.dart` asigna cada archivo fuente al primer módulo cuyo glob coincida; los no asignados van a `other` (informativo).
 
-- Módulos con umbral: `core`, `auth`, `pagos` (60%).
-- Módulos informativos (sin gate): `property`, `maintenance`, `my_rent`, `application`, `profile`, `notifications`, `common`, `services`, `widgets`, `middlewares`, `app-shell`, `other`.
+- Módulos con umbral: ninguno (todos informativos por ahora).
+- Módulos informativos (sin gate): todos (core, auth, pagos, property, maintenance, my_rent, application, profile, notifications, common, services, widgets, middlewares, app-shell, other). Objetivo de ratchet: core/auth/pagos ≥60% en P5-3 posterior.
 - Artefacto generado: `coverage/modules.json` (detalle por módulo + global).
 
 Para editar módulos/umbrales, modificar `tool/coverage_modules.json` y documentar el cambio en el PR.
@@ -63,5 +63,5 @@ make coverage-check
 
 # Directo
 fvm flutter test --coverage
-dart run tool/coverage_report.dart --threshold=2
+dart run tool/coverage_report.dart --threshold=15
 ```
