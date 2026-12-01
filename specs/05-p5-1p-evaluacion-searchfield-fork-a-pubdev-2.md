@@ -144,15 +144,15 @@
 
 ## 8. Criterios de aceptación
 
-- CA-1: `pubspec.yaml` contiene `searchfield: ^2.0.0`. ⏳
-- CA-2: `pubspec_overrides.yaml` no contiene entrada de `searchfield`. ⏳
-- CA-3: Directorio `vendor/searchfield/` eliminado. ⏳
-- CA-4: `pubspec.lock` resuelve `searchfield` a `2.0.0` (pub.dev, no path). ⏳
-- CA-5: `fvm flutter pub get --enforce-lockfile` exitoso. ⏳
-- CA-6: `fvm flutter analyze --fatal-infos` → 0 issues. ⏳
-- CA-7: `fvm flutter test` → todos en verde (517 baseline). ⏳
+- CA-1: `pubspec.yaml` contiene `searchfield: ^2.0.0`. ✅
+- CA-2: `pubspec_overrides.yaml` no contiene entrada de `searchfield`. ✅
+- CA-3: Directorio `vendor/searchfield/` eliminado. ✅
+- CA-4: `pubspec.lock` resuelve `searchfield` a `2.0.0` (pub.dev, no path). ✅
+- CA-5: `fvm flutter pub get --enforce-lockfile` exitoso. ✅
+- CA-6: `fvm flutter analyze --fatal-infos` → 0 issues. ✅
+- CA-7: `fvm flutter test` → todos en verde (517 baseline). ✅
 - CA-8: Smoke manual de campos de búsqueda sin regresión. ⏳ (pendiente manual)
-- CA-9: `docs/dependency-overrides.md` y `.analisis/plan_accion.md` reflejan P5-1p implementado. ⏳
+- CA-9: `docs/dependency-overrides.md` y `.analisis/plan_accion.md` reflejan P5-1p implementado. ✅
 
 ## 9. Riesgos y mitigaciones
 
