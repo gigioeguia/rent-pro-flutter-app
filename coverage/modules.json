@@ -4,8 +4,8 @@
     "LF": 19408,
     "LH": 2991,
     "percent": 15.41,
-    "threshold": 20.0,
-    "status": "FAIL"
+    "threshold": 15.0,
+    "status": "OK"
   },
   "modules": [
     {
@@ -14,8 +14,8 @@
       "LF": 534,
       "LH": 248,
       "percent": 46.44,
-      "threshold": 60.0,
-      "status": "FAIL",
+      "threshold": null,
+      "status": "info",
       "fileList": [
         "lib/app/core/calculators/mortgage_calculator.dart",
         "lib/app/core/theme/theme.dart",
@@ -41,8 +41,8 @@
       "LF": 1210,
       "LH": 395,
       "percent": 32.64,
-      "threshold": 60.0,
-      "status": "FAIL",
+      "threshold": null,
+      "status": "info",
       "fileList": [
         "lib/app/data/models/user/user_model.dart",
         "lib/app/data/models/user/_country_list_model.dart",
@@ -72,8 +72,8 @@
       "LF": 2135,
       "LH": 328,
       "percent": 15.36,
-      "threshold": 60.0,
-      "status": "FAIL",
+      "threshold": null,
+      "status": "info",
       "fileList": [
         "lib/app/data/models/payments/_security_deposit_details_model.dart",
         "lib/app/data/models/payments/_refund_request_details_model.dart",

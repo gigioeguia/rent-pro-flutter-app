@@ -158,16 +158,16 @@ Snippets obligatorios (canónicos, en Dart):
 
 ## 9. Criterios de aceptación
 
-- [ ] CA-1: Existe `docs/architecture.md` con todas las secciones de §8 (1–19).
-- [ ] CA-2: Incluye al menos 2 diagramas Mermaid (capas y flujo de request) que rendericen en GitHub.
-- [ ] CA-3: Incluye los 5 snippets canónicos (repositorio, AsyncNotifier, error parsing, paginación, CrashReporter).
-- [ ] CA-4: Las versiones citadas (Flutter/Dart, dependencias) coinciden con `pubspec.yaml` y `.fvmrc`.
-- [ ] CA-5: Las rutas de archivos citadas existen en el repo (verificación manual o por grep).
-- [ ] CA-6: `AGENTS.md` incluye enlace a `docs/architecture.md` y aclara la división de responsabilidades.
-- [ ] CA-7: `README.md` (raíz) lista `docs/architecture.md` en "Project docs".
-- [ ] CA-8: `fvm flutter analyze --fatal-infos` reporta 0 issues (sin cambios de código).
-- [ ] CA-9: `fvm flutter test` pasa (sin cambios de código).
-- [ ] CA-10: No se modificó ningún archivo bajo `lib/` ni `test/`.
+- [x] CA-1: Existe `docs/architecture.md` con todas las secciones de §8 (1–19).
+- [x] CA-2: Incluye al menos 2 diagramas Mermaid (capas y flujo de request) que rendericen en GitHub.
+- [x] CA-3: Incluye los 5 snippets canónicos (repositorio, AsyncNotifier, error parsing, paginación, CrashReporter).
+- [x] CA-4: Las versiones citadas (Flutter/Dart, dependencias) coinciden con `pubspec.yaml` y `.fvmrc`.
+- [x] CA-5: Las rutas de archivos citadas existen en el repo (verificación manual o por grep).
+- [x] CA-6: `AGENTS.md` incluye enlace a `docs/architecture.md` y aclara la división de responsabilidades.
+- [x] CA-7: `README.md` (raíz) lista `docs/architecture.md` en "Project docs".
+- [x] CA-8: `fvm flutter analyze --fatal-infos` reporta 0 issues (sin cambios de código).
+- [x] CA-9: `fvm flutter test` pasa (sin cambios de código).
+- [x] CA-10: No se modificó ningún archivo bajo `lib/` ni `test/`.
 
 ## 10. Fuera de alcance
 

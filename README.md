@@ -1,5 +1,7 @@
 # Rent Pro (Flutter)
 
+[![CI](https://github.com/gigioeguia/rent-pro-flutter-app/actions/workflows/ci.yml/badge.svg)](https://github.com/gigioeguia/rent-pro-flutter-app/actions/workflows/ci.yml)
+
 Acnoo Real Estate — a Flutter app for landlords and tenants (rentals, payments, maintenance, applications).
 
 This repository is the development workspace. For the CodeCanyon customization guide (theming, localization, onboarding, etc.) see [`docs/README.md`](docs/README.md).
@@ -45,7 +47,7 @@ See [`CONTRIBUTING.md`](CONTRIBUTING.md) for the full, reproducible command refe
 - **Fase 4 (arquitectura y testabilidad): ✅ cerrada** (2026-11-29). `fvm flutter analyze --fatal-infos` 0 issues, `fvm flutter test` 454 verde. Pendientes manuales: P4-4a CA-9, P4-4b CA-10.
 - **Fase 5 — P5-1 (majors diferidos): ✅ cerrada** (2026-11-30). `fvm flutter analyze --fatal-infos` 0 issues, `fvm flutter test` 517 verde. Incluye bump SDK 3.50.1/material_ui, Riverpod 3, auto_route 11, infinite_scroll 6, secure_storage 10, google_fonts 9, file_picker 13, dropdown_button2 4, pinput 7, permission_handler 13, device_info_plus 13 + file_picker 13, open_file 4, equatable 3, skeletonizer 3, searchfield 2 (pub.dev), eliminación de stylish_bottom_bar.
 - Pipeline CI activo (`.github/workflows/ci.yml`): analyze + test + coverage + quality gate en PRs a `main`.
-- Siguiente: P5-2 (widget/provider tests), P5-3 (cobertura por módulo), P5-4 (crash reporting), P5-6 (CI con FVM + coverage). Ver [`.analisis/plan_accion.md`](.analisis/plan_accion.md).
+- Fase 5 completada (P5-1…P5-6). Ver [`.analisis/plan_accion.md`](.analisis/plan_accion.md).
 
 ## Project docs
 

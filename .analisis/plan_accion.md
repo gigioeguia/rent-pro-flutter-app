@@ -113,7 +113,7 @@ Objetivo: establecer pipeline reproducible, documentar excepciones y tener una b
 | P4-8 | Tests de repositorios críticos | auth, payments, property | Endpoints y null-safety |
 | P4-9 | Reducir god files | `_property_model.dart`, `_tenant_profile_form_fields.dart`, `_property_details.dart` | <500 LOC por archivo |
 
-### Fase 5 – Modernización y calidad (P5, 6-12 semanas) — P5-1 cerrada (2026-11-30)
+### Fase 5 – Modernización y calidad (P5, 6-12 semanas) — P5-1…P5-6 cerradas (2026-12-01)
 
 | ID | Tarea | Criterio |
 |----|-------|----------|
@@ -174,4 +174,4 @@ Objetivo: establecer pipeline reproducible, documentar excepciones y tener una b
 
 ## Próximo paso
 
-Fase 0, Fase 1, Fase 2, Fase 3 y Fase 4 cerradas. Iniciar Fase 5 (modernización y calidad). Pendientes manuales: smoke de release en dispositivo y descargas en Android 7/10/11+/13+ (P1-5 CA-6/CA-7, P1-6 CA-3/CA-8); validación manual de P2 (P2-5 CA-6, P2-6 CA-5, P2-7 CA-5, P2-8 CA-8); validación manual de P3 (P3-1 CA-8, P3-6 CA-6/CA-7, P3-7 CA-5, P3-9 CA-10/CA-11, y verificación opcional de P3-2/P3-3/P3-4/P3-5); validación manual de P4 (P4-4a CA-9, P4-4b CA-10); y configurar branch protection en GitHub (marcar `quality-gate` como required) según `docs/quality-gates.md`.
+Fase 0, Fase 1, Fase 2, Fase 3, Fase 4 y Fase 5 cerradas. Pendientes manuales: smoke de release en dispositivo y descargas en Android 7/10/11+/13+ (P1-5 CA-6/CA-7, P1-6 CA-3/CA-8); validación manual de P2 (P2-5 CA-6, P2-6 CA-5, P2-7 CA-5, P2-8 CA-8); validación manual de P3 (P3-1 CA-8, P3-6 CA-6/CA-7, P3-7 CA-5, P3-9 CA-10/CA-11, y verificación opcional de P3-2/P3-3/P3-4/P3-5); validación manual de P4 (P4-4a CA-9, P4-4b CA-10); configurar branch protection en GitHub (marcar `quality-gate` como required) según `docs/quality-gates.md`.
