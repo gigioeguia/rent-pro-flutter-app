@@ -113,7 +113,7 @@ Objetivo: establecer pipeline reproducible, documentar excepciones y tener una b
 | P4-8 | Tests de repositorios críticos | auth, payments, property | Endpoints y null-safety |
 | P4-9 | Reducir god files | `_property_model.dart`, `_tenant_profile_form_fields.dart`, `_property_details.dart` | <500 LOC por archivo |
 
-### Fase 5 – Modernización y calidad (P5, 6-12 semanas)
+### Fase 5 – Modernización y calidad (P5, 6-12 semanas) — P5-1 cerrada (2026-11-30)
 
 | ID | Tarea | Criterio |
 |----|-------|----------|

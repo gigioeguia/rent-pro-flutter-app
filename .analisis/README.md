@@ -22,6 +22,7 @@ Documentos de análisis del proyecto Rent Pro:
 - **Fase 2 cerrada:** flujos funcionales críticos (P2-1…P2-10) implementados; `flutter analyze` 0 issues; `flutter test` 81/81 verde. Pendientes manuales: P2-5 CA-6 (contacto landlord), P2-6 CA-5 (captura total vs subtotal), P2-7 CA-5 (captura validación perfil), P2-8 CA-8 (aprobación con acuerdo).
 - **Fase 3 cerrada:** estado y UX (P3-1…P3-9) implementados; `fvm flutter analyze` 0 issues; `fvm flutter test` 125+ verde. Pendientes manuales: P3-1 CA-8, P3-6 CA-6/CA-7, P3-7 CA-5, P3-9 CA-10/CA-11 (y verificación opcional de P3-2/P3-3/P3-4/P3-5). No bloquean el cierre de la fase.
 - **Fase 4 cerrada** (2026-11-29): arquitectura y testabilidad (P4-1…P4-9) implementados; `fvm flutter analyze --fatal-infos` 0 issues; `fvm flutter test` 454 verde. Pendientes manuales: P4-4a CA-9, P4-4b CA-10 (verificación de paginación en dispositivo). No bloquean el cierre de la fase.
+- **Fase 5 — P5-1 cerrada** (2026-11-30): majors diferidos (P5-1b…P5-1q) implementados; `fvm flutter analyze --fatal-infos` 0 issues; `fvm flutter test` 517 verde. Pendientes manuales: smokes de release/dispositivo y validaciones manuales P2/P3/P4/P5-1. No bloquean el cierre de la fase.
 - Pendiente manual: configurar branch protection en GitHub (`quality-gate` required) — ver `docs/quality-gates.md`.
 
 ## Artefactos de implementación
