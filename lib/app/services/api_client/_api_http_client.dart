@@ -9,6 +9,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../core/core.dart' show DAPIEndpoints, httpErrorMessage, DioExceptionMessageX;
 import '../secure_storage/_secure_storage_service.dart';
+import '../crash_reporting/crash_reporting.dart';
 
 export 'dart:convert' show jsonEncode, jsonDecode;
 export 'dart:developer' show log;
@@ -22,11 +23,13 @@ class HTTPDioClient {
     this.enableLogging = true,
     required this.prefs,
     required this.secureStorage,
+    this.crashReporter,
   });
 
   final SharedPreferences prefs;
   final SecureStorageService secureStorage;
   final bool enableLogging;
+  final CrashReporter? crashReporter;
   late dio.Dio restClient;
 
   final _logger = PrettyDioLogger(
@@ -44,12 +47,14 @@ class HTTPDioClient {
   static Future<HTTPDioClient> initClient({
     required SharedPreferences prefs,
     required SecureStorageService secureStorage,
+    CrashReporter? crashReporter,
   }) async {
     try {
       final _i = HTTPDioClient._(
         prefs: prefs,
         secureStorage: secureStorage,
         enableLogging: kDebugMode,
+        crashReporter: crashReporter,
       );
 
       _i.restClient = dio.Dio()
@@ -64,6 +69,11 @@ class HTTPDioClient {
 
       if (_i.enableLogging) {
         _i.restClient.interceptors.add(_i._logger);
+      }
+      if (_i.crashReporter != null) {
+        _i.restClient.interceptors.add(
+          CrashBreadcrumbInterceptor(_i.crashReporter!),
+        );
       }
       return _i;
     } catch (e) {

@@ -115,18 +115,33 @@ class LandlordSettingsView extends ConsumerWidget {
         ),
       ),
       body: ScaffoldBodyWrapper(
-        body: RefreshIndicator.adaptive(
-          onRefresh: ref.read(userRepositoryProvider.notifier).getUser,
-          child: PageNavigationListView(
-            navTiles: navigations,
-            onTap: (value) async {
-              if (value.type == SettingsNavTileType.navigation && value.route != null) {
-                context.router.push(value.route!);
-              } else if (value.type == SettingsNavTileType.function) {
-                return await SharedWidgets.handleSignOut(context);
-              }
-            },
-          ),
+        body: Column(
+          children: [
+            Expanded(
+              child: RefreshIndicator.adaptive(
+                onRefresh: ref.read(userRepositoryProvider.notifier).getUser,
+                child: PageNavigationListView(
+                  navTiles: navigations,
+                  onTap: (value) async {
+                    if (value.type == SettingsNavTileType.navigation && value.route != null) {
+                      context.router.push(value.route!);
+                    } else if (value.type == SettingsNavTileType.function) {
+                      return await SharedWidgets.handleSignOut(context);
+                    }
+                  },
+                ),
+              ),
+            ),
+            SwitchListTile(
+              title: const Text('Send diagnostic data'),
+              subtitle: const Text('Helps improve the app'),
+              // ignore: deprecated_member_use
+              value: ref.watch(crashReportingEnabledProvider),
+              onChanged: (value) => ref
+                  .read(crashReportingEnabledProvider.notifier)
+                  .setEnabled(value),
+            ),
+          ],
         ),
       ),
     );

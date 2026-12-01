@@ -11,10 +11,12 @@ export '../../models/models.dart';
 
 class UserRepository extends AsyncNotifier<User?> {
   late final HTTPDioClient httpClient;
+  late final CrashReporter crashReporter;
 
   @override
   FutureOr<User?> build() async {
     httpClient = ref.watch(httpDioClientProvider);
+    crashReporter = ref.read(crashReporterProvider);
     return await getUser().then((value) => value.right);
   }
 
@@ -30,9 +32,21 @@ class UserRepository extends AsyncNotifier<User?> {
         CurrencyService.updateSymbol(_model.data?.systemCurrency ?? "RM");
         if (ref.mounted) state = AsyncValue.data(_model.data);
 
+        unawaited(crashReporter.setUser(id: _model.data?.id));
+
         return Either.success(_model.data);
       }
     } on DioException catch (e) {
+      if (_shouldReportDio(e)) {
+        crashReporter.captureException(
+              e,
+              stackTrace: StackTrace.current,
+              context: <String, Object?>{
+                'repository': 'UserRepository',
+                'method': 'getUser',
+              },
+            );
+      }
       return Either.failure(
         httpErrorMessage(e, fallback: 'Something went wrong, please try again!'),
       );
@@ -67,10 +81,28 @@ class UserRepository extends AsyncNotifier<User?> {
         return Either.failure(HttpStatus.created.toString());
       }
     } on DioException catch (e) {
+      if (_shouldReportDio(e)) {
+        crashReporter.captureException(
+              e,
+              stackTrace: StackTrace.current,
+              context: <String, Object?>{
+                'repository': 'UserRepository',
+                'method': 'signIn',
+              },
+            );
+      }
       return Either.failure(
         httpErrorMessage(e, fallback: 'Something went wrong, please try again!'),
       );
-    } catch (e) {
+    } catch (e, st) {
+      crashReporter.captureException(
+            e,
+            stackTrace: st,
+            context: <String, Object?>{
+              'repository': 'UserRepository',
+              'method': 'signIn',
+            },
+          );
       debugPrint('Sign in failed: $e');
       return Either.failure('Something went wrong, please try again!');
     }
@@ -79,6 +111,7 @@ class UserRepository extends AsyncNotifier<User?> {
   //--------------------------------Sign In--------------------------------//
 
   void clearUser() {
+    unawaited(crashReporter.clearUser());
     state = const AsyncValue.data(null);
   }
 
@@ -98,10 +131,28 @@ class UserRepository extends AsyncNotifier<User?> {
         _result = Either.failure('Something went wrong, please try again!');
       }
     } on DioException catch (e) {
+      if (_shouldReportDio(e)) {
+        crashReporter.captureException(
+              e,
+              stackTrace: StackTrace.current,
+              context: <String, Object?>{
+                'repository': 'UserRepository',
+                'method': 'signOut',
+              },
+            );
+      }
       _result = Either.failure(
         httpErrorMessage(e, fallback: 'Something went wrong, please try again!'),
       );
-    } catch (e) {
+    } catch (e, st) {
+      crashReporter.captureException(
+            e,
+            stackTrace: st,
+            context: <String, Object?>{
+              'repository': 'UserRepository',
+              'method': 'signOut',
+            },
+          );
       debugPrint('Sign out failed: $e');
       _result = Either.failure('Something went wrong, please try again!');
     } finally {
@@ -112,6 +163,7 @@ class UserRepository extends AsyncNotifier<User?> {
       } catch (e) {
         debugPrint('Secure storage cleanup failed during signOut: $e');
       }
+      unawaited(crashReporter.clearUser());
       state = const AsyncValue.data(null);
     }
     return _result;
@@ -282,6 +334,16 @@ class UserRepository extends AsyncNotifier<User?> {
 
       return Either.failure('Something went wrong, please try again');
     } on DioException catch (e) {
+      if (_shouldReportDio(e)) {
+        crashReporter.captureException(
+              e,
+              stackTrace: StackTrace.current,
+              context: <String, Object?>{
+                'repository': 'UserRepository',
+                'method': 'updateProfile',
+              },
+            );
+      }
       return Either.failure(
         httpErrorMessage(e, fallback: 'Something went wrong, please try again'),
       );
@@ -334,6 +396,15 @@ class UserRepository extends AsyncNotifier<User?> {
     }
   }
   //------------------------Get Subscription Plans------------------------//
+}
+
+bool _shouldReportDio(Object error) {
+  if (error is DioException) {
+    final status = error.response?.statusCode;
+    if (status != null && status < 500) return false;
+    return true;
+  }
+  return true;
 }
 
 final userRepositoryProvider = AsyncNotifierProvider<UserRepository, User?>(

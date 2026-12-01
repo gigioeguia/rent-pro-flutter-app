@@ -37,10 +37,28 @@ class MaintenanceRepository implements IMaintenanceRepository {
         'Failed to get maintenance list, please try again.\nstatusCode:${_response.statusCode}',
       );
     } on DioException catch (e) {
+      if (e.response?.statusCode == null || (e.response?.statusCode ?? 0) >= 500) {
+        _httpClient.crashReporter?.captureException(
+          e,
+          stackTrace: StackTrace.current,
+          context: <String, Object?>{
+            'repository': 'MaintenanceRepository',
+            'method': 'getMaintenanceList',
+          },
+        );
+      }
       throw Exception(
         e.errorMessage(fallback: 'Failed to get maintenance list'),
       );
-    } catch (e) {
+    } catch (e, st) {
+      _httpClient.crashReporter?.captureException(
+        e,
+        stackTrace: st,
+        context: <String, Object?>{
+          'repository': 'MaintenanceRepository',
+          'method': 'getMaintenanceList',
+        },
+      );
       throw Exception('An unexpected error occurred: $e');
     }
   }

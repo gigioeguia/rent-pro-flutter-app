@@ -50,9 +50,27 @@ class PropertyRepository extends BaseRepository
       }
       throw Exception('Failed to get properties: ${response.statusCode}');
     } on DioException catch (e) {
+      if (e.response?.statusCode == null || (e.response?.statusCode ?? 0) >= 500) {
+        repoClient.crashReporter?.captureException(
+          e,
+          stackTrace: StackTrace.current,
+          context: <String, Object?>{
+            'repository': 'PropertyRepository',
+            'method': 'getProperties',
+          },
+        );
+      }
       final message = e.errorMessage(fallback: 'Failed to get properties');
       throw Exception(message);
-    } catch (e) {
+    } catch (e, st) {
+      repoClient.crashReporter?.captureException(
+        e,
+        stackTrace: st,
+        context: <String, Object?>{
+          'repository': 'PropertyRepository',
+          'method': 'getProperties',
+        },
+      );
       throw Exception('An unexpected error occurred: $e');
     }
   }
