@@ -26,7 +26,6 @@ dependencies:
   dropdown_button2: ^4.0.0
   dotted_border: ^3.1.0
   country_code_picker: ^3.3.0
-  # stylish_bottom_bar: ^1.1.0
   dio: ^5.11.1
   pretty_dio_logger: ^1.4.0
   intl: ^0.20.2
@@ -46,10 +45,6 @@ dependencies:
   slang_flutter: ^4.19.0
   recase: ^4.1.0
   url_launcher: ^6.3.2
-  stylish_bottom_bar:
-    git: 
-      url: https://github.com/iamtoricool/stylish_bottom_bar
-      ref: 6561f211a36a39579379190c31a4ff6fb83b3c68
   lottie: ^3.3.3
   skeletonizer: ^3.0.0
   universal_image: ^1.0.12

@@ -20,7 +20,7 @@ Complementa `pubspec.yaml` y `pubspec_overrides.yaml`; debe mantenerse sincroniz
 
 Referencia detallada (reproducibilidad, refs mutables, precedencia): ver `specs/00-p0-11-reproducibility-risk.md`.
 
-- `stylish_bottom_bar`: git `iamtoricool/stylish_bottom_bar` @ `6561f21…` (pinneado en P5-1).
+- `stylish_bottom_bar`: eliminado en P5-1q (dependencia git no usada; riesgo de reproducibilidad mitigado).
 
 ## 4. Riesgo de reproducibilidad (P0-11)
 
@@ -32,7 +32,7 @@ Refs pinneados en P5-1 (2026-11-29): `stylish_bottom_bar` → `6561f21…`, `sea
 
 | Paquete | Repositorio | Ref mutable | resolved-ref actual | Riesgo | Mitigación | Fase |
 |---------|-------------|-------------|---------------------|--------|------------|------|
-| `stylish_bottom_bar` | `iamtoricool/stylish_bottom_bar` | `master` | `6561f211a36a39579379190c31a4ff6fb83b3c68` | Ref mutable; fork puede desaparecer o cambiar | Pin a commit/tag; evaluar volver a pub.dev | P5 |
+| `stylish_bottom_bar` | `iamtoricool/stylish_bottom_bar` | `master` | `6561f211a36a39579379190c31a4ff6fb83b3c68` | Eliminado en P5-1q (dependencia no usada; riesgo de reproducibilidad mitigado) | Eliminada dependencia y override. | P5-1q (implementado) |
 | `searchfield` | `iamtoricool/searchfield` | `fix-issue-248` | `80038fd6d7e9c17a351263de68949cc761bb33e7` | Migrado a pub.dev `^2.0.0` (P5-1p, 2026-11-30) | Eliminado override y `vendor/searchfield`. | P5-1p (implementado) |
 | `country_code_picker` | `mdshakilmia22/CountryCodePicker` | `main` | `6855a733fe5be3df038ca1c0f5361be1d1003ad0` | Ref mutable; fork puede desaparecer o cambiar | Pin a commit/tag; evaluar volver a pub.dev | P5 |
 
