@@ -142,7 +142,7 @@ Objetivo: establecer pipeline reproducible, documentar excepciones y tener una b
 | P5-1m | Migración open_file 3 → 4 | 1 día | `specs/05-p5-1m-migracion-open-file-3-a-4.md` (Implementado 2026-11-30) |
 | P5-1n | Migración equatable 2 → 3 | 1 día | `specs/05-p5-1n-migracion-equatable-2-a-3.md` (Implementado 2026-11-30) |
 | P5-1o | Migración skeletonizer 2 → 3 | 1 día | `specs/05-p5-1o-migracion-skeletonizer-2-a-3.md` (Implementado 2026-11-30) |
-| P5-1p | Evaluación searchfield fork → pub.dev 2.x | 2-3 días | `specs/05-p5-1p-*.md` |
+| P5-1p | Evaluación searchfield fork → pub.dev 2.x | 2-3 días | `specs/05-p5-1p-evaluacion-searchfield-fork-a-pubdev-2.md` (Implementado 2026-11-30) |
 | P5-1q | Evaluación reemplazo stylish_bottom_bar | 2-4 días | `specs/05-p5-1q-*.md` |
 
 ## Dependencias entre fases

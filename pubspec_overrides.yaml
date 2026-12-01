@@ -2,8 +2,6 @@
 # Pin a commit/tag en P0-11 para mejorar reproducibilidad.
 dependency_overrides:
   # Vendored (parcheado para Flutter 3.50): fix copyWith maintainLabelSize.
-  searchfield:
-    path: vendor/searchfield
   # Fork con cambios no publicados.
   country_code_picker:
     git:
