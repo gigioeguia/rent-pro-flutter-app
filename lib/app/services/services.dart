@@ -4,3 +4,4 @@ export 'global_overlay/_global_overlay.dart';
 export 'language_service/_locale_service.dart';
 export 'currency_service/_currency_service.dart';
 export 'permisson_handler/_permisson_handler.dart';
+export 'crash_reporting/crash_reporting.dart';

@@ -43,10 +43,28 @@ class PaymentsRepository implements IPaymentsRepository {
         'Failed to get security deposit list, please try again.\nstatusCode:${_response.statusCode}',
       );
     } on DioException catch (e) {
+      if (e.response?.statusCode == null || (e.response?.statusCode ?? 0) >= 500) {
+        _httpClient.crashReporter?.captureException(
+          e,
+          stackTrace: StackTrace.current,
+          context: <String, Object?>{
+            'repository': 'PaymentsRepository',
+            'method': 'getSecurityDepositList',
+          },
+        );
+      }
       throw Exception(
         e.errorMessage(fallback: 'Failed to get security deposit list'),
       );
-    } catch (e) {
+    } catch (e, st) {
+      _httpClient.crashReporter?.captureException(
+        e,
+        stackTrace: st,
+        context: <String, Object?>{
+          'repository': 'PaymentsRepository',
+          'method': 'getSecurityDepositList',
+        },
+      );
       throw Exception('An unexpected error occurred: $e');
     }
   }

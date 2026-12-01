@@ -120,7 +120,7 @@ Objetivo: establecer pipeline reproducible, documentar excepciones y tener una b
 | P5-1 | Plan de upgrades de dependencias | Eliminar overrides manuales |
 | P5-2 | Widget/provider tests | Flujos críticos cubiertos |
 | P5-3 | Cobertura mínima por módulo | ≥60% core/pagos/auth |
-| P5-4 | Crash reporting sin datos sensibles | Errores monitoreados |
+| P5-4 | Crash reporting sin datos sensibles | Errores monitoreados (implementado 2026-11-30; spec `specs/05-p5-4-crash-reporting-sin-datos-sensibles.md`) |
 | P5-5 | Documentación y convenciones | Guía de arquitectura |
 | P5-6 | CI con FVM + coverage | Pipeline verde |
 

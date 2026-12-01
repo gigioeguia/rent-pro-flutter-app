@@ -1,5 +1,6 @@
 import 'package:fdevs_fitkit/fdevs_fitkit.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:flutter/foundation.dart' show kReleaseMode;
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -8,7 +9,7 @@ import 'app/core/core.dart' show DAppSPrefsKeys;
 import 'app/core/theme/theme.dart';
 import 'app/routes/app_routes.dart';
 import 'app/services/services.dart'
-    show HTTPDioClient, httpDioClientProvider, AppLocaleNotifier, appLocaleProvider, SecureStorageService;
+    show HTTPDioClient, httpDioClientProvider, AppLocaleNotifier, appLocaleProvider, SecureStorageService, CrashReporter, NoOpCrashReporter, SentryCrashReporter, CrashDataScrubber, crashReporterProvider, sharedPreferencesProvider, CrashBreadcrumbRouteObserver;
 import 'i18n/strings.g.dart';
 
 Future<void> main() async {
@@ -25,9 +26,27 @@ Future<void> main() async {
   final _secureStorage = SecureStorageService();
   await migrateSecretsToSecureStorage(_prefs, _secureStorage);
 
+  final crashConsent =
+      _prefs.getBool(DAppSPrefsKeys.crashReportingEnabled) ?? true;
+  final dsn = const String.fromEnvironment(
+    'CRASH_REPORTING_DSN',
+    defaultValue: '',
+  );
+
+  CrashReporter reporter = const NoOpCrashReporter();
+  if (kReleaseMode && dsn.isNotEmpty && crashConsent) {
+    final r = await SentryCrashReporter.init(
+      dsn: dsn,
+      scrubber: const CrashDataScrubber(),
+      enabled: true,
+    );
+    if (r != null) reporter = r;
+  }
+
   final httpClient = await HTTPDioClient.initClient(
     prefs: _prefs,
     secureStorage: _secureStorage,
+    crashReporter: reporter,
   );
 
   runApp(
@@ -38,6 +57,8 @@ Future<void> main() async {
         appLocaleProvider.overrideWith(
           (_) => AppLocaleNotifier(_prefs)..loadSaved(),
         ),
+        crashReporterProvider.overrideWithValue(reporter),
+        sharedPreferencesProvider.overrideWithValue(_prefs),
       ],
       child: TranslationProvider(
         child: const AcnooApp(),
@@ -107,10 +128,14 @@ class AcnooApp extends ConsumerStatefulWidget {
 
 class _AcnooAppState extends ConsumerState<AcnooApp> {
   late final AppRoutes router;
+  late final CrashBreadcrumbRouteObserver _routeObserver;
   @override
   void initState() {
     super.initState();
     router = AppRoutes(ref);
+    _routeObserver = CrashBreadcrumbRouteObserver(
+      ref.read(crashReporterProvider),
+    );
   }
 
   @override
@@ -126,7 +151,9 @@ class _AcnooAppState extends ConsumerState<AcnooApp> {
           theme: DAppTheme.kLightTheme,
 
           // darkTheme: DAppTheme.kDarkTheme,
-          routerConfig: router.config(),
+          routerConfig: router.config(
+            navigatorObservers: () => [_routeObserver],
+          ),
 
           // Bridge legacy widgets that still import package:flutter/material.dart
           // ignore: deprecated_member_use

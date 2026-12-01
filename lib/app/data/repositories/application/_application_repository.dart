@@ -37,10 +37,28 @@ class ApplicationRepository implements IApplicationRepository {
         'Failed to get application list, please try again.\nstatusCode:${_response.statusCode}',
       );
     } on DioException catch (e) {
+      if (e.response?.statusCode == null || (e.response?.statusCode ?? 0) >= 500) {
+        _httpClient.crashReporter?.captureException(
+          e,
+          stackTrace: StackTrace.current,
+          context: <String, Object?>{
+            'repository': 'ApplicationRepository',
+            'method': 'getApplicationList',
+          },
+        );
+      }
       throw Exception(
         e.errorMessage(fallback: 'Failed to get application list'),
       );
-    } catch (e) {
+    } catch (e, st) {
+      _httpClient.crashReporter?.captureException(
+        e,
+        stackTrace: st,
+        context: <String, Object?>{
+          'repository': 'ApplicationRepository',
+          'method': 'getApplicationList',
+        },
+      );
       throw Exception('An unexpected error occurred: $e');
     }
   }
