@@ -117,11 +117,11 @@
 ## 8. Criterios de aceptación
 
 - CA-1: `pubspec.yaml` no contiene `stylish_bottom_bar`. ✅
-- CA-2: `pubspec.lock` no contiene entrada de `stylish_bottom_bar`. ⏳
-- CA-3: `fvm flutter pub get --enforce-lockfile` exitoso. ⏳
-- CA-4: `fvm flutter analyze --fatal-infos` → 0 issues. ⏳
-- CA-5: `fvm flutter test` → todos en verde (517 baseline). ⏳
-- CA-6: `docs/dependency-overrides.md` y `.analisis/plan_accion.md` reflejan P5-1q implementado. ⏳
+- CA-2: `pubspec.lock` no contiene entrada de `stylish_bottom_bar`. ✅
+- CA-3: `fvm flutter pub get --enforce-lockfile` exitoso. ✅
+- CA-4: `fvm flutter analyze --fatal-infos` → 0 issues. ✅
+- CA-5: `fvm flutter test` → todos en verde (517 baseline). ✅
+- CA-6: `docs/dependency-overrides.md` y `.analisis/plan_accion.md` reflejan P5-1q implementado. ✅
 
 ## 9. Riesgos y mitigaciones
 
