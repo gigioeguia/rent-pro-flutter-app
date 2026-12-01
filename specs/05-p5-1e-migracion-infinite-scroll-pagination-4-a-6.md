@@ -246,18 +246,18 @@ Nota: los views cuyo controller es un provider `ChangeNotifier` usan `controller
 
 ## 9. Criterios de aceptación
 
-- [ ] CA-1: `pubspec.yaml` contiene `infinite_scroll_pagination: ^6.0.0`.
-- [ ] CA-2: `pubspec_overrides.yaml` no contiene entrada para `infinite_scroll_pagination`.
-- [ ] CA-3: El directorio `vendor/infinite_scroll_pagination` no existe.
-- [ ] CA-4: `pubspec.lock` resuelve `infinite_scroll_pagination 6.0.0` (o compatible); `fvm flutter pub get --enforce-lockfile` exitoso.
-- [ ] CA-5: `grep -rn "addPageRequestListener\|appendPage\|appendLastPage\|firstPageKey" lib/` devuelve 0 resultados.
-- [ ] CA-6: `grep -rn "pagingController:" lib/` (como parámetro nombrado de `PagedListView`) devuelve 0 resultados.
-- [ ] CA-7: `grep -rn "PagingListener" lib/` devuelve al menos 23 ocurrencias.
-- [ ] CA-8: `fvm flutter analyze --fatal-infos` → 0 issues.
-- [ ] CA-9: `fvm flutter test` → todos en verde, incluyendo `landlord_manage_property_init_edit_p3_9_test.dart` (sin `@Skip`).
+- [x] CA-1: `pubspec.yaml` contiene `infinite_scroll_pagination: ^6.0.0`.
+- [x] CA-2: `pubspec_overrides.yaml` no contiene entrada para `infinite_scroll_pagination`.
+- [x] CA-3: El directorio `vendor/infinite_scroll_pagination` no existe.
+- [x] CA-4: `pubspec.lock` resuelve `infinite_scroll_pagination 6.0.0` (o compatible); `fvm flutter pub get --enforce-lockfile` exitoso.
+- [x] CA-5: `grep -rn "addPageRequestListener\|appendPage\|appendLastPage\|firstPageKey" lib/` devuelve 0 resultados.
+- [x] CA-6: `grep -rn "pagingController:" lib/` (como parámetro nombrado de `PagedListView`) devuelve 0 resultados.
+- [x] CA-7: `grep -rn "PagingListener" lib/` devuelve al menos 23 ocurrencias.
+- [x] CA-8: `fvm flutter analyze --fatal-infos` → 0 issues.
+- [x] CA-9: `fvm flutter test` → todos en verde, incluyendo `landlord_manage_property_init_edit_p3_9_test.dart` (sin `@Skip`).
 - [ ] CA-10: `fvm flutter build apk --release` (o equivalente) exitoso (validación manual de release).
 - [ ] CA-11: Smoke manual: scroll infinito, pull-to-refresh, retry tras error y lista vacía funcionan en al menos 3 pantallas representativas.
-- [ ] CA-12: No se introdujeron majors de otras dependencias ni cambios de contratos con backend.
+- [x] CA-12: No se introdujeron majors de otras dependencias ni cambios de contratos con backend.
 
 ## 10. Fuera de alcance
 

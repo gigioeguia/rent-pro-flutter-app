@@ -176,14 +176,14 @@ Regla aplicada: no se migra solo porque exista una versión más nueva. Se verif
 
 ## 8. Criterios de aceptación
 
-- CA-1: `pubspec.yaml` contiene `dropdown_button2: ^4.0.0`. ✅ (pendiente)
-- CA-2: `pubspec.lock` resuelve `dropdown_button2` a `4.0.0` (o compatible 4.x). ✅ (pendiente)
-- CA-3: `fvm flutter pub get --enforce-lockfile` exitoso. ⏳
-- CA-4: `fvm flutter analyze --fatal-infos` → 0 issues. ⏳
-- CA-5: `fvm flutter test` → todos en verde (517 baseline). ⏳
-- CA-6: `CustomDropdown` mantiene su API pública (diff de consumidores vacío). ⏳
+- CA-1: `pubspec.yaml` contiene `dropdown_button2: ^4.0.0`. ✅
+- CA-2: `pubspec.lock` resuelve `dropdown_button2` a `4.0.0` (o compatible 4.x). ✅
+- CA-3: `fvm flutter pub get --enforce-lockfile` exitoso. ✅
+- CA-4: `fvm flutter analyze --fatal-infos` → 0 issues. ✅
+- CA-5: `fvm flutter test` → todos en verde (517 baseline). ✅
+- CA-6: `CustomDropdown` mantiene su API pública (diff de consumidores vacío). ✅
 - CA-7: Smoke manual: dropdowns de propiedad, renta, mortgage y filtro de fecha funcionan (selección, clear, validación). ⏳ (pendiente manual)
-- CA-8: `docs/dependency-overrides.md` y `.analisis/plan_accion.md` reflejan P5-1i implementado. ⏳
+- CA-8: `docs/dependency-overrides.md` y `.analisis/plan_accion.md` reflejan P5-1i implementado. ✅
 
 ## 9. Riesgos y mitigaciones
 
