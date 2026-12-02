@@ -1,6 +1,7 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:fdevs_fitkit/fdevs_fitkit.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -54,6 +55,12 @@ class _SplashViewState extends ConsumerState<SplashView> {
   }
 
   Future<bool> validatePurchaseCode(BuildContext context) async {
+    // Bypass solo en debug y si no se proporcionaron credenciales de licencia.
+    // No afecta builds de release: en release kDebugMode es false.
+    if (kDebugMode &&
+        (AppConfig.envatoToken.isEmpty || AppConfig.purchaseCode.isEmpty)) {
+      return true;
+    }
     try {
       final _response = await ref
           .read(httpDioClientProvider)

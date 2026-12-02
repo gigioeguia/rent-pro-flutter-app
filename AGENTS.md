@@ -4,11 +4,12 @@ Contexto para agentes de codificación que operan en este repositorio.
 
 ## Stack
 
-- Flutter 3.35.0 / Dart 3.9.0 (fijado con FVM, ver `.fvmrc`).
+- Flutter 3.50.1 / Dart 3.14.0 (fijado con FVM, ver `.fvmrc`).
 - Backend Laravel (URL en producción documentada en `.analisis/pila_tecnologica.md`).
 - Estado: Riverpod (mix de ChangeNotifier + AsyncNotifier/FutureProvider).
 - Navegación: auto_route.
 - HTTP: Dio (`HTTPDioClient` singleton mutable — deuda conocida, ver `.analisis/deuda_tecnologica.md`).
+- Toolchain Android (fijado para builds): Gradle 9.5.0, AGP 9.3.1, Kotlin 2.4.20, NDK 28.2.13676358, compileSdk 37, targetSdk 35. Ver `docs/build-toolchain.md`.
 
 ## Comandos (siempre con FVM)
 

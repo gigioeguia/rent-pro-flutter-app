@@ -52,6 +52,7 @@ See [`CONTRIBUTING.md`](CONTRIBUTING.md) for the full, reproducible command refe
 ## Project docs
 
 - [`docs/architecture.md`](docs/architecture.md) — guía de arquitectura y convenciones.
+- [`docs/build-toolchain.md`](docs/build-toolchain.md) — toolchain Android (Gradle/AGP/Kotlin/NDK) y pasos de build/release.
 - [`CONTRIBUTING.md`](CONTRIBUTING.md) — toolchain, setup, commands, analysis exceptions, dependency overrides, coverage.
 - [`docs/README.md`](docs/README.md) — CodeCanyon customization guide.
 - [`docs/coverage.md`](docs/coverage.md) — coverage calculation and ratchet plan.

@@ -1,4 +1,6 @@
 import 'package:fdevs_fitkit/fdevs_fitkit.dart';
+// ignore: deprecated_member_use
+import 'package:flutter/material.dart' as legacy;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/foundation.dart' show kReleaseMode;
 import 'package:flutter/services.dart';
@@ -128,14 +130,10 @@ class AcnooApp extends ConsumerStatefulWidget {
 
 class _AcnooAppState extends ConsumerState<AcnooApp> {
   late final AppRoutes router;
-  late final CrashBreadcrumbRouteObserver _routeObserver;
   @override
   void initState() {
     super.initState();
     router = AppRoutes(ref);
-    _routeObserver = CrashBreadcrumbRouteObserver(
-      ref.read(crashReporterProvider),
-    );
   }
 
   @override
@@ -152,14 +150,18 @@ class _AcnooAppState extends ConsumerState<AcnooApp> {
 
           // darkTheme: DAppTheme.kDarkTheme,
           routerConfig: router.config(
-            navigatorObservers: () => [_routeObserver],
+            navigatorObservers: () => [
+              CrashBreadcrumbRouteObserver(ref.read(crashReporterProvider)),
+            ],
           ),
 
           // Bridge legacy widgets that still import package:flutter/material.dart
           // ignore: deprecated_member_use
           builder: (BuildContext context, Widget? child) {
             // ignore: deprecated_member_use
-            return MaterialUiCompatibilityBridge(child: child!);
+            return MaterialUiCompatibilityBridge(
+              child: legacy.ScaffoldMessenger(child: child!),
+            );
           },
 
           // Locale

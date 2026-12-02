@@ -1,3 +1,19 @@
+# Fuente de verdad para personalización de la app.
+# Modifica estos valores aquí y luego ejecuta:
+#   fvm dart run tool/customize.dart
+#
+# Campos sincronizados por defecto:
+# - app_name: nombre visible de la app (AppConfig, Android label, iOS display/name)
+# - base_url: URL base del backend (AppConfig)
+# - package_name: identificador de paquete/bundle (AppConfig.orgDomain y plataforma)
+#
+# Seguridad:
+# - apply_package_name: false por defecto. Cambiar package_name/applicationId/bundleId
+#   es riesgoso (Firebase, firmas, deep links, store). Para aplicarlo explícitamente:
+#     fvm dart run tool/customize.dart --apply-package-name
+#   o cambia apply_package_name a true.
+
 app_name: "Code conect ret pro"
 package_name: "com.codeconnect.rentpro"
-base_url: "http://10.0.2.2:8000"
+base_url: "https://codeconnect-condominos-demo.onrender.com"
+apply_package_name: false
