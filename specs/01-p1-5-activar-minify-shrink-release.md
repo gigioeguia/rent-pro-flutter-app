@@ -100,7 +100,7 @@
 - [x] CA-3: `proguardFiles` referencia `proguard-rules.pro`. (verificado en `android/app/build.gradle`)
 - [x] CA-4: `proguard-rules.pro` existe con reglas Flutter estándar. (verificado en `android/app/proguard-rules.pro`)
 - [x] CA-5: `flutter build apk --release` exitoso (local o CI). (build exitoso: 99.9MB con `--obfuscate --split-debug-info`)
-- [ ] CA-6: APK release más pequeño que baseline (registrar tamaños en PR). (pendiente: no hay baseline sin minify registrado; build actual 99.9MB)
+- [x] CA-6: APK release más pequeño que baseline (registrar tamaños en PR). (PASS 2026-12-02: baseline sin minify 198M, actual minify+obfuscate 98M; evidencia `docs/qa/evidence/01-p1-5/logs/qa-p1-5-ca6-size.txt`)
 - [ ] CA-7: Smoke test manual de la app release (login → navegación → un flujo de pago/archivo) sin crash. (pendiente: validación manual)
 - [x] CA-8: CI `build.yml` sigue en verde con minify activo. (comandos CI reproducidos localmente: analyze 0 issues + build release OK)
 - [x] CA-9: `flutter analyze` sin cambios (0 issues). (verificado: 0 issues)
@@ -141,4 +141,5 @@
 - `flutter build apk --release --obfuscate --split-debug-info=build/symbols`: exitoso (99.9MB).
 - `android/app/build.gradle` release: `minifyEnabled true`, `shrinkResources true`, `proguardFiles` referenciado.
 - `android/app/proguard-rules.pro`: reglas Flutter estándar presentes.
-- Pendientes manuales: CA-6 (medir tamaño vs. baseline sin minify) y CA-7 (smoke test manual de app release).
+- CA-6: PASS (2026-12-02) — baseline 198M, actual minify+obfuscate 98M; evidencia en `docs/qa/evidence/01-p1-5/logs/qa-p1-5-ca6-size.txt`.
+- Pendiente manual: CA-7 (smoke test manual de app release).

@@ -1,0 +1,26 @@
+QA-P1-5-CA6 — APK release más pequeño que baseline
+Spec: specs/01-p1-5-activar-minify-shrink-release.md (CA-6)
+Plan: .analisis/plan-qa.md (QA-P1-5-CA6, P0)
+Date: 2026-12-02T09:16:34-06:00
+Commit: 5c9f5ca
+Branch: main (working tree)
+
+Precondiciones/comparabilidad (confirmado por usuario):
+- Paso 1 y paso 2 compilados desde el mismo commit/rama, mismas dependencias (fvm flutter pub get).
+- Única variable: minifyEnabled/shrinkResources/proguardFiles + flags de obfuscación del paso 2.
+- Configuración de minify restaurada después del baseline.
+
+Pasos ejecutados:
+1. flutter build apk --release (sin minify, baseline)
+2. flutter build apk --release --obfuscate --split-debug-info=build/symbols (actual)
+
+Tamaños reportados por usuario:
+- baseline (paso 1, sin minify): app-release.apk ... 198M ...
+- actual   (paso 2, minify+obfuscate): app-release.apk ... 98M ...
+
+Resultado:
+- actual (98M) < baseline (198M) => PASS
+
+Evidencia:
+- Tamaños reportados por usuario en sesión de QA (2026-12-02).
+- Artefacto actual en repo al momento de registro: build/app/outputs/flutter-apk/app-release.apk (98M, 2026-12-02 08:45).

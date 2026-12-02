@@ -382,7 +382,7 @@ Capturas en `docs/qa/evidence/<spec-id>/screenshots/`, logs en `.../logs/`.
 | QA-P2-7-CA5 | Sí | Widget test (validación de formulario) |
 | QA-P3-7-CA5 | Sí | Widget test (OTP 4 vs 6 dígitos) |
 | QA-P2-6-CA5 | Sí | Widget test (render de montos) |
-| QA-P1-5-CA6 | Parcial | CI step (comparación de tamaño) |
+| QA-P1-5-CA6 | PASS (2026-12-02) | Evidencia manual: `docs/qa/evidence/01-p1-5/logs/qa-p1-5-ca6-size.txt` (baseline 198M > actual 98M) |
 | QA-P5-1*-CA10/11 | Sí | CI workflow (ya cubierto por CI) |
 | QA-P4-4A/B | Parcial | Integration test de paginación |
 
